@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.5"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.6"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -529,8 +529,196 @@ Bu çap rotor kutup pabuçlarının en dış seviyesini, minimum hava aralığı
 | Denklem (23), mekanik alt sınır | 2,521 mm | Ön kontrol |
 | Rotor kutup tepe çapı $D_r$ | 2511 mm | Ön tasarım |
 
-**Sıradaki adım:** A.d. Stator saç paketi uzunluğu (s. 11–14). Eski 390 mm toplam paket, 6 adet 10 mm soğutma kanalı ve 372,86 mm fiktif uzunluk seçimlerini yeniden hesaplayacağız.
+**Devam:** A.d bölümünde fiziksel ve fiktif stator uzunluklarını belirliyoruz.
+
+### A.d. Stator saç paketi uzunluğu
+
+**Kaynak:** Boduroğlu, basılı s. 11–14 (PDF s. 11–13), denklemler (26)–(31), Şekil 7–8, Cetvel 2; çözülmüş örnek s. 176.
+
+#### Üç farklı uzunluk
+
+Statorun ince elektrik çeliği saclarını eksenel yönde üst üste diziyoruz. Uzun bir paketin iç kısımlarındaki ısının uzaklaştırılması zor olduğundan sacları birden fazla pakete ayırıp aralarında radyal soğutma kanalları bırakacağız. Kitap s. 12'de 16 cm'den uzun paketlerde radyal kanallardan yararlanılmasını, kanal genişliğinin genellikle 10 mm ve bazen 15 mm alınmasını anlatıyor.
+
+![Saç paketleri arasındaki radyal soğutma kanalları. Hava akışının yönü temsili olarak gösterilmiştir; fan ve hava dağıtımı J bölümünde belirlenecek.](Figures/stator-paketleri.svg){#fig-paket width=100%}
+
+Toplam paket uzunluğu, kanallar dahil fiziksel uzunluktur. Saf demir uzunluğu, kanallar çıkarıldıktan sonra kalan sac paketlerinin toplam boyudur; saclar arasındaki yalıtımın etkisi daha sonra demir doldurma faktörüyle hesaba katılacak. Fiktif stator uzunluğu ise hava aralığından geçen akıyı eşdeğer bir uzunlukla ifade etmek için kullanılır. Bu üç uzunluğu birbirinin yerine kullanmamak gerekiyor.
+
+#### İlk fiktif uzunluk (HESAP-012)
+
+Boduroğlu s. 11, denklem (26):
+
+$$
+L_i=\frac{P_{An}\cdot10^6}{D^2\cdot C\cdot n}\quad[\mathrm{cm}]
+\qquad (26)
+$$
+
+Bu denklemde $P_{An}$ kVA, $D$ cm, $n$ dev/dak, $C$ kVA·dak/m³ olarak kullanılır. A.b'deki sonuç aynı bağıntının metre cinsinden yazımıydı.
+
+$$
+L_i=\frac{2650\cdot10^6}{252{,}1^2\cdot4{,}5\cdot250}
+=37{,}0636\ \mathrm{cm}
+$$
+
+İlk fiktif uzunluğumuz 370,636 mm. Fiziksel paket uzunluğu henüz bu değerle aynı olmak zorunda değil.
+
+#### Kanal sayısı ve genişliği (HESAP-013)
+
+Kitap s. 12'de toplam stator boyuna göre aşağıdaki pratik kanal sayılarını veriyor. Bu, ayrı numara verilmemiş bir tablo olduğundan Cetvel 2 ile karıştırılmamalı.
+
+| $L_{topl}$ (cm) | 16 | 20 | 24 | 28 | 32 | >32 |
+|---|---:|---:|---:|---:|---:|---:|
+| $z_k$ | 0 | 1 | 2 | 3 | 4 | $\approx(L_{topl}-5)/6$ |
+
+Önceki 39 cm toplam paket boyunu aday olarak kontrol edelim:
+
+$$
+z_k\simeq\frac{39-5}{6}=5{,}667
+$$
+
+En yakın tam sayı olarak $z_k=6$ radyal kanal alıyorum. Kanal genişliği $b_k=10$ mm; bu da önceki seçimi koruyor. Son hesapta toplam boyun yaklaşık 39 cm olup olmadığını kontrol edeceğiz. Kanal sayısı ve genişliği ampirik ön tasarım seçimleridir; fan debisi, basınç kaybı ve sıcaklık henüz doğrulanmadı.
+
+#### İndirgenmiş kanal genişliği (HESAP-014)
+
+Hava aralığındaki alan çizgileri kanalın başında birden kaybolmaz. Akının bir kısmı kanal kenarlarına doğru yayılır. Dolayısıyla 10 mm genişliğindeki kanalın manyetik etkisi, 10 mm'lik tamamen etkisiz bir bölgeye eşit değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-07.png" caption="Boduroğlu, s. 12, Şekil 7: fiktif endüvi uzunluğunun tanımına dair. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 12, Şekil 7 (PDF s. 12, sol sayfa).
+:::
+
+![Kanal kenarlarındaki akı yayılması. Oklar alanın nasıl yayıldığını anlatıyor; çözülmüş FEM alan çizgileri değildir.](Figures/kanal-aki-yayilmasi.svg){#fig-kanal-aki width=92%}
+
+Boduroğlu s. 13, denklem (27):
+
+$$
+L_i=L_{topl}-z_k\cdot b_k'
+\qquad (27)
+$$
+
+Burada $b_k'$ indirgenmiş radyal soğutma kanalı genişliğidir. Kitap bu büyüklüğü (28) ve (29) numaralı bağıntılarla tanımlıyor:
+
+$$
+b_k-b=b_k'
+\qquad (28)
+$$
+
+$$
+b=\frac{5\cdot b_k}{5+\dfrac{b_k}{\delta_0}}
+\qquad (29)
+$$
+
+$b$, kanala taşan akının eşdeğer demir uzunluğudur. Fiziksel kanal genişliğinden bu eşdeğer uzunluğu çıkarırsak manyetik olarak kaybedilen uzunluğu buluruz.
+
+Kitap bu iki bağıntıyı birleştirerek (30) numaralı denklemi veriyor:
+
+$$
+b_k'=b_k-\frac{5\cdot b_k}{5+\dfrac{b_k}{\delta_0}}
+=b_k\cdot\frac{1}{1+5\cdot\dfrac{\delta_0}{b_k}}
+\qquad (30)
+$$
+
+Bizim değerlerimiz $b_k=10$ mm ve $\delta_0=5$ mm. Bütün uzunlukları aynı birimde kullanırsak:
+
+$$
+b=\frac{5\cdot10}{5+\dfrac{10}{5}}
+=\frac{50}{7}=7{,}142857\ \mathrm{mm}
+$$
+
+$$
+b_k'=10-7{,}142857=2{,}857143\ \mathrm{mm}
+$$
+
+Bir kanalın fiziksel genişliği 10 mm, ancak bu yaklaşıma göre manyetik etkili boy kaybı yaklaşık 2,86 mm.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-02.png" caption="Boduroğlu, s. 14, Cetvel 2: hava aralığına göre indirgenmiş radyal kanal genişliği. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 14, Cetvel 2 (PDF s. 13, sol sayfa). 10 mm kanal genişliği ve 5 mm hava aralığı için tablodaki yaklaşık değer 2,85 mm'dir.
+:::
+
+Cetvel 2'de aynı koşullarda yaklaşık 2,85 mm okunuyor. Denklem (30) ile elde edilen 2,857143 mm bununla uyumlu. Hesabın geri kalanında yuvarlamayı biriktirmemek için denklem sonucunu kullanıyorum.
+
+![10 ve 15 mm radyal kanal genişlikleri için denklem (30) ile hesaplanan indirgenmiş genişlik. Cetvel 2'nin taraması değil, aynı bağıntıyla oluşturulan hesap grafiğidir.](Figures/indirgenmis-kanal.svg){#fig-kanal width=95%}
+
+Hava aralığı büyüdükçe kanal kenarlarına yayılan akının etkisi artar; bu modelde aynı kanalın indirgenmiş genişliği küçülür.
+
+#### Toplam stator paket uzunluğu (HESAP-015)
+
+Boduroğlu s. 14, denklem (31):
+
+$$
+L_{topl}=L_i+z_k\cdot b_k'
+\qquad (31)
+$$
+
+İlk fiktif uzunluğu ve altı kanalın indirgenmiş genişliğini yerine yazıyorum:
+
+$$
+L_{topl}=370{,}636+6\cdot2{,}857143
+=387{,}779\ \mathrm{mm}
+$$
+
+Kitabın önerdiği gibi yarım santimetreye yuvarlarsak toplam stator boyu 390 mm olur. Bu, önceki tasarımımızla aynı sonuç. Kanal sayısı kontrolü de $(39-5)/6=5{,}667\simeq6$ ile uyumlu.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-08.png" caption="Boduroğlu, s. 14, Şekil 8: stator ve rotor cephe yüzeylerinden geçen kuvvet çizgileri. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 14, Şekil 8 (PDF s. 13, sol sayfa).
+:::
+
+Kitap s. 13–14'te ayrıca makine uçlarındaki akı saçaklanmasını ve aynı düzlemde biten stator/rotor için teorik $2\delta$ ilavesini açıklıyor. Ancak (27) ve (31) numaralı pratik bağıntılarında bu terimi ayrı olarak eklemiyor; s. 176'daki örnekte de fiktif boyu (27) ile düzeltiyor. Önceki hesabı ve bu pratik yöntemi koruyarak burada ayrıca $2\delta_0$ eklemiyorum. Rotorun gerçek eksenel boyu ve uç etkileri D bölümünde ve daha sonra sayısal modelde ayrıca incelenecek.
+
+#### Düzeltilmiş fiktif uzunluk (HESAP-016)
+
+Toplam stator boyunu 390 mm'ye yuvarladığımız için başlangıçtaki fiktif uzunluğu artık kullanmamalıyız. Denklem (27)'yi tekrar uygulayalım:
+
+$$
+L_i=390-6\cdot2{,}857143
+=372{,}857143\ \mathrm{mm}
+$$
+
+Böylece önceki tasarımın $L_i=372{,}86$ mm değeri yeniden elde edildi.
+
+Saf demir uzunluğu ise fiziksel kanalların tamamı çıkarılarak bulunur (geometrik bağıntı, kitap denklem numarası verilmemiştir):
+
+$$
+L_{Fe}=390-6\cdot10=330\ \mathrm{mm}
+$$
+
+Altı kanal yedi ayrı saç paketi meydana getiriyor. Paketlerin eşit boyda olması ön kabulüyle her paketin uzunluğu:
+
+$$
+\frac{330}{7}=47{,}143\ \mathrm{mm}
+$$
+
+Bu değer üretim toleranslarına göre daha sonra düzenlenebilir. $L_{Fe}$ sac paketlerinin geometrik toplam boyudur; net manyetik demir kesitinde ayrıca istif faktörü kullanılacak.
+
+![390 mm toplam paket, 330 mm kanal hariç demir boyu ve 372,86 mm fiktif boyun karşılaştırılması. Fiktif boy fiziksel bir parça ölçüsü değildir.](Figures/uzunluk-karsilastirma.svg){#fig-uzunluk width=100%}
+
+Yuvarlamanın ana güç denklemine etkisini de kontrol edelim. Yeni fiktif boyla (11)'den hesaplanan eşdeğer faydalanma katsayısı
+
+$$
+C=\frac{2650}{2{,}521^2\cdot0{,}372857143\cdot250}
+=4{,}47319
+$$
+
+olur. Başlangıçtaki 4,5'e göre yaklaşık yüzde 0,60 daha küçük. Bu, geometrik yuvarlamadan kaynaklanan farktır; 4,5 ilk seçim, 4,47319 ise son boylarla geriye hesaplanan katsayıdır. İlk seçimimizi sessizce değiştirmiyoruz.
+
+#### A.d. hesap özeti
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| İlk fiktif uzunluk $L_i$ | 370,636 mm | A.b ve (26) |
+| Radyal kanal sayısı $z_k$ | 6 | Ön seçim |
+| Fiziksel kanal genişliği $b_k$ | 10 mm | Ön seçim |
+| Eşdeğer demir uzunluğu $b$ | 7,143 mm | (29) |
+| İndirgenmiş kanal genişliği $b_k'$ | 2,857 mm | (30) |
+| Hesaplanan toplam paket boyu | 387,779 mm | (31) |
+| Seçilen toplam paket boyu $L_{topl}$ | 390 mm | Yuvarlandı |
+| Kanallar hariç sac paketleri boyu $L_{Fe}$ | 330 mm | Geometrik |
+| Düzeltilmiş fiktif boy $L_i$ | 372,857 mm | (27) |
+| Saç paketi sayısı | 7 | Geometrik |
+| Eşit paket boyu | 47,143 mm | Ön seçim |
+
+A bölümünün ana boyutlandırması tamamlandı. Eski 2521 mm stator çapı, 2511 mm rotor kutup tepe çapı, 5 mm hava aralığı, 390 mm toplam boy ve 372,86 mm fiktif boy korundu. Şekil 1 ve 5 okumaları, gerçek malzeme/istif faktörü, mekanik toleranslar ve soğutma performansı henüz doğrulanmış değil.
+
+**Sıradaki bölüm:** B. Magnetik ve elektriksel zorlanmalar (s. 15–16). Çevre akım yoğunluğunu ve hava aralığı endüksiyonunu belirleyip ilk boyutlandırmadaki faydalanma katsayısıyla ilişkilerini kontrol edeceğiz.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–11 ve 175–176. PDF sayfaları: 6–11 ve 92–93.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–14 ve 175–176. PDF sayfaları: 6–13 ve 92–93.

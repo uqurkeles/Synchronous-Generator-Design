@@ -2,7 +2,7 @@
 
 Boduroğlu, Elektrik Makinaları Dersleri, Cilt III, Kısım 2, ikinci baskı. Kitap sayfa numaraları raporda belirtilir.
 
-## Orijinal Şekil 1, 3, 4, 5 ve 6'yı kişisel rapora eklemek
+## Orijinal Şekil 1, 3–8 ve Cetvel 2'yi kişisel rapora eklemek
 
 Kitabın 129 sayfalık PDF sürümünü kendi bilgisayarında sakla. Proje kök dizininde:
 

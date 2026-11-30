@@ -5,7 +5,7 @@
 - [ ] A.a Faydalanma katsayısı: Şekil 1 okuması ve C seçimi (formüller ve koşullu boyut hesabı raporda)
 - [x] A.b Stator silindir boşluğu: eski 330 mm kutup taksimatı ve C=4,5 ile yeniden hesap (grafik okumaları açık)
 - [x] A.c Hava aralığı: 5 mm ön seçim, yükleme ve mekanik doğrulamalar açık
-- [ ] A.d Stator saç paketi uzunluğu
+- [x] A.d Stator saç paketi uzunluğu: 390 mm toplam, 330 mm kanal hariç, 372,86 mm fiktif
 - [ ] B Magnetik ve elektriksel zorlanmalar
 - [ ] C Stator
 - [ ] D Kutup tekerleği
@@ -20,4 +20,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3, 4, 5 ve 6 yerel kişisel kopyadan eklenebilir.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–8 ve Cetvel 2 yerel kişisel kopyadan eklenebilir.

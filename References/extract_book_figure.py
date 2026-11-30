@@ -1,4 +1,4 @@
-"""Kişisel Boduroğlu PDF kopyasından Şekil 1, 3, 4, 5 ve 6'yı yerel rapora ekler."""
+"""Kişisel Boduroğlu PDF kopyasından raporun kullandığı şekil ve cetvelleri çıkarır."""
 from pathlib import Path
 import argparse
 import fitz
@@ -17,6 +17,9 @@ figures = {
     4: (9, (0.52, 0.25, 0.97, 0.65)),
     5: (10, (0.025, 0.075, 0.465, 0.51)),
     6: (10, (0.56, 0.58, 0.97, 0.89)),
+    7: (12, (0.025, 0.41, 0.465, 0.66)),
+    8: (13, (0.04, 0.025, 0.45, 0.26)),
+    'cetvel-02': (13, (0.015, 0.52, 0.47, 0.97)),
 }
 with fitz.open(args.pdf) as doc:
     if len(doc) != 129:
@@ -26,7 +29,8 @@ with fitz.open(args.pdf) as doc:
         b = page.rect
         x0, y0, x1, y1 = coords
         clip = fitz.Rect(b.x0+x0*b.width,b.y0+y0*b.height,b.x0+x1*b.width,b.y0+y1*b.height)
-        target = out / f"boduroglu-sekil-{number:02}.png"
+        name = f"sekil-{number:02}" if isinstance(number, int) else number
+        target = out / f"boduroglu-{name}.png"
         page.get_pixmap(matrix=fitz.Matrix(3,3),clip=clip,alpha=False).save(str(target))
         print(f"Yerel görsel: {target}")
 print("Raporu açmadan önce görsellerin tüm grafik eksenlerini ve açıklamalarını içerdiğini kontrol et.")

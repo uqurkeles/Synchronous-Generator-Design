@@ -5,3 +5,5 @@ guc-ucgeni.svg, kutup-sayisi.svg, ana-boyutlar.svg ve faydalanma-boyut.svg Türk
 A.b: kutup-taksimati.svg, kutup-cekirdekleri.svg ve boy-orani.svg açıklayıcı çizimlerdir.
 
 A.c: hava-araligi.svg, alan-sekilleri.svg, hava-araligi-kontrol.svg açıklayıcı çizim ve hesap grafikleridir.
+
+A.d: stator-paketleri.svg, kanal-aki-yayilmasi.svg, indirgenmis-kanal.svg ve uzunluk-karsilastirma.svg özgün açıklayıcı görsellerdir.
