@@ -7,3 +7,5 @@ Her adımda neyi hesapladığımız, fiziksel gerekçesi, kitabın basılı sayf
 Raporun ana dosyası Documentation/Design_Report.qmd. Quarto + Typst, A4, varsayılan font, numaralı başlıklar ve önceki tablo düzeni korunur. Geometrik kavramlar çizimlerle, sayısal ilişkiler grafiklerle anlatılır. Kitap şekli/cetveli kullanıldığında orijinal numara ve sayfa yazılır. Kendi çizimlerimiz kaynak görseli gibi sunulmaz. Açık depoda kişisel kitap taramaları tutulmaz; yerel görsel mekanizması kullanılır.
 
 Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çalışılmamış bölümlere eski sayısal sonuçlar otomatik taşınmaz. Simülasyon ve ölçümler gerçekten yapılmadan tamamlandı denmez.
+
+Önceki analitik tasarımdaki seçimler yeniden hesaplanarak kontrol edilir. Matematiksel veya fiziksel hata yoksa aynı kabuller korunur. Değişiklik gerekli olduğunda eski ve yeni değer, gerekçe ve etkilenen hesaplar açıkça yazılır; eski sonuca ulaşmak için formül ya da veri değiştirilmez. Öğretici görseller her bölümde artırılır; hesap grafikleri ve kavramsal çizimler gerçek FEM verilerinden ayrılır.

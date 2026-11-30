@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.6"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.7"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -717,8 +717,136 @@ olur. Başlangıçtaki 4,5'e göre yaklaşık yüzde 0,60 daha küçük. Bu, geo
 
 A bölümünün ana boyutlandırması tamamlandı. Eski 2521 mm stator çapı, 2511 mm rotor kutup tepe çapı, 5 mm hava aralığı, 390 mm toplam boy ve 372,86 mm fiktif boy korundu. Şekil 1 ve 5 okumaları, gerçek malzeme/istif faktörü, mekanik toleranslar ve soğutma performansı henüz doğrulanmış değil.
 
-**Sıradaki bölüm:** B. Magnetik ve elektriksel zorlanmalar (s. 15–16). Çevre akım yoğunluğunu ve hava aralığı endüksiyonunu belirleyip ilk boyutlandırmadaki faydalanma katsayısıyla ilişkilerini kontrol edeceğiz.
+**Devam:** B bölümünde elektriksel ve manyetik yüklemeleri seçiyoruz.
+
+## B. Magnetik ve elektriksel zorlanmalar
+
+**Kaynak:** Boduroğlu, basılı s. 15–16 (PDF s. 13–14); faydalanma katsayısı için s. 3, denklem (12). Hava aralığına etkisi için s. 10, denklem (20).
+
+### Burada neyi belirliyoruz?
+
+A bölümünde generatörün iç çapını ve eksenel uzunluğunu belirledik. Şimdi bu boyutlardaki makinenin ne kadar elektriksel ve manyetik yükleme altında çalışacağını seçiyoruz. Aynı boyutlarda iki makine, farklı yüklemelerle farklı güçler verebilir.
+
+![Stator çevresindeki akım taşıyan iletkenler ile rotordan statora geçen manyetik akının ilişkisi. Temsili açılmış kesit, CAD veya FEM sonucu değil.](Figures/elektriksel-manyetik-yukleme.svg){#fig-yukleme width=95%}
+
+Kitap s. 15'te bakır maliyetini azaltmak için elektriksel yüklemeyi mümkün olduğunca düşük, manyetik yüklemeyi ise demirin doyum sınırları içinde yüksek seçmeyi öneriyor. Bununla birlikte elektriksel yüklemenin çok düşürülmesi kısa devre dayanımı açısından uygun olmayabilir. Seçimlerimizi daha sonra sargı, kayıp, doyum ve soğutma hesaplarıyla kontrol edeceğiz.
+
+### Elektriksel zorlanma
+
+$A_n$ statorun hava aralığına bakan çevresinin birim uzunluğundaki toplam amper-iletken miktarıdır. Bakırdaki akım yoğunluğuyla aynı büyüklük değildir. Akım yoğunluğu $J$, bir iletkenin bakır kesitine düşen akımı ifade eder; $J$ burada açıklama için kullanılan genel semboldür.
+
+![Özgül elektriksel yükleme ve bakır akım yoğunluğu arasındaki fark. Temsili çizim.](Figures/akim-yukleme-farki.svg){#fig-akimyukleme width=100%}
+
+Boduroğlu s. 15'te hava ile soğutulan senkron makineler için aşağıdaki numarasız tasarım aralığını veriyor:
+
+$$
+A_n=300\ldots650\quad[\mathrm{A/cm}]
+$$
+
+Önceki tasarımımızdaki başlangıç seçimini koruyorum:
+
+$$
+A_n=500\ \mathrm{A/cm}=50\,000\ \mathrm{A/m}
+$$
+
+Bu bir hesap sonucu değil. Gerçek iletken sayısı ve akım üzerinden çevre akım yoğunluğunu C bölümünde yeniden hesaplayacağız. Önceki tasarımda 441,55 A/cm elde edilmişti; o değeri şimdiden hesaplanmış güncel sonuç olarak kullanmıyorum.
+
+Statorun 2521 mm çapındaki iç çevresi yaklaşık 792 cm. 500 A/cm seçimi, bütün çevre için yaklaşık 396 bin amper-iletkenlik toplam yüklemeye karşılık geliyor. Bu sayı terminal akımı değildir; akım taşıyan aktif iletkenlerin katkılarının toplamıdır. Bu açıklayıcı büyüklük, çevre uzunluğu ile özgül yüklemenin çarpımından elde edilmiştir; kitapta ayrı numaralı bir denklem değildir.
+
+### Manyetik zorlanma
+
+Boduroğlu s. 15'te kutup ortasındaki hava aralığı endüksiyonu için 0,70–1,0 T aralığını veriyor. Çok kutuplu su generatörlerinde bu üst değerin aşılabildiğini de belirtiyor.
+
+Önceki tasarımımızda kullandığımız başlangıç kabulünü değiştirmiyorum:
+
+$$
+B_{\delta0}=0{,}85\ \mathrm{T}
+$$
+
+Burada $B_{\delta0}$ boşta kutup ortasındaki endüksiyonu ifade ediyor. Sonraki C ve E bölümlerinde hesaplanan yerel en büyük endüksiyon ile temel harmonik endüksiyonu ayrı tutacağız.
+
+![Kitabın s. 15'te verdiği elektriksel yükleme ve kutup ortası endüksiyon aralıkları; noktalar eski tasarımdan korunan başlangıç seçimlerini gösteriyor.](Figures/yukleme-araliklari.svg){#fig-yukleme-aralik width=100%}
+
+Manyetik akı yoğunluğu arttıkça demir malzemenin doyuma yaklaşma ihtimali artar. Doyuma yaklaşıldığında aynı akı artışını sağlamak için çok daha fazla manyetik alan şiddeti, dolayısıyla daha fazla uyartım gerekir. 1 T, demirin evrensel doyum sınırı değildir; burada kitap hava aralığı için bir başlangıç aralığı veriyor.
+
+![Manyetik doyumun kavramsal B–H eğrisi. Gerçek bir elektrik çeliğinin malzeme verisi değildir; sayısal manyetik devre hesabında kullanılmayacak.](Figures/manyetik-doyum-kavram.svg){#fig-doyum-kavram width=83%}
+
+### Faydalanma katsayısıyla tutarlılık (HESAP-017)
+
+Boduroğlu s. 3, denklem (12):
+
+$$
+C=\frac{\pi^2}{\sqrt{2}\cdot60}\cdot\xi_{a1}\cdot A_n\cdot B_{\delta10}\cdot10^{-3}
+\qquad (12)
+$$
+
+Burada $A_n$ A/m cinsinden anma çevre akım yoğunluğu, $\xi_{a1}$ temel harmonik sargı faktörü, $B_{\delta10}$ ise boşta anma gerilimindeki hava aralığı endüksiyonunun temel harmonik genliğidir.
+
+Kutup ortasındaki endüksiyonu $B_{\delta10}$ ile doğrudan eşitlememeliyiz. Alan tam sinüs biçimindeyse genlikler aynı olabilir, ancak alanın şekli değiştikçe temel harmonik genliği de değişir.
+
+![Sinüzoidal ve düz tepeli ideal alan biçimlerinin temel harmonik genliğiyle karşılaştırılması. Her iki gerçek alanın tepe değeri 1'e normalize edilmiştir. Kare dalganın temel bileşeni 4/pi genliğindedir. Bu çizim gerçek generatör alanı değildir.](Figures/alan-temel-harmonik.svg){#fig-temelharmonik width=100%}
+
+Önceki tasarımdaki $A_n=50\,000$ A/m değerini (12)'de yerine yazarsak:
+
+$$
+C=5{,}81572\cdot\xi_{a1}\cdot B_{\delta10}
+$$
+
+İlk boyutlandırmadaki $C=4{,}5$ için gereken çarpım
+
+$$
+\xi_{a1}\cdot B_{\delta10}=\frac{4{,}5}{5{,}81572}
+=0{,}773765\ \mathrm{T}
+$$
+
+olur. Bu, denklem (12)'den türetilmiş bir kontrol bağıntısıdır. Sargıyı henüz oluşturmadığımız için sargı faktörü bilinmiyor. Sadece bir örnek olarak $\xi_{a1}=0{,}92$ olsaydı:
+
+$$
+B_{\delta10}=\frac{0{,}773765}{0{,}92}
+=0{,}841049\ \mathrm{T}
+$$
+
+elde edilirdi. Bu 0,841 T birinci harmonik için örnek bir gereksinimdir; seçilen 0,85 T kutup ortası endüksiyonunun doğrulandığı anlamına gelmez. A.d'de yuvarlanmış fiziksel geometriyle elde ettiğimiz eşdeğer $C=4{,}47319$ için aynı örnek yaklaşık 0,836 T verir. Başlangıçtaki 4,5 seçimini değiştirmiyoruz.
+
+![Denklem (12) ile C=4,5 için gerekli temel harmonik endüksiyonu; farklı sargı faktörleri ve elektriksel yüklemeler. Bu hesap grafiği kitap Şekil 1'in yerine geçmez.](Figures/yukleme-c-tutarlilik.svg){#fig-c-yukleme width=100%}
+
+### Makinenin farklı bölgelerinde manyetik zorlanmalar
+
+Kitap s. 15'te, 50 Hz ve cos phi = 0,8 için boşta anma gerilimindeki normal manyetik zorlanma aralıklarını veriyor. Aşağıdaki tablo, bizim çıkık kutuplu generatörümüzle ilgili satırların yeniden düzenlenmiş halidir. Kitapta ayrı bir cetvel numarası verilmemiştir.
+
+| Makine bölgesi | Endüksiyon (T) |
+|---|---:|
+| Stator boyunduruğu | 1,00–1,20 |
+| Stator dişi, en dar kesit | 1,60–1,90 |
+| Stator dişi, orta kesit | 1,50–1,70 |
+| Çıkık kutup çekirdeği | 1,30–1,50 |
+| Kutup tekerleği boyunduruğu, dökme çelik veya dinamo sacı | 1,00–1,20 |
+| Kutup tekerleği boyunduruğu, dökme demir | 0,50–0,70 |
+
+![Çıkık kutuplu generatörde manyetik devrenin bölgeleri. Yan taraftaki değerler Boduroğlu s. 15'teki referans aralıklarıdır; hesaplanmış FEM sonuçları değildir.](Figures/manyetik-zorlanma-bolgeleri.svg){#fig-zorlanma width=100%}
+
+Aynı akı daha dar bir demir kesitinden geçerken yerel akı yoğunluğu artar. Bu yüzden hava aralığı için 0,85 T seçmiş olmamız stator dişinde veya kutup çekirdeğinde de 0,85 T olacağı anlamına gelmez. Diş ve boyunduruk kesitlerini C bölümünde, rotor kesitlerini D bölümünde hesaplayacağız.
+
+Kitap s. 16'da mekanik konstrüksiyon ve burulma momenti nedeniyle bazı boyunduruk kesitlerinin manyetik açıdan gerekenden büyük olabileceğini de anlatıyor. Verilen aralıklar mutlak malzeme sınırları değil, başlangıç boyutlandırma değerleridir.
+
+### Hava aralığıyla bağlantı
+
+A.c'deki (20) numaralı bağıntı, bu başlangıç yüklemeleriyle yaklaşık 5,824 mm verir. O bölümde (22) numaralı pratik oranla 5 mm seçmiştik. Önceki sargı sonuçlarıyla (20) yaklaşık 4,967 mm veriyordu. 5 mm'yi şimdilik koruyoruz; C ve E hesaplarından sonra yükleme, akı dağılımı ve uyartım açısından tekrar değerlendireceğiz.
+
+### B. Bölüm özeti
+
+| Büyüklük | Değer | Durum |
+|---|---:|---|
+| Başlangıç elektriksel yükleme $A_n$ | 500 A/cm | Eski seçim korundu |
+| Kutup ortası endüksiyonu $B_{\delta0}$ | 0,85 T | Eski seçim korundu |
+| İlk faydalanma katsayısı $C$ | 4,5 | A.a ön kabulü |
+| Geometri sonrası eşdeğer $C$ | 4,47319 | A.d hesabı |
+| Gerekli $\xi_{a1}B_{\delta10}$ | 0,773765 T | İlk C için koşullu kontrol |
+
+Bu bölümde yeni bir boyut veya malzeme seçimi yapmadık. Başlangıç yüklemeleri eski tasarımla aynı. Daha sonraki 441,55 A/cm ve 0,88 T değerlerinin yeniden elde edilmesi C ve E bölümlerinin konusu.
+
+**Sıradaki bölüm:** C. Stator — a. Stator sargısının yapılışı (s. 16 ve devamı). Sargı tipini, bobin başlarını ve kitap Şekil 9 ile Cetvel 3'te verilen geometrik uzaklıkları inceleyeceğiz.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–14 ve 175–176. PDF sayfaları: 6–13 ve 92–93.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–16 ve 175–176. PDF sayfaları: 6–14 ve 92–93.

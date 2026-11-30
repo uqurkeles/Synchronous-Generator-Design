@@ -7,3 +7,5 @@ A.b: kutup-taksimati.svg, kutup-cekirdekleri.svg ve boy-orani.svg açıklayıcı
 A.c: hava-araligi.svg, alan-sekilleri.svg, hava-araligi-kontrol.svg açıklayıcı çizim ve hesap grafikleridir.
 
 A.d: stator-paketleri.svg, kanal-aki-yayilmasi.svg, indirgenmis-kanal.svg ve uzunluk-karsilastirma.svg özgün açıklayıcı görsellerdir.
+
+B: elektriksel-manyetik-yukleme.svg, akim-yukleme-farki.svg, yukleme-araliklari.svg, manyetik-doyum-kavram.svg, alan-temel-harmonik.svg, yukleme-c-tutarlilik.svg, manyetik-zorlanma-bolgeleri.svg; özgün açıklayıcı şema ve hesap grafikleri, gerçek FEM veya malzeme ölçümü değil.
