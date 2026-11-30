@@ -1,15 +1,9 @@
-# Project guidelines
+# Proje çalışma kuralları
 
-## Learning and design
+Bu ders Türkçe olduğu için ana rapor Türkçe yazılır. Dil doğal, anlaşılır ve teknik olmalı; yapay akademik ifadelerden kaçınılır. Hesaplar Boduroğlu'nun Bölüm I A–J sırasıyla yeniden yapılır; eski dosyalar karşılaştırma içindir.
 
-Follow Boduroğlu's original A–J calculation order. Record the physical reasoning, equation number, printed book page, variable definitions, numerical substitution and result. Separate requirements, selected values and derived values. The student makes the design decisions; earlier R06–R11 models are comparison evidence, not replacements for current calculations.
+Her adımda neyi hesapladığımız, fiziksel gerekçesi, kitabın basılı sayfası, orijinal denklem numarası, semboller ve indisler, sayısal yerine koyma, sonuç ve tasarım etkisi gösterilir. Kitaptan alınan bağıntılar ile raporda türetilen bağıntılar açıkça ayrılır. Okunamayan indis ya da grafik değeri tahminle kesinleştirilmez. Tasarım kabulleri ve sonuçlar birbirinden ayrılır.
 
-Use `Analytical_Design/Design_Register.md` as the initial source register. Keep pole versus pole-pair MMF, physical versus effective axial length, and peak versus fundamental flux density distinct. Record revisions rather than silently overwriting earlier assumptions. Do not present provisional estimates as verified results.
+Raporun ana dosyası Documentation/Design_Report.qmd. Quarto + Typst, A4, varsayılan font, numaralı başlıklar ve önceki tablo düzeni korunur. Geometrik kavramlar çizimlerle, sayısal ilişkiler grafiklerle anlatılır. Kitap şekli/cetveli kullanıldığında orijinal numara ve sayfa yazılır. Kendi çizimlerimiz kaynak görseli gibi sunulmaz. Açık depoda kişisel kitap taramaları tutulmaz; yerel görsel mekanizması kullanılır.
 
-## Documentation
-
-Use Quarto, Typst and VS Code. The living report is `Documentation/Design_Report.qmd`, with figures in `Documentation/Figures`. Preserve the Buck report's default fonts, A4 margins, decimal heading numbering and simple table styling. Explain equations physically, show algebra and substitutions, then summarize in tables. Add CAD and simulation evidence only when available. Use plain technical English without marketing language or inflated claims.
-
-## Version control
-
-Commit meaningful design steps. Update the report, source register and roadmap together. Do not commit copyrighted textbook scans, course handouts, credentials or unrelated company files. Keep simulation outputs separate from source models. Initial visibility should be private until the course submission and publication permissions have been checked.
+Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çalışılmamış bölümlere eski sayısal sonuçlar otomatik taşınmaz. Simülasyon ve ölçümler gerçekten yapılmadan tamamlandı denmez.

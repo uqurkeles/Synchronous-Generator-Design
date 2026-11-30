@@ -21,3 +21,8 @@ __pycache__/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Kişisel kitap kopyaları ve tarama alıntıları
+Documentation/Figures/Private/
+References/*.pdf
+References/Private/

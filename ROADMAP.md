@@ -1,25 +1,23 @@
-# Roadmap
+# Çalışma planı
 
-The current design is being rebuilt sequentially from Boduroğlu, Chapter I. Earlier v0.1 results remain in the design register and Git history.
+- [x] Proje deposu ve Türkçe Quarto raporu
+- [x] Anma akımı, aktif/reaktif güç, kutup sayısı
+- [ ] A.a Faydalanma katsayısı: Şekil 1 okuması ve C seçimi (formüller ve koşullu boyut hesabı raporda)
+- [ ] A.b Stator silindir boşluğu
+- [ ] A.c Hava aralığı
+- [ ] A.d Stator saç paketi uzunluğu
+- [ ] B Magnetik ve elektriksel zorlanmalar
+- [ ] C Stator
+- [ ] D Kutup tekerleği
+- [ ] E Magnetik devre
+- [ ] F Direnç ve reaktanslar
+- [ ] G Yükteki uyarma amper-sarımı
+- [ ] H Uyarma sargısı
+- [ ] I Kayıplar ve verim
+- [ ] J Isınma ve soğuma
+- [ ] Python parametrik hesapları ve CAD
+- [ ] RMxprt, FEMM, Maxwell doğrulamaları
+- [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
+- [ ] Nihai rapor
 
-- [x] Establish repository and Quarto report.
-- [x] Recalculate rated current, power and pole count.
-- [ ] A.a: confirm utilization coefficient from Figure 1.
-- [ ] A.b: stator bore and effective axial length.
-- [ ] A.c: air gap.
-- [ ] A.d: stator stack and ventilation ducts.
-- [ ] B: magnetic and electric loading.
-- [ ] C: stator winding, insulation, slots and yoke.
-- [ ] D: rotor and pole wheel.
-- [ ] E: magnetic circuit and no-load characteristic.
-- [ ] F: winding resistance, leakage and characteristic reactances.
-- [ ] G: loaded excitation.
-- [ ] H: field winding.
-- [ ] I: losses and efficiency.
-- [ ] J: heating and cooling.
-- [ ] Parametric Python implementation.
-- [ ] AutoCAD / ezdxf, RMxprt and FEMM / pyFEMM.
-- [ ] Maxwell, Pyleecan and Motor-CAD where supported.
-- [ ] Final validation and report.
-
-Quarto PDF rendering has not yet been verified in this environment.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1 yerel kişisel kopyadan eklenebilir.

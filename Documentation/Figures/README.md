@@ -1,3 +1,3 @@
-# Figures
+# Görseller
 
-`stator-dimensions.svg` is an illustrative dimensional sketch, not an AutoCAD drawing or FEM result. Add actual CAD and solver figures after validation.
+guc-ucgeni.svg, kutup-sayisi.svg, ana-boyutlar.svg ve faydalanma-boyut.svg Türkçe rapor için oluşturulmuş açıklayıcı şekillerdir. stator-dimensions.svg önceki v0.1 çalışmasından kalmıştır ve güncel raporda kullanılmaz. Kitap şekilleri kişisel kopyadan Private klasörüne çıkarılır; bu klasör Git'e dahil edilmez.

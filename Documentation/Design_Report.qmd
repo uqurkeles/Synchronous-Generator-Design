@@ -1,14 +1,16 @@
 ---
-title: "2.65 MVA Salient-Pole Synchronous Generator"
-subtitle: "Engineering Design Report | v0.2 draft"
-lang: en
+title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.3"
+lang: tr
+filters:
+  - local-book-figures.lua
 format:
   typst:
     toc: true
     number-sections: true
     section-numbering: "1.1.1"
     papersize: a4
-    toc-title: Contents
+    toc-title: İçindekiler
     toc-depth: 3
     margin:
       x: 2.4cm
@@ -26,108 +28,213 @@ format:
 #show table.cell.where(y: 0): set text(weight: "bold")
 ```
 
-# Design requirements
+# Tasarımın amacı ve anma değerleri
 
-This project covers the preliminary design of a three-phase salient-pole synchronous generator for ELK 516. I follow Chapter I of Boduroğlu [1] in its original A–J order. Each calculation is reconstructed before it is included in the current design. The earlier v0.1 report and analytical register remain reference records, not automatically accepted results.
+Bu projede 2,65 MVA gücünde, üç fazlı, çıkık kutuplu bir senkron generatör tasarlıyorum. Hesap sırası için Boduroğlu'nun *Senkron Makinaların Hesap ve Konstrüksiyonu* kitabının birinci bölümünü takip ediyorum. Önce makinenin boyutlarını ve sargılarını belirleyeceğim. Daha sonra manyetik devreyi, yükte çalışmayı, kayıpları ve soğutmayı inceleyeceğim. Analitik hesapları tamamladıkça CAD ve sonlu elemanlar modelleriyle karşılaştıracağım.
 
-| ID | Parameter | Requirement |
-|---|---|---:|
-| R01 | Rated apparent power | 2.65 MVA |
-| R02 | Rated line-to-line voltage | 6.3 kV |
-| R03 | Frequency | 50 Hz |
-| R04 | Rotational speed | 250 rpm |
-| R05 | Power factor magnitude | 0.80 |
-| R06 | Number of phases | 3 |
+Önceki hesap dosyaları karşılaştırma için saklanıyor. Bu rapora yalnızca yeniden incelediğimiz hesaplar giriyor.
 
-The direction of reactive power has not yet been confirmed. The winding connection, cooling arrangement and insulation system are design decisions rather than given requirements.
+| Parametre | Değer |
+|---|---:|
+| Anma görünür gücü | 2650 kVA |
+| Hatlar arası anma gerilimi | 6300 V |
+| Anma devir sayısı | 250 dev/dak |
+| Frekans | 50 Hz |
+| Güç faktörünün büyüklüğü | 0,80 |
+| Faz sayısı | 3 |
 
-## CALC-001: Rated current
+Kitap görünür güç için $P_{An}$, faz gerilimi için $U_n$ ve çift kutup sayısı için $p$ sembollerini kullanıyor. Hatlar arası gerilimi $U_{LL}$ ile ayıracağım; bu son sembol rapora ait bir gösterimdir. Güç faktörünün yönü henüz kesinleşmediği için reaktif gücü büyüklük olarak hesaplıyorum.
 
-For balanced three-phase operation, the apparent power at the generator terminals is
+## Anma akımı (HESAP-001)
 
-$$
-S_n=\sqrt{3}U_n I_n.
-$$
-
-Here $U_n$ is the line-to-line RMS voltage and $I_n$ is the line RMS current. The rated line current is
+Boduroğlu, s. 3, denklem (10):
 
 $$
-I_n=\frac{S_n}{\sqrt{3}U_n}
-=\frac{2.65\times10^6}{\sqrt{3}\times6300}
-=242.854\ \mathrm{A}.
+P_{An}=m\cdot U_n\cdot I_n\cdot10^{-3}\quad[\mathrm{kVA}]
+\qquad (10)
 $$
 
-This is the current at the terminals, not necessarily the current in one conductor or one parallel winding branch.
-
-## CALC-002: Rated active and reactive power
-
-The active electrical output is
+Burada $m$ faz sayısıdır. Kitabın çözülmüş örneğinde (s. 175) faz gerilimi, hat geriliminden $\sqrt{3}$'e bölünerek bulunuyor. Biz de ön hesapta yıldız eşdeğerini kullanıyoruz; gerçek sargı bağlantısı C bölümünde kesinleşecek.
 
 $$
-P_n=S_n\cos\varphi=2.65(0.80)=2.12\ \mathrm{MW}.
+U_n=\frac{U_{LL}}{\sqrt{3}}
+=\frac{6300}{\sqrt{3}}=3637{,}31\ \mathrm{V}
 $$
 
-The magnitude of the reactive power is
+Bu dönüşümü denklem (10)'da yerine koyarsak
 
 $$
-|Q_n|=S_n\sqrt{1-\cos^2\varphi}
-=2.65(0.60)=1.59\ \mathrm{MVAr}.
+I_n=\frac{2650}{3\cdot3637{,}31\cdot10^{-3}}
+=\frac{2650\cdot10^3}{\sqrt{3}\cdot6300}
 $$
 
-The sign of the reactive power depends on the specified operating condition and convention. The mechanical input must exceed the active electrical output by the appropriate losses.
-
-## CALC-003: Pole count
-
-Each pole pair passing a fixed stator position produces one electrical cycle. With the rotational speed in revolutions per minute,
-
 $$
-f=\frac{pn_n}{60},
-\qquad
-p=\frac{60f}{n_n}=\frac{60(50)}{250}=12.
+I_n=242{,}854\ \mathrm{A}
 $$
 
-Thus the total number of poles is $2p=24$. This value follows from the given speed and frequency.
+Bulduğumuz akım generatörün hat akımıdır. İletken kesitini doğrudan bu akımla seçmeyeceğiz. Sargıyı paralel kollara ayırırsak her koldan geçen akım azalır. O hesabı sargı tasarımında yapacağız.
 
-# Analytical machine design
+## Aktif ve reaktif güç (HESAP-002)
 
-## A. Main dimensions
-
-### A.a. Utilization coefficient
-
-Boduroğlu [1], pp. 1–4, equations (8)–(12), distinguishes the internal apparent power based on the induced EMF from the terminal rated apparent power. At the beginning of a design the internal EMF is not yet known. The book therefore uses the empirical utilization coefficient for the terminal rated power as an initial sizing method (equation 11).
-
-In the book's notation, $P_{An}$ denotes rated apparent power in kVA. It corresponds to $S_n$ in the requirements above:
+Görünür güç makinenin gerilim ve akım kapasitesini belirler. Aktif güç ise dışarıya verilen ortalama elektriksel gücü ifade eder. Aşağıdaki ilişkiler üç fazlı güç bağıntılarıdır; Boduroğlu'nun A.a bölümünden numaralı denklem olarak aktarılmamıştır.
 
 $$
-P_{An}=CD^2L_i n_n.
+P_n=P_{An}\cos\varphi_n
+=2650\cdot0{,}80
+=2120\ \mathrm{kW}
 $$
 
-Here $D$ is the stator bore diameter in metres, $L_i$ is the effective axial length in metres, and $n_n$ is the synchronous speed in rpm. The coefficient $C$ has the book's units of kVA min/m³, with revolutions treated as dimensionless.
-
-The sizing coefficient is related to the fundamental air-gap flux density at rated no-load voltage, $B_{\delta 10}$, the nominal circumferential electric loading $A_n$ and the fundamental winding factor $\xi_1$ by equation (12):
-
 $$
-C=\frac{\pi^2}{\sqrt{2}\,60}\xi_1 A_n B_{\delta 10}10^{-3}.
+|\sin\varphi_n|=\sqrt{1-0{,}80^2}=0{,}60
 $$
 
-For this equation $A_n$ is expressed in A/m and $B_{\delta 10}$ in tesla. The fundamental component of the air-gap flux density must not be confused with the pole-center maximum. A larger coefficient permits a smaller active volume for the same rating and speed, but the resulting thermal and magnetic loadings must be checked.
-
-The input to Figure 1 (p. 4) is the apparent power per pole:
-
 $$
-\frac{P_{An}}{2p}=\frac{2650}{24}=110.417\ \mathrm{kVA/pole}.
+|Q_n|=2650\cdot0{,}60=1590\ \mathrm{kVAr}
 $$
 
-The solved example on pp. 175–176 uses 2000 kVA and 24 poles, corresponding to 83.33 kVA/pole, and selects $C=3.9$. The earlier design record selected $C=4.5$ for this machine. I retain 4.5 only as a candidate pending the Figure 1 reading and the design decision. The figure assumes 50 Hz, power factor 0.8 with overexcitation, and class A insulation. Its applicability and any correction are to be checked.
+![Anma gücü üçgeni. Reaktif gücün yönü henüz belirlenmediğinden büyüklüğü gösterilmiştir. Hesaplardan oluşturulan açıklayıcı çizimdir.](Figures/guc-ucgeni.svg){#fig-guc width=78%}
 
-If $C=4.5$ is adopted, equation (11) gives the following preliminary sizing constraint:
+Mekanik giriş gücü 2120 kW'tan büyük olmalıdır. Aradaki farkı makinenin kayıpları belirleyecek; verimi henüz bilmiyoruz.
+
+## Çift kutup sayısı (HESAP-003)
+
+Rotor üzerindeki bir N-S kutup çifti, statorun sabit bir noktasından geçerken bir elektriksel periyot meydana getirir. Rotor bir tam tur attığında $p$ adet elektriksel periyot oluşur.
+
+Boduroğlu'nun s. 2'de, denklem (5)'in öncesinde verdiği frekans ilişkisi ve s. 175'teki hesap örneğine göre:
 
 $$
-D^2L_i=\frac{2650}{4.5(250)}=2.35556\ \mathrm{m^3}.
+f=p\cdot\frac{n_s}{60}
 $$
 
-This product does not uniquely define the bore or the axial length. A.b will establish their ratio and determine both dimensions. No previous dimensions have been adopted as current results.
+Senkron çalışma durumunda $n_s=n_n=250$ dev/dak. Buradan çift kutup sayısı
 
-# References
+$$
+p=\frac{f\cdot60}{n_n}
+=\frac{50\cdot60}{250}=12
+$$
 
-[1] T. Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, 2nd ed., Beta. Printed pages 1–4 and 175–176.
+olarak bulunur. Toplam kutup sayısı $2p=24$.
+
+![Bir turda 12 elektriksel periyot. Kutup sayısını açıklamak için çizilmiştir; rotorun gerçek konstrüksiyonu değildir.](Figures/kutup-sayisi.svg){#fig-kutup width=85%}
+
+Bu değer bir tasarım seçimi değil. Frekans ve senkron devir sayısı verildiğinde kutup sayısı da belirlenmiş oluyor.
+
+# Bölüm I — Senkron makinaların hesabı
+
+## A. Ana boyutların bulunması
+
+### A.a. Faydalanma katsayısı veya makina sabitesi
+
+**Kaynak:** Boduroğlu, basılı s. 1–4 (PDF s. 6–8); denklemler (1)–(12), Şekil 1. Karşılaştırma: Bölüm II.A, s. 175–176.
+
+#### Burada neyi hesaplıyoruz?
+
+Makinenin 2650 kVA gücünde ve 250 dev/dak hızında çalışması gerekiyor. Ancak bu bilgiden doğrudan stator çapını bulamıyoruz. Küçük bir çap ve uzun bir paketle de, büyük bir çap ve kısa bir paketle de aynı güce ulaşılabilir. Önce gerekli büyüklüğü belirleyen ilişkiyi kuracağız.
+
+![Stator iç çapı ve fiktif stator uzunluğu. L_i elektromanyetik hesap boyudur; gerçek paket uzunluğunu A.d bölümünde belirleyeceğiz. Açıklayıcı çizim.](Figures/ana-boyutlar.svg){#fig-boyut width=90%}
+
+#### Elektriksel güç ile boyutlar arasındaki ilişki
+
+Kitap ilk olarak iç sanal gücü, sargıda endüklenen EMK ve akım üzerinden ele alıyor. Ardından stator sargısında endüklenen efektif EMK'yi ve hava aralığı alanının birinci harmonik akısını yazıyor (s. 1):
+
+$$
+E=\frac{2\pi}{\sqrt{2}}\cdot f\cdot w_a\cdot\xi_{a1}\cdot\Phi_1
+\qquad (2)
+$$
+
+$$
+\Phi_1=\frac{2}{\pi}\cdot\tau_p\cdot L_i\cdot B_{\delta1}
+\qquad (3)
+$$
+
+| Sembol | Anlamı |
+|---|---|
+| $E$ | Bir sargı kolunda endüklenen efektif EMK |
+| $f$ | Frekans |
+| $w_a$ | Bir sargı kolunun seri sarım sayısı |
+| $\xi_{a1}$ | Stator sargı faktörünün birinci harmoniği |
+| $\Phi_1$ | Kutup başına birinci harmonik manyetik akısı |
+| $\tau_p$ | Kutup taksimatı |
+| $L_i$ | Fiktif stator uzunluğu |
+| $B_{\delta1}$ | Bileşke hava aralığı endüksiyonunun birinci harmoniği |
+
+Denklem (3)'teki $2/\pi$ katsayısı sinüs biçimindeki bir alanın yarım periyot boyunca ortalamasından gelir. Burada sinüzoidal temel bileşenin akısını hesaplıyoruz; kutup yüzeyindeki en büyük yerel akı yoğunluğu ile aynı büyüklük değil.
+
+Sargıdaki tur sayısı ve alan arttıkça endüklenen gerilim artar. Statorun çevresi boyunca taşınan amper-iletken sayısı da makinenin elektriksel yüklemesini belirler. Kitap bu ilişkileri iç güç denklemiyle birleştiriyor (s. 2). Fakat tasarımın başında iç EMK henüz bilinmediği için ilk boyutlandırmayı anma görünür gücünden yapıyoruz.
+
+Boduroğlu, s. 3, denklem (11):
+
+$$
+P_{An}=C\cdot D^2\cdot L_i\cdot n_n
+\qquad (11)
+$$
+
+| Sembol | Anlamı | Birim |
+|---|---|---|
+| $P_{An}$ | Anma görünür gücü | kVA |
+| $C$ | Faydalanma katsayısı | kVA·dak/m³ |
+| $D$ | Stator iç çapı | m |
+| $L_i$ | Fiktif stator uzunluğu | m |
+| $n_n$ | Anma devir sayısı | dev/dak |
+
+$D^2L_i$ silindir hacmiyle orantılı bir geometrik büyüklüktür. Gerçek silindir hacmi $\pi D^2L_i/4$ olur. Dolayısıyla $C$ büyüdüğünde aynı güç ve devir için gereken aktif boyut küçülür.
+
+#### Faydalanma katsayısı neden sabit bir malzeme özelliği değil?
+
+Boduroğlu, s. 3, denklem (12):
+
+$$
+C=\frac{\pi^2}{\sqrt{2}\cdot60}\cdot\xi_{a1}\cdot A_n\cdot B_{\delta10}\cdot10^{-3}
+\qquad (12)
+$$
+
+Bu bağıntıda $A_n$, anma akımındaki çevre akım yoğunluğudur (A/m). $B_{\delta10}$, boşta anma gerilimindeki hava aralığı alanının birinci harmonik endüksiyonudur (T). $\xi_{a1}$ ise stator sargısının birinci harmonik faktörüdür.
+
+Elektriksel yüklemeyi artırırsak aynı çevreye daha fazla amper-iletken sığdırmamız gerekir. Bu durum bakır kayıplarını ve soğutmayı etkiler. Manyetik yüklemeyi artırırsak demir kesitlerinde doyuma yaklaşabiliriz. Dolayısıyla $C$'yi yalnızca makineyi küçültmek için istediğimiz kadar artıramayız. B ve sonraki bölümlerde yaptığımız seçimlerin fiziksel karşılığını kontrol edeceğiz.
+
+#### Kutup başına güç ve Şekil 1 (HESAP-004)
+
+Kitabın s. 4'teki Şekil 1'i faydalanma katsayısını kutup başına görünür güce bağlı olarak veriyor. Referans koşulları 50 Hz, $\cos\varphi_n=0{,}8$, kuvvetli uyarma ve A sınıfı yalıtımdır. Kitabın s. 3–4'teki açıklamalarında gerilim ve yalıtım sınıfı da dikkate alınır.
+
+Önce grafiğin yatay ekseninde kullanacağımız değeri buluyorum:
+
+$$
+\frac{P_{An}}{2p}=\frac{2650}{24}
+=110{,}417\ \mathrm{kVA/kutup}
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-01.png"}
+**Kitap görseli:** Boduroğlu, s. 4, Şekil 1 (PDF s. 8, sol sayfa). Orijinal grafiği kişisel kitap kopyasından eklemek için References klasöründeki yönergeyi kullan. Bu açık depoda tarama görüntüsü bulunmuyor.
+:::
+
+Kitabın kendi 2000 kVA, 24 kutuplu generatör örneğinde kutup başına güç 83,33 kVA'dır ve $C=3{,}9$ seçilmiştir (s. 175–176). Önceki çalışmamızdaki $C=4{,}5$ değerini henüz kesin kabul etmiyorum. Şekil 1'deki ilgili eğrinin, yalıtım sınıfının ve gerekli düzeltmelerin kontrolü gerekiyor. Görselin mevcut düşük çözünürlüklü önizlemesinden güvenilir bir kesin değer okunamadı.
+
+#### Gerekli boyut çarpımı (HESAP-005, koşullu)
+
+Şimdilik aday olarak $C=4{,}5$ değerinin boyutlara etkisini görelim. Denklem (11)'i $D^2L_i$ için düzenlersek
+
+$$
+D^2L_i=\frac{P_{An}}{C\cdot n_n}
+=\frac{2650}{4{,}5\cdot250}
+=2{,}35556\ \mathrm{m^3}
+$$
+
+![Denklem (11) ile hesaplanan faydalanma katsayısı–boyut ilişkisi. Bu grafik Boduroğlu'nun Şekil 1'i değil, kendi anma değerlerimizle hesaplanan duyarlılık grafiğidir.](Figures/faydalanma-boyut.svg){#fig-c width=94%}
+
+Grafikteki ilişki ters orantılı. $C$ artarken gerekli $D^2L_i$ azalıyor. Bu sonuç henüz çapı ve uzunluğu ayrı ayrı vermiyor; A.b bölümünde $L_i/\tau_p$ oranını seçerek bu iki boyutu belirleyeceğiz.
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| Anma hat akımı | 242,854 A | Hesaplandı |
+| Aktif güç | 2120 kW | Hesaplandı |
+| Reaktif güç büyüklüğü | 1590 kVAr | Yönü açık |
+| Çift kutup sayısı $p$ | 12 | Hesaplandı |
+| Kutup başına görünür güç | 110,417 kVA | Hesaplandı |
+| Faydalanma katsayısı $C$ | 4,5 | Aday değer |
+| $D^2L_i$ | 2,35556 m³ | Aday C için |
+
+**Sıradaki adım:** Şekil 1'den $C$ seçiminin kesinleştirilmesi, ardından A.b. Stator silindir boşluğu (s. 5).
+
+# Kaynaklar
+
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–4 ve 175–176. PDF sayfaları: 6–8 ve 92–93.
