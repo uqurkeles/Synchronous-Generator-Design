@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.4.1"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.5"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -392,8 +392,145 @@ $$
 | Nominal çevre hızı | 33,000 m/s | Stator iç çapı referansıyla |
 | Yüzde 180 devirde çevre hızı | 59,400 m/s | Koşullu kontrol |
 
-**Sıradaki adım:** A.c. Hava aralığı (s. 9–10). Önceki 5 mm seçimi yeniden hesaplanacak. A.d'deki 390 mm toplam paket ve 372,86 mm fiktif boy ayrıca kontrol edilecek.
+**Devam:** A.c'de önceki 5 mm hava aralığı seçimini kontrol ediyoruz.
+
+### A.c. Hava aralığı
+
+**Kaynak:** Boduroğlu, basılı s. 9–11 (PDF s. 10–11), Şekil 6, denklemler (20)–(23); çözülmüş örnek s. 176.
+
+#### Hava aralığı neyi değiştiriyor?
+
+Rotor kutbunun manyetik akısı statora geçerken aradaki hava bölgesinden geçmek zorunda. Havanın manyetik geçirgenliği demirden çok daha düşük olduğu için bu bölge, gerekli uyartım amper-sarımını doğrudan etkiliyor.
+
+![Çıkık kutupta kutup ortasındaki hava aralığı ve kutup ucundaki daha geniş aralık. Ölçüler açıklama amacıyla abartılmıştır.](Figures/hava-araligi.svg){#fig-hava width=90%}
+
+Hava aralığı küçük olduğunda aynı uyartımla daha fazla akı oluşturabiliriz. Ancak mekanik toleranslar, rotorun hareketi ve stator akımının meydana getirdiği alan da dikkate alınmalı. Kitabın s. 11'deki açıklamasına göre hava aralığının büyümesi boyuna senkron reaktansı azaltır, sürekli kısa devre akımının anma akımına oranını artırır ve yük kalkmasındaki gerilim değişimini azaltır. Bunun karşılığında aynı akıyı oluşturmak için daha fazla uyartım gerekir.
+
+Kutup pabucunun yüzeyini şekillendirerek hava aralığını kutup ortasından uçlara doğru artırabiliriz. Böylece sinüse daha yakın bir alan dağılımı elde etmeyi hedefliyoruz. Kutup pabucunun şekli D bölümünde belirlenecek.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-06.png" caption="Boduroğlu, s. 9, Şekil 6: çıkık kutuplu bir senkron makinada alan eğrisindeki şekil bozulması. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 9, Şekil 6 (PDF s. 10, sağ sayfa). Kitapta boşta alan, endüvi reaksiyonu ve yükte bileşke alanın ilişkisi gösteriliyor.
+:::
+
+![İdeal sinüzoidal alan ve dikdörtgene yakın alanın karşılaştırılması. Bu çizim Şekil 6'nın kopyası değil; iki ideal alan biçiminin açıklayıcı gösterimidir.](Figures/alan-sekilleri.svg){#fig-alan width=92%}
+
+#### Elektromanyetik boyutlandırma bağıntıları
+
+Kitap s. 10'da sinüs biçiminde alan elde etmek için şekillendirilmiş kutuplarda şu yaklaşık bağıntıyı veriyor:
+
+$$
+\frac{\delta_0}{\tau_p}\simeq0{,}3\cdot\frac{A_n}{B_{\delta0}}\cdot10^{-4}
+\qquad (20)
+$$
+
+Burada $\delta_0$ kutup ortasındaki hava aralığı, $\tau_p$ kutup taksimatı, $A_n$ çevre akım yoğunluğu (A/cm), $B_{\delta0}$ boşta kutup ortasındaki endüksiyondur (T). Hava aralığı ve kutup taksimatı aynı uzunluk biriminde olmalıdır.
+
+Dikdörtgen alanlı, sabit hava aralıklı kutuplar için kitap s. 10'da daha büyük bir katsayı kullanıyor:
+
+$$
+\frac{\delta_0}{\tau_p}\simeq0{,}75\cdot\frac{A_n}{B_{\delta0}}\cdot10^{-4}
+\qquad (21)
+$$
+
+Biz değişken hava aralıklı, sinüse yakın alan hedefleyen kutup tasarımı yapacağımız için (20) numaralı bağıntı ilgilendiğimiz durum. Ancak henüz B ve C bölümlerini yeniden hesaplamadığımızdan $A_n$ ve $B_{\delta0}$ kesinleşmiş değil. Bu yüzden önce kitabın pratik boyutlandırma aralığını kullanacağız.
+
+#### Minimum hava aralığının seçimi (HESAP-009)
+
+Boduroğlu s. 10, denklem (22), sinüs biçiminde alanlı kutuplarda:
+
+$$
+\frac{\delta_0}{\tau_p}=0{,}01\ldots0{,}015\ldots0{,}02
+\qquad (22)
+$$
+
+Aynı denklem numarası altında dikdörtgen alanlı kutuplar için oran 0,02–0,03 olarak verilmiştir. Bu pratik değerler açık oluklu, sac paketli çıkık kutuplu ve kuvvetli uyartımlı makineler için veriliyor ($\cos\varphi_n=1{,}0\ldots0{,}7$). Güç faktörümüzün büyüklüğü 0,8 olmakla birlikte yönü henüz kesinleşmedi; kuvvetli uyartım burada referans ön tasarım koşuludur.
+
+A.b'de elde ettiğimiz $\tau_p\simeq330$ mm değerini kullanırsak:
+
+| Hava aralığı oranı | Hava aralığı |
+|---:|---:|
+| 0,010 | 3,30 mm |
+| 0,015 | 4,95 mm |
+| 0,020 | 6,60 mm |
+
+Orta değerle başlayalım:
+
+$$
+\delta_0=0{,}015\cdot330=4{,}95\ \mathrm{mm}
+$$
+
+Bunu 5 mm'ye yuvarlıyorum. Önceki tasarım seçimimiz de 5 mm idi; bu seçim (22) numaralı bağıntının verdiği aralığın içinde kalıyor.
+
+#### (20) numaralı bağıntıyla kontrol
+
+Bu hesabı şimdilik iki farklı yükleme durumuyla karşılaştırıyorum. B ve C bölümlerinde bu değerler yeniden hesaplanacak.
+
+Önceki B bölümü başlangıç kabulleri $A_n=500$ A/cm, $B_{\delta0}=0{,}85$ T idi:
+
+$$
+\delta_0\simeq0{,}3\cdot\frac{500}{0{,}85}\cdot10^{-4}\cdot330
+=5{,}824\ \mathrm{mm}
+$$
+
+Bu sonuç 5 mm'den büyüktür. Yalnızca (20) numaralı bağıntının bu başlangıç yüklemeleriyle uygulanmasından 5 mm çıktığını söylemek doğru olmaz.
+
+Önceki sargı tasarımından elde edilen $A_n\simeq441{,}55$ A/cm ve $B_{\delta0}=0{,}88$ T kullanıldığında ise:
+
+$$
+\delta_0\simeq0{,}3\cdot\frac{441{,}55}{0{,}88}\cdot10^{-4}\cdot330
+=4{,}967\ \mathrm{mm}
+$$
+
+Bu ikinci hesap 5 mm seçimiyle uyumlu. Ancak bunlar eski C bölümü sonuçlarıyla yapılmış tutarlılık kontrolü, güncel raporda kesinleştirilmiş yüklemeler değil. B ve C bölümlerinde aynı değerleri tekrar elde edebilirsek (20) numaralı bağıntıyla da 5 mm seçimini desteklemiş oluruz.
+
+![Pratik hava aralığı aralığı ve iki yükleme durumunun denklem (20) ile hesaplanan değerleri.](Figures/hava-araligi-kontrol.svg){#fig-havakontrol width=100%}
+
+#### Mekanik ön kontrol (HESAP-010)
+
+Boduroğlu s. 11, denklem (23), çok kutuplu makinelerde mekanik nedenlerle (mil eğilmesi, karkas deformasyonu ve montaj) hava aralığı için aşağıdaki genel koşulu veriyor:
+
+$$
+\frac{\delta_0}{D}\geq0{,}001
+\qquad (23)
+$$
+
+Stator iç çapı 2521 mm için bu ölçüt
+
+$$
+\delta_0\geq0{,}001\cdot2521=2{,}521\ \mathrm{mm}
+$$
+
+olur. Seçtiğimiz 5 mm bu alt sınırı sağlıyor:
+
+$$
+\frac{5}{2521}=0{,}001983
+$$
+
+Bu sadece kitabın ampirik başlangıç kontrolüdür; gerçek rotor salgısı, mil eğilmesi, yatak toleransları, ısıl genleşme ve montaj paylarının toplamı henüz hesaplanmadı.
+
+#### Rotor kutup tepe çapı (HESAP-011)
+
+Stator iç çapından iki taraftaki radyal hava aralığını çıkarmamız gerekiyor. Bu, doğrudan geometriden elde edilen bir bağıntıdır:
+
+$$
+D_r=D-2\delta_0=2521-2\cdot5=2511\ \mathrm{mm}
+$$
+
+Bu çap rotor kutup pabuçlarının en dış seviyesini, minimum hava aralığındaki çapı ifade ediyor. Rotor boyunduruğunun çapı değildir.
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| Stator iç çapı $D$ | 2521 mm | A.b |
+| Kutup taksimatı $\tau_p$ | 330 mm | A.b, yaklaşık |
+| Denklem (22) orta değer | 4,95 mm | Hesap |
+| Seçilen minimum hava aralığı $\delta_0$ | 5 mm | Ön tasarım |
+| Denklem (20), ilk yükleme kabulleri | 5,824 mm | Koşullu |
+| Denklem (20), eski sargı değerleri | 4,967 mm | Koşullu |
+| Denklem (23), mekanik alt sınır | 2,521 mm | Ön kontrol |
+| Rotor kutup tepe çapı $D_r$ | 2511 mm | Ön tasarım |
+
+**Sıradaki adım:** A.d. Stator saç paketi uzunluğu (s. 11–14). Eski 390 mm toplam paket, 6 adet 10 mm soğutma kanalı ve 372,86 mm fiktif uzunluk seçimlerini yeniden hesaplayacağız.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–9 ve 175–176. PDF sayfaları: 6–10 ve 92–93.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–11 ve 175–176. PDF sayfaları: 6–11 ve 92–93.

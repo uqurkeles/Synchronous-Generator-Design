@@ -4,7 +4,7 @@
 - [x] Anma akımı, aktif/reaktif güç, kutup sayısı
 - [ ] A.a Faydalanma katsayısı: Şekil 1 okuması ve C seçimi (formüller ve koşullu boyut hesabı raporda)
 - [x] A.b Stator silindir boşluğu: eski 330 mm kutup taksimatı ve C=4,5 ile yeniden hesap (grafik okumaları açık)
-- [ ] A.c Hava aralığı
+- [x] A.c Hava aralığı: 5 mm ön seçim, yükleme ve mekanik doğrulamalar açık
 - [ ] A.d Stator saç paketi uzunluğu
 - [ ] B Magnetik ve elektriksel zorlanmalar
 - [ ] C Stator
@@ -20,4 +20,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3, 4 ve 5 yerel kişisel kopyadan eklenebilir.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3, 4, 5 ve 6 yerel kişisel kopyadan eklenebilir.

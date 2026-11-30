@@ -1,4 +1,4 @@
-"""Kişisel Boduroğlu PDF kopyasından Şekil 1, 3, 4 ve 5'i yerel rapora ekler."""
+"""Kişisel Boduroğlu PDF kopyasından Şekil 1, 3, 4, 5 ve 6'yı yerel rapora ekler."""
 from pathlib import Path
 import argparse
 import fitz
@@ -16,6 +16,7 @@ figures = {
     3: (9, (0.07, 0.49, 0.45, 0.95)),
     4: (9, (0.52, 0.25, 0.97, 0.65)),
     5: (10, (0.025, 0.075, 0.465, 0.51)),
+    6: (10, (0.56, 0.58, 0.97, 0.89)),
 }
 with fitz.open(args.pdf) as doc:
     if len(doc) != 129:
