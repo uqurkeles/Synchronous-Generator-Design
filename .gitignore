@@ -1,0 +1,23 @@
+# Quarto generated files
+.quarto/
+.quarto_ipynb
+*_files/
+**/Design_Report.pdf
+# Python
+__pycache__/
+.venv/
+*.pyc
+# CAD and solver temporary outputs
+*.bak
+*.tmp
+*.log
+*.dwl
+*.dwl2
+*.aedt.lock
+*.aedtresults/
+# Local settings and secrets
+.vscode/
+.env
+.env.*
+.DS_Store
+Thumbs.db
