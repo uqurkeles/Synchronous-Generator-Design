@@ -3,7 +3,7 @@
 - [x] Proje deposu ve Türkçe Quarto raporu
 - [x] Anma akımı, aktif/reaktif güç, kutup sayısı
 - [ ] A.a Faydalanma katsayısı: Şekil 1 okuması ve C seçimi (formüller ve koşullu boyut hesabı raporda)
-- [x] A.b Stator silindir boşluğu: C ve boy oranı ön kabulleriyle hesap (Şekil 5 kesin okuması açık)
+- [x] A.b Stator silindir boşluğu: eski 330 mm kutup taksimatı ve C=4,5 ile yeniden hesap (grafik okumaları açık)
 - [ ] A.c Hava aralığı
 - [ ] A.d Stator saç paketi uzunluğu
 - [ ] B Magnetik ve elektriksel zorlanmalar
