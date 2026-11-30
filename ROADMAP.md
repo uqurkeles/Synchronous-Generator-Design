@@ -1,14 +1,25 @@
 # Roadmap
 
-- [x] Recover available current analytical design data (partial A–J record).
-- [x] Initialize living Quarto report.
-- [ ] Recover missing D, E, F.a/F.c.2–5, G–H, I and J calculation details.
-- [ ] Resolve MMF convention, Carter factor and winding/EMF closure.
-- [ ] Build parametric Python calculation model.
-- [ ] Draw the stator and rotor in AutoCAD; reproduce with ezdxf.
-- [ ] Compare analytical results in RMxprt.
-- [ ] Build and validate FEMM/pyFEMM models, including mesh convergence.
-- [ ] Compare results in Maxwell.
-- [ ] Investigate Pyleecan and Motor-CAD (subject to access and machine support).
-- [ ] Complete losses, thermal and mechanical verification.
-- [ ] Final technical report and design files.
+The current design is being rebuilt sequentially from Boduroğlu, Chapter I. Earlier v0.1 results remain in the design register and Git history.
+
+- [x] Establish repository and Quarto report.
+- [x] Recalculate rated current, power and pole count.
+- [ ] A.a: confirm utilization coefficient from Figure 1.
+- [ ] A.b: stator bore and effective axial length.
+- [ ] A.c: air gap.
+- [ ] A.d: stator stack and ventilation ducts.
+- [ ] B: magnetic and electric loading.
+- [ ] C: stator winding, insulation, slots and yoke.
+- [ ] D: rotor and pole wheel.
+- [ ] E: magnetic circuit and no-load characteristic.
+- [ ] F: winding resistance, leakage and characteristic reactances.
+- [ ] G: loaded excitation.
+- [ ] H: field winding.
+- [ ] I: losses and efficiency.
+- [ ] J: heating and cooling.
+- [ ] Parametric Python implementation.
+- [ ] AutoCAD / ezdxf, RMxprt and FEMM / pyFEMM.
+- [ ] Maxwell, Pyleecan and Motor-CAD where supported.
+- [ ] Final validation and report.
+
+Quarto PDF rendering has not yet been verified in this environment.

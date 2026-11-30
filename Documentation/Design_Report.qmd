@@ -1,6 +1,6 @@
 ---
 title: "2.65 MVA Salient-Pole Synchronous Generator"
-subtitle: "Engineering Design Report | v0.1 draft"
+subtitle: "Engineering Design Report | v0.2 draft"
 lang: en
 format:
   typst:
@@ -28,262 +28,106 @@ format:
 
 # Design requirements
 
-This project covers the preliminary design of a three-phase salient-pole synchronous generator for ELK 516. I follow Boduroğlu's analytical calculation method [1] before building the CAD and finite element models. This first revision records the recovered design calculations. Some intermediate calculations are missing from the available notes; they will be added as the original calculations are recovered. No new simulation or experimental validation is claimed.
+This project covers the preliminary design of a three-phase salient-pole synchronous generator for ELK 516. I follow Chapter I of Boduroğlu [1] in its original A–J order. Each calculation is reconstructed before it is included in the current design. The earlier v0.1 report and analytical register remain reference records, not automatically accepted results.
 
 | ID | Parameter | Requirement |
 |---|---|---:|
-| R01 | Apparent power | 2.65 MVA |
-| R02 | Line-to-line voltage | 6.3 kV |
+| R01 | Rated apparent power | 2.65 MVA |
+| R02 | Rated line-to-line voltage | 6.3 kV |
 | R03 | Frequency | 50 Hz |
 | R04 | Rotational speed | 250 rpm |
-| R05 | Power factor | 0.80 |
-| R06 | Phase count | 3 |
+| R05 | Power factor magnitude | 0.80 |
+| R06 | Number of phases | 3 |
 
-## CALC-001: Rated operating point
+The direction of reactive power has not yet been confirmed. The winding connection, cooling arrangement and insulation system are design decisions rather than given requirements.
 
-For a three-phase generator, the apparent power is related to the line current and line voltage by $S_n=\sqrt{3}U_nI_n$. The rated active power is determined by the power factor.
+## CALC-001: Rated current
 
-$$
-I_n=\frac{2.65\times10^6}{\sqrt{3}\times6300}\approx242.85\ \mathrm{A}.
-$$
+For balanced three-phase operation, the apparent power at the generator terminals is
 
 $$
-P_n=S_n\cos\varphi=2.65\times0.80=2.12\ \mathrm{MW}.
+S_n=\sqrt{3}U_n I_n.
 $$
 
-For a star-equivalent phase model, $U_0=6300/\sqrt{3}=3637.31$ V. The actual winding connection must be confirmed in the winding drawing. The impedance base is $Z_b=U_n^2/S_n=14.9774\ \Omega$.
-
-The rotor must complete one electrical cycle for each pole pair passing a fixed stator position. The pole count is therefore fixed by the specified speed and frequency:
+Here $U_n$ is the line-to-line RMS voltage and $I_n$ is the line RMS current. The rated line current is
 
 $$
-2p=\frac{120f}{n_n}=\frac{120\times50}{250}=24.
+I_n=\frac{S_n}{\sqrt{3}U_n}
+=\frac{2.65\times10^6}{\sqrt{3}\times6300}
+=242.854\ \mathrm{A}.
 $$
+
+This is the current at the terminals, not necessarily the current in one conductor or one parallel winding branch.
+
+## CALC-002: Rated active and reactive power
+
+The active electrical output is
+
+$$
+P_n=S_n\cos\varphi=2.65(0.80)=2.12\ \mathrm{MW}.
+$$
+
+The magnitude of the reactive power is
+
+$$
+|Q_n|=S_n\sqrt{1-\cos^2\varphi}
+=2.65(0.60)=1.59\ \mathrm{MVAr}.
+$$
+
+The sign of the reactive power depends on the specified operating condition and convention. The mechanical input must exceed the active electrical output by the appropriate losses.
+
+## CALC-003: Pole count
+
+Each pole pair passing a fixed stator position produces one electrical cycle. With the rotational speed in revolutions per minute,
+
+$$
+f=\frac{pn_n}{60},
+\qquad
+p=\frac{60f}{n_n}=\frac{60(50)}{250}=12.
+$$
+
+Thus the total number of poles is $2p=24$. This value follows from the given speed and frequency.
 
 # Analytical machine design
 
-The following sections retain the A–J structure in Chapter I of [1]. The source register preserves additional values and their provenance. All geometry and electrical results are preliminary until the analytical closure and FEM comparison are completed.
-
 ## A. Main dimensions
 
-The initial sizing uses the output equation $S_n=CD^2L_i n_n$, with the book's unit convention. The selected utilization coefficient is $C=4.5$. The recovered dimensions are listed below; the full original derivation and initial sizing assumptions still need to be recovered.
+### A.a. Utilization coefficient
 
-| Quantity | Recorded value |
-|---|---:|
-| Stator bore diameter | 2521 mm |
-| Minimum physical air gap | 5 mm |
-| Rotor pole-tip diameter | 2511 mm |
-| Total stator stack length | 390 mm |
-| Stack length excluding ducts | 330 mm |
-| Effective axial length | 372.86 mm |
-| Radial ventilation ducts | 6 × 10 mm |
+Boduroğlu [1], pp. 1–4, equations (8)–(12), distinguishes the internal apparent power based on the induced EMF from the terminal rated apparent power. At the beginning of a design the internal EMF is not yet known. The book therefore uses the empirical utilization coefficient for the terminal rated power as an initial sizing method (equation 11).
 
-The pole-tip diameter follows directly from the radial air gap, $D_r=D-2\delta$. The three axial lengths are not interchangeable in the magnetic model. Their original derivation and application must be checked before constructing the FEM model.
-
-## B. Magnetic and electric loading
-
-Reference: [1], pp. 15–16. The electric loading represents the ampere-conductors per unit bore circumference, not the current density inside copper. The magnetic loading describes the air-gap flux density at the pole center. Increasing either can reduce the machine size required for a specified power, but increases thermal or magnetic constraints.
-
-| Parameter | Initial selection | Later recorded value |
-|---|---:|---:|
-| Electric loading | 500 A/cm | 441.55 A/cm |
-| Pole-center flux density | 0.85 T | 0.88 T |
-
-The initial choices must be distinguished from the results obtained after selecting the winding. The final output-equation and induced-voltage checks remain open. The pole-center flux density must not be substituted for the fundamental component without accounting for the field shape.
-
-## C. Stator
-
-### CALC-002: Winding and conductor arrangement
-
-The preliminary winding has 180 slots, two layers, two parallel branches per phase, eight turns per coil and 240 series turns per branch. The coil pitch is seven slots. Each active conductor consists of two parallel 3 × 5 mm copper strands.
-
-The total number of active conductors and the number per slot follow [1], equations (50) and (51):
+In the book's notation, $P_{An}$ denotes rated apparent power in kVA. It corresponds to $S_n$ in the requirements above:
 
 $$
-Z_a=2amw_a=2\times2\times3\times240=2880,
-\qquad z_o=\frac{2880}{180}=16.
+P_{An}=CD^2L_i n_n.
 $$
 
-With two strands per conductor, each slot contains 32 strands. The nominal branch current is 121.425 A and the conductor area is 30 mm², giving
+Here $D$ is the stator bore diameter in metres, $L_i$ is the effective axial length in metres, and $n_n$ is the synchronous speed in rpm. The coefficient $C$ has the book's units of kVA min/m³, with revolutions treated as dimensionless.
+
+The sizing coefficient is related to the fundamental air-gap flux density at rated no-load voltage, $B_{\delta 10}$, the nominal circumferential electric loading $A_n$ and the fundamental winding factor $\xi_1$ by equation (12):
 
 $$
-s=\frac{121.425}{30}=4.0475\ \mathrm{A/mm^2}.
+C=\frac{\pi^2}{\sqrt{2}\,60}\xi_1 A_n B_{\delta 10}10^{-3}.
 $$
 
-The winding factor recorded in the calculations is 0.95144. The winding distribution and parallel-branch balance still require a complete connection diagram.
+For this equation $A_n$ is expressed in A/m and $B_{\delta 10}$ in tesla. The fundamental component of the air-gap flux density must not be confused with the pole-center maximum. A larger coefficient permits a smaller active volume for the same rating and speed, but the resulting thermal and magnetic loadings must be checked.
 
-### CALC-003: Slot dimensions and insulation
-
-Reference: [1], pp. 40–45 and 180–181, equations (65)–(66). With 0.6 mm added to each bare strand dimension, the insulated strand is 5.6 × 3.6 mm. A 5% dimensional allowance gives a strand width of 5.88 mm and an eight-row stack height of 30.24 mm.
-
-The selected ground-wall insulation is 2.4 mm, interlayer insulation 4 mm, width allowance 1.2 mm, height allowance 1 mm, wedge strip 0.5 mm and wedge 5 mm. These are preliminary insulation decisions, not a qualified 6.3 kV insulation system.
+The input to Figure 1 (p. 4) is the apparent power per pole:
 
 $$
-b_o=2(5.88)+2(2.4)+1.2=17.76\ \mathrm{mm}.
+\frac{P_{An}}{2p}=\frac{2650}{24}=110.417\ \mathrm{kVA/pole}.
 $$
 
-$$
-h_o'=2(30.24)+4(2.4)+4+0.5+1=75.58\ \mathrm{mm}.
-$$
+The solved example on pp. 175–176 uses 2000 kVA and 24 poles, corresponding to 83.33 kVA/pole, and selects $C=3.9$. The earlier design record selected $C=4.5$ for this machine. I retain 4.5 only as a candidate pending the Figure 1 reading and the design decision. The figure assumes 50 Hz, power factor 0.8 with overexcitation, and class A insulation. Its applicability and any correction are to be checked.
 
-The required height including the wedge is 80.58 mm. I retain the selected 18 × 105 mm slot for now. The remaining 24.42 mm is provisionally assigned to an insulating support near the wedge. Its position affects the slot leakage and must be verified. The width margin is only 0.24 mm after the stated allowances; manufacturing tolerance and insulation design remain open.
-
-### CALC-004: Stator yoke and outer diameter
-
-Reference: [1], pp. 48–49, equations (43a), (83) and (84). The flux entering from a pole divides between the two circumferential paths in the stator yoke. Each path must carry approximately half the total useful pole flux.
-
-Using the recorded fictitious pole coverage factor $\alpha_i=0.65$, pole pitch 0.330 m, effective axial length 0.37286 m and pole-center flux density 0.88 T:
+If $C=4.5$ is adopted, equation (11) gives the following preliminary sizing constraint:
 
 $$
-\Phi_0=\alpha_i\tau_p L_i B_{\delta0,\max}
-=0.65(0.330)(0.37286)(0.88)=0.07038\ \mathrm{Wb}.
+D^2L_i=\frac{2650}{4.5(250)}=2.35556\ \mathrm{m^3}.
 $$
 
-With iron stacking factor 0.91 and duct-excluded stack length 0.330 m, a target yoke flux density of 1.10 T gives
-
-$$
-h_b=\frac{\Phi_0}{2k_{Fe}L_{Fe}B_b}
-=\frac{0.07038}{2(0.91)(0.330)(1.10)}\approx106.53\ \mathrm{mm}.
-$$
-
-The selected height is rounded to 110 mm, also exceeding the 105 mm slot depth. The resulting yoke flux density is approximately 1.065 T. The lamination outer diameter is
-
-$$
-D_{out}=D+2(h_o+h_b)=2521+2(105+110)=2951\ \mathrm{mm}.
-$$
-
-![Preliminary stator radial envelope. The pole and slot profiles are omitted; the sketch is not a manufacturing drawing.](Figures/stator-dimensions.svg){#fig-stator width=100%}
-
-## D. Rotor and pole wheel
-
-The recorded physical pole coverage ratio is 0.75. With a pole pitch of approximately 330 mm, the corresponding preliminary pole arc is 247.5 mm. The complete pole-shoe profile, pole-core geometry, rotor yoke and damper winding calculations have not yet been recovered. They must be confirmed before completing the rotor drawing.
-
-## E. Magnetic circuit and no-load characteristic
-
-The current Carter factor is 1.2066, not the older value 1.136512. For the 5 mm physical air gap, the effective gap is
-
-$$
-\delta'=k_c\delta=1.2066(5)=6.033\ \mathrm{mm}.
-$$
-
-The notes retain the rounded two-gap MMF of approximately 8495 A-turns and the total no-load MMF of 11210.7 A-turns. The full magnetic circuit table, material B–H curves and pole/pole-pair MMF convention must be recovered before these quantities are applied to a solver. The actual no-load characteristic is not independently validated.
-
-## F. Winding resistance and reactances
-
-### F.a. Stator resistance
-
-The current full derivation is missing. Older model values are not substituted for it.
-
-### CALC-005: F.b. Leakage reactance
-
-Reference: [1], pp. 75–82 and 193–195. The leakage calculation uses the winding pitch ratio $7/7.5=0.93333$. The missing original correction chart was replaced in the calculation notes with a literature approximation [2]. This gives $k_{cu}=0.9625$ and $k_o=0.95$. These are preliminary values.
-
-For equivalent heights $h_1=69.28$ mm and $h_2=32.82$ mm:
-
-$$
-\lambda_{\sigma o}=k_{cu}\frac{h_1}{3b_o}+k_o\frac{h_2}{b_o}
-\approx2.967.
-$$
-
-The heights depend on the provisional support and insulation arrangement. With $l_o\approx37.286$ cm and $q=180/(24\times3)=2.5$:
-
-$$
-\Lambda_o=\frac{l_o}{q}\lambda_{\sigma o}\approx44.25\ \mathrm{cm}.
-$$
-
-The recorded tooth-tip and end-winding leakage terms are 2.5422 cm and 26.845 cm. Their original intermediate calculations are not yet recovered. From equation (154), using the book's cm-based convention:
-
-$$
-X_{\sigma a}=1.6\pi^2 f\frac{w_a^2}{p}
-(\Lambda_o+\Lambda_{db}+\Lambda_{bb})10^{-8}
-\approx2.791\ \Omega.
-$$
-
-| Component | Recorded reactance |
-|---|---:|
-| Slot leakage | 1.677 Ω |
-| Tooth-tip leakage | 0.096 Ω |
-| End-winding leakage | 1.017 Ω |
-| Total | 2.791 Ω |
-
-### CALC-006: F.c.1. Steady-state reactances
-
-Reference: [1], pp. 82–86 and 197. The direct axis passes through a rotor pole, while the quadrature axis passes between poles. The two magnetic paths have different reluctances, so the direct and quadrature reactances differ.
-
-The original field-factor chart and pp. 84–85 are missing from the available copy. The recorded preliminary factors $k_d=0.84$ and $k_q=0.39$ were taken from the similar worked example, not read for this particular machine. The notes give a reference armature MMF of 12481.5 A-turns per pole pair. Using the preliminary air-gap-line slope of 0.4284 V/(A-turn):
-
-$$
-X_{ad}\approx18.495\ \Omega,\qquad X_{aq}\approx8.587\ \Omega.
-$$
-
-Adding the leakage contribution gives
-
-$$
-X_d=X_{ad}+X_{\sigma a}=21.286\ \Omega,
-\qquad X_q=X_{aq}+X_{\sigma a}=11.378\ \Omega.
-$$
-
-On the rated impedance base, the corresponding values are approximately 1.4212 and 0.7596 p.u. The direct-axis armature reactance alone is approximately 1.2349 p.u.; an earlier note contained a decimal-place typo. The factors and MMF convention need independent FEM verification.
-
-### F.c.2–5. Transient parameters
-
-A preliminary $X'_d\approx5.16\ \Omega$ is recorded in the source register. Its derivation, remaining transient and sequence reactances, and time constants are not yet recovered.
-
-## G. Loaded excitation MMF
-
-Pending recovery of the current load excitation calculations. Do not reuse the older FEM excitation results as current design values.
-
-## H. Field winding
-
-Pending recovery of the current field current, turns, conductor dimensions and winding-window checks. The physical space for the rotor winding must be verified before finalizing the rotor geometry.
-
-## I. Losses and efficiency
-
-The recovered J-section notes quote a total loss of 114.915 kW. The breakdown of individual losses has not yet been recovered. If this total represents all losses within the same system boundary, the implied efficiency is
-
-$$
-\eta=\frac{2120}{2120+114.915}\approx94.86\%.
-$$
-
-This is a provisional analytical estimate rather than a validated efficiency.
-
-## J. Heating and cooling
-
-### CALC-007: Winding internal temperature difference
-
-Reference: [1], pp. 143–150, equations (291)–(309). The preliminary cooling method is forced air through six radial ducts, with a provisional inlet temperature of 40 °C. Fan selection and air velocity remain open.
-
-For the insulated conductor packet, the copper fill factor is $240/(11.2\times28.8)=0.7440$. Using the recorded copper resistivity at 75 °C and the rated current density:
-
-$$
-w=k_{cu}\rho s^2=0.7440(0.0212745)(4.0475)^2
-\approx0.2593\ \mathrm{W/cm^3}.
-$$
-
-The provisional transverse effective thermal conductivity is 1.944 W/(m K). With symmetrical heat transfer from both sides, the center-to-surface temperature difference is
-
-$$
-\theta'_{max}=\frac{wb^2}{8\lambda}\approx2.09\ \mathrm{K}.
-$$
-
-Using the provisional 2.4 mm ground-wall insulation and conductivity of 0.22 W/(m K), the notes obtain a further temperature difference of 15.84 K across the insulation. The combined center-to-outer-insulation difference is 17.93 K. It does not include the stator-to-air temperature rise, contact resistance, AC copper losses or the rotor thermal behavior. The final winding temperature cannot yet be stated.
-
-# Computer-aided design and validation
-
-The next step is to build the stator cross-section from the confirmed geometry, followed by the rotor. AutoCAD and ezdxf will be used for drawing and repeatability. RMxprt, FEMM/pyFEMM and Maxwell will provide analytical and electromagnetic comparisons. Pyleecan and Motor-CAD are later studies, subject to model support and license availability.
-
-| Quantity | Analytical baseline | FEM / RMxprt / Maxwell |
-|---|---:|---|
-| Minimum air gap | 5 mm | Pending |
-| Pole flux | 0.07038 Wb | Pending |
-| Stator yoke flux density | 1.065 T | Pending |
-| Leakage reactance | 2.791 Ω | Pending |
-| Direct-axis reactance | 21.286 Ω | Pending |
-| Quadrature-axis reactance | 11.378 Ω | Pending |
-
-All comparisons must use consistent material data, winding excitation conventions, axial-length treatment and operating conditions. Mesh convergence and nonlinear rotor material data are required before accepting the electromagnetic predictions.
+This product does not uniquely define the bore or the axial length. A.b will establish their ratio and determine both dimensions. No previous dimensions have been adopted as current results.
 
 # References
 
-[1] T. Boduroğlu, *Elektrik Makinaları Dersleri: Teori, Hesap ve Konstrüksiyon*, Cilt III, Kısım 2, *Senkron Makinaların Hesap ve Konstrüksiyonu*. Page references use printed page numbers from the available scan.
-
-[2] *Challenges in the Electromagnetic Design of Multiphase Machines: Winding and Equivalent Circuit Parameters*, Energies, 14(21), 7335, 2021, equation (26). Literature substitution cited in the original calculation notes; independently checking its applicability to this winding remains open.
+[1] T. Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, 2nd ed., Beta. Printed pages 1–4 and 175–176.
