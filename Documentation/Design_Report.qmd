@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.3"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.4"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -233,7 +233,178 @@ Grafikteki ilişki ters orantılı. $C$ artarken gerekli $D^2L_i$ azalıyor. Bu 
 | Faydalanma katsayısı $C$ | 4,5 | Aday değer |
 | $D^2L_i$ | 2,35556 m³ | Aday C için |
 
-**Sıradaki adım:** Şekil 1'den $C$ seçiminin kesinleştirilmesi, ardından A.b. Stator silindir boşluğu (s. 5).
+**Devam:** C aday değeriyle A.b. hesabını yapıyoruz; Şekil 1 doğrulaması açık kalıyor.
+
+### A.b. Stator silindir boşluğu
+
+**Kaynak:** Boduroğlu, basılı s. 5–9 (PDF s. 8–10); denklemler (11), (14), (15); Şekil 3, 4 ve 5; çözülmüş örnek s. 175–176. Çevre hızı kontrolü için s. 8–9'daki açıklamalar.
+
+#### Kutup taksimatı ve fiktif stator uzunluğu
+
+A.a'da $D^2L_i$ çarpımını bulduk. Şimdi çapı ve fiktif uzunluğu ayrı ayrı belirlememiz gerekiyor. Bunun için önce kutup taksimatını tanımlayalım.
+
+![Statorun iç çevresinde iki komşu kutup merkezi arasındaki yay uzunluğu. Ölçekli imalat çizimi değildir.](Figures/kutup-taksimati.svg){#fig-taksimat width=83%}
+
+Kitap s. 5'te, denklem (13)'ün öncesinde $D_{iç}=2p\cdot\tau_p/\pi$ ilişkisini kullanıyor. Buradan, stator iç çapını raporda daha önce kullandığımız $D$ ile gösterirsek,
+
+$
+\tau_p=\frac{\pi D}{2p}
+$
+
+elde edilir. Bizim makinemizde $2p=24$ olduğundan her kutup 15 mekanik derecelik bir bölgeye karşılık gelir.
+
+Kitap kutup çekirdeğinin biçimine göre fiktif stator uzunluğunun kutup taksimatına oranı için iki başlangıç aralığı veriyor:
+
+Yuvarlak çekirdekli kutuplu makinalarda (s. 5):
+
+$
+\frac{L_i}{\tau_p}=0{,}6\ldots0{,}7
+\qquad (14)
+$
+
+Uzun çekirdekli kutuplu makinalarda (s. 6):
+
+$
+\frac{L_i}{\tau_p}=0{,}7\ldots2{,}5
+\qquad (15)
+$
+
+![Yuvarlak ve uzun çekirdekli kutupların üstten görünüşü. Bakır uyartım sargısı ve demir çekirdeğin yerleşimini açıklamak için çizilmiştir.](Figures/kutup-cekirdekleri.svg){#fig-cekirdek width=92%}
+
+Yuvarlak çekirdekte sarım uzunluğunun ve soğutmanın avantajı var. Uzun dikdörtgen çekirdekli kutupta ise bobinin uzun kenarlarının merkezkaç kuvveti karşısında desteklenmesi gerekebilir. Kitap bu konuyu s. 6–7, Şekil 3 ve 4'te açıklıyor.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-03.png" caption="Boduroğlu, s. 6, Şekil 3: yuvarlak çekirdekli kutup. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 6, Şekil 3 (PDF s. 9, sol sayfa).
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-04.png" caption="Boduroğlu, s. 7, Şekil 4: merkezkaç kuvvetinin uyartım sargısına etkisi. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 7, Şekil 4 (PDF s. 9, sağ sayfa).
+:::
+
+Kitabın Şekil 5'i kutup başına görünür güce bağlı olarak kutup taksimatını, $L_i/\tau_p$ oranını ve toplam uzunluğu gösteriyor. Kitaptaki açıklamada toplam uzunluğun, soğutma kanalları dahil olmak üzere, fiktif uzunluğun yaklaşık 1,2 katı olduğu belirtiliyor. Gerçek paket ve kanal boyutlarını A.d bölümünde hesaplayacağız.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-05.png" caption="Boduroğlu, s. 8, Şekil 5: kutup başına görünür güce bağlı boyutlar ve L_i/tau_p oranı. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 8, Şekil 5 (PDF s. 10, sol sayfa). Orijinal grafik kişisel PDF'den eklenebilir.
+:::
+
+Benzer generatörün çözülmüş örneğinde (s. 175–176) $L_i/\tau_p=1{,}15$ kullanılmış. Biz de uzun çekirdekli kutup seçimini yaparak aynı oranı ön tasarım için kullanıyoruz. Şekil 5'in bizim kutup gücümüzdeki kesin okuması olarak göstermiyorum.
+
+$
+\frac{L_i}{\tau_p}=1{,}15
+$
+
+A.a'daki $C=4{,}5$ adayını da şimdilik koruyorum. Kitabın s. 4'te belirttiği E ve B yalıtım sınıfları için yüzde 10–20 artış uygulanabilse de yalıtım sınıfı ve Şekil 1 okuması doğrulanmadan bu artış kesin kabul edilmeyecek.
+
+#### Stator iç çapının hesabı (HESAP-006)
+
+Boduroğlu, s. 3, denklem (11):
+
+$
+P_{An}=C\cdot D^2\cdot L_i\cdot n_n
+\qquad (11)
+$
+
+Seçilen boy oranını kullanarak $L_i
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–9 ve 175–176. PDF sayfaları: 6–10 ve 92–93.
+yi çap cinsinden yazalım:
+
+$
+L_i=1{,}15\cdot\tau_p
+=1{,}15\cdot\frac{\pi D}{2p}
+$
+
+Bu ifadeyi denklem (11)'de yerine koyarsak (aşağıdaki bağıntılar denklem (11)'den tarafımızca türetilmiştir)
+
+$
+P_{An}=\frac{C\cdot1{,}15\cdot\pi\cdot n_n}{2p}\,D^3
+$
+
+$
+D=\sqrt[3]{\frac{2p\cdot P_{An}}
+{C\cdot1{,}15\cdot\pi\cdot n_n}}
+$
+
+$
+D=\sqrt[3]{\frac{24\cdot2650}
+{4{,}5\cdot1{,}15\cdot\pi\cdot250}}
+=2{,}501222\ \mathrm{m}
+$
+
+Bu hesapta $P_{An}$ kVA, $n_n$ dev/dak ve çap metre cinsindendir.
+
+Çizimde ve sonraki hesaplarda kullanmak üzere çapı 2500 mm'ye yuvarlıyorum. Bu bir ön tasarım kararıdır; yuvarlama farkı yaklaşık 1,22 mm'dir. Daha önceki 2521 mm çapı yeni hesaba taşımadım.
+
+![Faydalanma katsayısı 4,5 iken boy oranının çap ve fiktif uzunluğa etkisi. Denklem (11)'den hesaplanmıştır; Şekil 5'in kopyası değildir.](Figures/boy-orani.svg){#fig-boy-orani width=98%}
+
+Boy oranı yükseldiğinde makine daha uzun ve daha dar olur. Kutup geometrisi, sargı başları, soğutma ve mekanik gereksinimler bu seçimi daha sonra tekrar değerlendirmemizi gerektirebilir.
+
+#### Kutup taksimatı ve fiktif stator uzunluğu (HESAP-007)
+
+Seçilen çapla kutup taksimatı
+
+$
+\tau_p=\frac{\pi\cdot2{,}500}{24}
+=0{,}327249\ \mathrm{m}
+=327{,}249\ \mathrm{mm}
+$
+
+olur. Çapı yuvarladığımız için $L_i
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–4 ve 175–176. PDF sayfaları: 6–8 ve 92–93.
+yi doğrudan denklem (11)'den tekrar hesaplayarak görünür gücü koruyorum:
+
+$
+L_i=\frac{P_{An}}{C\cdot D^2\cdot n_n}
+=\frac{2650}{4{,}5\cdot2{,}5^2\cdot250}
+=0{,}376889\ \mathrm{m}
+$
+
+Böylece $L_i=376{,}889$ mm. Gerçek saç paketi boyu henüz belirlenmedi.
+
+Yuvarlamadan sonra boy oranı
+
+$
+\frac{L_i}{\tau_p}=\frac{376{,}889}{327{,}249}
+=1{,}15169
+$
+
+oldu. Bu değer denklem (15)'teki 0,7–2,5 aralığının içinde ve ilk 1,15 kabulümüze çok yakın.
+
+#### Çevre hızı kontrolü (HESAP-008)
+
+Kitap s. 7–9'da boyutları seçerken normal devirdeki hızın yanında ambalman devrindeki çevre hızının da dikkate alınmasını istiyor. Şekil 5'in referansında ambalman devri normal devrin yüzde 180'i; en büyük çevre hızı 140 m/s. Türbin tipini henüz belirlemediğimiz için bu yalnızca ön kontroldür.
+
+Aşağıdaki çevre hızı bağıntısı kinematikten gelir; kitap denklemi olarak numaralandırılmamıştır. Stator iç çapını referans alıyorum. Gerçek rotor çapı A.c'de hava aralığı belirlendiğinde bundan biraz küçük olacak.
+
+$
+v=\frac{\pi D n_n}{60}
+=\frac{\pi\cdot2{,}5\cdot250}{60}
+=32{,}725\ \mathrm{m/s}
+$
+
+Yüzde 180 ambalman devri kabulüyle $n_{\max}=450$ dev/dak:
+
+$
+v_{\max}=\frac{\pi\cdot2{,}5\cdot450}{60}
+=58{,}905\ \mathrm{m/s}
+$
+
+Kitabın 140 m/s referans sınırının altında kalıyoruz. Bu hesap rotorun mekanik dayanımının veya gerçek ambalman devrinin doğrulandığı anlamına gelmez. Rotor ve kutup bağlantılarının mukavemet hesabı ayrıca yapılacak.
+
+#### A.b. hesap sonuçları
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| Faydalanma katsayısı $C$ | 4,5 | Ön kabul |
+| Başlangıç boy oranı $L_i/\tau_p$ | 1,15 | Benzer örneğe dayalı kabul |
+| Hesaplanan iç çap | 2501,222 mm | Koşullu hesap |
+| Seçilen stator iç çapı $D$ | 2500 mm | Ön tasarım |
+| Kutup taksimatı $\tau_p$ | 327,249 mm | Hesap |
+| Fiktif stator uzunluğu $L_i$ | 376,889 mm | Hesap |
+| Yuvarlama sonrası boy oranı | 1,15169 | Kontrol |
+| Nominal çevre hızı | 32,725 m/s | Stator iç çapı referansıyla |
+| Yüzde 180 devirde çevre hızı | 58,905 m/s | Koşullu kontrol |
+
+**Sıradaki adım:** A.c. Hava aralığı (s. 9–10). Minimum hava aralığını hesaplayıp rotor kutup tepe çapını belirleyeceğiz. C ve boy oranı seçimlerinin kaynak grafikleri doğrulanmadan boyutlar kesinleşmiş sayılmaz.
 
 # Kaynaklar
 

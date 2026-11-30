@@ -3,7 +3,7 @@
 - [x] Proje deposu ve Türkçe Quarto raporu
 - [x] Anma akımı, aktif/reaktif güç, kutup sayısı
 - [ ] A.a Faydalanma katsayısı: Şekil 1 okuması ve C seçimi (formüller ve koşullu boyut hesabı raporda)
-- [ ] A.b Stator silindir boşluğu
+- [x] A.b Stator silindir boşluğu: C ve boy oranı ön kabulleriyle hesap (Şekil 5 kesin okuması açık)
 - [ ] A.c Hava aralığı
 - [ ] A.d Stator saç paketi uzunluğu
 - [ ] B Magnetik ve elektriksel zorlanmalar
@@ -20,4 +20,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1 yerel kişisel kopyadan eklenebilir.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3, 4 ve 5 yerel kişisel kopyadan eklenebilir.

@@ -6,6 +6,7 @@ function Div(el)
   local f = io.open(path, "rb")
   if not f then return el.content end
   f:close()
-  local md = "![Boduroğlu, basılı s. 4, Şekil 1: kutup başına görünür güce bağlı faydalanma katsayısı. Kişisel kitap kopyasından alınmıştır.](" .. path .. "){width=100%}"
+  local caption = el.attributes.caption or "Boduroğlu, s. 4, Şekil 1: kutup başına görünür güce bağlı faydalanma katsayısı. Kişisel kitap kopyasından alınmıştır."
+  local md = "![" .. caption .. "](" .. path .. "){width=100%}"
   return pandoc.read(md, "markdown").blocks
 end
