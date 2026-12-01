@@ -11,3 +11,5 @@ Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çal
 Önceki analitik tasarımdaki seçimler yeniden hesaplanarak kontrol edilir. Matematiksel veya fiziksel hata yoksa aynı kabuller korunur. Değişiklik gerekli olduğunda eski ve yeni değer, gerekçe ve etkilenen hesaplar açıkça yazılır; eski sonuca ulaşmak için formül ya da veri değiştirilmez. Öğretici görseller her bölümde artırılır; hesap grafikleri ve kavramsal çizimler gerçek FEM verilerinden ayrılır.
 
 Sohbette hesapları öğretmek için kullanılan açıklayıcı çizimler, karşılaştırma grafikleri ve ölçü şemaları da ilgili rapor bölümünde yer almalı. Etkileşimli sohbet grafikleri rapor için aynı verilerle statik SVG olarak hazırlanır. Kullanıcı yalnızca git pull çalıştırır; tüm dosyalar ve commit işlemleri depoda tamamlanır.
+
+Kullanıcının 1 Aralık 2026 güncellemesi: rapor bizzat ders defteri olarak kullanılacak; yeni bölümlerde ayrı “Defterine yaz” başlığı veya tekrarlı not kutusu kullanılmayacak. Öğretici anlatım ve hesaplar doğrudan bölümde bulunacak.

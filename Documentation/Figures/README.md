@@ -73,3 +73,6 @@ v0.37: ac-bakir-akim-dagilimi.svg, ac-bakir-oluk-parametreleri.svg, ac-bakir-kay
 v0.38: sogutma-turleri.svg, bobin-isi-yolu.svg, bobin-termik-kesiti.svg, bobin-sicaklik-profili.svg, bobin-yalitim-termik-duyarlilik.svg, ac-bakir-aktif-uzunluk.svg, ac-bakir-sirkulasyon.svg, ac-bakir-faz-farki.svg, ac-bakir-frekans-yukseklik.svg — J.a/b.1 ve v0.37 açıklayıcı grafik tamamlama.
 
 v0.39: bobin-sonlu-kesit.svg, oluk-temas-termik-duyarlilik.svg, serbest-konveksiyon-karsilastirma.svg — sonlu kesit, temas duyarlılığı ve serbest konveksiyon.
+
+
+v0.40: cebri-serbest-konveksiyon.svg, reynolds-akis-rejimleri.svg, radyal-sogutma-kanali-geometri.svg, hava-hacimsel-isi-kapasitesi.svg, hava-kinematik-viskozite.svg, radyal-kanal-cebri-konveksiyon.svg — cebri konveksiyon, Re, kanal geometrisi, Cetvel 20 ve (318)/(322) hesap karşılaştırması.

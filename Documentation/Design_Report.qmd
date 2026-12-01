@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.39"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.40"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5661,6 +5661,159 @@ Cetvel 19.
 Sıradaki J.b.3 Cebri konveksiyonda ısı verme katsayısı, s. 151 ve devamı, (314) Reynolds sayısı ve devamındaki bağıntılar. Akış alanı ve hız, stator demiri ve bobin başı için ısı aktarım katsayıları ayrı hesaplanacak; daha sonra rotor ve toplam soğutucu debisi. Önceki 75 °C kayıplarına göre çalışma sıcaklığı iterasyonu henüz yapılmadı.
 
 
+#### 3. Cebri konveksiyonda ısı verme katsayısı
+
+**Kaynak:** Boduroğlu, basılı s. 151–155 (PDF s. 80–82), (314)–(322), Cetvel 20 ve Şekil 83–84. Çözülmüş örnek s. 208–209 (PDF s. 109). Sıradaki alt bölüm bobin başlarıdır.
+
+Serbest konveksiyonda akış yoğunluk farkıyla, cebri konveksiyonda fan gibi dış kaynakla oluşur. Aynı sıcaklık farkında daha büyük h daha fazla ısı aktarımı sağlar. Türetilen Newton soğuma bağıntısı:
+
+$
+Q=hA(t_y-t_h)
+$
+
+Q W, h W/(m²·K), A m², t_y yüzey ve t_h yerel hava sıcaklığıdır. Giriş havasının 40 °C olması tüm yüzeylerde t_h=40 °C anlamına gelmez.
+
+![Serbest ve cebri konveksiyon.](Figures/cebri-serbest-konveksiyon.svg){width=100%}
+
+##### Boyutsuz karakteristik sayılar (HESAP-156)
+
+S. 151–152, kitabın orijinal numaraları:
+
+$
+Re=\frac{vl}{\nu}\qquad (314)
+$
+
+v akışkan hızı, l karakteristik uzunluk, ν kinematik viskozitedir. Re atalet ve viskoz etkilerin oranıdır. Düşük Re düzenli akışa, yüksek Re karışım ve girdaplı akışa elverişlidir; geçiş sınırı geometri ve akış koşullarına bağlıdır.
+
+![Akış rejimlerinin kavramsal gösterimi; CFD sonucu değildir.](Figures/reynolds-akis-rejimleri.svg){width=100%}
+
+$
+Pe=\frac{vl}{a}=Re\cdot Pr\qquad (315)
+$
+
+a termik difüzivite; tutarlı SI birimleriyle $a=\lambda/(\rho c_p)$, m²/s. Pe ısının akışla taşınmasını moleküler termik yayınımla karşılaştırır.
+
+$
+Nu=\frac{hl}{\lambda}\qquad (316)
+$
+
+λ akışkanın ısı iletkenliği, W/(m·K). Nu konvektif ısı aktarımını seçilen uzunluğa göre iletim referansıyla karşılaştırır. Türetilen $h=Nu\lambda/l$ ile ısı verme katsayısı bulunur.
+
+$
+Pr=\frac{\nu}{a}=\frac{\eta c_p}{\lambda}=\frac{Pe}{Re}\qquad (317)
+$
+
+η dinamik viskozite, Pa·s; c_p kütlesel özgül ısı, J/(kg·K). Pr momentum yayınımının termik yayınıma oranıdır. Kitabın (315) açıklamasındaki c'nin birim yazımı ile (318)'deki hacimsel c birbirinden ayrılır; SI'da hacimsel kapasite $\rho c_p$ J/(m³·K).
+
+| Sayı | Fiziksel karşılaştırma |
+|---|---|
+| Re | Atalet / viskozite |
+| Pe | Akışla ısı taşınımı / termik yayınım |
+| Nu | Konveksiyon / iletim referansı |
+| Pr | Momentum / termik yayınım |
+
+##### α. Radyal soğutma kanallarındaki ısı verme katsayısı (HESAP-157)
+
+A.d ve C.c'den $z_k=6$, $b_k=10$ mm, $L_{topl}=390$ mm, $D=2521$ mm, $D_a=2951$ mm, $h_{oa}=105$ mm ve $h_{ba}=110$ mm korunur. Radyal kanalın içten dışa kadar uzandığı ön geometrik modelde:
+
+$
+l=\frac{D_a-D}{2}=215\ \mathrm{mm}=21{,}5\ \mathrm{cm}
+$
+
+Bu eksenel makine boyu değil, radyal akış yolu için ön geometrik uzunluktur. Gerçek mekanik akış yolu CAD aşamasında doğrulanacak.
+
+![Altı radyal kanal ve yedi saç paketi, eksenel kesit; kanal açıklıkları temsili.](Figures/radyal-sogutma-kanali-geometri.svg){width=100%}
+
+Leiner yöntemi, s. 152:
+
+$
+h=c\,v_k\,0{,}65\left(\frac{2l}{\delta}\right)^{-0{,}214}
+\left(\frac{Nu}{Pe}\xi_w\right)^{0{,}786}\qquad (318)
+$
+
+Burada c hacimsel ısı kapasitesi J/(m³·K), v_k kanal hızı m/s, l ve δ aynı uzunluk biriminde (kitap cm), ξ_w girdap faktörüdür. δ=10 mm kanal açıklığıdır; δ_0=5 mm elektromanyetik hava aralığı değildir.
+
+$
+\frac{Nu}{Pe}=\frac{0{,}0356}{1-0{,}418Re^{-0{,}10}}\frac{1}{\sqrt[4]{Re}}\qquad (319)
+$
+
+$
+\xi_w=1{,}128\left(\frac{Re}{92{,}7}\frac{\delta}{l}\right)^{0{,}175}\qquad (320)
+$
+
+Girdap faktörü akışın karışım etkisini ampirik olarak yansıtır. Hidrojen için kitap (321)'i verir; hava soğutması ön seçimi nedeniyle burada uygulanmadı.
+
+Cetvel 20 (s. 153), normal basınçtaki hava değerlerinin seçilmiş satırları; Şekil 83, θ=t_y−t_h=30 °C senaryosunu kullanır. Tarihsel tablonun sıcaklık farkı üzerinden verilmesi güncel mutlak sıcaklık bazlı akışkan özellikleri ile karıştırılmamalıdır.
+
+| θ (°C) | c_0 (J/m³·K) | ν_0 (cm²/s) |
+|---:|---:|---:|
+| 0 | 1297 | 0,1330 |
+| 10 | 1252 | 0,1417 |
+| 20 | 1210 | 0,1506 |
+| 30 | 1171 | 0,1597 |
+| 40 | 1134 | 0,1691 |
+| 50 | 1100 | 0,1788 |
+| 60 | 1063 | 0,1886 |
+| 80 | 1009 | 0,2090 |
+| 100 | 956 | 0,2303 |
+
+![Cetvel 20 hava hacimsel kapasitesi, sayısal değerlerden yeniden çizim.](Figures/hava-hacimsel-isi-kapasitesi.svg){width=100%}
+
+![Cetvel 20 hava kinematik viskozitesi, sayısal değerlerden yeniden çizim.](Figures/hava-kinematik-viskozite.svg){width=100%}
+
+Şekil 83 ile aynı 30 K referansından $c=1171$ J/(m³·K), $\nu=1{,}597\cdot10^{-5}$ m²/s seçilir. Fan çalışma noktası henüz bilinmediğinden $v_k=5$ m/s yalnız örnek. (314)'te karakteristik uzunluk için geniş paralel levha kanalı hidrolik çapı $D_h\simeq2\delta=0{,}02$ m kabul edilir; bu ek mühendislik yorumudur, (318)–(320) metninde açıkça tanımlanmış kesin bir seçim değildir.
+
+$
+Re=\frac{5\cdot0{,}02}{1{,}597\cdot10^{-5}}=6261{,}74
+$
+
+$
+Nu/Pe=0{,}00484728,\qquad \xi_w=1{,}378209
+$
+
+$
+h=1171\cdot5\cdot0{,}65\cdot43^{-0{,}214}
+(0{,}00484728\cdot1{,}378209)^{0{,}786}
+=33{,}2033\ \mathrm{W/(m^2K)}
+$
+
+Sonuç hidrolik çap yorumu, 30 K tablo referansı, basınç ve varsayımsal kanal hızına bağlıdır. Kitap standart olmayan basınç için $c=c_0p/p_0$, $\nu=\nu_0p_0/p$ verir; kurulum yüksekliği bilinmediğinden normal basınç senaryosu korunur.
+
+##### Liwschitz ve Raymond yöntemi (HESAP-158)
+
+S. 154 (322):
+
+$
+h=12v_k^{0{,}75}\left(\frac{20}{l}\right)^{0{,}25}\qquad (322)
+$
+
+v_k m/s, l cm. Bizde l=21,5 cm. Örnek 5 m/s için:
+
+$
+h=12\cdot5^{0{,}75}(20/21{,}5)^{0{,}25}=39{,}4055\ \mathrm{W/(m^2K)}
+$
+
+S. 208–209 çözülmüş örneğinde 5,04 m/s, 19 cm kanal için kitap yaklaşık 40 W/(m²·K) seçer. (322) ile 40,8859 W/(m²·K) elde edilir; yaklaşık grafik okumasıyla tutarlıdır. Bizim 21,5 cm kanalımız için 5,04 m/s'de 39,6417 W/(m²·K). Şekil 83'teki eğriler 1 cm kanal açıklığı, 20 cm kanal boyu ve 30 K fark içindir; bizim geometri için grafik doğrudan sayısal kaynak olarak kullanılmadı. (318) alternatif koşullu model, (322) ilk kanal modeli olarak kullanılacak; nihai katsayı değildir.
+
+| v_k (m/s) | Leiner (318) | Liwschitz–Raymond (322) |
+|---:|---:|---:|
+| 4 | 27,02 | 33,33 |
+| 5 | 33,20 | 39,41 |
+| 8 | 51,28 | 56,06 |
+| 10 | 63,05 | 66,27 |
+| 12 | 74,64 | 75,98 |
+| 16 | 97,44 | 94,28 |
+| 20 | 119,82 | 111,46 |
+| 24 | 141,89 | 127,79 |
+| 26 | 152,82 | 135,69 |
+
+![Hızla ısı verme katsayısının değişimi, Şekil 83'ün yeniden taraması değil; (318) ve (322) ile kendi geometrimiz için hesap. Serbest konveksiyon 35 K örneği 8,25 W/(m²·K) yalnız karşılaştırma.](Figures/radyal-kanal-cebri-konveksiyon.svg){width=100%}
+
+Örnek 5 m/s'de (322) doğal konveksiyon referansının 4,78 katıdır. 35 K yüzey-hava farkında q=hΔT=1379,19 W/m². Bu yalnız kanal yüzeyi ısı akısıdır; bobin yan yüzündeki 1589,13 W/m² ile doğrudan aynı alan kabul edilemez. v_k iki katına çıkınca (322)'ye göre h $2^{0{,}75}=1{,}682$ kat olur; fan debisi ve basınç kaybı ayrıca hesaplanacak.
+
+Şekil 84 (s. 155) rotorla ilişkili vantilatör çevre hızı ve L/τ_p oranına bağlı kanal hızı için deneysel referanstır. Bağımsız fan seçeneğimizde bu oranı doğrudan rotor çevre hızına uygulamıyoruz. S. 208–209 örneği debiyi akış alanına bölerek kanal hızına ulaşır; sonraki adımda gerçek akış alanı ve fan debisi kurulacak. J.b.3.β bobin başları için (323)–(326), ardından rotor ve birleşik termik model. Bu adımda fan seçimi ve gerçek sıcaklıklar açık.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–151, 175–176, 179–181, 185–191, 193–195, 197–208. PDF sayfaları: 6–35, 38–80, 92–95, 98–109.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–155, 175–176, 179–181, 185–191, 193–195, 197–209. PDF sayfaları: 6–35, 38–82, 92–95, 98–109.
