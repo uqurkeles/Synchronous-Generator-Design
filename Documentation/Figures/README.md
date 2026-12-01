@@ -33,3 +33,5 @@ v0.17: rotor-boyunduruk-aki.svg, rotor-boyunduruk-enduksiyon.svg, rotor-ana-kesi
 v0.18: magnetik-devre-aki-yolu.svg, magnetik-doyum-bh.svg, carter-faktor-grafik.svg, hava-araligi-mmk-kontrol.svg, carter-oluk-sacaklanma.svg — manyetik devre, Carter ve hava aralığı MMK açıklamaları.
 
 v0.19: dis-orta-kesit-mmk.svg, dis-bh-duzeltme.svg, stator-boyunduruk-mmk-yol.svg, stator-mmk-butce.svg — stator demiri MMK ve Şekil 98 açıklamaları.
+
+v0.20: kutup-kacak-aki-yollari.svg, kutup-kacak-geometri.svg, kutup-kacak-bilesenleri.svg, kutup-kacak-yontem-kontrol.svg — kutup kaçak akıları, Şekil 38–39.

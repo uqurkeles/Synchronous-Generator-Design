@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.19"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.20"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2662,6 +2662,190 @@ Bu büyüklük (101)–(111)'de kutup kaçak akısının hesabına girecek. Kutu
 **Açık noktalar:** Şekil 98 yaklaşık grafik okumasıdır; diş doyumu nedeniyle gerçek malzeme eğrisiyle sayısal doğrulama gerekir. 0,88 T eski referansla devam edildi; tam 6300 V için koşullu 0,888528 T ayrı OCC noktasında hesaplanacak. Sonraki adım kutup kaçak akısının (100)–(111) ile hesaplanmasıdır.
 
 
+##### Rotorun dağılma akıları (HESAP-066–070)
+
+**Kaynak:** s. 65–68 (PDF s. 38–40), Şekil 38–39, (100), (101), (104b)–(111); çözülmüş örnek s. 188–189 (PDF s. 99). S. 66 ilk bileşen bağıntısının sağ kenarındaki denklem numarası taramada kesildiği için numara tahmin edilmedi; aynı terim (108)'de açıkça bulunuyor.
+
+$$
+\Phi_p=\Phi+\Phi_{p\sigma}\qquad (100)
+$$
+
+İçten kutuplu makineler için kitap faydalı akının %10–30'u mertebesinde dağılma akısı belirtir. D.d'deki %20 ön kabulünü şimdi kontrol ediyoruz. (101)'de manyetik iletkenlik $\Lambda_x=b_x l_x/(0{,}8 a_x)$, uzunluklar cm cinsindendir. Kitabın eski birim sisteminde $V_x\Lambda_x$ Maxwell verir; Weber için $10^{-8}$ ile çarpılır. Logaritma on tabanlıdır; s. 188–189 örneğinde de bu şekilde kullanılıyor.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-38.png" caption="Boduroğlu, s. 66, Şekil 38 — Kutup dağılma akısının geometrik hesabı."}
+Şekil 38, s. 66.
+:::
+
+![Dört kaçak akı yolunun temsili görünümü; dış yüzey yolları üç boyutlu saçaklanma içerir.](Figures/kutup-kacak-aki-yollari.svg){width=100%}
+
+**Geometrik girdiler (HESAP-066, türetilen).** $L_p=L_{pç}=38$ cm, $b_{p1}=24{,}7103$ cm (86), $b_{pç}=17{,}15$ cm, $h_{pç}=15{,}76$ cm, $h_{p1}=3{,}94$ cm. Şekil 38'deki $b$ pabuç ucu kalınlığı, $a_p$ komşu pabuçlar arasındaki açıklık ve $a_{ço}$ çekirdekler arasındaki ortalama açıklıktır. Önceki CAD'de bu üç boyutun kesin tanımları doğrulanmadığı için (85) radyal profilinden ve düz teğetsel pabuç alt yüzeyi kabulünden hesaplıyoruz.
+
+Kutup ucu stator merkezinden ölçülen radyal koordinatı $r_u=1247{,}43437$ mm, mekanik açı $\theta_u=123{,}75/1260{,}5$ rad. Yerel teğetsel ve eksenel-radyal düzlem koordinatları (eksenel makine doğrultusu değil, kutup orta ekseni):
+
+$$
+x_u=r_u\sin\theta_u=122{,}27064\ \mathrm{mm},\qquad
+y_u=r_u\cos\theta_u=1241{,}42756\ \mathrm{mm}
+$$
+
+Düz pabuç alt yüzeyi için $y_b=1255{,}5-39{,}4=1216{,}1$ mm. Böylece $b=y_u-y_b=25{,}32756$ mm. Bu kalınlık, yalnızca radyal aralık farkını çıkarmaktan farklıdır; çevre eğriliği de içerir.
+
+Kitap s. 66'da verdiği ortalama pabuç yüksekliği:
+
+$$
+h_{p0}=\frac{2h_{p1}+b}{3}=\frac{2\cdot39{,}4+25{,}32756}{3}=34{,}70919\ \mathrm{mm}
+$$
+
+Komşu kutup eksenlerinin yarı açısı $\gamma=\pi/24$. Pabuç kenarının orta noktasındaki karşılıklı açıklık ve çekirdek orta yüksekliğindeki açıklık, iki simetrik kutbun teğetsel yüzeyleri arasındaki kiriş doğrultusunda:
+
+$$
+a_p=2\left(\frac{y_u+y_b}{2}\sin\gamma-x_u\cos\gamma\right)=78{,}32252\ \mathrm{mm}
+$$
+
+$$
+a_{ço}=2\left((1058{,}5+157{,}6/2)\sin\gamma-\frac{171{,}5}{2}\cos\gamma\right)=126{,}86208\ \mathrm{mm}
+$$
+
+Bu iki bağıntı kitapta numaralı değil, raporun geometrik türetimidir. Pabuç için (86)'daki nominal genişlik ile (85)'teki gerçek uç kirişinin farklı referansları korunur. Bu nedenle aşağıdaki sonuç, CAD'de gerçek açıklıkların ölçülmesiyle doğrulanacak bir ön hesaptır.
+
+![Pabuç ve çekirdek arası açıklıkların geometrik referansları; temsili ölçü şeması.](Figures/kutup-kacak-geometri.svg){width=100%}
+
+| Girdi | cm |
+|---|---:|
+| $L_p=L_{pç}$ | 38 |
+| $h_{p0}$ | 3,47092 |
+| $a_p$ | 7,83225 |
+| $a_{ço}$ | 12,68621 |
+| $b_{p1}$ | 24,71026 |
+| $b_{pç}$ | 17,15 |
+| $h_{pç}$ | 15,76 |
+
+Önceki stator MMK'sı $V_\sigma=10589{,}425$ A·sarım. Bir komşu kutup tarafı için dört bileşeni ayrı hesaplıyoruz.
+
+**1. Pabuçların iç yüzeyleri (HESAP-067, s. 66 ve (108)'in ilk terimi):**
+
+$$
+\Phi_{p\sigma1}=\frac{V_\sigma L_p h_{p0}}{0{,}8a_p}
+$$
+
+$$
+\Lambda_{p1}=\frac{38\cdot3{,}470919}{0{,}8\cdot7{,}832252}=21{,}04997\ \mathrm{cm}
+$$
+
+$$
+\Phi_{p\sigma1}=10589{,}425\cdot21{,}04997\cdot10^{-8}=0{,}002229071\ \mathrm{Wb}
+$$
+
+**2. Pabuçların dış yüzeyleri (s. 67, (104b)):**
+
+$$
+\Phi_{p\sigma2}\approx V_\sigma h_{p0}\cdot2\log\left(1+\frac{\pi}{2}\frac{b_{p1}}{a_p}\right)\qquad (104b)
+$$
+
+$$
+\Lambda_{p2}=2\cdot3{,}470919\log_{10}\left(1+\frac{\pi}{2}\frac{24{,}71026}{7{,}832252}\right)=5{,}37949\ \mathrm{cm}
+$$
+
+$$
+\Phi_{p\sigma2}\approx0{,}000569657\ \mathrm{Wb}
+$$
+
+**3. Çekirdeklerin iç yüzeyleri (s. 67, (105)):** Boyunduruktan kutup ayağına doğru MMK yaklaşık doğrusal artar; çekirdekte ortalama $V_\sigma/2$ alınır.
+
+$$
+\Phi_{p\sigma3}=\frac{(1/2)V_\sigma L_{pç} h_{pç}}{0{,}8a_{ço}}\qquad (105)
+$$
+
+$$
+\Lambda_{ç1}=\frac{1}{2}\frac{38\cdot15{,}76}{0{,}8\cdot12{,}686208}=29{,}50448\ \mathrm{cm}
+$$
+
+$$
+\Phi_{p\sigma3}\approx0{,}003124355\ \mathrm{Wb}
+$$
+
+**4. Çekirdeklerin dış yüzeyleri (s. 67, (106b)):**
+
+$$
+\Phi_{p\sigma4}\approx V_\sigma h_{pç}\log\left(1+\frac{\pi}{2}\frac{b_{pç}}{a_{ço}}\right)\qquad (106b)
+$$
+
+$$
+\Lambda_{ç2}=15{,}76\log_{10}\left(1+\frac{\pi}{2}\frac{17{,}15}{12{,}686208}\right)=7{,}79555\ \mathrm{cm}
+$$
+
+$$
+\Phi_{p\sigma4}\approx0{,}000825504\ \mathrm{Wb}
+$$
+
+**Toplam dağılma iletkenlikleri ve akısı (HESAP-068):**
+
+$$
+\Lambda_p=\frac{L_p h_{p0}}{0{,}8a_p}+2h_{p0}\log\left(1+\frac{\pi}{2}\frac{b_{p1}}{a_p}\right)=26{,}42946\ \mathrm{cm}\qquad (108)
+$$
+
+$$
+\Lambda_ç=\frac12\frac{L_{pç}h_{pç}}{0{,}8a_{ço}}+h_{pç}\log\left(1+\frac{\pi}{2}\frac{b_{pç}}{a_{ço}}\right)=37{,}30003\ \mathrm{cm}\qquad (109)
+$$
+
+Her kutbun iki komşusu olduğundan:
+
+$$
+\Phi_{p\sigma}=2(\Phi_{p\sigma1}+\Phi_{p\sigma2}+\Phi_{p\sigma3}+\Phi_{p\sigma4})=2V_\sigma(\Lambda_p+\Lambda_ç)\qquad (107)
+$$
+
+$$
+\Phi_{p\sigma}=2\cdot10589{,}425\cdot63{,}72949\cdot10^{-8}\approx0{,}01349717\ \mathrm{Wb}
+$$
+
+| Bileşen | Tek taraf (mWb) | İki taraf (mWb) |
+|---|---:|---:|
+| Pabuç iç yüzeyleri | 2,229 | 4,458 |
+| Pabuç dış yüzeyleri | 0,570 | 1,139 |
+| Çekirdek iç yüzeyleri | 3,124 | 6,249 |
+| Çekirdek dış yüzeyleri | 0,826 | 1,651 |
+| Toplam | 6,749 | 13,497 |
+
+$$
+\frac{\Phi_{p\sigma}}{\Phi}=\frac{0{,}01349717}{0{,}070380514}=0{,}191774\approx19{,}18\%
+$$
+
+![Dört kaçak akı bileşeni, iki komşu tarafın toplamı.](Figures/kutup-kacak-bilesenleri.svg){width=100%}
+
+**Yaklaşık yöntemle karşılaştırma (HESAP-069).** Kitap s. 68'de iki ek yaklaşık bağıntı verir. $\delta_{max}=1{,}306563$ cm kutup ucundaki aralık:
+
+$$
+\Lambda_p=1{,}25\left(h_{p0}+\frac23\delta_{max}\right)\left(0{,}77+\frac{L_p+0{,}23b_{p1}}{a_p}\right)\qquad (110)
+$$
+
+$$
+\Lambda_ç=1{,}25\frac{h_{pç}}{2}\left(0{,}77+\frac{L_{pç}+0{,}23b_{pç}}{a_{ço}}\right)\qquad (111)
+$$
+
+Yaklaşık 34,4500 ve 40,1516 cm; toplam 74,6017 cm. (107) ile 0,0157998 Wb, faydalı akının yaklaşık %22,45'i. Şekil 39 da normal konstrüksiyon için birim kutup uzunluğu ve sargı yüksekliği başına yaklaşık iletkenlik verir; 33 cm'de yaklaşık 0,11–0,13 okunur. Bu grafik kaba kontrol amaçlıdır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-39.png" caption="Boduroğlu, s. 68, Şekil 39 — Kutup taksimatına bağlı yaklaşık dağılma iletkenliği."}
+Şekil 39, s. 68.
+:::
+
+![Eski %20 ön kabulü, dört bileşenli hesap ve (110)–(111) yaklaşık yöntem karşılaştırması.](Figures/kutup-kacak-yontem-kontrol.svg){width=95%}
+
+19,18% sonucu eski %20'ye yakın; geometriyi değiştirmeye gerek yok. 22,45% alternatifinin farklı oluşu yaklaşımın belirsizliğini gösteriyor. Eski 20% yerine bu aşamada ayrıntılı (107)–(109) hesabı kullanılır, fakat sonuç kesin CAD/FEM doğrulaması değildir.
+
+**Rotor endüksiyonlarının güncellenmesi (HESAP-070).** (100) ve (112) ile:
+
+$$
+\Phi_p=0{,}070380514+0{,}01349717=0{,}083877687\ \mathrm{Wb}
+$$
+
+$$
+B_p=\frac{\Phi_p}{Q_{pç}}=\frac{0{,}083877687}{0{,}96\cdot0{,}1715\cdot0{,}380}\approx1{,}34069\ \mathrm T\qquad (112)
+$$
+
+(91)'in kesit tanımıyla masif rotor boyunduruğu için $B_{br}=\Phi_p/(2\cdot0{,}380\cdot0{,}105)\approx1{,}05110$ T, 0,96 doldurma faktörü koşulunda 1,09489 T. Her iki sonuç önceki kitap aralıklarında. 171,5 mm çekirdek ve 105 mm boyunduruk korunur. Çekirdek köşe yuvarlatması, gerçek saç faktörü ve rotor malzeme eğrisi doğrulanacak.
+
+**Sıradaki adım:** (113)–(126), rotor kutup ve boyunduruk MMK'sı, toplam boşta uyartım ve boşta çalışma karakteristiği. Buradaki 0,88 T referansı ve grafik üzerinden yaklaşık stator alan şiddetleri korunmuştur; tam 6300 V için ayrı akı noktası gerekir.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–65, 69–70, 175–176, 179–181, 185–188. PDF sayfaları: 6–35, 38, 41, 92–95, 98–99.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–70, 175–176, 179–181, 185–189. PDF sayfaları: 6–35, 38–41, 92–95, 98–99.
