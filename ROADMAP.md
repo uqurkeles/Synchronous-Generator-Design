@@ -30,7 +30,7 @@
   - [x] E.a.2 stator dişleri ve boyunduruk: yaklaşık 1890 ve 204,73 A·sarım; B–H doğrulaması açık
   - [x] E.a.2 kutup kaçak akısı: yaklaşık %19,18; geometri/FEM doğrulaması açık
   - [x] E.a.2 rotor MMK ve OCC: yaklaşık 11169 A·sarım/çift kutup, Şekil 98 yaklaşık modeli; doğrulama açık
-- [ ] F Direnç ve reaktanslar
+- [x] F Direnç ve reaktanslar (analitik ön hesap; rotor/AC/FEM doğrulaması açık)
   - [x] F.a Stator omik direnci: 0,142968 Ω (20 °C), 0,173804 Ω (75 °C); AC katsayısı açık
   - [x] F.b Stator dağılma reaktansı (ön hesap)
     - [x] F.b.1 Oluk: eski 1,67708 Ω; tabakalı kontrol 1,65751 Ω; kanal ve AC doğrulaması açık
@@ -38,11 +38,11 @@
     - [x] F.b.3 Bobin başı: 1,01741 Ω
     - [x] F.b.4 Toplam: 2,79084 Ω; ayrı tabakalı 2,77124 Ω
   - [x] F.c.1 Esas ve sürekli rejim reaktansları: Xah 21,26784 Ω; Xd 21,09918 Ω; Xq 11,29114 Ω (geçici kd/kq)
-  - [ ] F.c.2 Geçici rejim reaktansları
+  - [x] F.c.2 Geçici rejim reaktansları (koşullu)
     - [x] α Transiyent: 4,986 Ω koşullu 30 mm örneği; eski 5,16 Ω ters kontrolü; rotor bobini H bölümünde doğrulanacak
     - [x] β Sübtransiyent: X″d ≈ 3,347 Ω ampirik, X″q ≈ 3,476 Ω koşullu; amortisör geometrisi açık
   - [x] F.c.3–4 Ters ve sıfır reaktansları: X2 ≈ 3,412 Ω, X0 ≈ 2,233 Ω
-  - [ ] F.c.5 Zaman sabiteleri
+  - [x] F.c.5 Zaman sabiteleri: Ta ≈ 62,485 ms koşullu; rotor dirençlerine bağlı ifadeler, H ve amortisör tasarımı açık
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim

@@ -39,3 +39,5 @@ v0.25: s. 82–83, 86 ve 197 kontrol edildi. Basılı 84–85 taramada eksik; Ci
 v0.26: s. 86–89, (172)–(180), Şekil 45–47 eklendi; rotor bobini henüz seçilmedi.
 
 v0.27: s. 90–91 (181)–(186), Şekil 48 eklendi; amortisör geometrisi kesinleştirilmedi.
+
+v0.28: s. 92–97, Cetvel 15 ve Şekil 49–51; (187) işaret tutarsızlığı, (194) alt indis, s. 94 gamma cetveli açıklandı.

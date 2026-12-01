@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.27"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.28"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3915,6 +3915,208 @@ Bu ampirik değer sıfır sıra reaktansının ön tahminidir. Yıldız nötrün
 **Açık:** Amortisör devresi gerçek geometrisi ve bağlantısı, uyartım bobini, doyma, FEM, kısa devre termik/mekanik dayanımı. S. 92 Cetvel 15 tipik değerler ve s. 93'ten itibaren F.c.5 zaman sabiteleri sonraki adımda ele alınacak.
 
 
+#### 5. Zaman sabiteleri
+
+**Kaynak:** basılı s. 92–97 (PDF s. 51–53), Cetvel 15, Şekil 49–51, (187)–(200). Sonraki G bölümü s. 98'de başlar.
+
+##### Karakteristik reaktans kontrolü (HESAP-100)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-15.png" caption="Boduroğlu, s. 92, Cetvel 15 — Alman yapımı senkron makinaların per unit reaktans değerleri."}
+Cetvel 15, s. 92.
+:::
+
+24 kutup, boyuna ve enine amortisörlü çıkık kutuplu generatör hedefiyle ilgili satır seçilir. Bunlar tipik değerlerdir, kabul sınırları değildir.
+
+| Reaktans | Cetvel 15 (p.u.) | Güncel ön hesap (p.u.) |
+|---|---:|---:|
+| xd (cetvelde doymuş) | 0,75–1,25 | 1,40874 (doymamış) |
+| xq | 0,45–0,80 | 0,75388 |
+| x′d | 0,25–0,40 | 0,33289 |
+| x″d | 0,15–0,25 | 0,22349 |
+| x″q | 0,16–0,28 | 0,23210 |
+| x2 | 0,15–0,27 | 0,22780 |
+| x0 | 0,03–0,22 | 0,14907 |
+
+Cetvel dipnotu doymuş x′d için doymamış değerin %88'i; dişleri belirgin doymuş makinede x″d için %90'ı mertebesinde düzeltme verir. Bunlar gerçek malzeme hesabı yerine uygulanmadı. xd doğrudan kıyaslanamaz; diğer ön sonuçlar aralıkta. Amortisör tasarımı henüz doğrulanmadı.
+
+![Cetvel 15 aralıkları ve ön hesap noktaları.](Figures/reaktans-cetvel15-kontrol.svg){width=100%}
+
+RL serbest tepkisi $i=I_0e^{-t/T}$, $T=L/R=X/(\omega R)$ (genel fiziksel türetim). Bir zaman sabitesinde ilk akımın %36,8'i, üç zaman sabitesinde yaklaşık %5'i kalır. Elektriksel açısal frekans $\omega=2\pi f=314{,}159265$ rad/s.
+
+![Normalize RL sönüm eğrisi.](Figures/zaman-sabiti-rl.svg){width=95%}
+
+##### α. Transiyent boşta çalışma zaman sabitesi (HESAP-101)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-49.png" caption="Boduroğlu, s. 93, Şekil 49 — Transiyent boşta ve kısa devre zaman sabiteleri eşdeğer devreleri."}
+Şekil 49, s. 93.
+:::
+
+Kitapta (187) payında eksi işareti basılıdır:
+
+$$
+T'_{d0}=\frac{X_{hd}-X'_{\sigma m}}{\omega R'_m}\qquad (187)\ \text{(basılı)}
+$$
+
+Şekil 49a'da stator ucu açık iken rotor kaçağı ve esas alan reaktansı seri görülür. Ayrıca (189)'daki $T'_d/T'_{d0}=X'_d/X_d$ eşitliği yalnız toplamla tutarlıdır. Bu nedenle fiziksel olarak düzeltilmiş ifade (türetilen):
+
+$$
+T'_{d0}=\frac{X_{hd}+X'_{\sigma m}}{\omega R'_m}
+=\frac{18{,}308348+2{,}49402}{314{,}159265R'_m}
+=\frac{0{,}06621599}{R'_m}\ \mathrm s
+$$
+
+Burada $R'_m$ statora indirgenmiş uyartım direnci, Ω cinsindendir. S. 93 (188):
+
+$$
+R'_m=\frac{\pi}{12}\cdot\frac{10^8}{f\cdot w_m^2/p}\cdot\xi_a\cdot\gamma\cdot\frac{A_a}{l\cdot B_{\delta1}}\cdot R_m\qquad (188)
+$$
+
+$w_m$ toplam uyartım sarımı ve $R_m$ toplam uyartım DC direncidir. Bu bağıntının eski birim sistemi ve indirgeme referansı rotor bobini seçilince doğrulanacak. S. 94'teki numarasız gamma cetveli sinüs alanı için 0,7'de 0,73 ve 0,8'de 0,725 verir; 0,75 için doğrusal ara değer 0,7275. Önceki Şekil 46 okuması 0,72 yaklaşık idi. Yeni cetvel daha iyi referanstır; mevcut koşullu reaktans senaryosunu sessizce değiştirmemek için bu adımda 2,49402 Ω korunur. H bölümünde gamma da güncellenecek. $w_m,R_m$ henüz bilinmediğinden kesin zaman sabitesi yoktur.
+
+##### β. Transiyent kısa devre zaman sabitesi (HESAP-102)
+
+S. 94:
+
+$$
+T'_d=T'_{d0}\frac{X'_d}{X_d}=
+\frac{X'_{\sigma m}+\frac{X_{\sigma a}X_{hd}}{X_{\sigma a}+X_{hd}}}{\omega R'_m}\quad[\mathrm s]\qquad (189)
+$$
+
+$$
+T'_d=\frac{2{,}49402+\frac{2{,}790835\cdot18{,}308348}{2{,}790835+18{,}308348}}{314{,}159265R'_m}
+=\frac{0{,}01564718}{R'_m}\ \mathrm s
+$$
+
+$T'_d/T'_{d0}\approx0{,}2363$. Kısa devre stator üzerinden ek akı tepkisine imkân verdiğinden zaman sabitesi küçülür.
+
+##### γ. Sübtransiyent zaman sabiteleri (HESAP-103)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-50.png" caption="Boduroğlu, s. 95, Şekil 50 — Boyuna eksen boşta ve kısa devre eşdeğer devreleri."}
+Şekil 50, s. 95.
+:::
+
+S. 94–95:
+
+$$
+T''_{d0}=\frac1{\omega_n R'_{Dd}}\left(X'_{\sigma Dd}+
+\frac{X_{hd}X'_{\sigma m}}{X_{hd}+X'_{\sigma m}}\right)\qquad (190)
+$$
+
+$$
+T''_{d0}=\frac{0{,}00936010}{R'_{Dd}}\ \mathrm s
+$$
+
+S. 95, amortisör çubuğunun omik direnci $r_{cu}$ ve kutup başına çubuk sayısı $Z_{Dp}$ ile:
+
+$$
+R'_{Dd}=\frac{\sqrt2}{2}\frac{10^8}{Z_{Dp}f}\cdot\xi_a\cdot\frac{A_a}{lB_{\delta1}}\cdot r_{cu}\qquad (191)
+$$
+
+Eski birim ve indirgeme referansı ayrıca kontrol edilmeli; çubuk kesiti, uzunluğu ve uç bağlantıları henüz bilinmiyor. Uyartım direncinin alt geçici hesapta ihmal edilmesi için kitabın s. 95'te belirttiği direnç/reaktans oranları gerçek tasarımda kontrol edilecek.
+
+$$
+T''_d=\frac1{\omega_n R'_{Dd}}\left(X'_{\sigma Dd}+\frac1{\frac1{X_{hd}}+\frac1{X_{\sigma a}}+\frac1{X'_{\sigma m}}}\right)\qquad (192)
+$$
+
+$$
+T''_d=\frac{0{,}00628411}{R'_{Dd}}\ \mathrm s
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-51.png" caption="Boduroğlu, s. 96, Şekil 51 — Enine eksen boşta ve kısa devre eşdeğer devreleri."}
+Şekil 51, s. 96.
+:::
+
+$$
+T''_{q0}=\frac1{\omega_nR'_{Dq}}(X_{hq}+X'_{\sigma Dq})\qquad (193)
+$$
+
+$$
+T''_{q0}=\frac{0{,}02943048}{R'_{Dq}}\ \mathrm s
+$$
+
+$$
+T''_q=\frac1{\omega_nR'_{Dq}}\left(X'_{\sigma Dq}+
+\frac{X_{hq}X_{\sigma a}}{X_{hq}+X_{\sigma a}}\right)\qquad (194)
+$$
+
+S. 96 (194) paydasının alt indisi taramada belirsiz görünür; Şekil 51 ve metin enine eksen direnci $R'_{Dq}$ kullanılacağını açıklar. 
+
+$$
+T''_q=\frac{0{,}00906093}{R'_{Dq}}\ \mathrm s
+$$
+
+Tüm rotor zaman sabitleri önceki koşullu reaktans senaryosuna bağlıdır. Katsayılar Ω·s boyutundadır; direnç Ω girilirse saniye elde edilir. $R'_{Dd}=R'_{Dq}$ kabulü yapılmadı.
+
+![Açık ve kısa devre zaman sabitelerinin oranı; aynı rotor direnciyle karşılaştırma.](Figures/zaman-sabiti-oranlari.svg){width=100%}
+
+##### δ. Doğru akım zaman sabitesi (HESAP-104)
+
+S. 96:
+
+$$
+T_a=\frac{X_2}{\omega R_a}\quad[\mathrm s]\qquad (195)
+$$
+
+$X_2=3{,}411813765$ Ω, $R_{a,75}=0{,}1738042353$ Ω DC referansı:
+
+$$
+T_a=\frac{3{,}411813765}{314{,}159265\cdot0{,}1738042353}
+=0{,}06248490\ \mathrm s
+$$
+
+20 °C referansında 0,07596204 s. AC/ilave kayıp etkisi $R_a$ eşdeğerini değiştirir; bu nedenle 62,485 ms koşullu ön sonuçtur. 75 °C'de yaklaşık 3,12 periyot; 3T yaklaşık 187,45 ms. Asimetrik kısa devrede başlangıç DC bileşeni anahtarlama açısına bağlıdır; burada sadece normalize sönüm çizilir.
+
+![DC ofsetin 20 ve 75 °C DC dirençleriyle normalize sönümü.](Figures/dc-ofset-sonum.svg){width=100%}
+
+##### η. Faz arası ve faz nötr kısa devre zaman sabiteleri (HESAP-105)
+
+S. 97:
+
+$$
+T'_{dII}=T'_d\frac{X'_d+X_2}{X_d+X_2}\frac{X_d}{X'_d}\qquad (196)
+$$
+
+$$
+T''_{dII}=T''_d\frac{X''_d+X_2}{X'_d+X_2}\frac{X'_d}{X''_d},\quad
+T''_{qII}=T''_q\frac{X''_q+X_2}{X'_q+X_2}\frac{X'_q}{X''_q}\qquad (197a,b)
+$$
+
+$$
+T'_{dI}=T'_d\frac{X'_d+X_2+X_0}{X_d+X_2+X_0}\frac{X_d}{X'_d}\qquad (198)
+$$
+
+$$
+T''_{dI}=T''_d\frac{X''_d+X_2+X_0}{X'_d+X_2+X_0}\frac{X'_d}{X''_d},\quad
+T''_{qI}=T''_q\frac{X''_q+X_2+X_0}{X'_q+X_2+X_0}\frac{X'_q}{X''_q}\qquad (199a,b)
+$$
+
+| Zaman sabitesi | Faz arası / üç faz | Faz nötr / üç faz |
+|---|---:|---:|
+| Transiyent d | 1,44985 | 1,68210 |
+| Sübtransiyent d | 1,19887 | 1,25991 |
+| Sübtransiyent q | 1,52166 | 1,74926 |
+
+(200) ile kitap faz-nötr transiyent süresinin faz arasından büyük olduğunu gösterir. Eşdeğer cebirsel fark (türetilen):
+
+$$
+T'_{dI}-T'_{dII}=T'_d\frac{X_d}{X'_d}\frac{X_0(X_d-X'_d)}{(X_d+X_2)(X_d+X_2+X_0)}>0
+$$
+
+Nötrün gerçek topraklama empedansı henüz belirlenmediği için faz-nötr oranları kitabın ideal arıza modeli içindir.
+
+| Zaman sabitesi | Güncel koşullu sonuç |
+|---|---:|
+| T′d0 | 0,066216 / R′m s |
+| T′d | 0,015647 / R′m s |
+| T″d0 | 0,009360 / R′Dd s |
+| T″d | 0,006284 / R′Dd s |
+| T″q0 | 0,029430 / R′Dq s |
+| T″q | 0,009061 / R′Dq s |
+| Ta (75 °C DC referansı) | 62,485 ms |
+
+F bölümü analitik ön hesap düzeyinde tamamlandı; rotor sargı ve amortisör geometrisi, gerçek dirençler, doyma, AC direnç ve FEM doğrulaması açık. G bölümünde (201)–(205) ile yükteki endüvi amper-sarımları ve uyartım hesabına geçilir (s. 98).
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–91, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–50, 92–95, 98–103.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–97, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–53, 92–95, 98–103.
