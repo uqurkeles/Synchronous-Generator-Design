@@ -1,6 +1,6 @@
 # Görseller
 
-guc-ucgeni.svg, kutup-sayisi.svg, ana-boyutlar.svg ve faydalanma-boyut.svg Türkçe rapor için oluşturulmuş açıklayıcı şekillerdir. stator-dimensions.svg önceki v0.1 çalışmasından kalmıştır ve güncel raporda kullanılmaz. Kitap şekilleri kişisel kopyadan Private klasörüne çıkarılır; bu klasör Git'e dahil edilmez.
+guc-ucgeni.svg, kutup-sayisi.svg, ana-boyutlar.svg ve faydalanma-boyut.svg Türkçe rapor için oluşturulmuş açıklayıcı şekillerdir. stator-dimensions.svg önceki v0.1 çalışmasından kalmıştır ve güncel raporda kullanılmaz. Kitap şekilleri Private klasörüne çıkarılır; gerekli kaynak kesitleri Git'e dahil edilebilir ve rapor bunları otomatik kullanır. Ham kitap PDF'si depoya eklenmez.
 
 A.b: kutup-taksimati.svg, kutup-cekirdekleri.svg ve boy-orani.svg açıklayıcı çizimlerdir.
 

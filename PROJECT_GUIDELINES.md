@@ -4,7 +4,7 @@ Bu ders Türkçe olduğu için ana rapor Türkçe yazılır. Dil doğal, anlaş�
 
 Her adımda neyi hesapladığımız, fiziksel gerekçesi, kitabın basılı sayfası, orijinal denklem numarası, semboller ve indisler, sayısal yerine koyma, sonuç ve tasarım etkisi gösterilir. Kitaptan alınan bağıntılar ile raporda türetilen bağıntılar açıkça ayrılır. Okunamayan indis ya da grafik değeri tahminle kesinleştirilmez. Tasarım kabulleri ve sonuçlar birbirinden ayrılır.
 
-Raporun ana dosyası Documentation/Design_Report.qmd. Quarto + Typst, A4, varsayılan font, numaralı başlıklar ve önceki tablo düzeni korunur. Geometrik kavramlar çizimlerle, sayısal ilişkiler grafiklerle anlatılır. Kitap şekli/cetveli kullanıldığında orijinal numara ve sayfa yazılır. Kendi çizimlerimiz kaynak görseli gibi sunulmaz. Açık depoda kişisel kitap taramaları tutulmaz; yerel görsel mekanizması kullanılır.
+Raporun ana dosyası Documentation/Design_Report.qmd. Quarto + Typst, A4, varsayılan font, numaralı başlıklar ve önceki tablo düzeni korunur. Geometrik kavramlar çizimlerle, sayısal ilişkiler grafiklerle anlatılır. Kitap şekli/cetveli kullanıldığında orijinal numara ve sayfa yazılır. Kendi çizimlerimiz kaynak görseli gibi sunulmaz. Kullanıcı gerekli orijinal kitap şekillerinin raporda kullanılmasını ve kaynak kesitlerinin depoya eklenmesini ister. Şekil/cetvel numarası ve sayfa belirtilir; ham kitap PDF'si depoya konmaz. Açık paylaşımda kaynak sahibinin hakları gözetilir.
 
 Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çalışılmamış bölümlere eski sayısal sonuçlar otomatik taşınmaz. Simülasyon ve ölçümler gerçekten yapılmadan tamamlandı denmez.
 

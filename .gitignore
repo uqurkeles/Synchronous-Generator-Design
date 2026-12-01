@@ -22,7 +22,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Kişisel kitap kopyaları ve tarama alıntıları
-Documentation/Figures/Private/
+# Ham kitap PDF dosyaları
 References/*.pdf
 References/Private/
