@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.42"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.43"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6104,6 +6104,187 @@ $
 J.c koşullu ön hesap tamamlandı. J.d s. 162–173, (328) ve devamı: sürekli rejim bir boyutlu ısı dengesi, sıcaklığa bağlı Joule ısısı, bobin/saç paketi ve rotor sıcaklık dağılımı; s. 205–219 çözülmüş örnek. 75 °C kayıp referansları gerçek çalışma sıcaklığıyla iterasyon gerektirir.
 
 
+### d. Isı transferi denklemleri ve sargı ile stator saç paketlerinin ısınması
+
+**Kaynak:** Boduroğlu, basılı s. 162–166 (PDF s. 86–88), (328)–(338), Şekil 92; çözülmüş örnek s. 206–210 (PDF s. 108–110). Önce stator sargısı; rotor ısınması sonraki adım. Kitap boyuna sıcaklık gradyanını ele alır. Oluk içi, kanal ve bobin başı farklı şartlarda soğuduğundan sarım boyunca ısı iletimi de olur. J.b.1'deki enine sıcaklık dağılımından farklı bir modeldir.
+
+![Sarım boyunca boyuna ısı iletimi; şematik.](Figures/sarim-boyuna-isi-iletimi.svg){width=100%}
+
+#### Bir boyutlu sürekli rejim ısı dengesi (HESAP-168)
+
+S. 163:
+
+$
+w-\frac{uq}{a_0}+\lambda\frac{\partial^2\theta}{\partial z^2}=0\qquad (328)
+$
+
+w hacimsel ısı üretimi W/m³, u kesit çevresi m, q yüzeyden verilen ısı W/m², a_0 paket kesiti m², λ boyuna ısı iletkenliği W/(m·K), θ referans üstü sıcaklık K, z sarım boyunca konum m. Sabit kesit ve λ için dz uzunluğundaki elemanda hacim a_0 dz, yüzey u dz, üretilen ısı w a_0 dz, yüzeyden uzaklaştırılan q u dz. Fourier ile $Q_z=-\lambda a_0 d\theta/dz$. Sürekli rejim enerji dengesi $w a_0 dz-q u dz-(dQ_z/dz)dz=0$; a_0 dz ile bölünürse (328). Üç terim ısı üretimi, yüzey soğutması ve boyuna iletimi temsil eder.
+
+![Diferansiyel elemanda enerji dengesi.](Figures/isi-diferansiyel-eleman.svg){width=100%}
+
+#### Joule kaybının sıcaklıkla değişimi (HESAP-169)
+
+$
+w=w_0(1+\alpha\theta)\qquad (329)
+$
+
+Kitap bakır için α=0,004 K⁻¹; sabit akım altında $P=I^2R$. Direnç ve kayıp sıcaklıkla artar: pozitif termik geri besleme. Referansımız 20 °C, yani θ=T−20 °C; 40 °C giriş havası için θ_h=20 K. Kitabın ortam üstü gösterimi bu ortak referansla uygulanır; giriş havasının sıcaklığı tüm bölgelerde aynı değildir.
+
+![Sabit akımda bağıl kayıp artışı.](Figures/bakir-kayip-sicaklik.svg){width=100%}
+
+![Pozitif termik geri besleme.](Figures/termik-pozitif-geri-besleme.svg){width=90%}
+
+$
+w_0(1+\alpha\theta)-\frac{uq}{a_0}+\lambda\frac{d^2\theta}{dz^2}=0\qquad (330)
+$
+
+#### 1. Statordaki sargı ile demir saç paketinin ısınması
+
+##### α. Bobin başının ısınması (HESAP-170)
+
+**Kaynak:** s. 164–166 Şekil 92, (331)–(338); s. 206–210 çözülmüş örnek. Kitap L toplam stator boyu, L_1 toplam bobin başı (bir uçtaki cephe bağlantısı boyunca yol), l' bir saç paketi boyu olarak kullanır. Bizde L=0,390 m, L_1=0,6312 m; l'=330/7 mm yalnız eşit paket ön kabulü. z_1=0 bobin başı ortası, uçlar ±L_1/2=±0,3156 m. Bu yol, eksenel taşma T değildir.
+
+Yalıtım ve dış yüzey konveksiyonu aynı q_1'i taşır. θ_1 yalıtım dış yüzeyi, θ_h1 yerel hava referans üstü sıcaklığı, λ_1 yalıtım iletkenliği, δ_1 kalınlığı:
+
+$
+q_1=\frac{\lambda_1}{\delta_1}(\theta-\theta_1)\qquad (331)
+$
+
+$
+q_1=h_1(\theta_1-\theta_{h1})\qquad (332a)
+$
+
+$
+q_1=h_{r1}(\theta-\theta_{h1})\qquad (332b)
+$
+
+$
+h_{r1}=\frac{h_1\lambda_1}{\delta_1h_1+\lambda_1}
+=\frac{1}{\delta_1/\lambda_1+1/h_1}\qquad (333)
+$
+
+Buradaki h_1 bobin başı konveksiyonudur, J.c rotor alın yüzeyi h_1 değildir. Kitap (332a) metninde serbest konveksiyon der; aynı doğrusal yüzey bağıntısı önceden hesaplanan cebri h_1 için de geçerlidir. Seri yalıtım ve konveksiyon birlikte etkin ısı geçiş katsayısını azaltır.
+
+![Yalıtım ve konveksiyonun seri ısıl yolu.](Figures/bobin-basi-seri-isi-direnci.svg){width=100%}
+
+Önceki 2,4 mm ana yalıtım, 0,22 W/(m·K) koşullu malzeme ve J.b.3.β'deki iki katsayı korunur. Gerçek bobin başı yalıtımı/bandajı henüz seçilmedi.
+
+| Model | h_1 W/(m²·K) | h_r1 W/(m²·K) |
+|---|---:|---:|
+| (323)+(324) | 38,1988 | 26,96295 |
+| Basılı (326) | 63,3323 | 37,45484 |
+
+(332b)'yi (330)'da kullanıp sabit katsayıları gruplarsak:
+
+$
+\frac{d^2\theta}{dz_1^2}-a_1^2\theta+b_1=0\qquad (334)
+$
+
+$
+a_1^2=\frac{1}{\lambda_1^{*}}\left(\frac{u_1h_{r1}}{a_{01}}-\alpha w_{10}\right)\qquad (335)
+$
+
+$
+b_1=\frac{1}{\lambda_1^{*}}\left(w_{10}+\frac{u_1h_{r1}}{a_{01}}\theta_{h1}\right)\qquad (336)
+$
+
+Kitap (335)–(336)'da boyuna iletkenlik için λ_1 yazar; burada * üst işareti ile (331)'deki yalıtım λ_1'inden ayrıldı, formül değiştirilmedi. a_1 birimi m⁻¹, b_1 K/m². b_1 burada diferansiyel denklem katsayısı, C.a'daki 40 mm bobin çıkış uzaklığı değildir. S. 208 örneği boyuna saf elektrolitik bakır λ=380 W/(m·K) kullanır. Aynı tarihsel kabul ana model, paket doluluk faktörüyle 380×0,74405=282,74 W/(m·K) alternatif duyarlılık; gerçek kompozit eksenel iletkenlik doğrulanmadı.
+
+##### Kendi bobin başımızın kaynak terimleri (HESAP-171)
+
+Kitap s. 206'da iki bobin yarımının kılıfsız kesitini ve kılıfın orta çevresini esas alır. J.b.1 kılıfsız kesit 11,2×28,8 mm ve kılıf 2,4 mm. İki bobin yanı:
+
+$
+a_{01}=2\cdot0{,}0112\cdot0{,}0288=0{,}00064512\ \mathrm{m^2}
+$
+
+$
+u_1=4(0{,}0112+0{,}0024+0{,}0288+0{,}0024)=0{,}1792\ \mathrm m
+$
+
+Bu çevre orta kılıf çevresidir, J.b.3'te kullanılan dış çevre ile aynı değildir. HESAP-161 75 °C DC kayıp 30,751832 kW, ilave AC oluk kaybı bobin başına dağıtılmaz. Önceki 235 bakır direnç sabitiyle 20 °C'ye çevir:
+
+$
+P_{cu,20}=30{,}751832\frac{235+20}{235+75}
+=25{,}295862\ \mathrm{kW}
+$
+
+$
+w_{10}=\frac{25295{,}862}{180\cdot0{,}00064512\cdot1{,}0212}
+=213317{,}10\ \mathrm{W/m^3}
+$
+
+Burada ortalama yarım sarım 1,0212 m ve a_01 iki yan kesitidir. S. 206 örneği ile aynı hacim sayımı; bobin başındaki uzunluk oranı sadeleşir. (329)'daki yuvarlatılmış α=0,004 ile 235 sabitinin 1/255 katsayısı çok küçük fark oluşturur; kitap katsayısı kullanıldı ve eski kayıp sonucu zorlanarak eşitlenmedi.
+
+θ_h1=20 K (40 °C yerel hava senaryosu), λ*=380 W/(m·K):
+
+| Katsayı | (323)+(324) | Basılı (326) |
+|---|---:|---:|
+| u_1 h_r1/a_01 (W/m³·K) | 7489,710 | 10404,121 |
+| a_1² (m⁻²) | 17,464319 | 25,133823 |
+| a_1 (m⁻¹) | 4,179033 | 5,013364 |
+| b_1 (K/m²) | 955,55602 | 1108,94610 |
+| b_1/a_1² (K) | 54,71476 | 44,12166 |
+
+Örneğin ilk modelde:
+
+$
+a_1^2=\frac{7489{,}7096-0{,}004\cdot213317{,}10}{380}=17{,}46432
+$
+
+$
+b_1=\frac{213317{,}10+7489{,}7096\cdot20}{380}=955{,}556
+$
+
+Kitabın s. 210 örneği farklı makine için w_10=152730 W/m³, h_r1=25,6 W/(m²·K), a_1≈3,73 m⁻¹, b_1≈402 K/m²; örnekte θ_h1=0 alınır. Bizim θ_h1=20 K ve farklı kesit/kayıp nedeniyle b_1 değerinin daha büyük olması beklenir.
+
+##### Diferansiyel denklemin çözümü (HESAP-172)
+
+a_1²>0 için s. 166:
+
+$
+\theta=A_1e^{a_1z_1}+B_1e^{-a_1z_1}+\frac{b_1}{a_1^2}\qquad (337)
+$
+
+Bobin başı ortasındaki simetri $d\theta/dz_1=0$ gerektirir; A_1=B_1. Kitap:
+
+$
+\theta=2A_1\cosh(a_1z_1)+\frac{b_1}{a_1^2}\qquad (338)
+$
+
+Buradaki A_1 integrasyon sabiti, J.c'deki alan değildir. Bobin başı ve stator içi sargının birleşim sıcaklığı θ_j henüz bilinmiyor. z_1=L_1/2'de θ=θ_j sınır koşuluyla türetilen parametrik çözüm:
+
+$
+\theta(z_1)=\theta_e+(\theta_j-\theta_e)
+\frac{\cosh(a_1z_1)}{\cosh(a_1L_1/2)},\qquad \theta_e=\frac{b_1}{a_1^2}
+$
+
+θ_e sonsuz uzunlukta / boyuna gradyansız yerel denge sıcaklığıdır, gerçek merkez sıcaklığı değildir. θ_j=θ_e ise sıcaklık sabit; θ_j>θ_e ise merkez daha soğuk, θ_j<θ_e ise merkez daha sıcak olur. Örnek birleşim T_j=100 °C, θ_j=80 K ve yerel hava T_h1=40 °C; **bunlar nihai hesaplanmış sınır sıcaklıkları değildir.**
+
+$
+T_{ortabaş}=20+\theta_e+\frac{80-\theta_e}{\cosh(a_1L_1/2)}
+$
+
+$
+T_{ortalama}=20+\theta_e+(80-\theta_e)\frac{\tanh(a_1L_1/2)}{a_1L_1/2}
+$
+
+İkinci bağıntı (338)'in uzunluk boyunca integrasyonundan türetilmiştir.
+
+| Koşullu sonuç | (323)+(324) | Basılı (326) |
+|---|---:|---:|
+| Yerel denge T_e (°C) | 74,715 | 64,122 |
+| Merkez T (°C) | 87,336 | 78,271 |
+| Ortalama T (°C) | 91,327 | 84,960 |
+| Uç T (°C) | 100 | 100 |
+
+![Bobin başı boyuna sıcaklık profili; T_j=100 °C varsayımsal sınır.](Figures/bobin-basi-boyuna-sicaklik.svg){width=100%}
+
+Birleşimde Fourier yasası ile bir iki-yan eşdeğer kesit için $Q_j=-\lambda^*a_{01}a_1(\theta_j-\theta_e)\tanh(a_1L_1/2)$; ilk model −22,446 W, ikinci −40,521 W. İşaret z_1 artan yönde (merkezden birleşime) negatiftir: stator tarafından bobin başına doğru ısı akışı olur. Gerçek θ_j sonraki β bölümünde stator sargısının denklemi ve akı sürekliliğiyle birlikte bulunacak; tüm makine için sıcaklık veya toplam eksenel ısı transferi ilan edilmez.
+
+Sıradaki J.d.1.β, s. 166–170, (339) ve devamı: saç paketi içindeki bobinler, aktif demir, iç/dış silindir yüzeyi, radyal kanal ve ısı transferi katsayıları. Sonra sıcaklık ve ısı akısı sınırlarını birlikte çözeceğiz. J.c rotorun ayrıntılı sıcaklık denklemleri henüz açık.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–162, 175–176, 179–181, 185–191, 193–195, 197–209, 218–219. PDF sayfaları: 6–35, 38–86, 92–95, 98–109, 114.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–166, 175–176, 179–181, 185–191, 193–195, 197–210, 218–219. PDF sayfaları: 6–35, 38–88, 92–95, 98–110, 114.

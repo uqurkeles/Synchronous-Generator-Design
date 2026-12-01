@@ -82,3 +82,6 @@ v0.41: bobin-basi-aksiyal-kesit.svg, bobin-basi-isi-yollari.svg, bobin-basi-uzun
 
 
 v0.42: rotor-sogutma-genel.svg, aksiyal-kanal-sinir-tabakasi.svg, uyartim-sogutma-katlari.svg, uyartim-alin-yan-yuzeyleri.svg, uyartim-ortalama-cevre-hizi.svg, rotor-aksiyal-hava-kesiti.svg, uyartim-sekil90-yaklasik.svg, uyartim-termik-on-kontrol.svg — rotor soğutma, ısıl sınır tabakası, sargı katları, yüzeyler, radyal kesit ve yaklaşık grafik okumaları.
+
+
+v0.43: sarim-boyuna-isi-iletimi.svg, isi-diferansiyel-eleman.svg, bakir-kayip-sicaklik.svg, termik-pozitif-geri-besleme.svg, bobin-basi-seri-isi-direnci.svg, bobin-basi-boyuna-sicaklik.svg — J.d 1B ısı dengesi, kayıp geri beslemesi, seri ısıl direnç ve koşullu bobin başı profili.
