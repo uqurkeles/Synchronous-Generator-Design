@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.23"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.24"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3298,6 +3298,165 @@ S. 77, F.b.1 gamma: akımın oluk ağzına doğru yığılması, derin bölgeler
 **Sıradaki bölüm:** F.b.2 diş başı dağılma reaktansı, s. 77–78, (140)–(143), Şekil 42; sonra F.b.3 bobin başı ve F.b.4 toplam. Cilt II Kısım 3'ün kaynak grafikleri, gerçek kanal indirgemesi ve AC akım dağılımı açık.
 
 
+#### 2. Diş başı dağılma reaktansı (HESAP-081)
+
+**Kaynak:** s. 77–78 (PDF s. 44–45), Şekil 42, (140)–(143); s. 194 örneği (PDF s. 102).
+
+Çıkık kutuplu makinelerde komşu stator dişleri arasında hava aralığından teğetsel olarak kapanan akı dikkate alınır. Kutup boşluklarındaki akı endüvi reaksiyonunda ele alınacağından bu bölgedeki oluklar örtme faktörüyle hariç tutulur.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-42.png" caption="Boduroğlu, s. 77, Şekil 42 — Diş başı dağılma akısı kuvvet çizgilerinin gidişi."}
+Şekil 42, s. 77.
+:::
+
+![Diş başları arasında kapanan kaçak akı ve fiziksel hava aralığı.](Figures/dis-basi-kacak-aki.svg){width=90%}
+
+$$
+\lambda_{db}=\frac{5\delta/s_o}{5+4\delta/s_o}\qquad (143)
+$$
+
+$\delta=5$ mm fiziksel minimum hava aralığı, $s_o=18$ mm açık oluk ağzı. Carter ile büyütülmüş aralık kullanılmaz. Çıkık kutuplu makine düzeltmesinde $b_p/\tau_p=0{,}75$; s. 194 örneği de bu oranı kullanır.
+
+$$
+\lambda_{db}=\frac{5(5/18)}{5+4(5/18)}\cdot0{,}75=0{,}170454545
+$$
+
+$$
+\Lambda_{db}=\frac{l_i}{q_{diş}}\cdot\lambda_{db}\qquad (142)
+$$
+
+Burada fiktif diş uzunluğu fiktif endüvi uzunluğuna eşit, $l_i=L_i=37{,}285714$ cm; $q_{diş}=q=2{,}5$. S. 194 örneğinde çarpım işaretiyle yazılmış sayısal adımın sonucu bölmeye karşılık gelir; (142) esas alınır.
+
+$$
+\Lambda_{db}=\frac{37{,}285714}{2{,}5}\cdot0{,}170454545=2{,}54220779\ \mathrm{cm}
+$$
+
+$$
+X_{\sigma db}=1{,}6\pi^2 f\frac{w_a^2}{p}\cdot l_i\cdot\frac{\lambda_{db}}q\cdot10^{-8}\quad[\mathrm{ohm}]\qquad (140)
+$$
+
+$$
+X_{\sigma db}=1{,}6\pi^2 f\frac{w_a^2}{p}\Lambda_{db}10^{-8}\quad[\mathrm{ohm}]\qquad (141)
+$$
+
+$$
+X_{\sigma db}=1{,}6\pi^2\cdot50\frac{240^2}{12}\cdot2{,}54220779\cdot10^{-8}=0{,}09634785\ \Omega
+$$
+
+Eski 2,5422 cm ve 0,096 Ω yeniden elde edildi.
+
+![Denklem (143) üzerinden hava aralığına göre diş başı iletkenlik katsayısı, sabit 18 mm açıklık ve 0,75 örtme faktörü.](Figures/dis-basi-iletkenlik-grafik.svg){width=100%}
+
+#### 3. Bobin başı veya cephe bağlantısı dağılma reaktansı (HESAP-082)
+
+**Kaynak:** s. 78–81 (PDF s. 45–46), (144), (149)–(152), Şekil 44; s. 194–195 örneği.
+
+Statorun eksenel uçlarında oluk dışına çıkan bobin bağlantıları üç boyutlu kaçak alan oluşturur. Kitap s. 79 bu akının ancak yaklaşık hesaplanabileceğini belirtir. (145)–(148) tek tabakalı sargı içindir; iki tabakalı genel (149)–(150) ise bobin başı gerçek geometrisine ihtiyaç duyar. Senkron işletme için doğrudan verilen (151)–(152)'yi, s. 195 örneği gibi uyguluyoruz.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-44.png" caption="Boduroğlu, s. 81, Şekil 44 — İki tabakalı tambur sargıda bobin başlarının şematik şekli."}
+Şekil 44, s. 81.
+:::
+
+![Ortalama yarım sarımın oluk içi ve bobin başı uzunluklarına ayrılması.](Figures/bobin-basi-yol-uzunlugu.svg){width=100%}
+
+$$
+\Lambda_{bb}=0{,}43\cdot l_{bb}\cdot\xi_s^2\qquad (151)
+$$
+
+$$
+l_{bb}=l_{cu}-L\quad[\mathrm{cm}]\qquad (152)
+$$
+
+Burada $l_{cu}$ ortalama iletken uzunluğu (ortalama sarım uzunluğunun yarısı), $L$ stator saç paketi uzunluğudur. S. 195 çözülmüş örnek açıkça $L_{topl}$ kullanır; bu hesapta kanallar hariç 33 cm değil, fiziksel 39 cm kullanılır.
+
+$$
+l_{cu}=204{,}24/2=102{,}12\ \mathrm{cm}
+$$
+
+$$
+l_{bb}=102{,}12-39=63{,}12\ \mathrm{cm}
+$$
+
+Bu eğri iletken boyunca ölçülen uzunluktur, eksenel çıkıntı değildir. Sargı iki tabakalı ve 7 oluk adımlı; kitabın s. 80–81 kirişlenme faktörü tanımı:
+
+$$
+\xi_s=\sin\left(\frac{\pi}{2}\frac{y}{\tau_p}\right)=\sin\left(\frac{\pi}{2}\frac7{7{,}5}\right)=0{,}994521895
+$$
+
+Bu yalnızca kirişlenme faktörüdür; dağılım faktörünü içeren toplam sargı faktörü 0,951436445 ile karıştırılmaz.
+
+$$
+\Lambda_{bb}=0{,}43\cdot63{,}12\cdot0{,}994521895^2=26{,}84504546\ \mathrm{cm}
+$$
+
+$$
+X_{\sigma bb}=1{,}6\pi^2 f\frac{w_a^2}{p}\Lambda_{bb}10^{-8}\quad[\mathrm{ohm}]\qquad (144)
+$$
+
+$$
+X_{\sigma bb}=1{,}6\pi^2\cdot50\cdot\frac{240^2}{12}\cdot26{,}84504546\cdot10^{-8}=1{,}01740792\ \Omega
+$$
+
+Eski 26,845 cm ve 1,017 Ω yeniden elde edildi. Ayrıntılı bobin başı geometrisi ve üç boyutlu alan modeli henüz doğrulanmadı.
+
+#### 4. Bir sargı kolunun (faz sargısının) toplam dağılma reaktansı (HESAP-083)
+
+**Kaynak:** s. 82 (PDF s. 47), (153)–(154), s. 195 örneği.
+
+$$
+L_\sigma=0{,}8\pi\frac{w_a^2}{p}(\Lambda_o+\Lambda_{db}+\Lambda_{bb})10^{-8}\qquad (153)
+$$
+
+$$
+X_{\sigma a}=1{,}6\pi^2 f\frac{w_a^2}{p}(\Lambda_o+\Lambda_{db}+\Lambda_{bb})10^{-8}\qquad (154)
+$$
+
+Dengeli paralel kollar ve önceki seri sarım tanımıyla kitap faz başına sonucu verir; ayrıca ikiye bölünmez. Eski eşdeğer oluk modelinde:
+
+$$
+\Lambda_o+\Lambda_{db}+\Lambda_{bb}=44{,}25096+2{,}54220779+26{,}84504546=73{,}63821325\ \mathrm{cm}
+$$
+
+$$
+L_\sigma=8{,}88350\ \mathrm{mH},\qquad X_{\sigma a}=2{,}790835\ \Omega
+$$
+
+Ayrı tabakalı modelde $\Lambda_o=43{,}73391$ cm:
+
+$$
+L_\sigma=8{,}82113\ \mathrm{mH},\qquad X_{\sigma a}=2{,}771240\ \Omega
+$$
+
+| Bileşen | Eski eşdeğer oluk (Ω) | Ayrı tabakalı oluk (Ω) |
+|---|---:|---:|
+| Oluk | 1,67708 | 1,65748 |
+| Diş başı | 0,09635 | 0,09635 |
+| Bobin başı | 1,01741 | 1,01741 |
+| Toplam | 2,79084 | 2,77124 |
+
+Önceki F.b.1 bölümündeki ayrı tabakalı oluk reaktansı 1,65751 Ω yuvarlak ara değerdir; orada verilen 43,73391 cm ile (134b) 1,65748 Ω elde edilir. Toplamda iletkenlik değerleri kullanılmıştır. Fark yaklaşık %0,70. Eski 2,791 Ω korunur; ayrı tabakalı 2,77124 Ω duyarlılık kontrolü olarak ayrıca izlenir. Her iki sonuç da yaklaşık kanal indirgemesi ve üniform AC akım dağılımı kabulüne dayanır.
+
+![Dağılma reaktansı bileşenleri ve iki oluk yaklaşımının toplamları.](Figures/stator-toplam-dagilma-reaktansi.svg){width=100%}
+
+##### Nominal akımdaki dağılma gerilimi ve p.u. değeri (HESAP-084, türetilen kontrol)
+
+$$
+U_{\sigma a}=I_n X_{\sigma a}=242{,}853685\cdot2{,}790835=677{,}765\ \mathrm V
+$$
+
+$$
+Z_b=\frac{U_n}{I_n}=\frac{6300^2}{2650000}=14{,}9773585\ \Omega
+$$
+
+$$
+x_{\sigma a}=\frac{X_{\sigma a}}{Z_b}=0{,}186337,\qquad
+u_{\sigma a}=100\frac{U_{\sigma a}}{U_n}=18{,}6337\%
+$$
+
+Ayrı tabakalı modelde 673,006 V ve 0,185029 p.u. Bu gerilim fazörü akıma göre 90 derece ileridedir; uç geriliminin doğrudan %18,63 düşeceği anlamına gelmez. Senkron reaktans yalnızca dağılma reaktansı değildir; F.c'de endüvi reaksiyonu eklenir.
+
+**Sıradaki bölüm:** F.c.1 alfa — esas reaktans veya faydalı endüktans direnci, s. 82 ve devamı, (155). Boyuna ve enine eksen reaktansları sonraki adımlardır.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–77, 175–176, 179–181, 185–191, 193–195. PDF sayfaları: 6–35, 38–44, 92–95, 98–102.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–82, 175–176, 179–181, 185–191, 193–195. PDF sayfaları: 6–35, 38–47, 92–95, 98–102.

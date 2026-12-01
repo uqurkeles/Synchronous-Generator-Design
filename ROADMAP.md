@@ -32,11 +32,12 @@
   - [x] E.a.2 rotor MMK ve OCC: yaklaşık 11169 A·sarım/çift kutup, Şekil 98 yaklaşık modeli; doğrulama açık
 - [ ] F Direnç ve reaktanslar
   - [x] F.a Stator omik direnci: 0,142968 Ω (20 °C), 0,173804 Ω (75 °C); AC katsayısı açık
-  - [ ] F.b Stator dağılma reaktansı
+  - [x] F.b Stator dağılma reaktansı (ön hesap)
     - [x] F.b.1 Oluk: eski 1,67708 Ω; tabakalı kontrol 1,65751 Ω; kanal ve AC doğrulaması açık
-    - [ ] F.b.2 Diş başı
-    - [ ] F.b.3 Bobin başı
-    - [ ] F.b.4 Toplam
+    - [x] F.b.2 Diş başı: 0,09635 Ω
+    - [x] F.b.3 Bobin başı: 1,01741 Ω
+    - [x] F.b.4 Toplam: 2,79084 Ω; ayrı tabakalı 2,77124 Ω
+  - [ ] F.c.1 Esas ve sürekli rejim reaktansları
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim

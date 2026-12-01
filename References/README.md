@@ -31,3 +31,5 @@ v0.21: Şekil 40–41, s. 71–72; s. 190–191 örneği kontrol edildi (41 kayn
 v0.22: s. 73, (127)–(130), s. 195 örneği kontrol edildi; (127) metin/denklem uyuşmazlığı paralel devreyle açıklandı. Yeni kaynak şekli bulunmadığından yeni PNG eklenmedi.
 
 v0.23: s. 73–77, 193–194 kontrol edildi; s. 193 orijinal örnek kesiti eklendi (42 kaynak PNG).
+
+v0.24: s. 77–82 ve 194–195; Şekil 42 ve 44 eklendi (44 kaynak PNG).

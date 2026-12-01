@@ -41,3 +41,5 @@ v0.21: kutup-mmk-yolu.svg, bosta-mmk-butce.svg, bosta-calisma-karakteristigi.svg
 v0.22: stator-omik-kayip.svg, stator-paralel-kol-direnci.svg, stator-direnc-sicaklik.svg, stator-bakir-kaybi-sicaklik.svg — direnç, paralel bağlantı, sıcaklık ve Joule kaybı.
 
 v0.23: stator-kacak-reaktans-bolgeleri.svg, oluk-tabaka-mmk-profili.svg, oluk-reaktans-karsilastirma.svg — oluk dağılma ve iki tabakalı hesap.
+
+v0.24: dis-basi-kacak-aki.svg, dis-basi-iletkenlik-grafik.svg, bobin-basi-yol-uzunlugu.svg, stator-toplam-dagilma-reaktansi.svg — diş başı, bobin başı ve toplam dağılma.
