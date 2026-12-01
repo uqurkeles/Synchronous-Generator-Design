@@ -15,3 +15,5 @@ C.a: sargi-tabakalari.svg, bobin-adimi.svg, bobin-turu.svg, sarim-uzunluk-paylar
 C.b.1: rotor-stator-emk.svg, aki-emk-faz.svg, emk-seri-gruplar.svg, emk-sarim-aki.svg; açıklayıcı şemalar ve koşullu EMK hesap grafikleri.
 
 C.b.2: kutup-ortme.svg, fiktif-kutup-alani.svg, kutup-akisi-karsilastirma.svg, enduksiyon-aki-kontrol.svg — temsili çizimler ve koşullu hesap grafikleri.
+
+C.b.3: enduksiyon-sarim.svg ve enduksiyon-gerilim.svg, koşullu denklem (45) grafikleri.

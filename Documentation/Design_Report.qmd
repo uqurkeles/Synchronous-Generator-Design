@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.10"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.11"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1341,6 +1341,104 @@ Tersine, 0,88 T aynen korunursa gerekli beta yaklaşık 0,96069 olur. Bu değerl
 
 **Sıradaki adım:** C.b.3. Hava aralığı endüksiyonunun seçimi (s. 27–28), denklemler (44)–(45), Şekil 16. 0,85 T başlangıç kabulünden sonraki endüksiyon seçimine geçeceğiz.
 
+#### 3. Hava aralığı endüksiyonunun seçimi
+
+**Kaynak:** Boduroğlu, basılı s. 27–28 (PDF s. 19–20), denklemler (44)–(45), Şekil 16. Yuvarlak rotorlu makineler için verilen Şekil 17 bizim çıkık kutuplu makinemize uygulanmaz.
+
+Stator sargısını boşta anma gerilimindeki temel harmonik endüksiyonuna göre boyutlandırıyoruz. Önceki bölümde toplam akı ile temel harmonik akısını ayırmıştık. Şimdi bu temel bileşeni gerilim ve elektriksel yükleme ile ilişkilendireceğiz.
+
+Boduroğlu s. 27:
+
+$$
+U_n=4{,}44\cdot f\cdot w_a\cdot\xi_{a1}\cdot(\Phi_{10})_{max}\quad\mathrm{volt}
+\qquad (44)
+$$
+
+$$
+U_n=4{,}44\cdot f\cdot w_a\cdot\xi_{a1}\cdot\frac{2}{\pi}\cdot\tau_p\cdot L_i\cdot(B_{\delta10})_{max}\quad\mathrm{volt}
+\qquad (45)
+$$
+
+Burada $U_n$ faz gerilimi, $f$ frekans, $w_a$ bir koldaki seri sarım sayısı, $\xi_{a1}$ temel sargı faktörü, $\tau_p$ kutup taksimatı, $L_i$ fiktif uzunluk ve $(B_{\delta10})_{max}$ boşta temel harmonik endüksiyon genliğidir. Küçük indislerin yazımı mevcut sayfa önizlemesinden okunmuştur; daha net kaynakla son kontrol açık tutuluyor.
+
+##### Elektriksel ve manyetik yükleme arasında seçim
+
+Kitap s. 27–28'de temel endüksiyonun çevre akım yoğunluğuna oranı büyütüldüğünde, diğer tasarım koşullarına bağlı olarak, göreli kaçak gerilim düşümünün ve senkron reaktansın küçüldüğünü, kısa devre akımının artabildiğini, statik yüklenme kabiliyetinin arttığını ve yük kalkmasındaki gerilim değişiminin azaldığını anlatıyor. Bu eğilimler sabit geometri ve sabit tüm diğer değişkenler için evrensel bir kural değildir; kitap bunları boyutlandırma tercihleri bağlamında veriyor.
+
+Bakır maliyeti açısından daha yüksek manyetik ve daha düşük elektriksel yükleme avantaj sağlayabilir. Ancak demir kesitlerindeki doyum ve uyartım gereksinimi bu seçimi sınırlar.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-16.png" caption="Boduroğlu, s. 28, Şekil 16: çıkık kutuplu üç fazlı senkron makinalarda kutup taksimatına bağlı endüksiyon ve çevre akım yoğunluğu. Kişisel kitap kopyasından."}
+Kitap görseli: Şekil 16, basılı s. 28, PDF s. 20 sol sayfa. Mevcut 512 piksel önizlemeden 33 cm ve ilgili kutup sayısı eğrisinin güvenilir hassasiyette sayısal okuması yapılamadı.
+:::
+
+Önceki B bölümünde seçilen 0,85 T kutup ortası endüksiyonu ile 500 A/cm çevre akım yoğunluğunu koruyorum. Daha sonraki eski 0,88 T değeri de çalışma adayı olarak korunuyor. Şekil 16'dan kesin bir okuma yapılmış gibi göstermiyorum.
+
+##### İlk endüksiyon seçimiyle gerekli sarım sayısı (HESAP-026, koşullu)
+
+C.b.2'de kitap örneğinden alınan beta 0,97 kontrol kabulüyle:
+
+$$
+(B_{\delta10})_{max}=\frac{0{,}85}{0{,}97}=0{,}876289\ \mathrm{T}
+$$
+
+(45) numaralı denklemden seri sarım sayısını yalnız bırakırsak:
+
+$$
+w_a=\frac{U_n}{4{,}44\cdot f\cdot\xi_{a1}\cdot(2/\pi)\cdot\tau_p\cdot L_i\cdot(B_{\delta10})_{max}}
+$$
+
+Eski sargı faktörü 0,951436 ile ve 3637,3067 V faz gerilimi, 50 Hz, 0,330 m kutup taksimatı, 0,372857143 m fiktif boy için:
+
+$$
+w_a=\frac{3637{,}3067}{4{,}44\cdot50\cdot0{,}951436\cdot(2/\pi)\cdot0{,}330\cdot0{,}372857143\cdot0{,}876289}
+\simeq250{,}88
+$$
+
+Eski 0,88 T çalışma değeri için aynı yöntem 242,33 tur verir. Bu sonuçları tam sayı sarım seçimi olarak kullanmıyorum. Fiziksel bobin sayısı, paralel kol düzeni ve sarım sayısı birlikte C.b.4'te belirlenecek.
+
+![Kutup ortası endüksiyonu ile gereken seri sarım sayısı arasındaki ilişki. Beta=0,97 ve eski sargı faktörü koşulunda denklem (45) ile hesaplandı. Kitap Şekil 16'nın kopyası değildir.](Figures/enduksiyon-sarim.svg){#fig-enduksiyon-sarim width=95%}
+
+##### Eski 240 tur ile gerilim şartı (HESAP-027, koşullu)
+
+Denklem (45)'ten temel endüksiyonu yalnız bırakırsak:
+
+$$
+(B_{\delta10})_{max}=\frac{3637{,}3067}{4{,}44\cdot50\cdot240\cdot0{,}951436\cdot(2/\pi)\cdot0{,}330\cdot0{,}372857143}
+=0{,}9160083\ \mathrm{T}
+$$
+
+Beta 0,97 kabulü korunursa buna karşılık gelen kutup ortası endüksiyonu 0,888528 T. Eski 0,88 T değeri aynı varsayımlarla 6239,53 V hat gerilimi verir; hedefin yüzde 0,96 altındadır. 0,85 T ile 6026,82 V elde edilir. Bu farkı saklamıyoruz. Eski 0,88 T'yi henüz değiştirmiyoruz; kesin boşta gerilim için alan faktörünün ve uyartımın yeniden doğrulanması gerekiyor.
+
+![Eski 0,85 ve 0,88 T kabulleri ile 6,3 kV gerilim hedefinin karşılaştırması. Eski 240 tur, sargı faktörü 0,951436 ve beta=0,97 için koşullu hesap.](Figures/enduksiyon-gerilim.svg){#fig-enduksiyon-gerilim width=95%}
+
+##### Faydalanma katsayısı ile kapanış kontrolü (HESAP-028, koşullu)
+
+Önceki sargı tasarımında gerçek elektriksel yükleme 441,55 A/cm bulunmuştu. Henüz C.b.4'te yeniden doğrulanmadığından eski sonuç olarak kullanıyoruz. Denklem (12), $A_n$ A/m cinsinden:
+
+$$
+C=\frac{\pi^2}{\sqrt{2}\cdot60}\cdot\xi_{a1}\cdot A_n\cdot B_{\delta10}\cdot10^{-3}
+$$
+
+$$
+C=\frac{\pi^2}{\sqrt{2}\cdot60}\cdot0{,}951436\cdot44155\cdot0{,}9160083\cdot10^{-3}
+\simeq4{,}4760
+$$
+
+A.d'deki fiziksel boyutlardan geriye hesaplanan 4,47319 ile fark yaklaşık yüzde 0,064. Bu küçük fark başta 4,44 katsayısının yuvarlanması ve kutup taksimatı ile yüklemenin yuvarlanmış değerleriyle açıklanabilir. Bu cebirsel bir kapanış kontrolüdür, bağımsız manyetik veya FEM doğrulaması değildir.
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| İlk kutup ortası endüksiyonu | 0,85 T | Eski ön seçim |
+| Sonraki kutup ortası endüksiyonu | 0,88 T | Eski çalışma adayı |
+| İlk temel endüksiyon | 0,876289 T | Beta=0,97 koşuluyla |
+| Gerekli seri tur (0,85 T) | 250,88 | Koşullu |
+| Gerekli seri tur (0,88 T) | 242,33 | Koşullu |
+| 240 tur için gerekli temel endüksiyon | 0,916008 T | Koşullu |
+| 240 tur için gerekli kutup ortası endüksiyonu | 0,888528 T | Beta=0,97 koşuluyla |
+| Faydalanma katsayısı | 4,4760 | Eski sargı değerleriyle kontrol |
+
+**Sıradaki adım:** C.b.4. Sarım sayısı ve iletken boyutlarının bulunması (s. 29 ve devamı). 180 oluk, iki paralel kol, sekiz tur/bobin ve eski 441,55 A/cm değerlerini yeniden elde edip bağlantı ve gerilim şartlarını kontrol edeceğiz.
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–27, 175–176 ve 179. PDF sayfaları: 6–19, 92–94.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–28, 175–176 ve 179. PDF sayfaları: 6–20, 92–94.

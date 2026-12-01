@@ -12,7 +12,8 @@
   - [ ] C.b Stator sargısının boyutlandırılması
     - [x] C.b.1 Endüklenen alternatif EMK: gerilim bağıntısı, eski sarım/faktör ile koşullu akı kontrolü
     - [x] C.b.2 Alan faktörleri ve fiktif kutup örtme faktörü: eski 0,75 ve 0,65 korundu; beta ve gerilim kontrolü koşullu
-    - [ ] C.b.3 Hava aralığı endüksiyonunun seçimi
+    - [x] C.b.3 Hava aralığı endüksiyonunun seçimi: koşullu gerilim ve C kontrolü
+    - [ ] C.b.4 Sarım sayısı ve iletken boyutları
   - [ ] C.c Stator saçları ve dış çap
 - [ ] D Kutup tekerleği
 - [ ] E Magnetik devre
