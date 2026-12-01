@@ -13,3 +13,5 @@ B: elektriksel-manyetik-yukleme.svg, akim-yukleme-farki.svg, yukleme-araliklari.
 C.a: sargi-tabakalari.svg, bobin-adimi.svg, bobin-turu.svg, sarim-uzunluk-paylari.svg; açıklayıcı sargı şemaları ve hesap grafiği.
 
 C.b.1: rotor-stator-emk.svg, aki-emk-faz.svg, emk-seri-gruplar.svg, emk-sarim-aki.svg; açıklayıcı şemalar ve koşullu EMK hesap grafikleri.
+
+C.b.2: kutup-ortme.svg, fiktif-kutup-alani.svg, kutup-akisi-karsilastirma.svg, enduksiyon-aki-kontrol.svg — temsili çizimler ve koşullu hesap grafikleri.

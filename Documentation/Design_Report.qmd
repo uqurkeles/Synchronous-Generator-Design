@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.9"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.10"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1148,8 +1148,199 @@ Bu grafik tasarım kararının neden akı ve tur sayısını birlikte ilgilendir
 
 Bu bölümde eski tur sayısını veya akıyı değiştirmedik ve yeni bir sargı tasarımını kesinleştirmedik. Gerilim denklemini kurduk; sıradaki hesaplar için gereken akı büyüklüğünü belirledik.
 
-**Sıradaki adım:** C.b.2. Alan faktörleri ve fiktif kutup örtme faktörü (s. 24–25 ve devamı), denklemler (40)–(43), Şekil 11–15. Eski $\alpha_i=0{,}65$ ve $b_p/\tau_p=0{,}75$ seçimlerini kaynak eğrilerle kontrol edeceğiz.
+**Devam:** C.b.2'de alan faktörlerini kontrol ediyoruz.
+
+#### 2. Alan faktörleri ve fiktif kutup örtme faktörü
+
+**Kaynak:** Boduroğlu, basılı s. 24–27 (PDF s. 18–19), denklemler (40)–(43c), Şekil 11–15; çözülmüş örnek s. 179 (PDF s. 94).
+
+##### Kutup ayağı yayı (HESAP-022)
+
+Önceki tasarımda $b_p/\tau_p=0{,}75$ seçilmişti. Şekil 12 ve 179. sayfadaki çözülmüş örnek aynı oran için $\alpha_i=0{,}65$ kullanıyor. Kutup yüzeyini sinüse yakın alan elde etmek üzere şekillendirme kabulümüzü koruyoruz. Gerçek kutup ayağı yayı:
+
+$$
+b_p=0{,}75\cdot330=247{,}5\ \mathrm{mm}
+$$
+
+Bu stator iç çevresine referans verilen yaydır; rotorun gerçek doğrusal pabucu genişliği D bölümünde hesaplanacak.
+
+![Kutup taksimatı, kutup ayağı yayı ve fiktif kutup ayağı yayının karşılaştırılması. Temsili geometri.](Figures/kutup-ortme.svg){#fig-kutup-ortme width=100%}
+
+##### Fiktif kutup örtme faktörü (HESAP-023)
+
+Boduroğlu s. 24, Şekil 11, gerçek alan eğrisinin integralini aynı akıyı taşıyan eşdeğer dikdörtgen üzerinden gösteriyor. Dikdörtgenin yüksekliği kutup ortasındaki maksimum endüksiyon, genişliği $b_{pi}$ olan fiktif kutup ayağı yayıdır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-11.png" caption="Boduroğlu, s. 24, Şekil 11: alan eğrisi ve fiktif kutup ayağı yayı. Kişisel kitap kopyasından."}
+Kitap görseli: Şekil 11, basılı s. 24, PDF s. 18 sol sayfa.
+:::
+
+Kitabın numarasız tanımı:
+
+$$
+\alpha_i=\frac{b_{pi}}{\tau_p}
+$$
+
+Önceki seçimi koruyarak:
+
+$$
+b_{pi}=0{,}65\cdot330=214{,}5\ \mathrm{mm}
+$$
+
+![Alan eğrisi ve aynı integrale sahip eşdeğer dikdörtgen. Sinüs biçimli temsili alan, gerçek makineye ait alan çözümü değildir.](Figures/fiktif-kutup-alani.svg){#fig-fiktif-alan width=96%}
+
+##### Kitabın toplam akı ve temel harmonik akısı bağıntıları
+
+Boduroğlu s. 24, denklem (40):
+
+$$
+\Phi_{max}=B_{\delta max}\cdot\alpha_i\cdot\tau_p\cdot L_i
+\qquad (40)
+$$
+
+$\Phi_{max}$ bir kutuptan endüviye giren toplam akı, $B_{\delta max}$ kutup ortasındaki en büyük endüksiyon, $\tau_p$ kutup taksimatı, $L_i$ fiktif endüvi uzunluğudur.
+
+Denklem (41):
+
+$$
+\Phi_{1max}=B_{\delta1max}\cdot\frac{2}{\pi}\cdot\tau_p\cdot L_i
+\qquad (41)
+$$
+
+$B_{\delta1max}$ temel harmonik endüksiyonunun genliğidir. $2/\pi$ bir yarım sinüsün ortalama değerinden gelir. Bu nedenle toplam kutup akısı ile temel harmonik akısının eşit olması zorunlu değildir.
+
+Kitap aynı sayfada alan faktörünü $\beta=B_{\delta max}/B_{\delta1max}$ olarak tanımlıyor. Denklem (42) iki alan faktörünü ilişkilendiriyor:
+
+$$
+\varphi=\alpha_i\cdot\beta=\frac{2}{\pi}\cdot\frac{1}{k_{f1}}
+\qquad (42)
+$$
+
+Boduroğlu s. 25, denklemler (43a)–(43c):
+
+$$
+\Phi_{max}=\beta\cdot\alpha_i\cdot\tau_p\cdot L_i\cdot B_{\delta1max}
+\qquad (43a)
+$$
+
+$$
+=\varphi\cdot\tau_p\cdot L_i\cdot B_{\delta1max}
+\qquad (43b)
+$$
+
+$$
+\Phi_{1max}=\frac{2}{\pi}\cdot\frac{1}{\varphi}\cdot\Phi_{max}
+=k_{f1}\cdot\Phi_{max}
+\qquad (43c)
+$$
+
+İndisler taramanın okunabilen kısmından aktarılmıştır. Özellikle s. 25'teki küçük karakterler, daha net kaynak görüntüsüyle son kez karşılaştırılmalı. Önceki notlarda (43a) diye gösterilen kutup ortası endüksiyonuyla yazılmış toplam akı bağıntısı, kitapta doğrudan (40) numarasıyla verilmiştir; (43a) bunun $\beta B_{\delta1max}$ ile yazılmış eşdeğer biçimidir.
+
+##### Alan faktörlerinin kaynak grafikleri
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-12.png" caption="Boduroğlu, s. 25, Şekil 12: sinüs biçimli alan için alpha_i ve k_f1. Kişisel kitap kopyasından."}
+Şekil 12, basılı s. 25, PDF s. 18 sağ sayfa.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-13.png" caption="Boduroğlu, s. 26, Şekil 13: dikdörtgene yakın alan için alpha_i ve k_f1. Kişisel kitap kopyasından."}
+Şekil 13, basılı s. 26, PDF s. 19 sol sayfa. Karşılaştırma içindir.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-14.png" caption="Boduroğlu, s. 26, Şekil 14: alan faktörü beta. Kişisel kitap kopyasından."}
+Şekil 14, basılı s. 26, PDF s. 19 sol sayfa.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-15.png" caption="Boduroğlu, s. 27, Şekil 15: alan faktörü varphi. Kişisel kitap kopyasından."}
+Şekil 15, basılı s. 27, PDF s. 19 sağ sayfa.
+:::
+
+Kitabın s. 179'daki örneği $b_p/\tau_p=0{,}75$, $\alpha_i=0{,}65$ ve Şekil 14'ün sinüs biçimli alan eğrisinden $\beta=0{,}97$ kullanıyor. İlk iki değer eski kayıtla uyumludur. $\beta=0{,}97$ burada kitap örneğine dayalı koşullu kontrol değeridir; önceki tasarım kaydında bağımsız bir beta seçimi doğrulanamadı.
+
+$$
+\varphi=0{,}65\cdot0{,}97=0{,}6305
+$$
+
+$$
+k_{f1}=\frac{2}{\pi\cdot0{,}6305}=1{,}009706
+$$
+
+Bu sonuç Şekil 12'deki yaklaşık 1 civarındaki form faktörüyle uyumludur.
+
+##### Eski toplam kutup akısının kontrolü (HESAP-024)
+
+B bölümündeki ilk 0,85 T kutup ortası endüksiyonunu ve daha sonraki eski 0,88 T çalışma değerini ayırıyoruz. Güncellenmiş fiktif boy $L_i=0{,}372857143$ m.
+
+Denklem (40) ile başlangıç değeri için:
+
+$$
+\Phi_{max}=0{,}85\cdot0{,}65\cdot0{,}330\cdot0{,}372857143
+=0{,}06798118\ \mathrm{Wb}
+$$
+
+Eski 0,88 T kabulüyle:
+
+$$
+\Phi_{max}=0{,}88\cdot0{,}65\cdot0{,}330\cdot0{,}372857143
+=0{,}07038051\ \mathrm{Wb}
+$$
+
+Eski C.c hesabında kullanılan 0,07038 Wb toplam faydalı kutup akısı yeniden elde edildi. Ancak 0,88 T değerinin bu aşamada kesinleştiğini söylemiyoruz.
+
+Aynı çalışma değeri ve $\beta=0{,}97$ koşuluyla:
+
+$$
+B_{\delta1max}=\frac{0{,}88}{0{,}97}=0{,}9072165\ \mathrm{T}
+$$
+
+Denklem (41) veya (43c) ile:
+
+$$
+\Phi_{1max}=\frac{2}{\pi}\cdot0{,}330\cdot0{,}372857143
+\cdot0{,}9072165
+=0{,}07106364\ \mathrm{Wb}
+$$
+
+![Eski kutup ortası endüksiyonu için toplam ve temel harmonik akısının karşılaştırılması. Temel harmonik akısı beta=0,97 koşulundadır.](Figures/kutup-akisi-karsilastirma.svg){#fig-kutup-akisi width=95%}
+
+##### Gerilim şartıyla karşılaştırma (HESAP-025, koşullu)
+
+C.b.1'de eski 240 seri sarım ve 0,951436 temel sargı faktörüyle gereken etkili temel akıyı 0,07175232 Wb bulmuştuk. Burada 0,88 T ve beta=0,97 ile hesaplanan 0,07106364 Wb, bunun yaklaşık yüzde 0,96 altındadır. (39b)'nin sargı kolu biçimine göre yaklaşık 3602,40 V faz gerilimi, yani 6,2395 kV hat gerilimi çıkar.
+
+Gerilim şartını aynı tur sayısı ve sargı faktörüyle tam sağlamak için (41)'den türetilen bağıntı:
+
+$$
+B_{\delta1max}=\frac{\pi\Phi_{1max}}{2\tau_p L_i}
+=0{,}9160083\ \mathrm{T}
+$$
+
+Beta 0,97 sabit tutulursa gerekli kutup ortası endüksiyonu:
+
+$$
+B_{\delta max}=0{,}97\cdot0{,}9160083
+=0{,}8885280\ \mathrm{T}
+$$
+
+Tersine, 0,88 T aynen korunursa gerekli beta yaklaşık 0,96069 olur. Bu değerleri yeni tasarım kabulü olarak seçmiyorum. Grafik okuması, alan şekli ve sarım sayısı C.b.3–4'te yeniden incelenecek. Eski sonuca ulaşmak için faktörleri geriye doğru uydurmuyoruz.
+
+![Kutup ortası endüksiyonunun etkili temel harmonik akısına etkisi. Beta sabit 0,97 kabulüyle hesaplanan grafik; kitap eğrisi değildir.](Figures/enduksiyon-aki-kontrol.svg){#fig-enduksiyon-aki width=100%}
+
+##### C.b.2. Hesap özeti
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| Gerçek kutup örtme oranı | 0,75 | Eski seçim |
+| Kutup ayağı yayı $b_p$ | 247,5 mm | Hesap |
+| Fiktif örtme faktörü $\alpha_i$ | 0,65 | Şekil 12 / örnek, eski seçim |
+| Fiktif kutup ayağı yayı $b_{pi}$ | 214,5 mm | Hesap |
+| Alan faktörü $\beta$ | 0,97 | Kitap örneğine dayalı kontrol |
+| Alan faktörü $\varphi$ | 0,6305 | (42), koşullu |
+| Form faktörü $k_{f1}$ | 1,009706 | (42), koşullu |
+| Toplam akı (0,85 T) | 0,067981 Wb | (40) |
+| Toplam akı (0,88 T) | 0,070381 Wb | Eski sonuç doğrulandı |
+| Temel akı (0,88 T, beta=0,97) | 0,071064 Wb | (41), koşullu |
+| Gerilim için gereken temel akı | 0,071752 Wb | Eski tur/faktör ile koşullu |
+
+**Sıradaki adım:** C.b.3. Hava aralığı endüksiyonunun seçimi (s. 27–28), denklemler (44)–(45), Şekil 16. 0,85 T başlangıç kabulünden sonraki endüksiyon seçimine geçeceğiz.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–23, 175–176 ve 179. PDF sayfaları: 6–17, 92–94.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–27, 175–176 ve 179. PDF sayfaları: 6–19, 92–94.
