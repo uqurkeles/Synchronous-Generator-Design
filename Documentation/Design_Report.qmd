@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.11"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.12"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1368,10 +1368,10 @@ Kitap s. 27–28'de temel endüksiyonun çevre akım yoğunluğuna oranı büyü
 Bakır maliyeti açısından daha yüksek manyetik ve daha düşük elektriksel yükleme avantaj sağlayabilir. Ancak demir kesitlerindeki doyum ve uyartım gereksinimi bu seçimi sınırlar.
 
 ::: {.local-book-figure path="Figures/Private/boduroglu-sekil-16.png" caption="Boduroğlu, s. 28, Şekil 16: çıkık kutuplu üç fazlı senkron makinalarda kutup taksimatına bağlı endüksiyon ve çevre akım yoğunluğu. Kişisel kitap kopyasından."}
-Kitap görseli: Şekil 16, basılı s. 28, PDF s. 20 sol sayfa. Mevcut 512 piksel önizlemeden 33 cm ve ilgili kutup sayısı eğrisinin güvenilir hassasiyette sayısal okuması yapılamadı.
+Kitap görseli: Şekil 16, basılı s. 28, PDF s. 20 sol sayfa. Yüklenen ham PDF üzerinde 33 cm, 2p≥8 eğrisinden yaklaşık 0,86–0,88 T ve 410–420 A/cm okunuyor; grafik okuması yaklaşık.
 :::
 
-Önceki B bölümünde seçilen 0,85 T kutup ortası endüksiyonu ile 500 A/cm çevre akım yoğunluğunu koruyorum. Daha sonraki eski 0,88 T değeri de çalışma adayı olarak korunuyor. Şekil 16'dan kesin bir okuma yapılmış gibi göstermiyorum.
+Önceki B bölümünde seçilen 0,85 T kutup ortası endüksiyonu ile 500 A/cm çevre akım yoğunluğunu koruyorum. Daha sonraki eski 0,88 T değeri de çalışma adayı olarak korunuyor. Ham PDF kontrolünde yaklaşık grafik değerleri eski 0,85 T başlangıç seçimine yakın; 500 A/cm ise grafik değerinden yüksek bir ilk kabuldür. Gerçek sargı sonucu 441,55 A/cm.
 
 ##### İlk endüksiyon seçimiyle gerekli sarım sayısı (HESAP-026, koşullu)
 
@@ -1439,6 +1439,159 @@ A.d'deki fiziksel boyutlardan geriye hesaplanan 4,47319 ile fark yaklaşık yüz
 
 **Sıradaki adım:** C.b.4. Sarım sayısı ve iletken boyutlarının bulunması (s. 29 ve devamı). 180 oluk, iki paralel kol, sekiz tur/bobin ve eski 441,55 A/cm değerlerini yeniden elde edip bağlantı ve gerilim şartlarını kontrol edeceğiz.
 
+#### 4. Sarım sayısı ve iletken boyutlarının bulunması
+
+**Kaynak:** Boduroğlu, basılı s. 29–31 (PDF s. 20–21), denklemler (46)–(56). Önceki analitik tasarım ana kaydı ile karşılaştırıldı.
+
+##### Oluk sayısı (HESAP-029)
+
+$$
+q=\frac{N}{2p\cdot m}\qquad (46)
+$$
+
+$$
+t_o=2{,}0\ldots4{,}0\ldots5{,}5\ \mathrm{cm}\qquad (47)
+$$
+
+$N=180$ için $q=2{,}5$, $t_o=\pi D/N=4{,}40$ cm. Kitabın pratik aralığında kalıyoruz.
+
+##### Temel harmonik sargı faktörü (HESAP-030)
+
+Elektriksel oluk açısı $360p/N=24^\circ$. Yedi olukluk adım $168^\circ$ olduğundan kirişlenme faktörü $\cos 6^\circ=0{,}994521895$. 15 olukluk tekrar bölgesinde bir faza ait beş bobinin işaretleri düzeltildiğinde EMK fazörleri merkez etrafında −24, −12, 0, 12, 24 dereceye düşer. Yayılma faktörü $\sin30^\circ/(5\sin6^\circ)=0{,}956677223$. Bu iki ifade geometrik fazör türetimleridir, (46)–(56) arasındaki kitap denklemleri değildir.
+
+$$
+\xi_{a1}=0{,}994521895\cdot0{,}956677223=0{,}951436445
+$$
+
+![15 olukluk tekrar bölgesinin faz kuşakları. Üst tabaka bobin başlangıçları, 7 oluk ilerideki ters yönlü alt tabaka ile eşleşir.](Figures/sargi-faz-kusaklari.svg){#fig-fazkusak width=100%}
+
+##### Aktif sarım sayısı (HESAP-031)
+
+Boduroğlu s. 30:
+
+$$
+(\Phi_0)_{1max}=\frac{2}{\pi}\cdot\tau_p\cdot L_i(B_{\delta0})_{1max}\quad[\mathrm{weber}]\qquad (48)
+$$
+
+$$
+w_a\cdot\xi_{a1}=\frac{U_n}{4{,}44\cdot f\cdot(\Phi_0)_{1max}}\qquad (49)
+$$
+
+0,88 T eski kutup ortası değerini ve kitap örneğindeki beta=0,97 kabulünü kullanırsak (48) ile 0,07106364 Wb elde edilir. (49) ile etkin sarım 230,5576 ve gerekli seri sarım yaklaşık 242,33 çıkar. Önceki 0,85 T başlangıç seçiminde 250,88 tur gerekiyordu.
+
+İki tabakalı düzende her olukta bir üst bobin yanı olduğundan 180 bobin, faz başına 60 bobin bulunur. Eski iki paralel kol seçimiyle her kola 30 bobin düşer. Her bobinde aynı tam sayı tur bulunacaksa en yakın seçenek 8 turdur: 30×8=240 tur/kol. 9 tur seçimi 270 tur verir. 15 olukluk tekrar 12 defa bulunur; her kolda altı eşdeğer tam tekrar, faz başına 30 bobin sağlayabilir. Bu simetrik bağlantının ön taslağıdır, nihai terminal/bağlantı listesi değildir.
+
+$$
+w_a=30\cdot8=240,\qquad w_a\xi_{a1}=228{,}344747
+$$
+
+240 tur için denklem (45) ile gereken temel endüksiyon 0,916008 T ve beta=0,97 koşuluyla kutup ortası endüksiyonu 0,888528 T. 0,88 T korunursa model 6239,53 V verir; eski 0,88 T çalışma değerini değiştirmeden gerilim farkını açık tutuyoruz. Uyartım ve alan faktörü doğrulamasında tekrar kontrol edilecek.
+
+##### İletken sayıları (HESAP-032)
+
+Boduroğlu s. 30:
+
+$$
+z_a=2\cdot a\cdot m\cdot w_a\qquad (50)
+$$
+
+$$
+z_o=\frac{z_a}{N}\qquad (51)
+$$
+
+Burada $a$ faz başına paralel kol sayısı, $m$ faz sayısıdır.
+
+$$
+z_a=2\cdot2\cdot3\cdot240=2880,\qquad z_o=\frac{2880}{180}=16
+$$
+
+Her tabakada 8 aktif iletken vardır. Her aktif iletken iki paralel kısmi iletkenden oluşursa oluk başına 32 fiziksel kısmi iletken vardır. Aktif iletken ile kısmi iletken sayısını karıştırmıyoruz.
+
+##### Akım yoğunluğu ve bakır kesiti (HESAP-033)
+
+Kitap s. 30:
+
+$$
+q_{cu\,a}=\frac{I_n}{a\cdot s_a}\qquad (52)
+$$
+
+$$
+s_a=3\ldots5\ \mathrm{A/mm^2}\qquad (53)
+$$
+
+Önceki 4 A/mm² başlangıç kabulüyle, yıldız bağlantıda anma akımı 242,853685 A:
+
+$$
+q_{cu\,a}=\frac{242{,}853685}{2\cdot4}=30{,}35671\ \mathrm{mm^2}
+$$
+
+Kitap s. 31, 30 mm² üzerindeki bobin iletkenlerinin paralel kısmi iletkenlere bölünmesini ve kesit yan oranının 1,3–3 arasında tutulmasını öneriyor. Eski iki adet 3×5 mm bakır kısmi iletkeni koruyoruz. Yan oranı 5/3=1,667; toplam bakır kesiti 30 mm². İletkenleri yan yana, 5 mm teğetsel genişlik ve 3 mm radyal yükseklikle yerleştirme ön kabulüyle:
+
+$$
+I_{kol}=\frac{242{,}853685}{2}=121{,}426842\ \mathrm A,\qquad I_{kısmi}=60{,}713421\ \mathrm A
+$$
+
+$$
+s_a=\frac{121{,}426842}{30}=4{,}047561\ \mathrm{A/mm^2}
+$$
+
+4 A/mm² hedefinden yüzde 1,19 yüksek olmakla birlikte (53) aralığındadır. Bu ısıl doğrulama değildir.
+
+![Bir aktif iletkeni oluşturan iki paralel kısmi iletken ve iki tabakalı oluk. Ölçüler çıplak bakırdır; yalıtım dahil değildir.](Figures/kismi-iletken-kesiti.svg){#fig-kismiiletken width=100%}
+
+##### Kritik iletken yüksekliği (HESAP-034, ön kontrol)
+
+Boduroğlu s. 31, tek tabakalı masif iletken için:
+
+$$
+h_{cu\,krit}\cong\frac{1{,}32}{\alpha\cdot\sqrt m}\qquad (54)
+$$
+
+İki tabakalı sargı için:
+
+$$
+h_{cu\,krit}\cong\frac{1{,}41}{\alpha\cdot\sqrt m}\qquad (55)
+$$
+
+$$
+\alpha=2\pi\sqrt{\frac{b_{cu}\cdot f}{b_o\cdot\rho_{cu}\cdot10^5}}\quad[\mathrm{cm^{-1}}]\qquad (56)
+$$
+
+Bu denklemde $m$ faz sayısı değil, bir bobin yanında üst üste duran iletken sayısıdır. Ön kontrol için $m=8$, $b_{cu}=5$ mm, eski oluk genişliği $b_o=18$ mm, $f=50$ Hz, $\rho_{cu}=0{,}0175$ ohm mm²/m (20 °C varsayımı) alındı. Genişlikler aynı birimde olmalı.
+
+$$
+\alpha=0{,}559751\ \mathrm{cm^{-1}},\qquad h_{cu\,krit}=0{,}890594\ \mathrm{cm}=8{,}906\ \mathrm{mm}
+$$
+
+3 mm radyal bakır yüksekliği bu ön sınırın altındadır. (55) masif iletkenler için yaklaşık bağıntıdır; iki paralel parçanın akım paylaşımını, yakınlık etkisini ve AC kaybını kesin doğrulamaz. Toplam 10 mm genişlikli eşdeğer masif iletkenle bile bu sınır yaklaşık 6,30 mm olur. Gerçek oluk boyutları ve AC kayıpları sonraki hesaplarda ele alınacak.
+
+##### Çevre akım yoğunluğunun yeniden hesabı (HESAP-035)
+
+Kitap s. 2, denklem (4) ile uyumlu olarak toplam amper-iletkeni çevreye bölersek:
+
+$$
+A_n=\frac{z_a I_{kol}}{\pi D}=\frac{2880\cdot121{,}426842}{\pi\cdot252{,}1}=441{,}554658\ \mathrm{A/cm}
+$$
+
+500 A/cm ilk ön kabul, 441,55 A/cm ise seçilen sargının sonucu. Eski sonuç aynen elde edildi.
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Oluk / bobin sayısı | 180 / 180 |
+| Temel sargı faktörü | 0,951436445 |
+| Paralel kol / faz | 2 |
+| Bobin / kol | 30 |
+| Tur / bobin | 8 |
+| Seri tur / kol | 240 |
+| Aktif iletken / oluk | 16 |
+| Kısmi iletken / oluk | 32 |
+| Kısmi bakır kesiti | 3×5 mm |
+| Aktif bakır kesiti | 30 mm² |
+| Akım yoğunluğu | 4,04756 A/mm² |
+| Çevre akım yoğunluğu | 441,55 A/cm |
+
+**Sıradaki adım:** C.b.5. Sargının yalıtılması. 6,3 kV ve ağzı açık, yassı iletken bobinli iki tabakalı sargı için özellikle s. 40–43'teki ilgili alt başlığı inceleyeceğiz. Diğer düşük gerilimli sargı türlerini tasarımımıza doğrudan uygulamayacağız.
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–28, 175–176 ve 179. PDF sayfaları: 6–20, 92–94.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–31, 175–176 ve 179. PDF sayfaları: 6–21, 92–94.

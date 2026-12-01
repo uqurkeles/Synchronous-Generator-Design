@@ -17,3 +17,5 @@ C.b.1: rotor-stator-emk.svg, aki-emk-faz.svg, emk-seri-gruplar.svg, emk-sarim-ak
 C.b.2: kutup-ortme.svg, fiktif-kutup-alani.svg, kutup-akisi-karsilastirma.svg, enduksiyon-aki-kontrol.svg — temsili çizimler ve koşullu hesap grafikleri.
 
 C.b.3: enduksiyon-sarim.svg ve enduksiyon-gerilim.svg, koşullu denklem (45) grafikleri.
+
+C.b.4: sargi-faz-kusaklari.svg ve kismi-iletken-kesiti.svg; özgün temsili çizimler.

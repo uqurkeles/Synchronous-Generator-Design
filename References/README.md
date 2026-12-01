@@ -22,3 +22,7 @@ A.a–C.b.1 için Şekil 1, 3–10, Cetvel 2–3 ve denklem (39) kaynak kesiti t
 C.b.2 için Şekil 11–15 (basılı s. 24–27) kesimleri eklendi. Ham PDF erişimi olmadığından bu kesimlerin gerçek çıktısı doğrulanmadı.
 
 C.b.3: Şekil 16 kesimi eklendi. Ham dosya aktarımı tekrar denenmiş ancak kaynak için yetkili ham dosya aktarım yolu bulunmamıştır. PDF doğrudan konuşmaya yüklenirse gerçek kesimler yeniden denenebilir.
+
+## v0.12 — ham PDF doğrulaması
+
+Kullanıcının doğrudan yüklediği PDF'den 18 gerçek kaynak PNG'si çıkarıldı ve görsel olarak kontrol edildi. Yerel ZIP paketini proje köküne açmak yeterlidir. Açık depoya kitap taramaları eklenmedi; kesim betiği güncellendi. Quarto render doğrulaması henüz yapılmadı.

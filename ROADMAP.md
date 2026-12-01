@@ -13,7 +13,8 @@
     - [x] C.b.1 Endüklenen alternatif EMK: gerilim bağıntısı, eski sarım/faktör ile koşullu akı kontrolü
     - [x] C.b.2 Alan faktörleri ve fiktif kutup örtme faktörü: eski 0,75 ve 0,65 korundu; beta ve gerilim kontrolü koşullu
     - [x] C.b.3 Hava aralığı endüksiyonunun seçimi: koşullu gerilim ve C kontrolü
-    - [ ] C.b.4 Sarım sayısı ve iletken boyutları
+    - [x] C.b.4 Sarım sayısı ve iletken boyutları: 240 tur, 30 mm², 441,55 A/cm; bağlantı ve AC/ısıl kontrol açık
+    - [ ] C.b.5 Sargının yalıtılması
   - [ ] C.c Stator saçları ve dış çap
 - [ ] D Kutup tekerleği
 - [ ] E Magnetik devre
@@ -27,4 +28,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–15, Cetvel 2–3 ve denklem (39) kesiti yerel kişisel kopyadan eklenebilir.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetvel 2–3 ve denklem (39) kesiti ham PDF'den çıkarıldı; yerel 18 PNG paketinde.
