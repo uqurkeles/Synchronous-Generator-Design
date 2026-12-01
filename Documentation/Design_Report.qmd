@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.20"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.21"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2846,6 +2846,170 @@ $$
 **Sıradaki adım:** (113)–(126), rotor kutup ve boyunduruk MMK'sı, toplam boşta uyartım ve boşta çalışma karakteristiği. Buradaki 0,88 T referansı ve grafik üzerinden yaklaşık stator alan şiddetleri korunmuştur; tam 6300 V için ayrı akı noktası gerekir.
 
 
+##### Rotor kutuplarındaki magnetik gerilim (HESAP-071)
+
+**Kaynak:** s. 69–70, (112)–(114), (118), (123); s. 190 çözülmüş örneği ve Şekil 98. 0,88 T referansı korunur.
+
+$$
+B_p=\frac{\Phi_p}{Q_{pç}}\qquad (112),\ (118)
+$$
+
+Güncel kaçak akıyla yaklaşık 1,341 T. Şekil 98'in dinamo sacı eğrisinden yaklaşık $H_p=10$ A/cm seçilmiştir. Bu, çizgi kalınlığı ve tarama perspektifi nedeniyle yuvarlak ön hesap değeridir; belirli bir çelik kodunun doğrulanmış malzeme verisi değildir. S. 190 örneğinde kutup yol boyu, çekirdek ve pabuç yüksekliğinin toplamı alınır.
+
+$$
+l_p=h_{pç}+h'_{p1}\qquad (113)
+$$
+
+$$
+l_p=15{,}76+3{,}94=19{,}7\ \mathrm{cm}
+$$
+
+$$
+V_p=l_p\cdot H_p\qquad (114)
+$$
+
+$$
+2V_p=2l_p\cdot H_p\qquad (123)
+$$
+
+$$
+2V_p\approx2\cdot19{,}7\cdot10=394\ \mathrm{A\cdot sarım}
+$$
+
+![Kutup boyunca ortalama manyetik yol, 197 mm.](Figures/kutup-mmk-yolu.svg){width=90%}
+
+##### Rotor boyunduruğundaki magnetik gerilim (HESAP-072)
+
+Boduroğlu s. 70, (119) (numara sağ kenarda kesilmiş; s. 190 örneğiyle de doğrulanmıştır):
+
+$$
+B_{br}=\frac{\Phi_p}{2\cdot Q_{br}}
+$$
+
+Masif kesit ve güncel kutup akısıyla $B_{br}\approx1{,}0511$ T. Şekil 98 dökme çelik eğrisi için yaklaşık $H_{br}=6{,}7$ A/cm kabul edilir; s. 190 örneğinde 1,039 T için 6,5 A/cm okunmuştur. Gerçek üretim malzemesi henüz seçilmedi. Saç paketli rotor boyunduruğu seçilirse hem kesit hem de B–H eğrisi değişir.
+
+S. 190 örneği, boyunduruk dış çapını kullanarak tam yol boyunu hesaplıyor. Örnekte yarım yol gösterimi $2l_{br}$, (124)–(125)'te tam yol gösterimi $l_{br}$ kullanılır; ikiyle ikinci kez çarpmıyoruz.
+
+$$
+l_{br}=\frac{\pi[D-2(\delta_0+h_{pç}+h_{p1})]}{2p}
+=\frac{\pi\cdot211{,}7}{24}=27{,}7115\ \mathrm{cm}
+$$
+
+$$
+V_{br}=l_{br}\cdot H_{br}\qquad (124)
+$$
+
+$$
+V_{br}\approx27{,}7115\cdot6{,}7=185{,}67\ \mathrm{A\cdot sarım}
+$$
+
+Ortalama çap yaklaşımı 26,337 cm yol ve 176,46 A·sarım verir; kitap örneğine uygun dış çap kullanılır.
+
+##### Toplam boşta uyarma amper-sarımı (HESAP-073)
+
+Boduroğlu s. 70:
+
+$$
+V=2V_\delta+2V_{da}+V_{ba}+2V_p+V_{br}\qquad (125)
+$$
+
+$$
+\sum V=\Theta_m=\frac{w_m}{p}\cdot I_m
+\quad[\mathrm{amper\!-\!sarım/çift\ kutup}]\qquad (126)
+$$
+
+Önceki 0,88 T referansı için:
+
+$$
+\Theta_m\approx8494{,}694+1890+204{,}731+394+185{,}667
+=11169{,}09\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+Simetrik seri bağlı 24 kutup bobini varsayımı altında kutup başına 5584,55 A·sarım. Akım henüz belirlenmez: kutup başına sarım sayısı ile akımın çarpımıdır. Eski 11210,7 A·sarım değeriyle fark yaklaşık -41,61 A·sarım (%-0,37). Farkın tümü yalnızca bir parametreye atfedilemez; eski alan şiddetleri ve kaçak akı ayrıntıları tam kayıtlı değildir.
+
+![Bir çift kutup için beş manyetik gerilim bileşeni.](Figures/bosta-mmk-butce.svg){width=100%}
+
+##### Boşta çalışma karakteristiği (HESAP-074, yaklaşık eğri)
+
+**Kaynak:** s. 71–72, Şekil 40–41, (43c) ve (25); s. 191, Şekil 99 çözülmüş örnek.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-40.png" caption="Boduroğlu, s. 71, Şekil 40 — Toplam ve kısmi mıknatıslanma eğrileri."}
+Şekil 40, s. 71.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-41.png" caption="Boduroğlu, s. 72, Şekil 41 — Boşta çalışma karakteristiği ve hava aralığı doğrusu."}
+Şekil 41, s. 72.
+:::
+
+Kitabın yöntemi farklı $B_\delta$ değerleri için bütün manyetik devre hesabını tekrarlamaktır. Bu aşamada Şekil 98'den yaklaşık okunan ve önceki hesap noktalarına bağlanan parça-parça doğrusal $H(B)$ tablosu kullanıyoruz. Bu tablo hassas dijitalleştirme veya üretici B–H verisi değildir; eğrinin eğitim amaçlı ön hesabıdır. Kalıcı mıknatıslanma ihmal edilir, 50 Hz, geometri, Carter faktörü, $\alpha_i$, $\beta$ ve $\xi_{a1}$ sabit kabul edilir. Doyumla alan şeklinin değişimi modellenmez. Diş düzeltmesi her noktada (75) ile birlikte çözülür; kaçak akı (107) üzerinden her noktada yeniden bulunur. Rotor dökme çelik boyunduruk, kutup ve stator dinamo sacı kabulü kullanılır. 6300 V ötesine ekstrapolasyon yapılmaz.
+
+Hava aralığı akısı (115), boşta gerilim (43c), (25) ve s. 72:
+
+$$
+B_\delta=\frac{\Phi}{\alpha_i\tau_pL_i}\qquad (115)
+$$
+
+$$
+\Phi_{1max}=\frac{2}{\pi}\frac{1}{\varphi}\Phi_{max}=k_{f1}\Phi_{max}
+\qquad (43c)
+$$
+
+$$
+U_0\simeq E_1=4{,}44\, k_{f1}\,\xi_1\,f\,w_a\,\Phi_{max}
+$$
+
+$U_0$ faz gerilimidir; yıldız bağlantı varsayımında hat gerilimi $\sqrt3 U_0$ olur. Şekil 40'taki kısmi karakteristikler $\Phi=f(V_\sigma)$, $\Phi_p=f(2V_p+V_{br})$, $\Phi_{p\sigma}=f(V_\sigma)$; toplam $\Phi=f(\Theta_m)$ olarak çizilir. Hava aralığı doğrusu demir MMK'larını ve demir doyumunu ihmal eder.
+
+
+**Kullanılan yaklaşık H(B) düğümleri** (B: T, H: A/cm; önceki H kabulleri ve Şekil 98'den yuvarlak okumalar):
+
+| B (sac) | H (sac) | B (dökme çelik) | H (dökme çelik) |
+|---:|---:|---:|---:|
+| 0,0000 | 0,0 | 0,0000 | 0,0 |
+| 0,1600 | 1,0 | 0,1000 | 1,0 |
+| 0,3900 | 2,0 | 0,2300 | 2,0 |
+| 0,6400 | 3,0 | 0,4200 | 3,0 |
+| 0,9000 | 4,0 | 0,7200 | 4,0 |
+| 1,0300 | 5,0 | 0,8800 | 5,0 |
+| 1,0653 | 5,3 | 1,0000 | 6,0 |
+| 1,1300 | 6,0 | 1,0390 | 6,5 |
+| 1,2000 | 7,0 | 1,0511 | 6,7 |
+| 1,2600 | 8,0 | 1,1200 | 8,0 |
+| 1,3000 | 9,0 | 1,2000 | 10,0 |
+| 1,3407 | 10,0 | 1,2600 | 12,0 |
+| 1,3800 | 13,0 | 1,3100 | 15,0 |
+| 1,4000 | 15,0 | — | — |
+| 1,4700 | 20,0 | — | — |
+| 1,5500 | 30,0 | — | — |
+| 1,6000 | 40,0 | — | — |
+| 1,6400 | 50,0 | — | — |
+| 1,6700 | 60,0 | — | — |
+| 1,7000 | 80,0 | — | — |
+| 1,7182 | 90,0 | — | — |
+| 1,7350 | 110,0 | — | — |
+| 1,7500 | 130,0 | — | — |
+
+| Kutup ortası B (T) | Faydalı akı (Wb) | Diş H (A/cm) | Vσ (A·sarım) | Rotor MMK (A·sarım) | Toplam MMK (A·sarım/çift kutup) | Hat gerilimi (V) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0,000000 | 0,000000 | 0,00 | 0,0 | 0,0 | 0,0 | 0,0 |
+| 0,200000 | 0,015996 | 2,01 | 2025,2 | 118,7 | 2143,9 | 1418,1 |
+| 0,400000 | 0,031991 | 3,56 | 4027,7 | 198,2 | 4225,9 | 2836,2 |
+| 0,600000 | 0,047987 | 6,67 | 6060,7 | 265,0 | 6325,6 | 4254,2 |
+| 0,700000 | 0,055984 | 12,45 | 7165,2 | 328,1 | 7493,3 | 4963,3 |
+| 0,800000 | 0,063982 | 33,38 | 8598,2 | 426,8 | 9025,0 | 5672,3 |
+| 0,850000 | 0,067981 | 57,52 | 9605,9 | 505,3 | 10111,3 | 6026,8 |
+| 0,880000 | 0,070381 | 90,00 | 10589,4 | 579,7 | 11169,1 | 6239,5 |
+| 0,888528 | 0,071063 | 107,73 | 11048,4 | 648,9 | 11697,3 | 6300,0 |
+
+0,88 T için tablo 11169,1 A·sarım verir; yuvarlak tek nokta hesabıyla fark ihmal edilebilir. Tam 6300 V koşullu hedefinde yaklaşık **11697 A·sarım/çift kutup** (5849 A·sarım/kutup) bulunur. Bu değer yeni bir doğrulanmış tasarım gereksinimi değil, yaklaşık B–H modeli sonucudur. Gerçek OCC ve uyartım sargısı seçiminden önce gerçek malzeme eğrisi ve FEM/ölçüm doğrulaması gereklidir.
+
+![Boşta hat gerilimi ve hava aralığı doğrusu; yaklaşık hesap noktaları.](Figures/bosta-calisma-karakteristigi.svg){width=100%}
+
+![Kitabın Şekil 40 yöntemine uygun kısmi mıknatıslanma karakteristikleri; akı türleri ve MMK eksenleri farklıdır.](Figures/kismi-miknatislanma.svg){width=100%}
+
+**Sonraki adım:** E.b. Yükte çalışma için magnetik devre hesabı (s. 72 ve devamı). Boşta eğri henüz yaklaşık; G ve H bölümlerinde kullanılacak değerler malzeme ve kaçak akı doğrulamasına bağlıdır.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–70, 175–176, 179–181, 185–189. PDF sayfaları: 6–35, 38–41, 92–95, 98–99.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–72, 175–176, 179–181, 185–191. PDF sayfaları: 6–35, 38–41, 92–95, 98–99.

@@ -35,3 +35,5 @@ v0.18: magnetik-devre-aki-yolu.svg, magnetik-doyum-bh.svg, carter-faktor-grafik.
 v0.19: dis-orta-kesit-mmk.svg, dis-bh-duzeltme.svg, stator-boyunduruk-mmk-yol.svg, stator-mmk-butce.svg — stator demiri MMK ve Şekil 98 açıklamaları.
 
 v0.20: kutup-kacak-aki-yollari.svg, kutup-kacak-geometri.svg, kutup-kacak-bilesenleri.svg, kutup-kacak-yontem-kontrol.svg — kutup kaçak akıları, Şekil 38–39.
+
+v0.21: kutup-mmk-yolu.svg, bosta-mmk-butce.svg, bosta-calisma-karakteristigi.svg, kismi-miknatislanma.svg — rotor MMK, toplam ve kısmi boşta karakteristikler.

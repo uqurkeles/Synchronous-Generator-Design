@@ -25,3 +25,5 @@ v0.18: Carter faktörü için s. 188 orijinal örnek kesiti eklendi (36 kaynak P
 v0.19: Şekil 98, s. 187 (37 kaynak kesiti), yaklaşık B–H okumaları ve s. 185–186 örneği kontrol edildi.
 
 v0.20: Şekil 38–39, s. 66–68 (39 kaynak PNG), s. 188–189 çözülmüş örnek.
+
+v0.21: Şekil 40–41, s. 71–72; s. 190–191 örneği kontrol edildi (41 kaynak PNG). B–H noktaları yaklaşık modeldir.
