@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.31"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.32"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4534,6 +4534,132 @@ Pay hariç nominal kayıp 75 °C'de yaklaşık 31,049 kW, 130 °C'de 36,557 kW. 
 **H ön tasarım kararı:** 103 aktif sarım/kutup, 34 × 1 mm bakır şerit, 24 seri bobin, 151,22 A paylı maksimum akım. 400 V DC üst sınırı örnek besleme kabulü. D–G geometrisi korunmuştur, fakat pabuç desteği kritik olduğundan CAD ve mekanik kontrol olmadan nihai tasarım değildir. 34 mm gerçek aday bobin genişliği ve s. 94'teki gamma 0,7275 ile F.c.2 ve F.c.5 uyartım hesapları yeniden ele alınmalı; (188)'de birim ve toplam/çift kutup sarım referansı ayrıca doğrulanmalı. Amortisör boyutları açık. Sonraki bölüm I. Kayıplar, s. 108 ve devamı.
 
 
+### H sonrası F.c. geri kontrolü (HESAP-122–124)
+
+**Kaynak:** s. 87–88, 93–94, (172), (174)–(178), (188)–(189). H'deki 34 mm bobin adayı ve s. 94 sinüs alanı cetvelinden $\gamma=0{,}7275$ kullanılır. Önceki 30 mm senaryo tarihsel karşılaştırma olarak korunur. $L'_p=38+3{,}4=41{,}4$ cm, diğer F.c.2 geometrisi sabit. (176)–(177):
+
+$$
+\Lambda_{\sigma p}=52{,}13414\ \mathrm{cm},\quad
+\Lambda_{\sigma ç}=48{,}15980\ \mathrm{cm}
+$$
+
+$$
+\Lambda_{\sigma m}=1{,}00293944\cdot10^{-6}\ \mathrm{Vs/A}
+$$
+
+(174)'ün boyutsuz sağ tarafı önceki gibi p.u. yorumlanır:
+
+$$
+x'_{\sigma m}=1{,}65\cdot0{,}951436445\cdot0{,}7275
+\frac{1{,}00293944\cdot10^{-6}}{0{,}330}
+\frac{44155{,}4658}{0{,}907216495}=0{,}16893943
+$$
+
+$$
+X'_{\sigma m}=2{,}53026643\ \Omega,\quad
+X'_d=2{,}790835+\frac{18{,}308348\cdot2{,}53026643}{18{,}308348+2{,}53026643}
+=5{,}0138714\ \Omega
+$$
+
+$x'_d=0{,}3347634$. Eski 5,16 Ω'dan %2,83 düşük. (180) ile $X'_q=X_q=11{,}29114$ Ω.
+
+S. 94 (188) açıklamasında $w_m$ açıkça toplam uyartım sarım sayısıdır; burada 2472, H (217)'de ise çift kutup sarımı 206. (188)'deki $10^8$ çarpanı için eski birim sistemi yorumu: $A_a$ A/cm, $l$ cm, $B_{\delta1}$ gauss seçilince $10^8 A_a/(lB_{\delta1})$ SI $A_a/(lB_{\delta1})$ ile eşittir. Sağ taraf SI boyut analizinde boyutsuzdur; (174) ile tutarlı şekilde $r'_m$ p.u. kabul edilir. Kitap birimlerini açıkça yeniden tanımlamadığından bu yorum koşulludur.
+
+$$
+r'_m=\frac{\pi}{12}\frac{p}{fw_{m,toplam}^2}
+\xi_a\gamma\frac{A_a}{lB_{\delta1}}R_m
+$$
+
+$$
+r'_m=\frac{\pi}{12}\frac{12}{50\cdot2472^2}
+\cdot0{,}951436445\cdot0{,}7275
+\frac{44155{,}4658}{0{,}330\cdot0{,}907216495}
+\cdot1{,}924618=0{,}002020226
+$$
+
+$$
+R'_m=r'_m Z_b=0{,}03025764\ \Omega
+$$
+
+Tutarlılık kontrolü: (174)/(188) oranından $\frac{X'_{\sigma m}}{\omega R'_m}\approx0{,}26618$ s; eşdeğer fiziksel kaçak endüktansı $w_{m,toplam}^2\Lambda_{\sigma m}/p=0{,}51073$ H ve $L/R_m=0{,}26537$ s. Yaklaşık %0,31 fark yuvarlak 1,65 katsayısıyla açıklanır; bu bağımsız ölçüm değildir.
+
+Daha önce açıklanan (187) işaret düzeltmesi ve (189):
+
+$$
+T'_{d0}=\frac{18{,}308348+2{,}53026643}{314{,}159265\cdot0{,}03025764}
+=2{,}19222\ \mathrm s
+$$
+
+$$
+T'_d=\frac{2{,}53026643+2{,}790835\cdot18{,}308348/(2{,}790835+18{,}308348)}{314{,}159265\cdot0{,}03025764}
+=0{,}520944\ \mathrm s
+$$
+
+130 °C'de direnç 365/310 oranında artarken aynı doğrusal endüktanslar korunursa $T'_{d0}=1{,}86188$ s ve $T'_d=0{,}442446$ s. Bu değerler regülatörün kapalı çevrim cevabı değildir.
+
+![Güncel transiyent reaktans ve zaman sabitesi karşılaştırması.](Figures/uyartim-sonrasi-transiyent.svg){width=100%}
+
+(184) güncellemesi ve önceki eşit amortisör reaktansı varsayımıyla (181)–(182), (185):
+
+$$
+X''_d=3{,}367374\ \Omega,\quad X'_{\sigma Dd}=0{,}778421\ \Omega,\quad X''_q=3{,}503952\ \Omega
+$$
+
+$$
+X_2=3{,}435663\ \Omega,\qquad T_{a,75}=\frac{3{,}435663}{314{,}159265\cdot0{,}1738042353}=62{,}922\ \mathrm{ms}
+$$
+
+Sübtransiyent sonuçlar hâlâ ampirik olup gerçek amortisör geometrisi ve direnci belirlenmedi. $X_0$, $X_d$, $X_q$ değişmez. Önceki F.c.5 amortisör zaman sabitesi katsayıları eski senaryoya aittir; nihai değer yerine kullanılmaz. 
+
+## I. Kayıplar
+
+### a. Genel (HESAP-125, sistem sınırı)
+
+**Kaynak:** s. 108–110 (PDF s. 59–60). Kitap üç kayıp grubunu ayırır: boştaki kayıplar (demir, sürtünme, vantilasyon), uyarma kayıpları (rotor bakır ve uyartım düzeni), yük kayıpları (stator bakır, akım yığılması ve diğer ilave kayıplar). Temel senkron alan rotor referansında sabittir; harmonikler ve geçici olaylar ayrıca rotor kaybı doğurabilir. Kitabın ihmal önerileri gerçek kaybın sıfır olduğu anlamına gelmez.
+
+![Generatörde enerji akışı ve kayıp grupları.](Figures/generator-kayip-gruplari.svg){width=100%}
+
+Anma aktif çıkış gücü 2120 kW. Önceki 114,915 kW toplam kayıp yalnız eski kayıt, bileşenleri izlenebilir değil; yeni tasarıma zorla eşitlenmeyecek. Harici DC besleme kabulüyle şaft gücü ve harici uyartım girişi ayrı ölçülür; toplam sistem verimi elektrik çıkışının bu iki giriş toplamına oranıdır. Şafttan beslenen uyartıcıda uyartım kaybı ikinci giriş olarak tekrar eklenmez. Uyartıcı mimarisi henüz seçilmedi.
+
+Mevcut DC kayıp ön bütçesi (75 °C): $P_{cu,a}=3 I_n^2 R_{a,75}=30{,}7515$ kW; $P_{cu,m}=I_m^2 R_{m,75}$, pay hariç nominal 127,013 A ile yaklaşık 31,05 kW, %5 akım payı senaryosuyla 34,23 kW. Birincisi nominal işletme hesabına, ikincisi kapasite/termik kontrole aittir. Bu yaklaşık 61,8 kW DC bakır toplamı nihai toplam kayıp değildir.
+
+### b. Boşta meydana gelen demir kayıplarının ayrı ayrı hesabı
+
+#### 1. Demir saçlarda meydana gelen kayıplar (HESAP-126)
+
+S. 110, (223):
+
+$$
+p_{Fe}=\sigma_H\frac f{100}B^2+\sigma_W\Delta^2\left(\frac f{100}\right)^2 B^2\quad[\mathrm{watt/kg}]\qquad (223)
+$$
+
+$B$ tepe endüksiyonu (T), $f$ mıknatıslanma yön değiştirme frekansı (Hz), $\Delta$ sac kalınlığı (mm). Birinci terim histerezis, ikinci terim girdap akımları (Foucault) kaybı. Sabit B ve malzeme için ilk terim f, ikinci terim $f^2\Delta^2$ ile ölçeklenir. Kitabın s. 110 numarasız cetvelinde:
+
+| Sac nev'i | σH | σW | p1 (W/kg) | Yoğunluk (kg/dm³) |
+|---|---:|---:|---:|---:|
+| I (3,60) | 4,80 | 19,2 | 3,6 | 7,80 |
+| II (3,00) | 4,70 | 10,4 | 3,0 | 7,75 |
+| III (2,30) | 3,80 | 6,4 | 2,3 | 7,65 |
+| IV (1,70) | 2,85 | 4,4 | 1,7 | 7,60 |
+
+$p_1$ 1 T, 50 Hz ve 0,5 mm için özgül kayıptır. Gerçek sac kalitesi ve kalınlığı seçilmediği için III tipi, 0,5 mm yalnız sayısal karşılaştırma senaryosu olarak kullanılır. (223):
+
+$$
+p_{Fe,H}=3{,}8\frac{50}{100}B^2=1{,}9 B^2,\qquad
+p_{Fe,W}=6{,}4\cdot0{,}5^2\left(\frac{50}{100}\right)^2 B^2=0{,}4 B^2
+$$
+
+$$
+p_{Fe}=2{,}3 B^2\quad[\mathrm{W/kg}]
+$$
+
+Örnek $B=1$ T: 1,9 W/kg histerezis, 0,4 W/kg girdap; 1,7 T için 6,647 W/kg. Bunlar üniform sinüsoidal mıknatıslanma için özgül değerlerdir; diş ve boyunduruk kütleleri, efektif endüksiyon, işçilik ve yoke alan dağılımı düzeltmeleri henüz uygulanmadı. S. 111–112, (224)–(227), Şekil 57 yüksek frekans/kalın sac halinde girdap akımı reaksiyonuyla endüksiyonun sac boyunca üniform olmadığını açıklar. Geçirgenlik ve özdirenç gerçek sac seçimine bağlı olduğundan reaksiyon katsayıları sayısal hesaplanmadı; (225)'te normal (223)'teki kalınlık çarpanı açık görünmediğinden birim yorumu ayrıca kontrol edilecek. Temel 50 Hz özgül kayıp örneği (223)'tür, yüksek frekans doğrulaması değildir.
+
+![Sac tiplerine ve endüksiyona göre özgül kayıp karşılaştırması; 50 Hz, 0,5 mm.](Figures/ozgul-demir-kaybi.svg){width=100%}
+
+Sonraki I.b.2: s. 112 ve devamı, (228a,b) ile diş ve boyunduruk kütlesi, işçilik faktörü ve toplam demir kayıpları. Gerçek malzeme verisi ve FEM/termik doğrulama açıktır.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–108, 175–176, 179–181, 185–191, 193–195, 197–200. PDF sayfaları: 6–35, 38–59, 92–95, 98–105.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–112, 175–176, 179–181, 185–191, 193–195, 197–200. PDF sayfaları: 6–35, 38–61, 92–95, 98–105.

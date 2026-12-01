@@ -57,3 +57,5 @@ v0.29: yukte-enduvi-mmk.svg, yukte-fazor.svg, yukte-occ-ve-mmk.svg — yükte MM
 v0.30: yukte-kutup-kacak-yolu.svg, yukte-kutup-aki-karsilastirma.svg, yukte-mmk-duzeltme.svg, yukte-maksimum-uyartim.svg, yukte-gerilim-degisimi.svg — yükte kaçak, MMK, maksimum uyartım ve gerilim değişimi.
 
 v0.31: uyartim-bobin-tipleri.svg, uyartim-bobin-kesiti.svg, uyartim-ortalama-sarim.svg, uyartim-elektriksel-kontrol.svg — uyartım bobini, ölçüler, gerilim ve akım yoğunluğu.
+
+v0.32: uyartim-sonrasi-transiyent.svg, generator-kayip-gruplari.svg, ozgul-demir-kaybi.svg — H sonrası F kontrolü, kayıp grupları ve özgül demir kaybı.
