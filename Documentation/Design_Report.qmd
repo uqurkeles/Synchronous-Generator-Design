@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.13"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.14"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1673,6 +1673,8 @@ $$
 b_o=2\cdot5{,}88+2\cdot2{,}4+1{,}2=17{,}76\ \mathrm{mm}
 $$
 
+![Oluk genişliğini oluşturan kalınlıkların açıklayıcı ölçü zinciri.](Figures/yalitim-genislik-zinciri.svg){width=95%}
+
 Önceki 18 mm oluk genişliği korunur. Hesap ölçüsüne göre 0,24 mm ilave fark kalır. 1,2 mm işleme payı zaten denklem içindedir; 0,24 mm onun dışında kalan farktır.
 
 ##### Oluk yüksekliği (HESAP-039)
@@ -1729,6 +1731,8 @@ $$
 k_{Cu,paket}=\frac{16\cdot3\cdot5}{(2\cdot5{,}6)(8\cdot3{,}6)}=0{,}74405
 $$
 
+![Brüt oluk ve ideal iletken paketi bakır doluluk oranları.](Figures/yalitim-doluluk-kontrol.svg){width=95%}
+
 Bu son değer eski J.b hesabıyla uyumludur. İki oran farklı referans alanlarına aittir. Boşluk, reçine ve kılıf dahil net termal model değildir.
 
 | Büyüklük | Sonuç |
@@ -1744,8 +1748,280 @@ Bu son değer eski J.b hesabıyla uyumludur. İki oran farklı referans alanlar�
 | Brüt bakır doluluk oranı | %25,40 |
 | İdeal iletken paketi doluluk oranı | %74,40 |
 
-**Sıradaki adım:** C.c. Stator saçları ve dış çap. Oluk biçimi ve diş genişliği, diş endüksiyonu, stator boyunduruğu yüksekliği ve dış çapı yeniden hesaplanacak. Önceki 110 mm boyunduruk ve 2951 mm dış çap seçimleri kontrol edilecek.
+**Devam:** Kitap sırası gereği önce C.b.6–8, ardından C.c.
+
+#### 6. Stator oluklarının boyutlandırılması
+
+**Kaynak:** Boduroğlu, s. 44–46 (PDF s. 28–29), (67)–(75), Şekil 25–26.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-25.png" caption="Boduroğlu, s. 44, Şekil 25 — Ağzı açık oluk ve diş boyutları."}
+Şekil 25, s. 44.
+:::
+
+Oluk genişliği arttığında bakır için daha fazla yer, demir diş için daha az yer kalır. Akı aynı kalırsa daralan dişte endüksiyon yükselir. Dışa doğru diş genişliği artar.
+
+##### Diş başı (HESAP-041)
+
+Önceki 18 mm sabit oluk genişliği ile stator iç çevresindeki 44 mm oluk taksimatından:
+
+$$
+b_{di}=\tau_o-b_o=44-18=26\ \mathrm{mm}
+$$
+
+Kitap s. 45 diş başı genişliği için imalat alt sınırını 6 mm veriyor. Burada kama çentiği ve köşe radyüsleri ihmal edilmiştir.
+
+![Oluk ve diş genişliği ile radyal yönde değişen diş geometrisi; temsili kesit.](Figures/dis-geometrisi.svg){width=100%}
+
+##### Görünen diş başı endüksiyonu (HESAP-042)
+
+Boduroğlu s. 44:
+
+$$
+B_{di}=\frac{L_i\cdot\tau_o}{k_e L\cdot b_{di}}\cdot B_{\delta0}\quad[\mathrm{tesla}]\qquad (67)
+$$
+
+$$
+1{,}60\le B_{di}\le1{,}90\quad[\mathrm{tesla}]\qquad (68)
+$$
+
+Burada $L$ kanalsız fiziksel paket uzunluğu 330 mm, $L_i$ fiktif boy 372,857 mm, $k_e$ demir doldurma faktörü (eski seçim 0,91), $B_{\delta0}$ kutup ortasındaki hava aralığı endüksiyonudur. Kitap (67)'de bu sembolü kutup ortası değer için kullanıyor; (80)'deki temel harmonik ile karıştırılmamalı.
+
+$$
+B_{di}=\frac{372{,}857\cdot44}{0{,}91\cdot330\cdot26}\cdot0{,}88
+=1{,}84906\ \mathrm T
+$$
+
+Denklem (69)'daki oluk genişliği sınırını, (67)'nin cebirsel eşdeğeri olarak yazarsak (izin verilen diş başı endüksiyonu 1,90 T):
+
+$$
+b_o\le\left[1-\frac{L_i}{k_e L}\frac{B_{\delta0}}{B_{di}}\right]\tau_o
+\qquad (69)
+$$
+
+$$
+b_o\le\left[1-\frac{372{,}857}{0{,}91\cdot330}
+\frac{0{,}88}{1{,}90}\right]44=18{,}6971\ \mathrm{mm}
+$$
+
+18 mm eski seçim, yalıtım için gereken 17,76 mm alt sınır ile manyetik üst sınır 18,70 mm arasındadır. 0,888528 T koşullu gerilim-kapanış değerinde diş başı yaklaşık 1,867 T, genişlik üst sınırı yaklaşık 18,45 mm olur. Her iki durumda da aralık dardır.
+
+![Oluk genişliğine göre görünen diş başı endüksiyonu; yalıtım alt sınırı ve 1,90 T sınırı birlikte gösterilmiştir.](Figures/dis-enduksiyon-oluk-genisligi.svg){width=100%}
+
+##### Oluk derinliği
+
+Boduroğlu s. 45:
+
+$$
+3\ \mathrm{cm}\le h_o\le12\ \mathrm{cm}\qquad (70)
+$$
+
+$$
+4\le\frac{h_o}{b_o}\le6\qquad (71)
+$$
+
+$$
+h_o=10{,}5\ \mathrm{cm},\qquad \frac{105}{18}=5{,}8333
+$$
+
+Her iki koşul sağlanıyor. 80,58 mm hesap derinliği de 4,477 oranıyla geometrik aralıktadır. Dolayısıyla 105 mm tek zorunlu çözüm değil; eski seçim olarak korunmuştur. Derin oluk kaçak reaktansı artırabilir ve darbe kısa devre akımını azaltabilir. F bölümünde bu etkiler yeniden hesaplanacak.
+
+Sabit 18 mm oluk genişliği ve kama çentiği ihmal edilerek radyal derinlik $x$ için geometrik türetim:
+
+$$
+\tau(x)=\frac{\pi(D+2x)}N,\quad b_d(x)=\tau(x)-b_o
+$$
+
+Aynı diş akısının korunduğu ilk yaklaşımda $B'_d(x)=B_{di}b_{di}/b_d(x)$:
+
+| Konum | Diş genişliği | Görünen endüksiyon |
+|---|---:|---:|
+| Diş başı (0 mm) | 26,000 mm | 1,849 T |
+| Oluk ortası (52,5 mm) | 27,832 mm | 1,727 T |
+| Diş dibi (105 mm) | 29,665 mm | 1,621 T |
+
+Ortadaki 1,727 T, B bölümündeki yaklaşık 1,5–1,7 T tercih aralığının biraz üzerindedir. Bu bir uyarıdır; gerçek diş endüksiyonu düzeltmesi ve malzeme eğrisi E bölümünde gereklidir.
+
+![Radyal konuma göre diş genişliği ve görünen diş endüksiyonu; sabit genişlikli oluk, kama çentiği ihmal edilmiştir.](Figures/dis-enduksiyon-derinlik.svg){width=100%}
+
+##### Sanal ve hakiki diş endüksiyonu (HESAP-043, ön kontrol)
+
+Kitap s. 45–46, (72)–(75) ile diş çok doyduğunda akının bir kısmının oluk içinden de geçmesini hesaba katıyor.
+
+$$
+\Phi'_d=\Phi_d+\Phi_{ol}\qquad (72)
+$$
+
+$$
+k_d=\frac{q_o}{q_d}=\frac{\tau_{om}-k_e b_d}{k_e b_d}\qquad (73)
+$$
+
+$$
+B'_d=B_d+k_d B_{ol}\qquad (74)
+$$
+
+$$
+B_d=B'_d-0{,}4\pi k_d H\qquad (75)
+$$
+
+(75) kitapta gauss ve A/cm sisteminde verilmiştir. Tesla için düzeltme terimi $10^{-4}$ ile çarpılır. Buradaki $k_d$ oluk/demir kesit oranıdır, F bölümündeki boyuna alan faktörü ile aynı değildir. Orta kesitte (73) ile yaklaşık 0,8096 bulunur. Gerçek $B_d$ için seçilen saçın B–H eğrisi ve $H_d$ gerekir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-26.png" caption="Boduroğlu, s. 46, Şekil 26 — Sanal diş endüksiyonundan gerçek diş endüksiyonuna geçiş."}
+Şekil 26, s. 46.
+:::
+
+Diş başı görünen endüksiyonu 1,8 T üzerinde olduğundan bu düzeltme önemlidir. Şu aşamada malzeme eğrisi kesinleşmediği için gerçek endüksiyonu uydurmuyoruz. E bölümünde çözülecek.
+
+#### 7. Stator sargısında kullanılan bakırın toplam ağırlığı
+
+**Kaynak:** s. 47, (76)–(78).
+
+$$
+l_{ort}=2(L_{topl}+1{,}4y+2{,}5b_1+20b_a)\quad[\mathrm{cm}]\qquad (76)
+$$
+
+(76), C.a'daki (32) ile aynı ortalama sarım uzunluğu bağıntısıdır. Kitap s. 47'de $b_1$ alt bobin yanı kılıfının sıkıştırma parmaklarından dışarıya taşması olarak açıklanır; önceki C.a açıklamasındaki tabaka adlandırması buna göre okunmalıdır. Önceki $l_{ort}=204{,}24$ cm korunuyor.
+
+##### Toplam iletken uzunluğu ve bakır ağırlığı (HESAP-044)
+
+$$
+L_{am}=m\cdot a\cdot w_a\cdot l_{ort}=z_a\cdot\frac{l_{ort}}2\quad[\mathrm{cm}]\qquad (77)
+$$
+
+$$
+L_{am}=3\cdot2\cdot240\cdot204{,}24=294105{,}6\ \mathrm{cm}=2941{,}056\ \mathrm m
+$$
+
+Bu toplam aktif iletken eşdeğeri uzunluğudur. İki paralel kısmi iletkenin her biri 15 mm² olduğundan fiziksel kısmi iletken uzunlukları toplamı 5882,112 m, eşdeğer kesit 30 mm²'dir.
+
+$$
+G_{cu\,a}=\gamma_{cu}\cdot L_{am}\cdot q_{cu\,a}\cdot10^{-3}\quad[\mathrm{kg}]\qquad (78)
+$$
+
+Kitap bakır yoğunluğunu $\gamma_{cu}=8{,}9$ g/cm³ alır. Kesit $q_{cu\,a}=30$ mm² = 0,30 cm².
+
+$$
+G_{cu\,a}=8{,}9\cdot294105{,}6\cdot0{,}30\cdot10^{-3}=785{,}261952\ \mathrm{kg}
+$$
+
+Aktif paket içindeki 780 mm/tur ile 1262,4 mm/tur bobin başı uzunluğu oranından yaklaşık 299,89 kg paket içi ve 485,37 kg bobin başı bakırı bulunur. Bağlantı uçları ve üretim firesi dahil değildir.
+
+![Toplam bakırın paket içi ve bobin başı payları; ortalama sarım uzunluğu varsayımıyla.](Figures/stator-bakir-kutlesi.svg){width=100%}
+
+#### 8. İlk hesap kontrolu
+
+**Kaynak:** s. 47–48, (79)–(82).
+
+##### Sargı ve endüksiyon (HESAP-045)
+
+Kitap (79)'un toplam iletken cinsinden son eşitliği:
+
+$$
+w_a=\frac{z_a}{2\cdot m\cdot a}=\frac{2880}{2\cdot3\cdot2}=240
+\qquad (79)
+$$
+
+Boşta hava aralığı temel harmonik genliği için kitap (80)'de $B_{\delta0}$ gösterimini kullanır:
+
+$$
+B_{\delta0}=\frac{U_0}{4{,}44\cdot f\cdot w_a\cdot\xi_a\cdot\tau_p\cdot L_i\cdot2/\pi}\quad[\mathrm{tesla}]
+\qquad (80)
+$$
+
+Faz gerilimi $U_0=3637{,}3067$ V. Önceki değerlerle temel genlik 0,916008 T. Beta 0,97 kabulü altında kutup ortası değeri 0,888528 T. Bu gerilim kapanışı değeridir; eski 0,88 T çalışma kabulüyle fark açık tutulmaktadır.
+
+$$
+A_{an}=\frac{2\cdot m\cdot w_a\cdot I_n}{\pi D}
+=\frac{z_a}{a}\frac{I_n}{\pi D}\qquad (81)
+$$
+
+$D=252{,}1$ cm ile $A_{an}=441{,}55466$ A/cm.
+
+Normal soğutma için termik zorlanma:
+
+$$
+1000\le A_{an}\cdot s_a\le2800
+\quad[\mathrm{A^2/(cm\cdot mm^2)}]\qquad (82)
+$$
+
+$$
+A_{an}s_a=441{,}55466\cdot4{,}04756=1787{,}22\ \mathrm{A^2/(cm\cdot mm^2)}
+$$
+
+Kitabın ön tasarım aralığı sağlanıyor. J bölümündeki ısıl modelin yerine geçmez. Ayrıca s. 48'e göre (11) ve (12)'den bulunan C değerleri arasındaki fark %10'u geçmemeli. C.b.3'teki 4,4732 ve 4,4760 sonuçlarının farkı yaklaşık %0,064; kapanış sağlanıyor.
+
+![Termik zorlanma ve oluk oranının kitap aralıklarıyla karşılaştırılması.](Figures/ilk-hesap-kontrol.svg){width=100%}
+
+### c. Stator saçları ve stator dış çapının tespiti
+
+**Kaynak:** s. 48–49, (83)–(84), Şekil 31 (s. 58, PDF s. 35).
+
+Stator dış çapı 100 cm'den büyük makinelerde kitap tek parça halka yerine zımbalanmış saç segmentlerinin birbiri üzerine kaydırılarak yerleştirilmesini anlatıyor. Bizim statorumuz bu sınıfta. İnce saçların yalıtılarak paketlenmesi girdap akımlarını azaltır. S. 49'da $k_e=0{,}9\ldots0{,}92$ aralığı veriliyor; eski 0,91 seçimini koruyoruz. Belirli bir saç kalite kodu, B–H ve kayıp eğrisi henüz belirlenmedi.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-31.png" caption="Boduroğlu, s. 58, Şekil 31 — Çıkık kutuplu makinenin manyetik devresi, stator boyunduruğu ve akı yolu."}
+Şekil 31, s. 58.
+:::
+
+##### Stator boyunduruğu yüksekliği (HESAP-046)
+
+Bir kutuptan statora giren toplam faydalı akı, simetrik durumda stator boyunduruğunda sağa ve sola iki kola ayrılır. Bu nedenle boyunduruk kesiti hesabında 2 katsayısı bulunur.
+
+$$
+B_{ba}=\frac{\Phi_0}{2k_e\cdot L\cdot h_{ba}}
+=1{,}00\ldots1{,}20\quad[\mathrm{tesla}]\qquad (83)
+$$
+
+Burada $L$ kanalsız paket boyudur (0,330 m); $h_{ba}$ stator boyunduruk yüksekliği. Akı Wb ile kullanılınca uzunluklar metre olmalıdır. Kitap s. 49'da $\Phi_0=\alpha_i\tau_p L_i\beta B_{\delta0\,max}$ ifadesini temel harmonik genliği cinsinden veriyor. Eski kutup ortası 0,88 T kabulüyle eşdeğer (40) üzerinden $\Phi_0=0{,}070380514$ Wb.
+
+![Bir kutbun statora giren akısının boyundurukta ikiye bölünmesi; kavramsal akı yolu.](Figures/stator-boyunduruk-aki.svg){width=100%}
+
+Önceki 1,10 T hedefiyle (83)'ü düzenleyelim:
+
+$$
+h_{ba}=\frac{0{,}070380514}{2\cdot0{,}91\cdot0{,}330\cdot1{,}10}
+=0{,}10653061\ \mathrm m
+$$
+
+Kitap mekanik dayanım için $h_{ba}$ en az oluk yüksekliğine eşit, genel olarak daha büyük seçilmeli diyor. 106,53 mm hesap değeri ve 105 mm oluk için eski 110 mm seçimi korunur.
+
+$$
+B_{ba}=\frac{0{,}070380514}{2\cdot0{,}91\cdot0{,}330\cdot0{,}110}
+=1{,}065306\ \mathrm T
+$$
+
+0,888528 T koşullu kapanış endüksiyonunda aynı kesitte boyunduruk endüksiyonu yaklaşık 1,076 T. Her iki değer de kitap aralığında. Mekanik dayanım yalnızca bu ön oranla doğrulanmış değildir.
+
+![Boyunduruk yüksekliği ile endüksiyon arasındaki ilişki; eski 110 mm seçim ve 1–1,2 T kitap aralığı.](Figures/boyunduruk-enduksiyon.svg){width=100%}
+
+##### Stator dış çapı (HESAP-047)
+
+Boduroğlu s. 49:
+
+$$
+D_a=D+2(h_{oa}+h_{ba})\quad[\mathrm{cm}]\qquad (84)
+$$
+
+$$
+D_a=2521+2(105+110)=2951\ \mathrm{mm}
+$$
+
+![Stator iç ve dış çapları, oluk derinliği ve boyunduruk kalınlığı; gerçek oranlara yakın halka kesiti, 180 oluk temsili olarak gösterilir.](Figures/stator-final-kesit.svg){width=100%}
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Diş başı genişliği | 26,00 mm |
+| Görünen diş başı endüksiyonu | 1,849 T |
+| Oluk derinliği/genişliği | 5,833 |
+| Toplam eşdeğer iletken uzunluğu | 2941,056 m |
+| Stator bakır ağırlığı | 785,262 kg |
+| Termik zorlanma | 1787,22 A²/(cm·mm²) |
+| Boyunduruk hesap yüksekliği | 106,53 mm |
+| Boyunduruk seçilen yüksekliği | 110 mm |
+| Boyunduruk endüksiyonu | 1,0653 T |
+| Stator dış çapı | 2951 mm |
+
+Eski 18 × 105 mm oluk, 110 mm boyunduruk ve 2951 mm dış çap seçimleri korunmuştur. Gerçek diş endüksiyonu, kama çentiği, malzeme ve mekanik/ısıl doğrulama açık. **Sıradaki bölüm: D. Kutup tekerleği (s. 49 ve devamı).**
+
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–43, 175–176 ve 179–181. PDF sayfaları: 6–27, 92–95.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–49, 58, 175–176 ve 179–181. PDF sayfaları: 6–30, 35, 92–95.

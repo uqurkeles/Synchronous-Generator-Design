@@ -9,3 +9,5 @@ Raporun ana dosyası Documentation/Design_Report.qmd. Quarto + Typst, A4, varsay
 Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çalışılmamış bölümlere eski sayısal sonuçlar otomatik taşınmaz. Simülasyon ve ölçümler gerçekten yapılmadan tamamlandı denmez.
 
 Önceki analitik tasarımdaki seçimler yeniden hesaplanarak kontrol edilir. Matematiksel veya fiziksel hata yoksa aynı kabuller korunur. Değişiklik gerekli olduğunda eski ve yeni değer, gerekçe ve etkilenen hesaplar açıkça yazılır; eski sonuca ulaşmak için formül ya da veri değiştirilmez. Öğretici görseller her bölümde artırılır; hesap grafikleri ve kavramsal çizimler gerçek FEM verilerinden ayrılır.
+
+Sohbette hesapları öğretmek için kullanılan açıklayıcı çizimler, karşılaştırma grafikleri ve ölçü şemaları da ilgili rapor bölümünde yer almalı. Etkileşimli sohbet grafikleri rapor için aynı verilerle statik SVG olarak hazırlanır. Kullanıcı yalnızca git pull çalıştırır; tüm dosyalar ve commit işlemleri depoda tamamlanır.

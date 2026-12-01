@@ -21,3 +21,5 @@ C.b.3: enduksiyon-sarim.svg ve enduksiyon-gerilim.svg, koşullu denklem (45) gra
 C.b.4: sargi-faz-kusaklari.svg ve kismi-iletken-kesiti.svg; özgün temsili çizimler.
 
 C.b.5: yalimli iletken ve oluk ölçülerini açıklayan yalıtım SVG'leri, 7 yeni orijinal kaynak kesiti.
+
+v0.14: dis-geometrisi.svg, dis-enduksiyon-oluk-genisligi.svg, dis-enduksiyon-derinlik.svg, stator-bakir-kutlesi.svg, ilk-hesap-kontrol.svg, stator-boyunduruk-aki.svg, boyunduruk-enduksiyon.svg, stator-final-kesit.svg, yalitim-doluluk-kontrol.svg, yalitim-genislik-zinciri.svg — açıklayıcı şemalar ve analitik grafikler; Şekil 25–26 ve 31 kaynak PNG.
