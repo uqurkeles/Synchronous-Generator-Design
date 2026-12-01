@@ -85,3 +85,6 @@ v0.42: rotor-sogutma-genel.svg, aksiyal-kanal-sinir-tabakasi.svg, uyartim-sogutm
 
 
 v0.43: sarim-boyuna-isi-iletimi.svg, isi-diferansiyel-eleman.svg, bakir-kayip-sicaklik.svg, termik-pozitif-geri-besleme.svg, bobin-basi-seri-isi-direnci.svg, bobin-basi-boyuna-sicaklik.svg — J.d 1B ısı dengesi, kayıp geri beslemesi, seri ısıl direnç ve koşullu bobin başı profili.
+
+
+v0.44: stator-paket-isi-kaynaklari.svg, stator-yedi-paket.svg, stator-bobin-demir-temas.svg, stator-paket-temas-katsayisi.svg, stator-paket-sogutma-yuzeyleri.svg, stator-paket-isi-dengesi.svg, stator-paket-sicaklik-profili.svg — stator paketi geometrisi, temas, ısıl denge ve koşullu sıcaklık dağılımı.

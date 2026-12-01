@@ -71,7 +71,8 @@
   - [x] J.c Rotor soğutma (HESAP-163–167): 29,774 m/s çevre; 6,754 m/s koşullu yan akış; h1≈150, h2≈55; 94,05 K sabit kayıp yüzey–hava ön kontrolü, gerçek akış/sıcaklık açık
   - [ ] J.d Demir, hava, bobin ve rotor sıcaklığı; birleşik termik model ve iterasyon
     - [x] J.d giriş ve J.d.1.α (HESAP-168–172): (328)–(338), sıcaklığa bağlı Joule kaybı, bobin başı parametrik çözümü; birleşim sıcaklığı açık
-    - [ ] J.d.1.β Saç paketi içi sargı ve aktif demir, sınırların birleştirilmesi
+    - [x] J.d.1.β (HESAP-173–178): bir saç paketi 3199,14 W demir kaybı, (339)–(354) ısıl ağ; koşullu demir profili, enerji dengesi doğrulandı
+    - [ ] J.d.1.γ–δ Kanal içi bobin, eşdeğer stator denklemi ve sınırların birleştirilmesi
     - [ ] Rotor ayrıntılı ısınma ve sıcaklık iterasyonu
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları

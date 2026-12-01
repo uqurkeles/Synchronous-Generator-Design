@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.43"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.44"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6285,6 +6285,224 @@ Birleşimde Fourier yasası ile bir iki-yan eşdeğer kesit için $Q_j=-\lambda^
 Sıradaki J.d.1.β, s. 166–170, (339) ve devamı: saç paketi içindeki bobinler, aktif demir, iç/dış silindir yüzeyi, radyal kanal ve ısı transferi katsayıları. Sonra sıcaklık ve ısı akısı sınırlarını birlikte çözeceğiz. J.c rotorun ayrıntılı sıcaklık denklemleri henüz açık.
 
 
+##### β. Stator saç paketleri içine yerleştirilmiş olan bobin kısmı ile aktif demirin ısınması
+
+**Kaynak:** Boduroğlu, s. 166–169 (PDF s. 88–89), (339)–(354), Şekil 93; çözülmüş örnek s. 206, 209–211 ve 213 (PDF s. 108–111). Bobinden demire geçen ısı ve demirin kendi kaybı birlikte soğutulur. Bu aşama bir paket için yerel model; bobinin boyuna çözümü sonraki γ–δ adımında birleştirilecek.
+
+![Saç paketinde ısı kaynakları ve soğutma yolları.](Figures/stator-paket-isi-kaynaklari.svg){width=100%}
+
+###### Paket geometrisi (HESAP-173)
+
+A ve C'deki L=390 mm, altı kanal, b_k=10 mm, 330 mm net saç boyu, D=2521 mm, D_a=2951 mm, N=180, b_o=18 mm, h_oa=105 mm korunur. Yedi eşit paket ön kabulü:
+
+$
+l'=\frac{390-6\cdot10}{7}=47{,}142857\ \mathrm{mm}
+$
+
+![Yedi eşit saç paketi ve altı radyal kanal.](Figures/stator-yedi-paket.svg){width=100%}
+
+###### Bobinden demire ısı transferi (HESAP-174)
+
+S. 166 Şekil 93:
+
+$
+Q_{Fe}=h_{Fe}A_{Fe}(\theta-\theta_{Fe})\qquad (339)
+$
+
+$
+A_{Fe}=u_2l'N\qquad (340a),\qquad h_{Fe}=\lambda_2/\delta_2\qquad (340b)
+$
+
+θ bobin, θ_Fe ortalama demir referans üstü sıcaklığı; h_Fe etkin temas katsayısı, A_Fe tek paket için tüm bobinlerin eşdeğer temas alanı. Önceki kılıf orta çevresi u_1=0,1792 m; oluk içi için u_2=u_1 geçici tam etkin çevre kabulü:
+
+$
+A_{Fe}=0{,}1792\cdot0{,}047142857\cdot180=1{,}52064\ \mathrm{m^2}
+$
+
+HESAP-154 ve (309) ile 2,4 mm ana yalıtım, 0,22 W/(m·K) ve durgun hava 0,028 W/(m·K) üzerinden:
+
+$
+h_{Fe}=\left(\frac{0{,}0024}{0{,}22}+\frac{\delta_{hava}}{0{,}028}\right)^{-1}
+$
+
+![Seri ısıl yol.](Figures/stator-bobin-demir-temas.svg){width=100%}
+
+| Eşdeğer hava tabakası | h_Fe (W/m²·K) |
+|---:|---:|
+| 0 mm | 91,667 |
+| 0,10 mm | 69,058 |
+| 0,45 mm | 37,064 |
+
+![Temas tabakası duyarlılığı.](Figures/stator-paket-temas-katsayisi.svg){width=100%}
+
+Ana örnek 0,10 mm, h_Fe=69,058296, F=h_Fe A_Fe=105,012807 W/K; gerçek temas ve VPI doğrulanmadı. İdeal temas ve kitaptaki 0,45 mm örneği alternatif.
+
+###### Demir kaybı ve soğutma yüzeyleri (HESAP-175)
+
+I.b.2'deki temel stator demir kaybı 22,39398 kW. Yedi eşit pakete üniform dağılım:
+
+$
+P'_{Fek}=22393{,}98/7=3199{,}14\ \mathrm W
+$
+
+Kutup yüzey kaybı rotor tarafında; ayrı diş pulsasyonu ve cephe metal kaybı bu temel demir kaybına eklenmedi. S. 209 örneğindeki gibi paket yan cidarlarının toplam alanı:
+
+$
+A_y=2\left[\frac{\pi}{4}(D_a^2-D^2)-Nb_oh_{oa}\right]
+=3{,}015620925\ \mathrm{m^2}
+$
+
+İç silindir için, oluk açıklıkları çıkarılarak:
+
+$
+A_{\mathrm{ç,iç}}=(\pi D-Nb_o)l'=0{,}220626454\ \mathrm{m^2}
+$
+
+Dış silindir geometrik alanı:
+
+$
+A_{\mathrm{ç,dış}}=\pi D_a l'=0{,}437053882\ \mathrm{m^2}
+$
+
+Kitap s. 209–211'de dış yüzeyi hesaplar, sayısal A_k hesabında iç silindir alanı ile yan yüzeyleri kullanır; aynı yaklaşımı koruyarak ana modelde A_ç=A_ç,iç, dış yüzey adyabatik ön kabulü. Dış yüzey gerçekten soğutuluyorsa alternatif modelde eklenir. Yan yüzlerin ikisi de hava ile temas eden **orta paket** referansı; uç paketler ve gerçek oluk geometrisi ayrı doğrulanacak. Demir ve bobin alanları aynı büyüklük değildir.
+
+![Saç paketi yan cidar ve iç silindir alanları.](Figures/stator-paket-sogutma-yuzeyleri.svg){width=100%}
+
+###### Saç paketinin enerji dengesi ve sıcaklık dağılımı (HESAP-176)
+
+S. 167–168:
+
+$
+Q_y=h_y A_y(\theta_y-\theta_{h2})\qquad (341)
+$
+
+$
+Q_{\mathrm{ç}}=h_{ort} A_{\mathrm{ç}}(\theta_{Fe}-\theta_{h2})\qquad (342)
+$
+
+$
+Q_{Fe}+P'_{Fek}=Q_y+Q_{\mathrm{ç}}\qquad (343)
+$
+
+(344): Q_y=Q_Fe+P'_Fek−Q_ç. θ_y yan cidar, θ_h2 kanal girişindeki yerel hava. Kitabın s. 208 örneğindeki gibi saçların enine λ_q=1 W/(m·K); boyuna (radyal) iletkenlik sonsuz kabulü (342)'de ortalama demir sıcaklığının kullanılması için. Gerçekte her ikisi malzeme ve istif faktörüne bağlıdır. J.b.3'te 5 m/s için h_y=h_ort=39,4055 W/(m²·K) ön kabulü; s. 209 örneği de iki yüzeyde aynı katsayıyı kullanır.
+
+Kitabın (345)–(350) zinciri, yan cidarlardan akan ısı için üniform eşdeğer hacimsel kaynak:
+
+$
+w_q=\frac{Q_y}{A_y l'/2},\qquad w_q+\lambda_q\frac{d^2\theta}{dz^2}=0\qquad (345)
+$
+
+$
+\theta=-\frac{w_q z^2}{2\lambda_q}+Az+B\qquad (346)
+$
+
+z=±l'/2 için θ=θ_y; A=0, B=θ_y+w_q l'^2/(8λ_q).
+
+$
+\theta(z)=\theta_y+\frac{w_q l'^2}{8\lambda_q}\left[1-\left(\frac{2z}{l'}\right)^2\right]\qquad (347)
+$
+
+$
+\theta_{Fe,max}=\theta_y+\frac{w_q l'^2}{8\lambda_q}\qquad (348)
+$
+
+$
+\theta_{Fe}=\theta_y+\frac{w_q l'^2}{12\lambda_q}\qquad (349)
+$
+
+$
+\theta_{Fe,max}=1{,}5\theta_{Fe}-0{,}5\theta_y\qquad (350)
+$
+
+Ortalama ile maksimum ayrıdır. (351) ve (352) ile:
+
+$
+\theta_{Fe}=\theta_y+\frac{Q_{Fe}+P'_{Fek}-h_{ort}A_{\mathrm{ç}}(\theta_{Fe}-\theta_{h2})}{A_T}
+\qquad (351)
+$
+
+$
+\frac{1}{A_T}=\frac{l'}{6A_y\lambda_q}\qquad (352)
+$
+
+A_T ısıl iletkenlik W/K, alan değil; kitap taramasındaki ısıl katsayı alt indisini karışmaması için T ile gösteriyoruz. Q_y/A_T ortalama demir ile yan cidar arasındaki sıcaklık farkı. Bizde A_T=383,8063 W/K.
+
+###### Birleşik demir-bobin katsayıları (HESAP-177)
+
+S. 169 (353)–(354), kitap örneği s. 211: A_Fe geometrik alanıyla ısıl iletkenlik A_{Fe,th}=h_Fe A_Fe ayrımı için burada F kullanıldı. H_y=h_y A_y=118,83205 W/K, H_ç=h_ort A_ç=8,693896 W/K.
+
+$
+d=1+H_y/A_T=1{,}30961464
+$
+
+$
+A_k=dH_{\mathrm{ç}}+H_y=130{,}217704\ \mathrm{W/K}
+$
+
+$
+c=\frac{A_k}{A_k+dF}=0{,}48635150,\qquad
+\frac1A=\frac{d}{A_k+dF}=0{,}004891294\ \mathrm{K/W}\qquad (354a-d)
+$
+
+d boyutsuz, c boyutsuz, A ve A_k W/K; A yüzey alanı değil. (343) ve (351) kullanıldığında ortalama demir için (368)'e karşılık gelen türetilen ifade:
+
+$
+\theta_{Fe}=\frac{P'_{Fek}}A+(1-c)\theta+c\theta_{h2}
+$
+
+(339)'a yerine koyunca (353):
+
+$
+Q_{Fe}=F\left[c(\theta-\theta_{h2})-\frac{P'_{Fek}}A\right]\qquad (353)
+$
+
+Bu ifade demir kaybı nedeniyle bobine doğru da ısı geçebileceğini gösterir. S. 211 örneğindeki d≈1,35, A_k≈115,47, c≈0,49 ile aynı cebirsel yöntem; farklı geometri nedeniyle sayısal sonuçların birebir eşit olması gerekmez.
+
+###### Koşullu sıcaklık ve enerji dengesi (HESAP-178, türetilen)
+
+Örnek yerel bobin sıcaklığı T=100 °C, kanal havası T_h2=50 °C (önceki 40 °C giriş + kitap s. 211'deki 10 K rotor ön ısınması senaryosu, hesaplanmış hava sıcaklığı değildir). 20 °C ortak referansla θ=80 K ve θ_h2=30 K. Ortalama demir:
+
+$
+T_{Fe}=20+3199{,}14\cdot0{,}004891294
++(1-0{,}4863515)\cdot80+0{,}4863515\cdot30
+=91{,}33036\ ^\circ\mathrm C
+$
+
+$
+Q_{Fe}=105{,}012807(100-91{,}33036)=910{,}42338\ \mathrm W
+$
+
+$
+T_y=50+\frac{91{,}33036-50}{1{,}30961464}=81{,}55918\ ^\circ\mathrm C
+$
+
+$
+Q_y=118{,}83205(81{,}55918-50)=3750{,}24155\ \mathrm W,\quad
+Q_{\mathrm{ç}}=8{,}693896(91{,}33036-50)=359{,}32183\ \mathrm W
+$
+
+Enerji dengesi: 910,42338+3199,14=4109,56338 W; 3750,24155+359,32183=4109,56338 W. Sayısal artık 1,5×10⁻¹² W altında (yuvarlatılmamış değerlerle). $w_q=52759{,}00$ W/m³. (350):
+
+$
+T_{Fe,max}=1{,}5\cdot91{,}33036-0{,}5\cdot81{,}55918=96{,}21595\ ^\circ\mathrm C
+$
+
+![Koşullu bir paket ısı dengesi.](Figures/stator-paket-isi-dengesi.svg){width=100%}
+
+![Parabolik paket sıcaklığı; bobin 100 °C ve hava 50 °C varsayımı.](Figures/stator-paket-sicaklik-profili.svg){width=100%}
+
+| Eşdeğer temas | Ortalama demir °C | Yan yüzey °C | Maksimum demir °C | Bobinden demire W |
+|---|---:|---:|---:|---:|
+| 0,00 mm | 92,578 | 82,512 | 97,611 | 1034,52 |
+| 0,10 mm | 91,330 | 81,559 | 96,216 | 910,42 |
+| 0,45 mm | 88,623 | 79,492 | 93,188 | 641,22 |
+| 0,10 mm, dış silindir de etkin | 88,119 | 79,107 | 92,625 | 1247,63 |
+
+Bobin sıcaklığı sabit tutulduğu için daha zayıf temas demirin daha soğuk görünmesine yol açar; bu bobin sıcaklığının düşeceği anlamına gelmez. Birleşik modelde ısı üretimi sabit akım ve sıcaklıkla ilişkilidir; bobin sıcaklığı kendisi çözülecek. Aynı şekilde dış silindir soğutması ana kabul değil. Yedi paketin toplam demir kaybı doğrulandı ancak tek orta paketin sıcaklığı tüm makineye doğrudan çoğaltılmaz.
+
+**Sıradaki:** J.d.1.γ (355)–(358) soğutma kanalındaki bobin parçası, δ (359)–(369) birleştirilmiş bobin denklemi; (364)–(365) sıcaklık/akı sürekliliği ile birleşim sıcaklığı. Bu bölümde gerçek stator sıcaklığı ve rotor çözümü tamamlanmadı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–166, 175–176, 179–181, 185–191, 193–195, 197–210, 218–219. PDF sayfaları: 6–35, 38–88, 92–95, 98–110, 114.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–169, 175–176, 179–181, 185–191, 193–195, 197–213, 218–219. PDF sayfaları: 6–35, 38–89, 92–95, 98–111, 114.
