@@ -19,3 +19,5 @@ C.b.2: kutup-ortme.svg, fiktif-kutup-alani.svg, kutup-akisi-karsilastirma.svg, e
 C.b.3: enduksiyon-sarim.svg ve enduksiyon-gerilim.svg, koşullu denklem (45) grafikleri.
 
 C.b.4: sargi-faz-kusaklari.svg ve kismi-iletken-kesiti.svg; özgün temsili çizimler.
+
+C.b.5: yalimli iletken ve oluk ölçülerini açıklayan yalıtım SVG'leri, 7 yeni orijinal kaynak kesiti.

@@ -9,3 +9,5 @@ Rapor, gerekli kaynak kesitlerini Documentation/Figures/Private/ klasöründen d
 v0.12 için 18 PNG ham PDF'den çıkarıldı ve siyah-beyaz optimize edilerek doğrudan depoya eklendi. Normal kullanımda yalnızca `git pull` yeterlidir. Rapor görselleri otomatik alır.
 
 Yeni bölümlerde gerekirse orijinal PDF'den yeni kesitler üretmek için References/extract_book_figure.py kullanılabilir. PDF render doğrulaması henüz yapılmadı.
+
+v0.13: Şekil 21–24, Cetvel 11, Şekil 96 ve s. 180 örnek iletken kesiti depoya eklendi; toplam 25 kaynak PNG.

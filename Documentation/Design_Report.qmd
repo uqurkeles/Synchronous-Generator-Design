@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.12"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.13"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1592,6 +1592,160 @@ $$
 
 **Sıradaki adım:** C.b.5. Sargının yalıtılması. 6,3 kV ve ağzı açık, yassı iletken bobinli iki tabakalı sargı için özellikle s. 40–43'teki ilgili alt başlığı inceleyeceğiz. Diğer düşük gerilimli sargı türlerini tasarımımıza doğrudan uygulamayacağız.
 
+#### 5. Sargının yalıtılması
+
+**Kaynak:** Boduroğlu, basılı s. 31–43 (PDF s. 21–27), özellikle s. 40–43, ağzı açık oluklu ve yassı iletken bobinli iki tabakalı sargı alt başlığı. Şekil 21–24, Cetvel 11, (65)–(66); çözülmüş örnek s. 180–181, Şekil 96 (PDF s. 95).
+
+##### Yalıtım düzeni
+
+Kitap, farklı gerilim ve oluk tiplerine uygun birkaç sargı yapısını inceliyor. Bizim 6,3 kV, açık oluklu, iki tabakalı form verilmiş bobinimiz için s. 40–43'teki yöntemi uyguluyoruz. Diğer tiplerdeki (57)–(64) bağıntılarını bu oluğa taşımıyoruz.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-21.png" caption="Boduroğlu, s. 40, Şekil 21 — Açık olukta yassı iletkenli iki tabakalı bobin."}
+Boduroğlu, Şekil 21, s. 40.
+:::
+
+Her bobin yanındaki kısmi iletkenler ayrı ayrı yalıtılır. Bobin yanının etrafındaki pres edilmiş kılıf ana yalıtımı oluşturur. Üst ve alt bobin yanları arasına ara şerit konur; oluk ağzındaki kama ve altındaki şerit bobini mekanik olarak tutar. Kitap A ve B yalıtım sınıfları için farklı malzemeler anlatıyor. Gerçek modern yalıtım sistemi, sıcaklık sınıfı ve dielektrik dayanımı bu geometrik ön hesapla kesinleşmez.
+
+##### Yalıtılmış iletken boyutları (HESAP-036)
+
+Eski tasarımdaki iki sütun ve sekiz sıra düzenini koruyoruz. Her kısmi iletkenin çıplak bakır kesiti 5 mm genişlik × 3 mm yükseklik. Kitabın s. 180'deki örneğinde 4×3 mm çıplak iletken 4,6×3,6 mm yalıtılmış olarak verilmiştir. Bu örnekteki toplam 0,6 mm boyut ilavesini bizim önceki kabulümüzde de kullanmıştık. Bu, her tarafa 0,3 mm eşdeğer ilave demektir; üretici tarafından doğrulanmış bir yalıtım kalınlığı değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-ornek-180-iletken.png" caption="Boduroğlu, s. 180 — Çözülmüş örnekte çıplak ve yalıtılmış kısmi iletken boyutları."}
+Boduroğlu, s. 180, örnek iletken kesiti.
+:::
+
+$$
+5+0{,}6=5{,}6\ \mathrm{mm},\qquad 3+0{,}6=3{,}6\ \mathrm{mm}
+$$
+
+Kitap s. 41'de oluk boyutlandırmasında yalıtılmış iletkenlerin dış ölçülerine %5 ilave ister. Bir kısmi iletkenin hesap genişliği $b'_{cu}$ ve bir bobin yanındaki sekiz sıranın toplam hesap yüksekliği $h'_{cu}$:
+
+$$
+b'_{cu}=1{,}05\cdot5{,}6=5{,}88\ \mathrm{mm}
+$$
+
+$$
+h'_{cu}=8\cdot1{,}05\cdot3{,}6=30{,}24\ \mathrm{mm}
+$$
+
+Yan yana duran kısmi iletken sayısı $u=2$. Bir bobin yanı 16 kısmi iletken, bir oluk 32 kısmi iletken içerir.
+
+![Çıplak bakır, yalıtılmış iletken ve %5 boyut ilavesi. Hesap ölçüleri üretim toleransının yerine geçmez.](Figures/yalitim-iletken-boyutlari.svg){#fig-yalitim-iletken width=95%}
+
+##### Ana kılıf, ara şerit ve işleme payları (HESAP-037)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-22.png" caption="Boduroğlu, s. 41, Şekil 22 — Nominal gerilim ve paket uzunluğuna bağlı pres edilmiş kılıf kalınlığı."}
+Boduroğlu, Şekil 22, s. 41.
+:::
+
+390 mm = 39 cm paket için Şekil 22'nin kısa paket ($L_{topl}\le80$ cm) eğrisi kullanılır. 6300 V basamak sınırındadır: kısa paket eğrisinde 2,0 mm alt, 2,4 mm üst basamak. Eski 2,4 mm seçimini ihtiyatlı üst değer olarak koruyoruz.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-23.png" caption="Boduroğlu, s. 42, Şekil 23 — Nominal gerilime bağlı ara şerit kalınlığı."}
+Boduroğlu, Şekil 23, s. 42.
+:::
+
+Şekil 23'te 6300 V civarında 3 mm ile 4 mm arasında basamak bulunuyor. Eski 4 mm seçimi üst basamak kabulü olarak korunuyor. Kitap s. 42'de kama altı şeridini tüm gerilimlerde 0,5 mm alıyor.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-11.png" caption="Boduroğlu, s. 42, Cetvel 11 — Oluk genişliği ve yüksekliği için işleme payları."}
+Boduroğlu, Cetvel 11, s. 42.
+:::
+
+Cetvel 11'de kısa paket ve 6300 V'a kadar sütunundan $\delta_b=1{,}2$ mm ve $\delta_h=1{,}0$ mm okunur.
+
+| Sembol | Değer | Kaynak |
+|---|---:|---|
+| $\delta_k$ | 2,4 mm | Şekil 22; eski üst basamak seçimi |
+| $\delta_{aş}$ | 4 mm | Şekil 23; eski üst basamak seçimi |
+| $\delta_{ü}$ | 0,5 mm | s. 42, kama altı şeridi |
+| $\delta_b$ | 1,2 mm | Cetvel 11 |
+| $\delta_h$ | 1,0 mm | Cetvel 11 |
+| $h_k$ | 5 mm | Eski kama kabulü; Şekil 96 örneği |
+
+##### Oluk genişliği (HESAP-038)
+
+Boduroğlu s. 43, denklem (65):
+
+$$
+b_o=u\cdot b'_{cu}+2\delta_k+\delta_b\quad[\mathrm{mm}]\qquad (65)
+$$
+
+$$
+b_o=2\cdot5{,}88+2\cdot2{,}4+1{,}2=17{,}76\ \mathrm{mm}
+$$
+
+Önceki 18 mm oluk genişliği korunur. Hesap ölçüsüne göre 0,24 mm ilave fark kalır. 1,2 mm işleme payı zaten denklem içindedir; 0,24 mm onun dışında kalan farktır.
+
+##### Oluk yüksekliği (HESAP-039)
+
+Boduroğlu s. 43, denklem (66):
+
+$$
+h'_o=2h'_{cu}+4\delta_k+\delta_{aş}+\delta_{ü}+\delta_h\quad[\mathrm{mm}]\qquad (66)
+$$
+
+$$
+h'_o=2\cdot30{,}24+4\cdot2{,}4+4+0{,}5+1=75{,}58\ \mathrm{mm}
+$$
+
+Bu, kama hariç oluk yüksekliğidir. Şekil 21'de toplam oluk yüksekliğinin kama yüksekliğini de içerdiği gösterilir.
+
+$$
+h_o=h'_o+h_k=75{,}58+5=80{,}58\ \mathrm{mm}
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-96.png" caption="Boduroğlu, s. 181, Şekil 96 — Çözülmüş örnekte kama dahil oluk geometrisi."}
+Boduroğlu, Şekil 96, s. 181. Örnek makinenin boyutları doğrudan bizim makineye aktarılmaz.
+:::
+
+Eski 105 mm oluk derinliğini şimdilik koruyoruz. Yalıtılmış bobinler ve kama için hesaplanan minimum derinliğe göre fark:
+
+$$
+105-80{,}58=24{,}42\ \mathrm{mm}
+$$
+
+Bu 24,42 mm, zorunlu yalıtım kalınlığı değildir. Eski tasarımda ilave destek/dolgu bölgesi olarak ele alınmıştır. Mekanik olarak boş bırakılmamalı; dolgu konumu ve malzemesi, bobin sabitlemesi, ısıl yol ve kaçak alan üzerindeki etkisi doğrulanmadan üretim ölçüsü olarak kabul edilmemeli. C.c'de (71) ve diş endüksiyonu ile oluk oranını yeniden kontrol edeceğiz.
+
+![18 × 105 mm eski oluk geometrisi, iletken ve yalıtım ölçüleriyle karşılaştırılmıştır. 24,42 mm destek bölgesinin konumu yalnızca önceki tasarımın temsili ön kabulüdür.](Figures/yalitim-oluk-kesiti.svg){#fig-yalitim-oluk width=100%}
+
+##### Bobin başı uzaklıkları
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-24.png" caption="Boduroğlu, s. 43, Şekil 24 — Bobin kılıfı taşması ve bobin başlarının demire/komşu bobinlere uzaklığı."}
+Boduroğlu, Şekil 24, s. 43.
+:::
+
+Şekil 24, sıkıştırma parmaklarından taşan kılıf uzunluklarını ($b_1$, $b_2$), demire en yakın uzaklığı ($b_3$) ve komşu bobin yanları arasındaki minimum uzaklığı ($b_a$) verir. 6,3 kV civarında grafik üzerinden yaklaşık değerler sırasıyla 40, 55–60, 30 ve 5 mm mertebesindedir. C.a'daki Cetvel 3 ile seçilen 40, 55 ve 5 mm değerleri şimdilik korunuyor. Şekil 24'ün yaklaşık grafik okuması kesin konstrüksiyon toleransı değildir.
+
+##### Bakır doluluk kontrolü (HESAP-040, türetilen)
+
+Bir olukta çıplak bakır alanı $32\cdot3\cdot5=480$ mm². 18×105 mm nominal dikdörtgen oluk için brüt bakır doluluk oranı (kama ve diğer tüm bölgeler dahil):
+
+$$
+k_{Cu,brüt}=\frac{480}{18\cdot105}=0{,}25397
+$$
+
+Bir bobin yanında gerçek yalıtılmış iletkenlerin dış ölçüleri ile, %5 montaj ilavesi hariç ideal paket doluluk oranı ise:
+
+$$
+k_{Cu,paket}=\frac{16\cdot3\cdot5}{(2\cdot5{,}6)(8\cdot3{,}6)}=0{,}74405
+$$
+
+Bu son değer eski J.b hesabıyla uyumludur. İki oran farklı referans alanlarına aittir. Boşluk, reçine ve kılıf dahil net termal model değildir.
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Yalıtılmış kısmi iletken (genişlik × yükseklik) | 5,6 × 3,6 mm |
+| Hesap genişliği $b'_{cu}$ | 5,88 mm |
+| Bobin yanı hesap yüksekliği $h'_{cu}$ | 30,24 mm |
+| Hesap oluk genişliği | 17,76 mm |
+| Kama hariç hesap yüksekliği | 75,58 mm |
+| Kama dahil hesap yüksekliği | 80,58 mm |
+| Eski oluk genişliği ve derinliği | 18 × 105 mm |
+| İlave derinlik | 24,42 mm |
+| Brüt bakır doluluk oranı | %25,40 |
+| İdeal iletken paketi doluluk oranı | %74,40 |
+
+**Sıradaki adım:** C.c. Stator saçları ve dış çap. Oluk biçimi ve diş genişliği, diş endüksiyonu, stator boyunduruğu yüksekliği ve dış çapı yeniden hesaplanacak. Önceki 110 mm boyunduruk ve 2951 mm dış çap seçimleri kontrol edilecek.
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–31, 175–176 ve 179. PDF sayfaları: 6–21, 92–94.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–43, 175–176 ve 179–181. PDF sayfaları: 6–27, 92–95.
