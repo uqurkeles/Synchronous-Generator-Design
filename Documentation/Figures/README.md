@@ -65,3 +65,5 @@ v0.33: stator-demir-kayip-bolgeleri.svg, stator-demir-kutleleri.svg, stator-demi
 v0.34: kutup-yuzey-pulsasyonu.svg, kutup-yuzey-kayip-profili.svg, kutup-yuzey-kaybi-malzeme.svg — kutup yüzey kayıpları.
 
 v0.35: dis-pulsasyonu.svg, dis-pulsasyon-duyarlilik.svg, ilave-demir-kayip-yontemleri.svg — diş pulsasyonu ve alternatif ilave kayıp bütçesi.
+
+v0.36: cephe-baglanti-kacak-alani.svg, cephe-baglanti-kaybi.svg, surtunme-kaybi-kontrol.svg, kayip-butcesi-i-c.svg — cephe bağlantıları ve mekanik kayıplar.

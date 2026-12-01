@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.35"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.36"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5025,6 +5025,89 @@ Ana ara bütçe önceki doğrudan yüzey kaybıyla 90,880 kW olarak korunur ve d
 **Açık:** gerçek amortisör olukları, rotor sac özellikleri, Şekil 64 referans birimi, yerel harmonik akı, CAD ve FEM. Sıradaki I.b.5, s. 122–123: cephe bağlantıları civarındaki Foucault kayıpları.
 
 
+#### 5. Cephe bağlantıları civarında meydana gelen Foucault kayıpları (HESAP-138–139)
+
+**Kaynak:** s. 122–124 (PDF s. 66–67), (244)–(245), Şekil 67–68; çözülmüş örnek s. 202 (PDF s. 106). Bobin başlarının yük akımına bağlı kaçak alanı çevredeki sıkıştırma levhası, baskı parmakları, cıvata, kapak ve desteklerde girdap akımları oluşturur. Konstrüksiyon henüz kesinleşmediği için ampirik ön hesap.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-67.png" caption="Boduroğlu, s. 123, Şekil 67 — Turbo-generatörlerin cephe bağlantılarında kuvvet çizgileri; fiziksel prensip için."}
+Şekil 67.
+:::
+
+![Bobin başı kaçak alanı ve çevredeki metal parçalar; temsili kesit.](Figures/cephe-baglanti-kacak-alani.svg){width=90%}
+
+S. 123, küçük makine:
+
+$$
+P_{cbc}=(2\ldots3)\frac{P_{sn}}{1000}\quad[\mathrm{kW}]\qquad (244)
+$$
+
+Orta büyüklükte, baskı parmaklı ve hafif destekli makine:
+
+$$
+P_{cbc}\approx(3\ldots4)\frac{P_{sn}}{1000}\quad[\mathrm{kW}]\qquad (245)
+$$
+
+$P_{sn}$ kVA cinsindendir. $P_{sn}=2650$ kVA için 7,95–10,60 kW; s. 202 örneğindeki orta katsayı 3,5 ile 9,275 kW.
+
+Çıkık kutuplu generatör için Şekil 68 ve s. 202 örneği daha doğrudan geometrik kontrol sunar:
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-68.png" caption="Boduroğlu, s. 124, Şekil 68 — Cephe bağlantıları çevresindeki konstrüksiyon kayıpları."}
+Şekil 68.
+:::
+
+$$
+A_a\frac{\sqrt{\tau_p^3}}{\delta}=441{,}55466\frac{\sqrt{33^3}}{0{,}5}
+=16{,}74115\cdot10^4\ \mathrm{A/cm^{1/2}}
+$$
+
+A A/cm, kutup adımı ve hava aralığı cm kullanılır; kökün dışındaki delta s. 202'deki sayısal örnekle doğrulandı. Şekil 68 eğri (b) orta güç, hafif destekli makine için yaklaşık $p_{cbc}=11{,}5$ W/cm (11–12 W/cm okuma aralığı; kesin dijitalleştirme değil). S. 202 numarasız bağıntı:
+
+$$
+P_{K\,cbc}=p_{cbc}\pi D
+=11{,}5\pi\cdot252{,}1=9107{,}95\ \mathrm W
+$$
+
+$D$ cm, iki cephe için ayrıca 2 ile çarpılmaz: s. 202 örneği doğrudan $\pi D$ kullanır. Aralık 8,712–9,504 kW. 9,275 kW güç yaklaşımından %1,80 düşük; iki ayrı yöntem toplanmaz. Ana bütçede çıkık kutuplu makineye özgü grafik tahmini 9,108 kW seçildi. Bu konstrüksiyon kabulü nihai mekanik tasarım değildir.
+
+S. 123 kayıp yük akımının karesiyle değişir:
+
+$$
+P_{K\,cbc}(I)=9{,}10795\left(\frac{I}{242{,}853685}\right)^2\quad[\mathrm{kW}]
+$$
+
+![Cephe bağlantısı kaybı: iki yöntem ve akım duyarlılığı.](Figures/cephe-baglanti-kaybi.svg){width=100%}
+
+### c. Sürtünme kayıpları (yatak ve hava sürtünme kayıpları) (HESAP-140–141)
+
+**Kaynak:** s. 124–125 (PDF s. 67), (246), Şekil 69; çözülmüş örnek s. 205 (PDF s. 107).
+
+$$
+P_{b\,sürt}=9{,}81 f_b\mu_b A_b V_k10^{-3}\quad[\mathrm{kW}]\qquad (246)
+$$
+
+$f_b$ fırça basıncı kgf/cm² (kitapta kg/cm²), $\mu_b$ sürtünme katsayısı, $A_b$ temas yüzeyi cm², $V_k$ bilezik çevre hızı m/s. Uyartıcı tipi ve bilezik geometrisi henüz belirlenmedi. Kitabın küçük olduğu için fırça sürtünmesini ihmal eden yaklaşık yaklaşımı korunur; fırça/uyartıcı kaybı sıfır kabul edilip nihai onay verilmez.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-69.png" caption="Boduroğlu, s. 125, Şekil 69 — Hava ve yatak sürtünmesinin kutup sayısı ve güce bağlı oranı."}
+Şekil 69.
+:::
+
+24 kutupta 1000 kVA alt eğri yaklaşık %0,30; 20000 kVA üst eğri yaklaşık %0,42–0,43. Taramadan kaba okumadır. 2650 kVA için güç ekseninde logaritmik ara değer seçimi bizim ön tasarım interpolasyonumuzdur, kitabın numaralı formülü değildir. Yaklaşık %0,34 seçilir; s. 205'teki 2000 kVA ve 24 kutup örneği %0,30 kullanır. Kitabın örneğindeki gibi görünür güç kVA sayısal referans alınır, aktif güç kullanılmaz.
+
+$$
+P_{K\,sürt}=0{,}0034\cdot2650=9{,}010\ \mathrm{kW}
+$$
+
+%0,30–0,43 duyarlılığı 7,950–11,395 kW. Ana hesap 9,010 kW; ayrı fan/yatak seçimi ve dış fan gücü belli olmadığından ek mekanik kayıp hesabı yapılmadı. Şekil 70 iki kutuplu turbo makinelere aittir, kullanılmadı.
+
+![Yatak ve hava sürtünmesi; yaklaşık grafik aralığı ve seçilen nokta.](Figures/surtunme-kaybi-kontrol.svg){width=100%}
+
+Ana ara bütçe 90,88025 + 9,10795 + 9,010 = 108,99820 kW. Birleşik ilave demir kaybı alternatifi ile 122,09813 kW; doğrudan kutup yüzeyi ve birleşik yöntem aynı anda eklenmez. Henüz AC bakır, ayrı diş pulsasyonu ve uyartıcı kayıpları kesinleştirilmedi; nihai verim değildir.
+
+![Güncel ara kayıp bütçesi.](Figures/kayip-butcesi-i-c.svg){width=100%}
+
+Sonraki I bölümü: yükte bakır kayıpları ve akım yığılması; s. 126 ve devamı. S. 201–202 örneğiyle kontrol edilecek.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–122, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–66, 92–95, 98–107.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–125, 175–176, 179–181, 185–191, 193–195, 197–200, 202–205. PDF sayfaları: 6–35, 38–67, 92–95, 98–107.
