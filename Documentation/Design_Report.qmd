@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.38"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.39"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5525,6 +5525,142 @@ Sıcaklık farkının büyük kısmı ana yalıtımda meydana gelir. Aynı $q$ i
 **Sonraki adım:** s. 148 devamında duran kısımların ısı transferi ve stator sıcaklığının gerçek dış sınır koşullarıyla hesabı. Kitap s. 206 ve devamındaki çözülmüş örnek izlenecek.
 
 
+##### Sonlu bobin kesiti düzeltmesi (HESAP-153)
+
+**Kaynak:** s. 149–150 (PDF s. 79–80), (307)–(308), Şekil 82. Önceki tek boyutlu model yalnız iki yan yüzeye ısı aktarır. Sonlu dikdörtgen kesitin üst ve alt yüzeyleri de uygun koşullarda ısı aktarabilir; bobin içindeki sıcaklık farkı azalabilir.
+
+![İki yüzlü ve dört yüzlü soğutma geometrilerinin karşılaştırması.](Figures/bobin-sonlu-kesit.svg){width=90%}
+
+Kılıfsız paket yüksekliği 28,8 mm, genişliği 11,2 mm. S. 149 numarasız oran:
+
+$$
+y=\frac{h_b}{b}=\frac{28{,}8}{11{,}2}=2{,}57143
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-82.png" caption="Boduroğlu, s. 149, Şekil 82 — Sonlu kesit için maksimum ve ortalama sıcaklık düzeltme faktörleri."}
+Şekil 82.
+:::
+
+Şekil 82'den yaklaşık $\tau_{max}=0{,}95$, $\tau_{ort}=0{,}53$ okunur (taramadan yaklaşık, kesin dijitalleştirme değil).
+
+$$
+\theta_{max}=\tau_{max}\theta'_{max}+\theta_{iy}\qquad (307)
+$$
+
+$$
+\theta_{ort}=\tau_{ort}\theta'_{max}+\theta_{iy}\qquad (308)
+$$
+
+Önceki AC ısı üretimiyle $\theta'_{max}=2{,}288343$ K olduğundan:
+
+$$
+\theta'_{max,düz}=0{,}95\cdot2{,}288343=2{,}17393\ \mathrm K
+$$
+
+$$
+\theta'_{ort,düz}=0{,}53\cdot2{,}288343=1{,}21282\ \mathrm K
+$$
+
+| Bobin içi sıcaklık farkı | Tek boyutlu | Sonlu kesit |
+|---|---:|---:|
+| Maksimum | 2,288 K | 2,174 K |
+| Ortalama | 1,526 K | 1,213 K |
+
+S. 150'de kare kesit örneğinde dört yüzeye ısı aktarımıyla sıcaklık düşer. Ancak oluk içindeki üst ve alt bobinlerin birbirine yakınlığı, anizotropik iletkenlik ve farklı sınır sıcaklıkları nedeniyle dört yüzün eşdeğer soğuduğu doğrulanmadı. Sonlu düzeltme yalnız alternatif geometrik kontrol; ana modelde 2,288 K korunur. Ana yalıtım ısı akısı dört yüze eşit dağıtılmış sayılmaz.
+
+##### Çok tabakalı yalıtım ve temas bölgesi (HESAP-154)
+
+**Kaynak:** s. 150, (309); s. 207–208 (PDF s. 108–109), çözülmüş örnek. Aynı ısı akısı seri tabakalardan geçer; her tabakadaki sıcaklık farkı ayrı oluşur. Kitabın bileşke tüm ısı iletkenliği sembolü $\lambda_t$:
+
+$$
+\lambda_t=\frac{1}{\delta_1/\lambda_1+\delta_2/\lambda_2+\delta_3/\lambda_3+\cdots}\qquad (309)
+$$
+
+SI'da $\lambda_t$ W/(m²·K) birimli yüzeysel ısı geçiş katsayısıdır (s. 207–208'de birim yazımında m² yerine m görünür; boyut analizi esas alınır). Malzeme iletkenliği W/(m·K) değildir. Kitap s. 208'de toplam kalınlıkla çarparak bileşke özgül iletkenliği elde eder.
+
+$$
+R''_{th}=\sum_i\frac{\delta_i}{\lambda_i},\qquad
+\Delta T=qR''_{th},\qquad
+\lambda_{eş}=\lambda_t\sum_i\delta_i
+$$
+
+Son üç eşitlik (309)'dan türetilmiştir. R'' m²K/W; gerçek alan A ile R_th=R''/A K/W.
+
+Önceki 2,4 mm ana yalıtım ve koşullu 0,22 W/(m·K) (s. 207 mikartit referansı):
+
+$$
+R''_{kılıf}=\frac{0{,}0024}{0{,}22}=0{,}0109091\ \mathrm{m^2 K/W}
+$$
+
+$$
+\lambda_{t,kılıf}=91{,}6667\ \mathrm{W/(m^2 K)}
+$$
+
+$$
+\Delta T_{kılıf}=1589{,}126923\cdot0{,}0109091=17{,}33593\ \mathrm K
+$$
+
+Kitabın s. 207–208 örneğinde olukta hava tabakası da hesaba katılır, $\lambda_{hava}=0{,}028$ W/(m·K). Bizim gerçek temas geometrisi, reçine, kama ve hava aralığı belirsiz. Bu nedenle 0,10 mm ve kitaptaki 0,45 mm hava tabakası yalnız duyarlılık senaryosu:
+
+$$
+R''_{hava}=\frac{\delta_{hava}}{0{,}028}
+$$
+
+| Varsayımsal seri hava tabakası | Hava tabakasında fark (K) | Kılıf + hava farkı (K) | Bobin merkezi–hava tabakası dış sınırı (K) |
+|---|---:|---:|---:|
+| 0 mm (ideal temas) | 0 | 17,336 | 19,624 |
+| 0,10 mm | 5,675 | 23,011 | 25,300 |
+| 0,45 mm | 25,540 | 42,876 | 45,164 |
+
+![Seri ısıl katmanlar ve hava tabakası kalınlığına bağlı sıcaklık farkı.](Figures/oluk-temas-termik-duyarlilik.svg){width=100%}
+
+**Fiziksel yorum:** 0,1 mm hava tabakası bile düşük iletkenliği nedeniyle yaklaşık 5,7 K ek sıcaklık farkı doğurur. Bu, gerçek bobin–demir temas direnci değildir; uniform durgun hava, 1B ısı akısı ve sabit q varsayımıdır. Hava tabakası dış sınırı soğutucu hava değil, bu modelde demir yüzeyine komşu sınırdır. Vakum basınçlı emprenye (VPI), dolgu ve mekanik sıkılık gerçek termik yolu değiştirir. Elektriksel yalıtım dayanımından ödün verilmez. Ana 1B modelde temas henüz açık, sıfır kabul edilerek nihai sıcaklık ilan edilmez.
+
+#### 2. Serbest konveksiyonda ısı verme katsayısı (HESAP-155)
+
+**Kaynak:** s. 150–151 (PDF s. 80), (310)–(313), Cetvel 19. İletim katı içinde, konveksiyon yüzey ile hareket eden akışkan arasında ısı aktarımıdır. Newton soğuma yasası (türetilen gösterim) $q=h_k(t_y-t_h)$, W/m². Serbest konveksiyon sıcaklık farkının neden olduğu yoğunluk farkıyla oluşur; cebri konveksiyon dışarıdan fan ile sağlanır.
+
+$$
+h_k\cong6{,}5+0{,}05(t_y-t_h)\quad[\mathrm{W/(m^2 K)}]\qquad (310)
+$$
+
+Kitabın 35 K örneği:
+
+$$
+h_k=6{,}5+0{,}05\cdot35=8{,}25\ \mathrm{W/(m^2 K)}\qquad (311)
+$$
+
+S. 151 Gotter, 20 °C çevre referansıyla:
+
+$$
+h_k=2{,}42\sqrt[4]{t_y-t_h}\quad[\mathrm{W/(m^2 K)}]\qquad (312)
+$$
+
+$$
+h_k(30,40,50,60)\cong(5{,}66,6{,}09,6{,}44,6{,}74)\ \mathrm{W/(m^2 K)}\qquad (313)
+$$
+
+(310) ile 35 K sıcaklık farkında 8,25; (312) ile yaklaşık 5,89 W/(m²K). İki deneysel yaklaşımın koşulları farklı olduğundan sonuçlar tam aynı değildir. 40 °C yerel hava, 75 °C örnek yüzey sıcaklığı varsayımıyla Richter:
+
+$$
+q_{serbest}=8{,}25\cdot35=288{,}75\ \mathrm{W/m^2}
+$$
+
+Bu, önceki bobin yan yüzü 1589,13 W/m² ısı akısının yaklaşık %18,17'sidir. **Aynı yüzey alanı ve aynı ısı akısı** karşılaştırmasıdır; gerçek stator demiri ısıyı daha geniş yüzeylere yayar, doğal soğutmanın makine için yetersizliğinin kesin kanıtı değildir. Doğrudan aynı yüzeyde 35 K fark ile bu akıyı uzaklaştırmak için türetilen $h_{gereken}=1589{,}13/35=45{,}404$ W/(m²K). Bu, makine için seçilmiş fan katsayısı değildir.
+
+![Serbest konveksiyon katsayıları ve 35 K'deki yerel ısı akısı karşılaştırması.](Figures/serbest-konveksiyon-karsilastirma.svg){width=100%}
+
+S. 151 normal basınç ve rutubet koşulları için bağıntılar verilir. Basınç farklıysa serbest konveksiyonda $(p/p_0)^{0,5}$ çarpanı kullanılır. Cetvel 19, H=2 km için p/p0=0,784. Bu durumda aynı 35 K'de Richter değeri $8{,}25\sqrt{0{,}784}=7{,}305$ W/(m²K). Kurulum yüksekliği belirtilmediğinden deniz seviyesi referansından sapma tasarım girdisi olarak alınmadı.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-19.png" caption="Boduroğlu, s. 151, Cetvel 19 — Yüksekliğe bağlı bağıl hava basıncı."}
+Cetvel 19.
+:::
+
+**Defterine yaz:** y=2,57143; tau_max≈0,95; tau_ort≈0,53 (alternatif). Ana yalıtım R''=0,0109091 m²K/W. Doğal konveksiyon 35 K örneğinde h_k=8,25 W/(m²K). Gerçek stator sıcaklığı henüz belirlenmedi.
+
+Sıradaki J.b.3 Cebri konveksiyonda ısı verme katsayısı, s. 151 ve devamı, (314) Reynolds sayısı ve devamındaki bağıntılar. Akış alanı ve hız, stator demiri ve bobin başı için ısı aktarım katsayıları ayrı hesaplanacak; daha sonra rotor ve toplam soğutucu debisi. Önceki 75 °C kayıplarına göre çalışma sıcaklığı iterasyonu henüz yapılmadı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–148, 175–176, 179–181, 185–191, 193–195, 197–206. PDF sayfaları: 6–35, 38–79, 92–95, 98–108.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–151, 175–176, 179–181, 185–191, 193–195, 197–208. PDF sayfaları: 6–35, 38–80, 92–95, 98–109.

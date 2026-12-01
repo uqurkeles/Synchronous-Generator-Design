@@ -71,3 +71,5 @@ v0.36: cephe-baglanti-kacak-alani.svg, cephe-baglanti-kaybi.svg, surtunme-kaybi-
 v0.37: ac-bakir-akim-dagilimi.svg, ac-bakir-oluk-parametreleri.svg, ac-bakir-kayip-butcesi.svg, toplam-kayip-verim.svg — AC bakır ve toplam kayıplar.
 
 v0.38: sogutma-turleri.svg, bobin-isi-yolu.svg, bobin-termik-kesiti.svg, bobin-sicaklik-profili.svg, bobin-yalitim-termik-duyarlilik.svg, ac-bakir-aktif-uzunluk.svg, ac-bakir-sirkulasyon.svg, ac-bakir-faz-farki.svg, ac-bakir-frekans-yukseklik.svg — J.a/b.1 ve v0.37 açıklayıcı grafik tamamlama.
+
+v0.39: bobin-sonlu-kesit.svg, oluk-temas-termik-duyarlilik.svg, serbest-konveksiyon-karsilastirma.svg — sonlu kesit, temas duyarlılığı ve serbest konveksiyon.

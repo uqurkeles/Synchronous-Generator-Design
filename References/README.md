@@ -61,3 +61,5 @@ v0.36: s. 122–125, 202, 205; (244)–(246), Şekil 67–69. Grafik okuması ve
 v0.37: s. 126–140, 201–202; (247)–(290), Şekil 77–78. Uyartıcı ve transpozisyon varsayımları açık.
 
 v0.38: s. 140–148, 206; (291)–(306), Şekil 79–81. Malzeme ısı iletkenlikleri senaryo değeridir.
+
+v0.39: s. 149–151, 207–208; (307)–(313), Şekil 82, Cetvel 19; (309) birim ayrımı.

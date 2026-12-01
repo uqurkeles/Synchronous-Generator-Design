@@ -62,7 +62,9 @@
 - [ ] J Isınma ve soğuma
   - [x] J.a Soğutma türleri; bağımsız hava soğutma 40 °C ön kabulü
   - [x] J.b.1 Bobin bileşke iletkenliği, ısı üretimi ve iç sıcaklık farkları: AC merkez–dış kılıf 19,624 K (koşullu)
-  - [ ] J.b devamı: dış sınır koşulları, demir ve hava sıcaklığı, rotor ve soğutma
+  - [x] J.b.1 devamı: sonlu kesit ve seri yalıtım/temas duyarlılığı
+  - [x] J.b.2 Serbest konveksiyon (310–313)
+  - [ ] J.b.3 Cebri konveksiyon, demir ve hava sıcaklığı; rotor ve soğutma
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
