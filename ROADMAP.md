@@ -44,6 +44,8 @@
   - [x] F.c.3–4 Ters ve sıfır reaktansları: X2 ≈ 3,412 Ω, X0 ≈ 2,233 Ω
   - [x] F.c.5 Zaman sabiteleri: Ta ≈ 62,485 ms koşullu; rotor dirençlerine bağlı ifadeler, H ve amortisör tasarımı açık
 - [ ] G Yükteki uyarma amper-sarımı
+  - [x] G.a.1 Yükte fazör ve OCC: 23,835 kA·sarım/çift kutup (0,8 gecikmeli, yükte kaçak düzeltmesi hariç)
+  - [ ] G.a.2 Yükte kutup kaçak akısı düzeltmesi
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim
 - [ ] J Isınma ve soğuma

@@ -41,3 +41,5 @@ v0.26: s. 86–89, (172)–(180), Şekil 45–47 eklendi; rotor bobini henüz se
 v0.27: s. 90–91 (181)–(186), Şekil 48 eklendi; amortisör geometrisi kesinleştirilmedi.
 
 v0.28: s. 92–97, Cetvel 15 ve Şekil 49–51; (187) işaret tutarsızlığı, (194) alt indis, s. 94 gamma cetveli açıklandı.
+
+v0.29: s. 98–100, (201)–(208), Şekil 52; Şekil 98 yüksek endüksiyon okuması ve s. 198 sonraki örneği kontrol edildi.

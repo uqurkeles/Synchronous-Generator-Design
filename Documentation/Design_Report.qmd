@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.28"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.29"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4117,6 +4117,139 @@ Nötrün gerçek topraklama empedansı henüz belirlenmediği için faz-nötr or
 F bölümü analitik ön hesap düzeyinde tamamlandı; rotor sargı ve amortisör geometrisi, gerçek dirençler, doyma, AC direnç ve FEM doğrulaması açık. G bölümünde (201)–(205) ile yükteki endüvi amper-sarımları ve uyartım hesabına geçilir (s. 98).
 
 
+## G. Yükteki uyarma amper-sarımı
+
+**Kaynak:** basılı s. 98–100 (PDF s. 54–55), (201)–(208), Şekil 52. Anma güç faktörünün yönü verilmedi; ana senaryo 0,8 gecikmeli (endüktif) generatör yükü, ileri güç faktörü ayrı kontrol. Gerilim faz RMS, akım generatörden yüke doğru pozitif; bütün MMK'lar çift kutup başınadır.
+
+### Endüvinin döner amper-sarımı (HESAP-106)
+
+$$
+\Theta_a=m\frac{2\sqrt2}{\pi}\frac{w_a\xi_a}{p}I
+=\frac{2\sqrt2}{\pi}\xi_a A_a\tau_p
+\qquad (201)
+$$
+
+F.c.1'de elde edilen 12481,617 A·sarım korunur. İkinci eşitlikte $A_a$ A/cm ve $\tau_p$ cm; yuvarlatılmış 33 cm nedeniyle küçük fark olabilir.
+
+$$
+\Theta_{ad}=\Theta_a\sin\psi\qquad (202)
+$$
+
+$$
+\Theta_{aq}=\Theta_a\cos\psi\qquad (203)
+$$
+
+$$
+\Theta'_{ad}=k_d\Theta_a\sin\psi\qquad (204)
+$$
+
+$$
+\Theta'_{aq}=k_q\Theta_a\cos\psi\qquad (205)
+$$
+
+$\psi$ kutup tekerleği EMK'sı ile yük akımı arasındaki faz açısıdır; uç gerilimi ile akım arasındaki $\varphi$ ile aynı değildir. (204) zayıflatıcı bileşenin büyüklüğü olarak kullanılır; (206)'da vektörel/işaretli katkı, (207)'de açık eksi işareti vardır:
+
+$$
+\Theta_D=\Theta_m+\Theta'_{ad}\qquad (206)\ \text{(işaretli katkı)}
+$$
+
+$$
+\Theta_D=\Theta_m-k_d\Theta_a\sin\psi\qquad (207)
+$$
+
+![Endüvi MMK'sının boyuna zayıflatıcı ve enine bileşenleri.](Figures/yukte-enduvi-mmk.svg){width=90%}
+
+### a. Boyuna yöndeki EMK ED ve endüvi enine EMK'i Eaq
+
+#### 1. Kutup dağılma akısının yüke bağlılığını ihmal ederek uyarma amper-sarım ihtiyacının bulunması (HESAP-107–109)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-52.png" caption="Boduroğlu, s. 100, Şekil 52 — Gerilim ve magneto-motor kuvvet fazör diyagramı; kutup dağılmasındaki değişme ihmal edilmiştir."}
+Şekil 52.
+:::
+
+S. 99–100'deki geometrik fazör yapımını karmaşık sayılarla uyguluyoruz. Aşağıdaki karmaşık sayı eşitlikleri Şekil 52'nin türetilen cebirsel karşılığıdır, yeni kitap denklem numarası değildir. $U=3637{,}3067$ V, $I=242{,}853685$ A, $R_a=0{,}173804235$ Ω (75 °C DC referansı), $X_{\sigma a}=2{,}790835$ Ω, $X_{aq}=8{,}500305$ Ω; $k_d=0{,}84$, $k_q=0{,}39$ geçici.
+
+$$
+\varphi=\cos^{-1}(0{,}8)=36{,}869898^\circ,\qquad
+\underline I=194{,}28295-j145{,}71221\ \mathrm A
+$$
+
+$$
+\underline E=\underline U+R_a\underline I+jX_{\sigma a}\underline I
+=4077{,}73263+j516{,}88625\ \mathrm V
+$$
+
+$$
+|\underline E|=4110{,}36188\ \mathrm V
+$$
+
+Şekil 52'de $CD=E_{q0}=X_{aq}I$; BC yönünde uzatılır. Böylece OD'nin yönü kutup tekerleği EMK'sının yönünü verir; OD'nin büyüklüğü gerçek doymuş uyartım EMK'sı değildir.
+
+$$
+\underline{OD}=\underline E+jX_{aq}\underline I
+=5316{,}33087+j2168{,}35056\ \mathrm V
+$$
+
+$$
+\arg(\underline{OD})=22{,}188877^\circ,\qquad
+\psi=22{,}188877+36{,}869898=59{,}058775^\circ
+$$
+
+$$
+E_D=\mathrm{Re}(\underline E e^{-j\arg(OD)})=3970{,}95953\ \mathrm V
+$$
+
+$$
+E_{aq}=E_{q0}\cos\psi=1061{,}39305\ \mathrm V
+$$
+
+![Şekil 52'nin sayısal fazör yapımı; uç gerilimi yatay referanstır.](Figures/yukte-fazor.svg){width=100%}
+
+$$
+\Theta_{ad}=10705{,}423,\quad \Theta_{aq}=6417{,}530
+$$
+
+$$
+\Theta'_{ad}=8992{,}555,\qquad \Theta'_{aq}=2502{,}837\quad[\mathrm{A\cdot sarım}]
+$$
+
+E.a'daki OCC 6300 V hat geriliminde bitiyordu. $E_D\sqrt3=6877{,}90367$ V hat eşdeğeri olduğundan doğrusal ekstrapolasyon yapmıyoruz. Şekil 98'in yüksek endüksiyonlu ×100 H ölçeğindeki sürekli dinamo sacı eğrisinden yaklaşık yeni düğümler $(B,H)=(1{,}81,150),(1{,}91,200),(2{,}02,300)$ (T, A/cm) okunmuştur. Önceki E.a tablosuyla aradaki parça doğrusal birleştirilir; bu yaklaşık tarama okuması özellikle doyumda belirsizdir.
+
+E.a modelinin yeni çalışma noktası: $B_\delta=0{,}88(6877{,}90367/6239{,}533)=0{,}9700334$ T, $\Phi_D=0{,}0775812$ Wb. Orta diş görünür endüksiyonu $B'_d=1{,}904032$ T; (75) ve yeni B–H düğümleriyle $B_d=1{,}884958$ T, $H_{da}=187{,}479$ A/cm. Bu, B bölümündeki tipik orta diş aralığının üzerindedir; yerel doymaya ve malzeme duyarlılığına işaret eder.
+
+| E.a modeli, ED noktasında (boşta eşdeğer) | Sonuç |
+|---|---:|
+| İki hava aralığı MMK | 9363,792 A·sarım |
+| İki stator dişi MMK | 3937,063 A·sarım |
+| Stator boyunduruk MMK | 256,216 A·sarım |
+| Vσ | 13557,071 A·sarım |
+| Boşta eşdeğer kutup kaçağı | 0,0172797 Wb |
+| Kutup çekirdeği akısı | 0,0948609 Wb |
+| Kutup çekirdeği endüksiyonu | 1,516241 T |
+| Masif rotor boyunduruk endüksiyonu | 1,188733 T |
+| İki kutup MMK | 1015,737 A·sarım |
+| Rotor boyunduruk MMK | 269,309 A·sarım |
+| ΘD (OCC) | 14842,117 A·sarım |
+
+Hava aralığı doğrusu değil, E.a'nın bütün demir MMK'larını içeren OCC yöntemi kullanılır. Kutup kaçağı burada yük etkisi ihmal edilerek yalnız ED eşdeğer boşta noktasında yeniden hesaplandı.
+
+$$
+\Theta_m=\Theta_D+k_d\Theta_a\sin\psi\qquad (208)
+$$
+
+$$
+\Theta_m=14842{,}117+8992{,}555\approx23834{,}67\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+Kutup başına yaklaşık 11917,34 A·sarım. Bu, G.a.1'in yaklaşık sonucudur, nihai rotor bobini gereksinimi değildir. Yükte kutup kaçağındaki artış G.a.2'de ele alınacaktır.
+
+![OCC'nin yeni ED noktasına uzatılması ve (208) MMK toplamı.](Figures/yukte-occ-ve-mmk.svg){width=100%}
+
+0,8 ilerlemeli güç faktörüyle aynı fazör yönteminde $\psi=10{,}73587^\circ$, $E_D=2620{,}09946$ V/faz, $E_D\sqrt3=4538{,}14538$ V; $\Theta_D\approx6768{,}71$, $k_d\Theta_a\sin\psi\approx1953{,}08$, $\Theta_m\approx8721{,}79$ A·sarım/çift kutup. Bu senaryoda iç açı pozitif kaldığı için boyuna bileşen hâlâ zayıflatıcıdır; kapasitif uç akımının her koşulda negatif $\psi$ anlamına gelmediğini gösterir. Güç faktörü yönü tasarım girdisi olarak kesinleştirilmeli.
+
+Sıradaki G.a.2 (s. 101 ve devamı), (209)–(214): yükte kutup dağılma akısının değişimi. S. 198 örneğinde yükte kaçak akı ayrıca hesaplanır. Önceki yaklaşık rotor modelinin yüksek endüksiyon B–H kapsamı gerektiğinde genişletilecek. AC direnç, alan faktörleri, malzeme ve FEM doğrulaması açık.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–97, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–53, 92–95, 98–103.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–100, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–55, 92–95, 98–103.
