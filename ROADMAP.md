@@ -27,7 +27,8 @@
   - [x] D.e Kutup tekerleği boyunduruğu: 105 mm, dış çap 2117 mm, iç çap 1907 mm; mukavemet açık
 - [ ] E Magnetik devre
   - [x] E.a giriş, faydalı akı ve Carter faktörü: 1,206633; iki hava aralığı MMK 8494,694 A·sarım
-  - [ ] E.a.2 diş ve stator boyunduruğu; kutup kaçak akısı; toplam MMK ve OCC
+  - [x] E.a.2 stator dişleri ve boyunduruk: yaklaşık 1890 ve 204,73 A·sarım; B–H doğrulaması açık
+  - [ ] E.a.2 kutup kaçak akısı, rotor MMK ve OCC
 - [ ] F Direnç ve reaktanslar
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı

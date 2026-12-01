@@ -21,3 +21,5 @@ v0.16: Şekil 30 ve Cetvel 13–14 eklendi; toplam 35 kaynak kesiti.
 v0.17: s. 56–57, (91)–(92) doğrudan ham PDF üzerinden kontrol edildi. Şekil 31 zaten depoda bulunduğundan tekrar eklenmedi.
 
 v0.18: Carter faktörü için s. 188 orijinal örnek kesiti eklendi (36 kaynak PNG).
+
+v0.19: Şekil 98, s. 187 (37 kaynak kesiti), yaklaşık B–H okumaları ve s. 185–186 örneği kontrol edildi.

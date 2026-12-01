@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.18"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.19"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2538,6 +2538,130 @@ Kitap katsayısı 1,6 yuvarlatılmış olduğundan yaklaşık %0,53 fark var. Ki
 **Sıradaki adım:** E.a.2 devamı: diş ve stator boyunduruğu manyetik gerilimleri, Şekil 98'den malzeme eğrilerinin okunması, ardından (100)–(111) ile kutup kaçak akısı, (112)–(126) ile kalan MMK ve boşta çalışma eğrisi. Gerçek B–H eğrileri ve kaçak akı hesabı tamamlanmadan toplam uyartım veya OCC sonucu verilmeyecek.
 
 
+##### Stator dişlerinin magnetik gerilimi (HESAP-063)
+
+**Kaynak:** s. 45–46, 69–70, 185–187; (73)–(75), (116), (121), Şekil 98. Önceki 0,88 T kutup ortası referansı korunuyor.
+
+Kitap s. 186'daki çözülmüş örnekte dişin yarı yüksekliğindeki alan şiddetini ortalama değer olarak kullanır. Numarasız geometrik bağıntı:
+
+$$
+b_{d\,ort}=\tau_o\left(1+\frac{h_o}{D}\right)-b_o
+=44\left(1+\frac{105}{2521}\right)-18
+\approx27{,}832\ \mathrm{mm}
+$$
+
+(116) ve s. 186 örneğiyle uyumlu olarak hava aralığından gelen akı, dişin ortalama kesitine bölünür. Oluk taksimatı payda kesitinin bulunduğu yarıçapta değil, akının toplandığı stator iç yüzeyinde alınır.
+
+$$
+B'_{d\,ort}=\frac{L_i}{k_e L}\cdot\frac{\tau_o}{b_{d\,ort}}\cdot B_\delta
+=\frac{372{,}857}{0{,}91\cdot330}\frac{44}{27{,}832}\cdot0{,}88
+\approx1{,}7273\ \mathrm T
+$$
+
+![Dişin başı, ortası ve dibinde değişen genişlik; orta kesit yaklaşımı.](Figures/dis-orta-kesit-mmk.svg){width=95%}
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-98.png" caption="Boduroğlu, s. 187, Şekil 98 — Dinamo sacı, dökme çelik ve dökme demirin mıknatıslanma eğrileri."}
+Şekil 98, s. 187.
+:::
+
+Şekil 98'de dinamo sacı için 3 W/kg altı sürekli çizgi, 3 W/kg üstü kesikli çizgi kullanılır. Yatay eksenin x1, x10, x100 ölçekleri ilgili eğri parçalarına aittir. Kitap örneği s. 186, 0,5 mm ve 2,3 W/kg sac kullanır. Biz de hesap örneği olarak 3 W/kg altı eğriyi seçiyoruz; gerçek malzeme kodu veya kayıp değeri seçilmiş değildir. Taramadaki çizgi kalınlığı ve perspektif bozukluğu sebebiyle okumalar yaklaşık aralık ve yuvarlak değer olarak verilir.
+
+(73) ile orta kesitte oluk/demir alan oranı:
+
+$$
+\tau_{om}\approx45{,}83235\ \mathrm{mm}
+$$
+
+$$
+k_d=\frac{\tau_{om}-k_e b_d}{k_e b_d}
+=\frac{45{,}83235-0{,}91\cdot27{,}83235}{0{,}91\cdot27{,}83235}
+=0{,}80959\qquad (73)
+$$
+
+(75)'te Gauss ve A/cm kullanılır. Tesla için eşdeğer düzeltme:
+
+$$
+B_d=B'_d-0{,}4\pi k_d H_d\cdot10^{-4}
+$$
+
+Şekil 98'in x10 ölçekli sürekli çizgisinden yaklaşık 80–110 A/cm mertebesi okunmaktadır. Düzeltme ile eğri üzerinde tekrar kontrol edildiğinde 90 A/cm yuvarlak ön hesap değeri seçilmiştir:
+
+$$
+B_d\approx1{,}72731-0{,}4\pi\cdot0{,}80959\cdot90\cdot10^{-4}
+=1{,}71815\ \mathrm T
+$$
+
+Bu kesin sayısal B–H veri setinden elde edilmiş kök çözümü değildir. Çizgi okuma belirsizliği, diş boyunca H değişimi ve seçilen gerçek saç ile tekrar doğrulanacaktır.
+
+![Görünen ve düzeltilmiş diş endüksiyonu; Şekil 98 üzerinden yaklaşık alan şiddeti aralığı.](Figures/dis-bh-duzeltme.svg){width=95%}
+
+Boduroğlu s. 70:
+
+$$
+2V_{da}=2\cdot l_{da}\cdot H_{da}\qquad (121)
+$$
+
+$l_{da}=h_o=10{,}5$ cm orta kesit yöntemiyle:
+
+$$
+2V_{da}\approx2\cdot10{,}5\cdot90=1890\ \mathrm{A\cdot sarım}
+$$
+
+80–110 A/cm okuma aralığı 1680–2310 A·sarım verir. Bu aralık bir ölçüm belirsizliği istatistiği değil, grafik okuması ve ön tasarım duyarlılığıdır.
+
+##### Stator boyunduruğundaki magnetik gerilim (HESAP-064)
+
+Boduroğlu s. 69:
+
+$$
+B_{ba}=\frac{\Phi/2}{k_e\cdot L\cdot h_{ba}}\qquad (117)
+$$
+
+$$
+B_{ba}=\frac{0{,}070380514/2}{0{,}91\cdot0{,}330\cdot0{,}110}=1{,}065306\ \mathrm T
+$$
+
+Şekil 98'in x1 ölçekli sürekli çizgisinden yaklaşık 5–6 A/cm okunur; ön hesap için 5,3 A/cm alınır. S. 185–186 örneğinde 36,4 cm yol için dış çap kullanılmıştır; 1,0181 ve 1,081 T ifadeleri arasında baskı tutarsızlığı vardır. Örnek H değerini aynen taşımak yerine kendi B değerimizden yaklaşık okuma yapıyoruz.
+
+S. 185 örneğinin dış çap yaklaşımı:
+
+$$
+l_{ba}=\frac{\pi D_a}{2p}=\frac{\pi\cdot295{,}1}{24}=38{,}6285\ \mathrm{cm}
+$$
+
+Geometrik ortalama çap kullanılırsa yol 37,1886 cm olur. Kitap örneğine uygun olarak dış çap yaklaşımını kullanıyoruz. Denklem (125)'te $V_{ba}$ tam yol düşümüdür; s. 185 örneğindeki yarım yol $V_{ba}$ gösterimiyle karıştırılmaz.
+
+$$
+V_{ba}=l_{ba}\cdot H_{ba}\qquad (122)
+$$
+
+$$
+V_{ba}\approx38{,}6285\cdot5{,}3=204{,}73\ \mathrm{A\cdot sarım}
+$$
+
+Ortalama çap ile yaklaşık 197,10 A·sarım bulunur; aradaki fark yaklaşık 7,63 A·sarım.
+
+![Stator boyunduruğunda dış ve ortalama çap üzerinden yol uzunluğu karşılaştırması.](Figures/stator-boyunduruk-mmk-yol.svg){width=95%}
+
+##### Kaçak akı hesabına temel magnetik gerilim (HESAP-065)
+
+Kitap s. 65'teki numarasız ifade:
+
+$$
+V_\sigma=2V_\delta+2V_{da}+V_{ba}
+$$
+
+$$
+V_\sigma\approx8494{,}694+1890+204{,}73=10589{,}42\ \mathrm{A\cdot sarım}
+$$
+
+Bu büyüklük (101)–(111)'de kutup kaçak akısının hesabına girecek. Kutup çekirdeği ve rotor boyunduruğu dahil değildir; toplam uyartım MMK'sı henüz bulunmadı.
+
+![Hava aralığı, stator dişleri ve stator boyunduruğu magnetik gerilimleri.](Figures/stator-mmk-butce.svg){width=100%}
+
+**Açık noktalar:** Şekil 98 yaklaşık grafik okumasıdır; diş doyumu nedeniyle gerçek malzeme eğrisiyle sayısal doğrulama gerekir. 0,88 T eski referansla devam edildi; tam 6300 V için koşullu 0,888528 T ayrı OCC noktasında hesaplanacak. Sonraki adım kutup kaçak akısının (100)–(111) ile hesaplanmasıdır.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–65, 70, 175–176, 179–181, 186–188. PDF sayfaları: 6–35, 38, 41, 92–95, 98–99.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–65, 69–70, 175–176, 179–181, 185–188. PDF sayfaları: 6–35, 38, 41, 92–95, 98–99.
