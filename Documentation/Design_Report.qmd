@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.22"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.23"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3146,6 +3146,158 @@ $$
 **Sıradaki bölüm:** F.b. Stator sargısının dağılma reaktansı, s. 73–82. Oluk, diş başı ve bobin başı dağılma iletkenlikleri hesaplanacak; önceki 2,791 Ω sonucu yeniden kontrol edilecek.
 
 
+### b. Stator sargısının dağılma reaktansı
+
+**Kaynak:** s. 73–77, (131)–(139); örnek s. 193–195 (PDF s. 101–102).
+
+Dağılma akısı yalnızca kendi sargısıyla halkalanır; esas alan ise rotor ve stator arasındaki elektromekanik enerji dönüşümüne katılır. Kitap oluk, diş başı ve bobin başı dağılmasını ayrı hesaplar. Dağılma endüktansı enerji depolar ve geçici akımları sınırlar; ideal reaktans tek başına aktif güç kaybı değildir.
+
+![Stator dağılma akısının üç bölgesi; kavramsal gösterim.](Figures/stator-kacak-reaktans-bolgeleri.svg){width=100%}
+
+#### 1. Oluk dağılma reaktansı
+
+Tek tabakalı sargı için kitap s. 75'te:
+
+$$
+X_{\sigma o}=2\pi fL_{\sigma o}=1{,}6\pi^2 f\frac{w_a^2}{p}l_o\frac{\lambda_o}{q}10^{-8}\quad[\mathrm{ohm}]\qquad (134a)
+$$
+
+$$
+\Lambda_o=\frac{l_o\lambda_o}{q}\qquad (135)
+$$
+
+Biz iki tabakalı kirişlenmiş sargı kullanıyoruz; (137) ve (139) uygulanır:
+
+$$
+X_{\sigma o}=X_{\sigma o1}+X_{\sigma o2}
+=1{,}6\pi^2 f\frac{(w/2)^2}{p q}l_o(\lambda_{o11}+\lambda_{o22}+2g\lambda_{o12})10^{-8}\qquad (137)
+$$
+
+$$
+\Lambda_o=\frac{l_o}{q}\frac14(\lambda_{o11}+\lambda_{o22}+2g\lambda_{o12})\qquad (139)
+$$
+
+(138)'de baskıda $(w/p)^2$ görünür; (137) ile (139) cebirsel olarak $w^2/p$ verir. S. 195 örneği ve (134b) ile de uyumlu olan $w^2/p$ kullanılır. $w=240$ bir paralel kolun seri sarımıdır. Paralel kolların simetrik akım dağılımı kabul edilir.
+
+##### Kirişlenme ve tabaka akımları (HESAP-078)
+
+$y/\tau_p=7/7{,}5=0{,}933333$; kirişlenme açısı 12 elektriksel derece. Kitap s. 76, $g=(1/2q)\sum_{2q}\cos\gamma$ tanımlar. C.b.4'teki 15 oluklu tekrar bölgesinin üst tabakasını, 7 oluk geriden gelen ters yönlü alt tabaka ile eşleştiriyoruz. 12 olukta tabaka akımları aynı faz ve yönde, üç olukta 60 derece farklıdır. Dolayısıyla:
+
+$$
+g=\frac{12\cdot1+3\cdot\cos60^\circ}{15}=0{,}9
+$$
+
+Sinüs bileşenlerinin dengeli üç fazlı toplamı sıfırdır; burada $g$ ortalama kosinüstür, kirişlenme faktörü $\xi_y$ değildir. S. 193 örneğinde kitap Cilt II Kısım 3 Şekil 34a'dan $k_{cu}$ ve $k_o$ okur; bu cilt mevcut PDF'de yoktur. Eski hesapta kullanılan 0,9625 ve 0,95 değerlerini aşağıda eşit tabakalı sabit genişlik yaklaşımından bağımsız türetiyoruz; orijinal Şekil 34a'nın okunmuş değerleri olarak sunmuyoruz.
+
+##### Eski eşdeğer oluk yaklaşımı (HESAP-079)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-ornek-oluk-193.png" caption="Boduroğlu, s. 193 — Kirişlenme düzeltme faktörleri ve oluk iletkenliği; çözülmüş örnek."}
+Boduroğlu, s. 193.
+:::
+
+S. 193'teki numarasız ifade (Cilt II Kısım 3, (115) ve (134)'e atıf):
+
+$$
+\lambda_{\sigma o}=k_{cu}\frac{h_1}{3b_o}+k_o\frac{h_2}{b_o}
+$$
+
+Önceki yaklaşık model: $h_1=2(30{,}24)+2(2{,}4)+4=69{,}28$ mm, $h_2=105-69{,}28-2{,}4-0{,}5=32{,}82$ mm. İki tabaka arasındaki 8,8 mm yalıtım ve kılıf bölgesi eşdeğer iletken bölgesine dahil edilmiştir. Altta 2,9 mm, üstte 32,82 mm ile toplam 105 mm olur. 0,5 mm alt işleme payı eski yerleşim kabulüdür; kalan paylar üst bölgede değerlendirilir. Kama ve destek bölgesi manyetik olmayan malzeme kabul edilir. Gerçek kama çentiği ve kesit henüz CAD ile doğrulanmadı.
+
+$$
+k_{cu}=\frac{5+3g}{8}=0{,}9625,\qquad k_o=\frac{1+g}{2}=0{,}95
+$$
+
+Bu katsayılar sonraki bölgedeki alan enerjisi türetiminden geliyor. Eski eşdeğer hesap:
+
+$$
+\lambda_{\sigma o}=0{,}9625\frac{69{,}28}{3\cdot18}+0{,}95\frac{32{,}82}{18}
+=2{,}9670185
+$$
+
+S. 76:
+
+$$
+l_o=L_{topl}-\sum b_k''\approx L_i\qquad (136)
+$$
+
+Dikkat: $b_k''$ oluk kaçak akısına ait indirgenmiş kanal genişliğidir; A.d'deki ana alan $b_k'$ ile aynı olmak zorunda değildir. S. 194 örneği, Cilt II Kısım 3 Şekil 28'den ayrı $b_k''$ okur. İlgili grafik elimizde olmadığından (136)'daki $l_o\approx L_i$ yaklaşımı kullanılır: $l_o=37{,}285714$ cm, $q=2{,}5$.
+
+$$
+\Lambda_o=\frac{37{,}285714}{2{,}5}\cdot2{,}9670185
+=44{,}25096\ \mathrm{cm}
+$$
+
+$$
+X_{\sigma o}=1{,}6\pi^2\cdot50\cdot\frac{240^2}{12}\cdot44{,}25096\cdot10^{-8}
+=1{,}67708\ \Omega
+$$
+
+Eski 1,677 Ω yeniden elde edilmiştir.
+
+##### Tabakaları ayrı ele alan kontrol (HESAP-080, türetilen)
+
+Oluk boyunca akı çizgilerinin teğetsel, demirin manyetik gerilim düşümünün ihmal edilebilir ve her tabakadaki iletken dağılımının düzgün olduğunu kabul ediyoruz. Sabit genişlikli oluk, $b_o=18$ mm; alt ve üst iletken paketi yüksekliği $h=30{,}24$ mm; aradaki iletkensiz bölge $s=8{,}8$ mm; üst bölge $t=32{,}82$ mm; alttaki 2,9 mm'nin ideal çapraz alan katkısı sıfır. Alttan üste geçerken çevrelenen amper-sarım alt tabakada doğrusal artar, ara bölgede sabit kalır, üst tabakada tekrar değişir, üst boşlukta iki tabakanın toplamı olur.
+
+![İki tabakalı oluk kesiti ve akımlar aynı fazdayken çevrelenen normalize amper-sarım.](Figures/oluk-tabaka-mmk-profili.svg){width=100%}
+
+Alan enerjisi $\int B^2/(2\mu_0)dV$ veya eşdeğer akı halkalanması ile türetilen katsayılar:
+
+$$
+\lambda_{o11}=\frac{h/3+s+h+t}{b_o}=4{,}552222
+$$
+
+$$
+\lambda_{o22}=\frac{h/3+t}{b_o}=2{,}383333
+$$
+
+$$
+\lambda_{o12}=\frac{h/2+t}{b_o}=2{,}663333
+$$
+
+(139)'daki çarpanı açınca:
+
+$$
+\lambda_{\sigma o}=\frac14(\lambda_{o11}+\lambda_{o22}+2g\lambda_{o12})
+=\frac{h(5/3+g)/4+s/4+t(1+g)/2}{b_o}
+$$
+
+Böylece $2h$ iletken yüksekliği için $k_{cu}=(5+3g)/8$, üst bölge için $k_o=(1+g)/2$ türetilir. Ara yalıtımın katkısı ise ayrı olarak $s/(4b_o)$'dur.
+
+$$
+\lambda_{\sigma o}=\frac{4{,}552222+2{,}383333+2\cdot0{,}9\cdot2{,}663333}{4}
+=2{,}9323889
+$$
+
+$$
+\Lambda_o=\frac{37{,}285714}{2{,}5}\cdot2{,}9323889
+=43{,}73391\ \mathrm{cm}
+$$
+
+$$
+X_{\sigma o}=1{,}65751\ \Omega
+$$
+
+Fark yaklaşık -0,01957 Ω (%-1,17). Ayrıntılı tabaka yaklaşımı ara yalıtımı doğru ayrı bölgede ele alır, fakat gerçek oluk kesiti ve akım yığılması henüz doğrulanmadı. Eski 1,67708 Ω değeri yaklaşık karşılaştırma için korunacak; sonraki toplamda 1,65751 Ω geometrik ön model ayrıca raporlanacak. Bu iki yaklaşım birbirinin yerine sessizce kullanılmayacak.
+
+![Eski eşdeğer ve tabakaları ayrı ele alan oluk dağılma hesabı karşılaştırması.](Figures/oluk-reaktans-karsilastirma.svg){width=95%}
+
+##### Akım yığılmasının etkisi
+
+S. 77, F.b.1 gamma: akımın oluk ağzına doğru yığılması, derin bölgelerdeki çapraz akıyı azaltarak oluk dağılma endüktansını küçültebilir. İletkeni kısmi çubuklara bölmek ve bunların empedanslarını eşitlemek (örneğin transpozisyon) akım yığılmasını azaltmaya yardımcı olur. Bizim 3 × 5 mm kısmi iletkenlerimiz için gerçek AC akım dağılımı hesaplanmadı. Yukarıdaki iki sonuç da üniform akım ön kabulüdür.
+
+| Parametre | Eski eşdeğer | Ayrı tabakalar |
+|---|---:|---:|
+| $g$ | 0,9 | 0,9 |
+| $k_{cu}$ | 0,9625 | 0,9625 |
+| $k_o$ | 0,95 | 0,95 |
+| $l_o$ (cm), yaklaşık | 37,2857 | 37,2857 |
+| $\lambda_{\sigma o}$ | 2,96702 | 2,93239 |
+| $\Lambda_o$ (cm) | 44,25096 | 43,73391 |
+| $X_{\sigma o}$ (Ω) | 1,67708 | 1,65751 |
+
+**Sıradaki bölüm:** F.b.2 diş başı dağılma reaktansı, s. 77–78, (140)–(143), Şekil 42; sonra F.b.3 bobin başı ve F.b.4 toplam. Cilt II Kısım 3'ün kaynak grafikleri, gerçek kanal indirgemesi ve AC akım dağılımı açık.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–73, 175–176, 179–181, 185–191, 195. PDF sayfaları: 6–35, 38–42, 92–95, 98–102.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–77, 175–176, 179–181, 185–191, 193–195. PDF sayfaları: 6–35, 38–44, 92–95, 98–102.
