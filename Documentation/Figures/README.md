@@ -67,3 +67,5 @@ v0.34: kutup-yuzey-pulsasyonu.svg, kutup-yuzey-kayip-profili.svg, kutup-yuzey-ka
 v0.35: dis-pulsasyonu.svg, dis-pulsasyon-duyarlilik.svg, ilave-demir-kayip-yontemleri.svg — diş pulsasyonu ve alternatif ilave kayıp bütçesi.
 
 v0.36: cephe-baglanti-kacak-alani.svg, cephe-baglanti-kaybi.svg, surtunme-kaybi-kontrol.svg, kayip-butcesi-i-c.svg — cephe bağlantıları ve mekanik kayıplar.
+
+v0.37: ac-bakir-akim-dagilimi.svg, ac-bakir-oluk-parametreleri.svg, ac-bakir-kayip-butcesi.svg, toplam-kayip-verim.svg — AC bakır ve toplam kayıplar.

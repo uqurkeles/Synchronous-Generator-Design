@@ -49,7 +49,7 @@
   - [x] G.a.4 ±%5 gerilim kontrolü: +%5 için 29,668 kA·sarım/çift kutup, H hedefi; doyum doğrulaması açık
 - [x] H Uyarma sargısı (ön tasarım): 103 sarım/kutup, 34×1 mm, 151,22 A paylı; mekanik/termik açık; H sonrası F geri kontrolü yapıldı
 - [x] H sonrası F kontrolü: X′d 5,014 Ω; T′d0 2,192 s, T′d 0,521 s (75 °C, koşullu birim yorumu); amortisör açık
-- [ ] I Kayıplar ve verim
+- [x] I Kayıplar ve verim (koşullu ön hesap)
   - [x] I.a Kayıp grupları ve sistem sınırı
   - [x] I.b.1 Özgül demir kaybı (223), III tipi 0,5 mm örneği
   - [x] I.b.2 Diş ve boyunduruk kayıpları: 22,394 kW, 6300 V boşta, III tipi 0,5 mm örneği
@@ -57,7 +57,8 @@
   - [x] I.b.4 Diş pulsasyonu: parametrik; amortisör geometrisi açık; birleşik (241) alternatif 19,786 kW
   - [x] I.b.5 Cephe bağlantıları: 9,108 kW, Şekil 68 (b), koşullu
   - [x] I.c Yatak ve hava sürtünmesi: 9,010 kW, Şekil 69 yaklaşık
-  - [ ] I devamı: AC bakır ve toplam kayıplar
+  - [x] I.d AC bakır: KR=1,030462, RAC=0,179099 Ω, 31,689 kW
+  - [x] I.e Koşullu toplam: 113,203 kW, %94,931 (uyartıcı %95 senaryosu); açık kayıplar doğrulanmadı
 - [ ] J Isınma ve soğuma
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları

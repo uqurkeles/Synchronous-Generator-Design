@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.36"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.37"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5108,6 +5108,166 @@ Ana ara bütçe 90,88025 + 9,10795 + 9,010 = 108,99820 kW. Birleşik ilave demir
 Sonraki I bölümü: yükte bakır kayıpları ve akım yığılması; s. 126 ve devamı. S. 201–202 örneğiyle kontrol edilecek.
 
 
+### d. Bakır kayıpları (HESAP-142–145)
+
+**Kaynak:** s. 126–139 (PDF s. 68–74), (247)–(284), özellikle (249), (250), (252), (253), (271), (276), (277); s. 201–202 çözülmüş örneği (PDF s. 105–106).
+
+$$
+P_{cu}=I^2R\qquad (247)
+$$
+
+Stator için (248), önceki F.a direnç hesabına eşdeğerdir. $R_{a,75}=0{,}1738042353$ Ω/faz korunur. S. 127:
+
+$$
+P_{K\,cu\,m}=R_m I_m^2\qquad (249)
+$$
+
+H'deki 75 °C rotor direnci 1,924618 Ω ve nominal çalışma akımı 26164,694/206 = 127,01308 A ile 31,04856 kW. %5 akım kapasitesi payı nominal kayba katılmaz. S. 127:
+
+$$
+P_{K\,uyarma}=1{,}05P_{cu\,m}/\eta_{um}\qquad (250)
+$$
+
+Kitap bilezik ve bağlantı kayıpları için yaklaşık %5 payı birlikte kullanır; ikinci bir %5 eklenmez. Uyartıcı seçilmediğinden $\eta_{um}=0{,}95$ yalnız senaryodur: $P_{K\,uyarma}=34{,}31683$ kW; bunun 3,26827 kW'ı rotor bakırı dışındaki paydır. 75 °C rotor özdirenci için s. 127 0,0213; s. 201 örneği 0,0216 kullanır. H'de örnek 0,0216 ile belirlenen direnç tutarlılık için korunmuştur.
+
+#### 1. Stator sargısı ve direnç artışı (HESAP-142–143)
+
+$$
+P_{K\,cu\,a}=m K_R R_a I^2\qquad (252)
+$$
+
+$$
+K_R=R_{AC}/R_{DC}\qquad (253)
+$$
+
+Oluk çapraz alanı, iletken içi girdap akımlarına ve paralel kısmi iletkenlerin farklı akı halkalanmasına bağlı sirkülasyon akımlarına yol açar. Şekil 71–76 ve s. 201 örneği uyarınca bu iki katkı ayrı hesaplanır.
+
+![DC akım dağılımı ve oluk çapraz alanında temsili AC dağılımı.](Figures/ac-bakir-akim-dagilimi.svg){width=90%}
+
+C.b.4–5: 3×5 mm çıplak iletken, bir sarımda iki yan yana paralel kısmi iletken, her bobin yanında 8 radyal sarım, iki tabaka. S. 133–134 ve 201'de kullanılan yerel semboller: $m=8$ (faz sayısı değil), $n=16$ (devir sayısı değil), $h_{kcu}=0{,}3$ cm, $h'_{kcu}=0{,}36$ cm yalıtımlı fiziksel yükseklik, $b_{cu}=1$ cm (iki çıplak iletkenin toplam genişliği), $b_o=1{,}8$ cm. S. 134:
+
+$$
+r=\frac{b_{cu}}{b_o}\frac{h'_{kcu}}{h_{kcu}}=\frac{1}{1{,}8}\frac{0{,}36}{0{,}3}=0{,}666667
+$$
+
+$$
+\lambda=\frac{L}{l_{ort}/2}=\frac{0{,}330}{1{,}0212}=0{,}32314924
+$$
+
+$L$ fiziksel kanalsız paket uzunluğu (330 mm), $l_{ort}=2,0424$ m. C.b.5'teki %5 montaj paylı 3,78 mm fiziksel yalıtım değil; ikinci senaryo olarak ayrıca kontrol edilir.
+
+![Olukta 8+8 radyal sıra, iki yan yana kısmi iletken.](Figures/ac-bakir-oluk-parametreleri.svg){width=90%}
+
+S. 131–134 (254)–(271) direnç artışını indirgenmiş iletken yüksekliği ve fazör akı halkalanmasıyla ifade eder; (259)–(260) küçük indirgenmiş yükseklik yaklaşımıdır. S. 201 örneğindeki normal, iki tabakalı bobin için (271):
+
+$$
+k=0{,}00467\left(\frac f{50}\right)^2
+\left(\frac{r\lambda n^2 h_{kcu}^2}{m}\right)^2\qquad (271)
+$$
+
+$$
+k=0{,}00467\left(\frac{0{,}666667\cdot0{,}32314924\cdot16^2\cdot0{,}3^2}{8}\right)^2
+=0{,}001797735
+$$
+
+S. 135 Şekil 75, bobin başlarında iletkenlerin yer değiştirmesiyle sirkülasyon katkısının azaltılabileceğini gösterir; Şekil 76 Roebel çubuk düzenidir. Gerçek bağlantı/transpozisyon uygulanmadığından normal sargı senaryosu korunur; k sıfır alınmaz.
+
+#### 2. Kısmi iletkenlerde akım yığılması (HESAP-144)
+
+S. 137:
+
+$$
+\psi'=1-\frac34\sin^2\frac{\gamma}{2}\qquad (276)
+$$
+
+Burada gamma üst ve alt bobin yanı akımları arasındaki faz farkıdır; G'nin iç faz açısı değildir. Şekil 77'deki ortalama katsayı, önceki F.b.1 15 olukluk sargı tekrarının doğrudan faz analiziyle hesaplanabilir. 12 olukta 0°, 3 olukta 60° fark (eşit büyüklükte akımlar kabulü). Dolayısıyla $\psi'_{ort}=[12+3(1-0{,}75\cdot0{,}25)]/15=0{,}9625$. Bu, grafik okuması değil (276)'nın gerçek sargı dağılımına uygulanmasıdır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-77.png" caption="Boduroğlu, s. 137, Şekil 77 — Kirişlenmenin direnç artmasına etkisi."}
+Şekil 77.
+:::
+
+S. 137 ve 201:
+
+$$
+k_s=0{,}1\lambda\psi'\left(\frac f{50}\right)^2(rnh_{kcu}^2)^2\qquad (277)
+$$
+
+$$
+k_s=0{,}1\cdot0{,}32314924\cdot0{,}9625(0{,}666667\cdot16\cdot0{,}3^2)^2
+=0{,}028664630
+$$
+
+S. 201–202 örneği gibi iki katkı toplanır:
+
+$$
+K_R=1+k+k_s=1{,}030462365
+$$
+
+$$
+R_{AC,75}=K_R R_{a,75}=0{,}179098723\ \Omega
+$$
+
+$$
+P_{K\,cu\,a}=3\cdot242{,}853685^2\cdot0{,}179098723=31{,}688606\ \mathrm{kW}
+$$
+
+DC 30,751833 kW'a göre 0,936774 kW ilave. Bunun yaklaşık 55,28 W sirkülasyon, 881,49 W kısmi iletken içi akım yığılmasıdır. %5 montaj paylı 3,78 mm kullanılırsa $r=0{,}7$, $K_R=1{,}033584757$, $R_{AC}=0{,}179641408$ Ω ve 31,784626 kW; ana sonuç gerçek yalıtımlı 3,6 mm ile alınmıştır.
+
+![AC bakır kaybı ve iki katkının karşılaştırılması.](Figures/ac-bakir-kayip-butcesi.svg){width=100%}
+
+S. 138–139 (278)–(282) kritik iletken yüksekliği kavramını açıklar. Daha önce C.b.4'te yapılan (54)–(55) kritik yükseklik kontrolü korunur, buradaki farklı modelle karıştırılmaz. S. 139 (283)–(284) yüksek akımlı makinelerde bobin başındaki bakırın ilave kaybını ele alır; s. 129 genel metninde küçük olduğu için özel durumlar dışında ihmal edilmesi önerilir. Bu katkı henüz ayrı hesaplanmadı; I.b.5 metal konstrüksiyon kaybı ile aynı değildir. F.a'daki AC direnç açık hesabı bu ön sonuçla güncellenir. Gerçek paralel bağlantı, transpozisyon ve alan çözümü ile doğrulama gerekir.
+
+### e. Toplam kayıplar ve verim (HESAP-145–147)
+
+**Kaynak:** s. 139–140 (PDF s. 74–75), (286)–(290), Şekil 78. Kitap 75 °C bakır kayıplarını referans alır. Bu tarihsel referans güncel standarda uygunluk beyanı değildir.
+
+$$
+P_{K\,boş}=P_{K\,Fe\,d}+P_{K\,Fe\,b}+P_{Ky}+P_{K\,sürt}+P_{Kp}\qquad (287)
+$$
+
+$P_{Kp}$ diş pulsasyonu açık; hesaplanmış boşta toplamı 22,39398+6,68592+9,010=38,08990 kW.
+
+$$
+P_{K\,yük}=P_{K\,cu\,a}+P_{K\,cbc}\qquad (288)
+$$
+
+$$
+P_{K\,yük}=31{,}688606+9{,}10795=40{,}796556\ \mathrm{kW}
+$$
+
+$$
+P_{K\,uyarma}=1{,}05 P_{cu\,m}/\eta_{um}\qquad (289)
+$$
+
+%95 uyartıcı senaryosu 34,316826 kW. (286)'nın bilinen kayıplarla uygulanması: 38,08990+40,796556+34,316826=113,203282 kW. Burada rotor bakırı tekrar eklenmez.
+
+$$
+\eta=\frac{P}{P+\sum P_{kayıplar}}\qquad (290)
+$$
+
+$$
+\eta_{ön}=\frac{2120}{2120+113{,}203282}=0{,}949309\approx94{,}931\%
+$$
+
+| Senaryo | Bilinen toplam kayıp (kW) | Koşullu verim (%) |
+|---|---:|---:|
+| Yalnız rotor DC bakırı; uyartıcı ilaveleri hariç | 109,935 | 95,070 |
+| Ana: %95 uyartıcı, %5 bağlantı payı, doğrudan yüzey yöntemi | 113,203 | 94,931 |
+| Alternatif birleşik ilave demir yöntemi (19,786 kW, yüzey yerine) | 126,303 | 94,377 |
+
+Ana senaryonun bilinen güç girişi yaklaşık 2233,203 kW. Bu harici uyartım varsa şaft + uyartıcı girişinin toplamıdır; şaft gücü tek başına değildir. 75 °C sıcaklık referansı gerçek sıcaklık değildir. Ayrı pulsasyon, amortisör, fan/yatak, uyartıcı, bobin başı ilave bakır ve harmonik kayıpları doğrulanmadı. Alternatif birleşik demir kaybı doğrudan yüzey kaybıyla toplanmaz.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-78.png" caption="Boduroğlu, s. 140, Şekil 78 — Kutup başına güce bağlı verim eğrileri."}
+Şekil 78.
+:::
+
+Kutup başına 2650/24=110,417 kVA. Şekil 78'de A, B, C farklı yatay ölçeklerdir; hangi sınıfın esas alınacağı doğrulanmadığından tek kesin referans verim okunmadı. Eski 114,915 kW/94,86% kayıtları yeni hesabın hedefi değildir.
+
+![Ana kayıp grupları ve alternatif verim senaryoları.](Figures/toplam-kayip-verim.svg){width=100%}
+
+I bölümü koşullu ön hesap olarak tamamlanmıştır. Sıradaki J: Senkron makinaların ısınma ve soğuması, s. 140 ve devamı. Nihai verim ve termik uygunluk henüz onaylanmadı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–125, 175–176, 179–181, 185–191, 193–195, 197–200, 202–205. PDF sayfaları: 6–35, 38–67, 92–95, 98–107.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–140, 175–176, 179–181, 185–191, 193–195, 197–205. PDF sayfaları: 6–35, 38–75, 92–95, 98–107.
