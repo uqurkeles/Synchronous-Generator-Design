@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.32"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.33"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4660,6 +4660,139 @@ $$
 Sonraki I.b.2: s. 112 ve devamı, (228a,b) ile diş ve boyunduruk kütlesi, işçilik faktörü ve toplam demir kayıpları. Gerçek malzeme verisi ve FEM/termik doğrulama açıktır.
 
 
+#### 2. Dişler ve boyundurukta meydana gelen kayıplar (HESAP-127–130)
+
+**Kaynak:** s. 112–114 (PDF s. 61–62), (228a,b), (229), (230), Şekil 58–59; çözülmüş örnek s. 203–204 (PDF s. 106–107). Önceki III tipi 0,5 mm sac, 50 Hz senaryosu korunur. Yoğunluk s. 110 cetvelinden 7,65 kg/dm³ (örnekte yuvarlak 7,6 kullanılmıştır). Gerçek malzeme seçimi değildir.
+
+##### Demir kütleleri (HESAP-127)
+
+![Stator diş ve boyunduruk bölgeleri, 180 oluk.](Figures/stator-demir-kayip-bolgeleri.svg){width=85%}
+
+$D=2521$ mm, $D_a=2951$ mm, $N=180$, $b_o=18$ mm, $h_o=105$ mm, $h_{ba}=110$ mm, $L=330$ mm, $k_e=0{,}91$. Fiktif $L_i$ kütle hesabında kullanılmaz. Havalandırma kanalları ve sac izolasyon hacmi net demire dahil değildir. S. 203 numarasız örnek bağıntıları SI birimleriyle uygulanır:
+
+$$
+b_{d\,ort}=\frac{\pi(D+h_o)}{N}-b_o=27{,}832346\ \mathrm{mm}
+$$
+
+$$
+G_{da}=\gamma_{Fe}\cdot k_e\cdot L\cdot N\cdot b_{d\,ort}\cdot h_o
+$$
+
+$$
+G_{da}=7650\cdot0{,}91\cdot0{,}330\cdot180\cdot0{,}027832346\cdot0{,}105
+=1208{,}449\ \mathrm{kg}
+$$
+
+Boyunduruk iç çapı $D_{bi}=D+2h_o=2731$ mm, dış çapı $D_{bd}=D_a=2951$ mm. 
+
+$$
+G_{ba}=\gamma_{Fe}\cdot k_e\cdot L\left[\left(\frac{D_a}{2}\right)^2-\left(\frac{D+2h_o}{2}\right)^2\right]\pi
+$$
+
+$$
+G_{ba}=7650\cdot0{,}91\cdot0{,}330\cdot\pi[(2{,}951/2)^2-(2{,}731/2)^2]
+=2255{,}436\ \mathrm{kg}
+$$
+
+Net hacimler sırasıyla 0,157967 ve 0,294828 m³; toplam 3463,885 kg ve 0,452795 m³. Sabit genişlikli radyal dikdörtgen oluk ve ideal annüler paket kabulü; gerçek segment birleşimleri, kama geometrisi ve diğer kesintiler CAD'de kontrol edilecek.
+
+![Diş genişlikleri ve net demir kütleleri.](Figures/stator-demir-kutleleri.svg){width=100%}
+
+##### Boşta anma gerilimi çalışma noktası (HESAP-128)
+
+E.a'da 0,88 T kutup ortası için 6239,533 V, 0,888528 T için 6300 V bulunmuştu. Kayıp hesabında anma gerilimi referansı kullanılır; G'deki yük altındaki boyuna alan bu boşta hesaba taşınmaz. 
+
+$$
+B'_{d\,ort}=1{,}72731\frac{0{,}888528017}{0{,}88}=1{,}744049\ \mathrm T
+$$
+
+(75) ve E.a OCC tablosundaki $H_{da}=107{,}73$ A/cm ile gerçek orta diş endüksiyonu yaklaşık 1,733089 T. (229) kitabın görünür orta diş endüksiyonu $B'_{d\,ort}$ gösterimini kullanır; esas hesapta bu yaklaşık değer korunur. Boyunduruk (117):
+
+$$
+B_{ba}=1{,}065306\frac{0{,}888528017}{0{,}88}=1{,}075630\ \mathrm T
+$$
+
+S. 112:
+
+$$
+P_{Fe\,d}=p_{Fe\,d}\cdot G_d\cdot k\quad[\mathrm W]\qquad (228a)
+$$
+
+$$
+P_{Fe\,b}=p_{Fe\,b}\cdot G_b\cdot k_b\quad[\mathrm W]\qquad (228b)
+$$
+
+Normal işçilik için $k=1{,}3$; s. 113'te 24 kutup için $k_b=1{,}9$ (işçilik ve boyunduruktaki düzensiz endüksiyon dağılımı birlikte). Bu nedenle $k_b$ ile hesaplanan boyunduruk kaybına yeniden 1,3 uygulanmaz. Örnek s. 203–204'te 1,25 işçilik kullanır; genel metindeki 1,3 ana senaryoda tercih edildi.
+
+##### Diş demir kaybı (HESAP-129)
+
+S. 113:
+
+$$
+p_{Fe\,d}=\sigma_H\frac{f}{100}B'^2_{d\,ort}
++k_{wd}\sigma_W\Delta^2\left(\frac f{100}\right)^2B'^2_{d\,ort}\quad[\mathrm{W/kg}]\qquad (229)
+$$
+
+Sinüs alanlı kutuplarda $k_{wd}\approx1{,}0$, dikdörtgen alanlılarda 1,5–2,0. D.a profili sinüse yakın olduğundan 1 seçilir; gerçek harmonikler doğrulanmadı.
+
+$$
+p_{Fe\,d}=2{,}3\cdot1{,}744049^2=6{,}995928\ \mathrm{W/kg}
+$$
+
+$$
+P_{Fe\,d}=6{,}995928\cdot1208{,}449\cdot1{,}3=10990{,}49\ \mathrm W
+$$
+
+Düzeltilmiş gerçek orta diş B değeriyle alternatif 10852,79 W; fark 137,70 W. Histerezis/girdap terimleri görünür B yaklaşımında yaklaşık 9079,10 ve 1911,39 W.
+
+##### Boyunduruk demir kaybı (HESAP-130)
+
+$$
+p_{Fe\,b}=2{,}3\cdot1{,}075630^2=2{,}661053\ \mathrm{W/kg}
+$$
+
+$$
+P_{Fe\,b}=2{,}661053\cdot2255{,}436\cdot1{,}9=11403{,}49\ \mathrm W
+$$
+
+Toplam stator temel demir kaybı:
+
+$$
+P_{Fe\,a}=10990{,}49+11403{,}49=22393{,}98\ \mathrm W
+$$
+
+![Özgül ve toplam kayıpların diş/boyunduruk karşılaştırması.](Figures/stator-demir-kaybi-karsilastirma.svg){width=100%}
+
+S. 113 daha ayrıntılı Alger yöntemi:
+
+$$
+P_{Fe\,b}=\left[k_{Hb}\sigma_H\frac f{100}
++k_{Wb}\sigma_W\left(\frac{\Delta f}{100}\right)^2\right]B_b^2G_b\qquad (230)
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-58.png" caption="Boduroğlu, s. 114, Şekil 58 — Boyunduruk histerezis düzeltme faktörü."}
+Şekil 58.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-59.png" caption="Boduroğlu, s. 114, Şekil 59 — Boyunduruk girdap akımı düzeltme faktörü."}
+Şekil 59.
+:::
+
+$D/D_{bd}=2521/2951=0{,}854287$ ve $p=12$ ile grafiklerin sol kolu kullanılır. Perspektif bozukluğu ve yakın eğriler nedeniyle kesin sayısal okuma yerine kaba duyarlılık aralığı $k_{Hb}=1{,}2$–1,3, $k_{Wb}=1{,}8$–2,2 incelendi; bunlar doğrulanmış grafik koordinatları değildir. S. 203 örneğindeki ayrıca 1,25 işçilik ile boyunduruk kaybı yaklaşık 9,79–10,93 kW aralığında olur. (230) yöntemi uygulandığında (228b)'deki 1,9 bir daha çarpılmaz. Ana kayıp bütçesi genel (228b) yöntemi 11,403 kW'ı kullanır; daha güvenilir grafik/dijital malzeme verisiyle güncellenir.
+
+| Senaryo | Diş (kW) | Boyunduruk (kW) | Toplam (kW) |
+|---|---:|---:|---:|
+| Eski 0,88 T, görünür diş | 10,7805 | 11,1856 | 21,9662 |
+| 6300 V, gerçek diş duyarlılığı | 10,8528 | 11,4035 | 22,2563 |
+| 6300 V, ana kitap yaklaşımı | 10,9905 | 11,4035 | 22,3940 |
+
+0,88 T ile 6300 V arasındaki fark önceki EMK kapanışının sonucudur. Temel stator demir kaybı, kutup pabucu yüzey kaybı, diş pulsasyon kaybı veya yükte ilave kayıp değildir. Önceki 75 °C DC bakır bütçesi 61,800 kW ile toplam bilinen ara bütçe 84,194 kW; henüz verim hesabı tamamlanmadı.
+
+![Ara kayıp bütçesi; hesaplanmamış bileşenler dahil değildir.](Figures/kayip-butcesi-i-b2.svg){width=100%}
+
+Sıradaki I.b.3: kutup ayağı yüzey kayıpları, s. 113–115 ve devamı, (231)–(235), Cetvel 18, Şekil 60. Malzeme, yerel B dağılımı, harmonikler, CAD ve FEM doğrulaması açık.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–112, 175–176, 179–181, 185–191, 193–195, 197–200. PDF sayfaları: 6–35, 38–61, 92–95, 98–105.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–114, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–62, 92–95, 98–107.

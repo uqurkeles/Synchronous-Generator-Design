@@ -52,7 +52,8 @@
 - [ ] I Kayıplar ve verim
   - [x] I.a Kayıp grupları ve sistem sınırı
   - [x] I.b.1 Özgül demir kaybı (223), III tipi 0,5 mm örneği
-  - [ ] I.b.2 Diş ve boyunduruk kayıpları
+  - [x] I.b.2 Diş ve boyunduruk kayıpları: 22,394 kW, 6300 V boşta, III tipi 0,5 mm örneği
+  - [ ] I.b.3 Kutup ayağı yüzey kayıpları
 - [ ] J Isınma ve soğuma
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları

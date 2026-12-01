@@ -59,3 +59,5 @@ v0.30: yukte-kutup-kacak-yolu.svg, yukte-kutup-aki-karsilastirma.svg, yukte-mmk-
 v0.31: uyartim-bobin-tipleri.svg, uyartim-bobin-kesiti.svg, uyartim-ortalama-sarim.svg, uyartim-elektriksel-kontrol.svg — uyartım bobini, ölçüler, gerilim ve akım yoğunluğu.
 
 v0.32: uyartim-sonrasi-transiyent.svg, generator-kayip-gruplari.svg, ozgul-demir-kaybi.svg — H sonrası F kontrolü, kayıp grupları ve özgül demir kaybı.
+
+v0.33: stator-demir-kayip-bolgeleri.svg, stator-demir-kutleleri.svg, stator-demir-kaybi-karsilastirma.svg, kayip-butcesi-i-b2.svg — stator demir kütleleri ve kayıp bütçesi.
