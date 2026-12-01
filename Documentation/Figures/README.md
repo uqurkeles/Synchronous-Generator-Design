@@ -29,3 +29,5 @@ v0.15: kutup-tekerlegi.svg, kutup-profili-karsilastirma.svg, kutup-hava-araligi-
 v0.16: kutup-boyutlari.svg, kutup-yay-kiris.svg, kutup-eksenel-boy.svg, kutup-yukseklik-interpolasyon.svg, kutup-cekirdek-aki.svg, kutup-cekirdek-enduksiyon.svg — D.d öğretici çizimler ve hesap grafikleri.
 
 v0.17: rotor-boyunduruk-aki.svg, rotor-boyunduruk-enduksiyon.svg, rotor-ana-kesit.svg — D.e akı yolu, kalınlık-endüksiyon grafiği ve rotor ana kesiti.
+
+v0.18: magnetik-devre-aki-yolu.svg, magnetik-doyum-bh.svg, carter-faktor-grafik.svg, hava-araligi-mmk-kontrol.svg, carter-oluk-sacaklanma.svg — manyetik devre, Carter ve hava aralığı MMK açıklamaları.

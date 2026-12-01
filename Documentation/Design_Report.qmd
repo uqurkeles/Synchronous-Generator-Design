@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.17"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.18"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2420,6 +2420,124 @@ Kitap s. 57'de manyetik kesitin mukavemet hesabıyla kontrol edilmesini, çok ku
 **D bölümü tamamlandı (ön tasarım).** Sıradaki bölüm E.a: boşta çalışmadaki uyarma amper-sarımı ve boşta doyma eğrisi (s. 57 ve devamı). Hava aralığı, dişler, stator boyunduruğu, kutup çekirdeği ve rotor boyunduruğu boyunca manyetik gerilim düşümleri ayrı hesaplanacak. Malzeme mıknatıslanma eğrileri, Carter faktörü ve kaçak akı kontrolleri yapılmadan nihai uyartım amper-sarımı belirlenmeyecek.
 
 
+## E. Magnetik devrenin hesabı
+
+### a. Boşta çalışmadaki uyarma amper-sarımı (boştaki doyma eğrisi)
+
+**Kaynak:** Boduroğlu, s. 57–58, 64–65, 70 ve örnek s. 186–188 (PDF s. 34–35, 38, 41, 98–99). Şekil 31, (93), (94), (120), (125) ve (126). Bu adım hesap düzenini ve hava aralığı ön hesabını kuruyor; kaçak akı ve demir bölgeleri sonraki adımda çözülecek.
+
+Geometriyi belirlemek yeterli değil: seçilen hava aralığı akısını oluşturacak DC uyartım amper-sarımını bulmalıyız. Bir kutup çiftinin kapalı manyetik yolu iki hava aralığı, iki diş bölgesi, iki kutup ve boyunduruklardan geçer. Bir bölgenin manyetik gerilim düşümü $H l$ ile hesaplanır. Demirin geçirgenliği doyum nedeniyle sabit değildir; B–H eğrisi gerekir.
+
+![Bir kutup çiftinin kapalı manyetik yolu; Şekil 31'e dayalı açıklayıcı şema.](Figures/magnetik-devre-aki-yolu.svg){width=100%}
+
+![Ferromanyetik doyumun fiziksel anlamı; temsili eğriler, malzeme verisi değildir.](Figures/magnetik-doyum-bh.svg){width=90%}
+
+Boduroğlu s. 58:
+
+$$
+\Theta_m=\frac{w_m\cdot i_m}{p}=2\sum H_n\cdot l_n\qquad (93)
+$$
+
+$w_m$ toplam uyartım sarımı, $i_m$ uyartım akımı, $p=12$ çift kutup sayısıdır. Toplam, Şekil 31'deki yarım yola aittir. Tam kapalı yol için s. 70'te:
+
+$$
+\sum V=2V_\delta+2V_{da}+V_{ba}+2V_p+V_{br}\qquad (125)
+$$
+
+$$
+\sum V=\Theta_m=\frac{w_m}{p}\cdot I_m
+\quad[\mathrm{amper\!-\!sarım/çift\ kutup}]\qquad (126)
+$$
+
+Boyunduruk terimlerinde tam yol boyu kullanılır; ikinci defa ikiyle çarpılmaz. Hava aralığı manyetik geriliminde $V_\delta$ elektriksel gerilim değildir.
+
+#### 1. Yuvarlak rotorlu veya dolu kutuplu senkron makinanın boşta çalışma karakteristiği
+
+S. 59–64 bu makine tipine aittir. Biz çıkık kutuplu makine tasarladığımız için buradaki rotor diş ve dağılım hesapları uygulanmaz.
+
+#### 2. Çıkık kutuplu senkron makinanın boşta çalışma karakteristiği
+
+**Faydalı kutup akısı (HESAP-060).** Kitap s. 64, (94)'e atıfla:
+
+$$
+\Phi=\frac{E_1}{4{,}44\cdot k_{f1}\cdot\xi_{a1}\cdot f\cdot w_a}\quad[\mathrm{weber}]
+$$
+
+$k_{f1}=\Phi_1/\Phi$ alan form faktörü, $\xi_{a1}=0{,}951436445$, $w_a=240$, $f=50$ Hz. C.b.2'deki koşullu $k_{f1}=1{,}009706$ ile, yıldız bağlantıda boşta anma faz gerilimi $E_1=6300/\sqrt{3}=3637{,}3067$ V için gerekli temel akı 0,071752316 Wb ve faydalı akı yaklaşık 0,071063 Wb'dir. Bunun karşılığı koşullu kutup ortası endüksiyonu 0,888528 T. Eski 0,88 T geometrik ön kabulü ile faydalı akı 0,070380514 Wb ve boşta hat gerilimi 6239,53 V. İki referans ayrı izlenecek; nihai OCC'de anma gerilimi gerçek akı–uyartım eğrisinden bulunur.
+
+Kitap s. 65–69, (100)–(119) ile kutup kaçak akısı ve bölgelerin endüksiyonlarını hesaplıyor. (101)–(111) kaçak iletkenlikleri için gerekli $V_\sigma$ hava aralığı, dişler ve stator boyunduruğu manyetik gerilimlerini içerir. Bu nedenle önce s. 70'teki hava aralığı terimini ve ardından demir alan şiddetlerini belirlemek hesap bakımından gereklidir; sonraki adımda (100)–(119)'a dönülecek.
+
+##### Carter faktörü (HESAP-061)
+
+Stator oluk açıklığı, hava aralığı alanında yerel çöküş ve saçaklanma oluşturur. Aynı ortalama akı için gereken uyartım artar. Carter faktörü bunu eşdeğer düzgün yüzeyli bir hava aralığı ile temsil eder; fiziksel 5 mm mesafe değişmez.
+
+![Düz ve açık oluklu stator yüzeylerinde alan çizgilerinin temsili dağılımı.](Figures/carter-oluk-sacaklanma.svg){width=100%}
+
+Kitabın s. 186–188 çözülmüş örneğinde (Cilt IV, Kısım 2, s. 44'e atıfla) kullanılan numarasız bağıntı:
+
+$$
+k_c=\frac{\tau_o}{\tau_o-\frac{(b_o/\delta)^2}{5+b_o/\delta}\cdot\delta}
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-ornek-carter-188.png" caption="Boduroğlu, s. 188 — Carter faktörü, fiktif hava aralığı ve iki hava aralığının manyetik gerilimi; çözülmüş örnek."}
+Boduroğlu, s. 188, Carter hesabı.
+:::
+
+$\tau_o=44$ mm, $b_o=18$ mm, $\delta=5$ mm. Burada $b_o$ açık oluk ağzı genişliği olarak 18 mm kabul edilmiştir; gerçek kama ve amortisör oluk etkileri ayrıca kontrol edilecek.
+
+$$
+k_c=\frac{44}{44-\frac{(18/5)^2}{5+18/5}\cdot5}
+=\frac{44}{44-7{,}53488372}=1{,}20663265
+$$
+
+$$
+\delta'=k_c\delta=1{,}20663265\cdot5=6{,}03316327\ \mathrm{mm}
+$$
+
+Önceki ana kayıtta 1,136512 eski değer, 1,2066 güncel değer olarak bulunuyor. Kitabın bağıntısıyla güncel değer bağımsız yeniden elde edildi. Eski 1,136512, mevcut açık oluk geometrisinden çıkmıyor; hangi eski kabulden kaynaklandığı kesinleşmedi. Eski değeri kullanmıyoruz.
+
+![Oluk ağzı genişliği ile Carter faktörü; sabit 44 mm taksimat, 5 mm hava aralığı.](Figures/carter-faktor-grafik.svg){width=100%}
+
+##### Hava aralığı manyetik gerilimi (HESAP-062)
+
+Boduroğlu s. 70:
+
+$$
+2V_\delta=1{,}6\cdot k_c\cdot\delta\cdot B_\delta\qquad (120)
+$$
+
+Kitapta $\delta$ cm, $B_\delta$ gauss olarak yazılır. Tesla kullanıldığında sağ taraf $10^4$ ile çarpılır. $B_\delta$ kutup ortası değerdir, temel harmonik genliği değildir.
+
+$$
+2V_\delta=1{,}6\cdot1{,}20663265\cdot0{,}5\cdot0{,}88\cdot10^4
+=8494{,}694\ \mathrm{A\cdot sarım}
+$$
+
+Bir hava aralığının manyetik gerilim düşümü 4247,347 A·sarım. Bu yalnızca hava aralığı terimidir; toplam kutup çifti uyartımı değildir.
+
+SI karşılaştırması, Ampère yasasıyla $H_\delta=B_\delta/\mu_0$, $\mu_0\simeq4\pi10^{-7}$ H/m:
+
+$$
+2V_\delta=\frac{2 B_\delta k_c\delta}{\mu_0}
+=\frac{2\cdot0{,}88\cdot1{,}20663265\cdot0{,}005}{4\pi10^{-7}}
+=8449{,}828\ \mathrm{A\cdot sarım}
+$$
+
+Kitap katsayısı 1,6 yuvarlatılmış olduğundan yaklaşık %0,53 fark var. Kitap akışındaki sonraki hesaplar için (120) ile bulunan 8494,694 A·sarım kullanılır; SI sonuç karşılaştırma içindir.
+
+| Durum ($B_\delta=0{,}88$ T) | Carter faktörü | Fiktif aralık (mm) | İki aralık MMK (A·sarım) |
+|---|---:|---:|---:|
+| Oluksuz ideal | 1 | 5 | 7040 |
+| Eski, doğrulanmamış | 1,136512 | 5,68256 | 8001,044 |
+| Kitaba göre güncel | 1,206633 | 6,03316 | 8494,694 |
+
+0,888528 T koşullu anma-gerilimi kapanışı için (120) ile 8577,015 A·sarım bulunur. İki hava aralığı, eski 0,88 T referansına göre oluksuz duruma kıyasla yaklaşık %20,66 daha fazla MMK ister.
+
+![Hava aralığı MMK karşılaştırması . Demir doyumu dahil değildir.](Figures/hava-araligi-mmk-kontrol.svg){width=100%}
+
+**Sıradaki adım:** E.a.2 devamı: diş ve stator boyunduruğu manyetik gerilimleri, Şekil 98'den malzeme eğrilerinin okunması, ardından (100)–(111) ile kutup kaçak akısı, (112)–(126) ile kalan MMK ve boşta çalışma eğrisi. Gerçek B–H eğrileri ve kaçak akı hesabı tamamlanmadan toplam uyartım veya OCC sonucu verilmeyecek.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 175–176 ve 179–181. PDF sayfaları: 6–34, 35, 92–95.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–65, 70, 175–176, 179–181, 186–188. PDF sayfaları: 6–35, 38, 41, 92–95, 98–99.

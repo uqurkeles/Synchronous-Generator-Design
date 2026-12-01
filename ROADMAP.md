@@ -26,6 +26,8 @@
   - [x] D.d Kutbun boyutlandırılması: 247,103 mm, 380 mm, 39,4 mm, 197 mm, 171,5 mm; bobin ve mekanik doğrulama açık
   - [x] D.e Kutup tekerleği boyunduruğu: 105 mm, dış çap 2117 mm, iç çap 1907 mm; mukavemet açık
 - [ ] E Magnetik devre
+  - [x] E.a giriş, faydalı akı ve Carter faktörü: 1,206633; iki hava aralığı MMK 8494,694 A·sarım
+  - [ ] E.a.2 diş ve stator boyunduruğu; kutup kaçak akısı; toplam MMK ve OCC
 - [ ] F Direnç ve reaktanslar
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
