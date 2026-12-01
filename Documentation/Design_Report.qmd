@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.24"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.25"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3457,6 +3457,168 @@ Ayrı tabakalı modelde 673,006 V ve 0,185029 p.u. Bu gerilim fazörü akıma g�
 **Sıradaki bölüm:** F.c.1 alfa — esas reaktans veya faydalı endüktans direnci, s. 82 ve devamı, (155). Boyuna ve enine eksen reaktansları sonraki adımlardır.
 
 
+### c. Senkron makinanın karakteristik reaktansları ve zaman sabiteleri
+
+#### 1. Sürekli rejim reaktansları
+
+**Kaynak:** Boduroğlu, basılı s. 82–83, 86 (PDF s. 47–48), s. 197 (PDF s. 103). Basılı s. 84–85 taramada yoktur. Bu sayfalardaki (160)–(168) bağıntıları doğrudan doğrulanamadı. Sayfa 197'deki örnek ve fiziksel türetimler açıkça ayrılır.
+
+##### α. Esas reaktans veya faydalı endüktans direnci (HESAP-085)
+
+Esas reaktans stator ve rotorun manyetik olarak bağlanmasını temsil eder; dağılma reaktansı ise sargının kendi çevresinde kapanan alanla ilgilidir. S. 82:
+
+$$
+X_{ah}=16\cdot m\cdot\frac{\tau_p\cdot l_i}{p\cdot\delta'}\cdot f(w_a\cdot\xi_a)^2\cdot10^{-9}\quad[\mathrm{ohm}]\qquad (155)
+$$
+
+$m=3$, $\tau_p=33$ cm, $l_i=37{,}285714$ cm, $p=12$, $\delta'=0{,}6033163265$ cm, $f=50$ Hz, $w_a=240$, $\xi_a=0{,}9514364454$.
+
+$$
+X_{ah}=16\cdot3\cdot\frac{33\cdot37{,}285714}{12\cdot0{,}6033163265}
+\cdot50(240\cdot0{,}9514364454)^2\cdot10^{-9}
+=21{,}26784\ \Omega
+$$
+
+Eski 21,27 Ω doğrulandı. Sabit aralıklı, doymamış referans değeridir; çıkık kutuplu makinenin doğrudan boyuna veya enine reaktansı değildir. Demir doyumu efektif relüktansı artırır ve esas reaktansı küçültür.
+
+![Ana ve kaçak manyetik akının ayrımı.](Figures/esas-ve-kacak-aki.svg){width=95%}
+
+##### Endüvinin döner amper-sarımı (HESAP-086)
+
+S. 83, (158), SI uzunlukları ve $\mu_0$ ile:
+
+$$
+B_\delta=\frac{2\sqrt2}{\pi}\cdot\mu_0\cdot\frac{w_a\cdot\xi_a}{p\cdot\delta'}\cdot\frac m2\cdot I\qquad (158)
+$$
+
+$$
+B_\delta=\frac{2\sqrt2}{\pi}(4\pi10^{-7})\frac{240\cdot0{,}9514364454}{12\cdot0{,}006033163265}\frac32\cdot242{,}853685
+=1{,}299887\ \mathrm T
+$$
+
+Bu, stator akımının sabit aralıklı ve doymamış referans makinede tek başına oluşturacağı alan genliğidir; gerçek boşta rotor alanı 0,88 T ile karıştırılmaz. S. 83:
+
+$$
+\Lambda_{hy}=\frac4{\pi^2}\cdot\mu_0\cdot\frac{\tau_p\cdot l_i}{p\cdot\delta'}\qquad (159)
+$$
+
+$$
+\Lambda_{hy}=\frac4{\pi^2}(4\pi10^{-7})\frac{0{,}33\cdot0{,}372857143}{12\cdot0{,}006033163265}
+=8{,}65566\cdot10^{-7}\ \mathrm H
+$$
+
+S. 197 örneği (201)'e atıfla:
+
+$$
+\Theta_a=m\cdot\frac{2\sqrt2}{\pi}\cdot\frac{w_a\cdot\xi_a}{p}\cdot I
+$$
+
+$$
+\Theta_a=3\cdot\frac{2\sqrt2}{\pi}\frac{240\cdot0{,}9514364454}{12}\cdot242{,}853685
+=12481{,}617\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+Boşta 6300 V için yaklaşık 11697 A·sarım/çift kutup ile karşılaştırıldığında endüvi reaksiyonunun önemli olduğu anlaşılır. Bu iki MMK'nın aritmetik toplamı yükte uyartım değildir; yönleri ve doyum önemlidir.
+
+##### Boyuna ve enine eksen alan faktörleri (HESAP-087)
+
+S. 83 (156)–(157), eşit magnetik gerilimde endüvi alanının temel bileşenini kutup tekerleği alanının temel bileşenine oranlar. S. 197 örneği Cilt III Kısım 1 Şekil 31'den $\delta_{min}/\tau_p=0{,}02$ ve $b_p/\tau_p=0{,}75$ için $k_d=0{,}84$, $k_q=0{,}39$ okur. Bizim oranımız:
+
+$$
+\frac{\delta_{min}}{\tau_p}=\frac5{330}=0{,}0151515,\qquad \frac{b_p}{\tau_p}=0{,}75
+$$
+
+İlgili Şekil 31 diğer ciltte olduğundan kendi geometrimize ait kesin katsayılar okunamadı. Önceki geçici $k_d=0{,}84$, $k_q=0{,}39$ korunur; bu bir tasarım doğrulaması değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-ornek-197-kd-kq.png" caption="Boduroğlu, s. 197 — Çözülmüş örnekte alan faktörleri ve endüvi döner amper-sarımı."}
+S. 197 örneği.
+:::
+
+![Boyuna ve enine eksenlerde farklı manyetik yollar; temsili iki kutup.](Figures/dq-manyetik-yollar.svg){width=95%}
+
+$$
+\Theta_{ad0}=k_d\Theta_a=10484{,}558\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+$$
+\Theta_{aq0}=k_q\Theta_a=4867{,}831\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+##### Doymamış endüvi reaksiyonu reaktansları (HESAP-088)
+
+S. 197 örneğinde enine reaksiyon EMK'sı alan faktörüyle düzeltilen endüvi MMK'sına karşılık gelen gerilim üzerinden elde edilir. Eski ön tasarımın yöntemini koruyarak doğrusal hava aralığı karakteristiğini kullanıyoruz; boyuna eksene uygulanması fiziksel türetimdir, eksik sayfalardaki formül diye sunulmaz. (155)'teki sabit aralıklı referans reaktansını doğrudan $k_d$ veya $k_q$ ile çarpmıyoruz: alan faktörlerinin referansı kutup tekerleği alanıdır; bu hesapta E.a'daki hava aralığı doğrusu ile aynı referans kullanılır.
+
+Önceki E.a'nın 0,88 T noktasındaki boşta hat gerilimi 6239,533 V, yalnız iki hava aralığı MMK'sı 8494,6939 A·sarım. Faz gerilimi başına eğim:
+
+$$
+s_\delta=\frac{6239{,}533/\sqrt3}{8494{,}6939}
+=0{,}42407603\ \mathrm{V/(A\cdot sarım)}
+$$
+
+Bu eğim boşta doyma eğrisinin eğimi değildir; yalnız hava aralığı doğrusudur. Eski 0,4284 değeri, eski hava aralığı doğrusu referansına aittir. Güncel akı ve gerilim kapanışı ile %1,01 daha düşük eğim kullanılır. 6300 V / 8577 A·sarım ile de aynı hat-gerilim eğimi elde edilir.
+
+$$
+E_{ad0}=s_\delta\Theta_{ad0}=4446{,}250\ \mathrm V,\qquad
+E_{aq0}=s_\delta\Theta_{aq0}=2064{,}330\ \mathrm V
+$$
+
+$$
+X_{ad}=\frac{E_{ad0}}{I_n}=18{,}30835\ \Omega,\qquad
+X_{aq}=\frac{E_{aq0}}{I_n}=8{,}50030\ \Omega
+$$
+
+![Hava aralığı doğrusu ve iki eşdeğer endüvi amper-sarımı; faz gerilimi ölçeği.](Figures/dq-hava-araligi-dogrusu.svg){width=100%}
+
+##### Sürekli rejim senkron reaktansları (HESAP-089)
+
+S. 86 yuvarlak rotorlu makine (169) ve çıkık kutuplu makine için (170)–(171). Küçük harfler per-unit büyüklüklerdir.
+
+$$
+x_d=x_{ad}+x_{\sigma a}\qquad (170)
+$$
+
+$$
+x_q=x_{aq}+x_{\sigma a}\qquad (171)
+$$
+
+Ohm cinsinden eşdeğer toplama, önceki $X_{\sigma a}=2{,}790835$ Ω ile:
+
+$$
+X_d=18{,}308348+2{,}790835=21{,}099183\ \Omega
+$$
+
+$$
+X_q=8{,}500305+2{,}790835=11{,}291140\ \Omega
+$$
+
+$$
+Z_b=\frac{U_n}{I_n}=14{,}97735849\ \Omega
+$$
+
+$$
+x_{ad}=1{,}222402,\quad x_{aq}=0{,}567544,\quad
+x_d=1{,}408739,\quad x_q=0{,}753881
+$$
+
+Eski $x_{ad}=0{,}12349$ yazımı da ondalık basamak hatasıdır; eski 18,495 Ω için doğru değer yaklaşık 1,23486 p.u.
+
+| Büyüklük | Eski hesap | Güncel ön hesap |
+|---|---:|---:|
+| Xah (Ω) | 21,27 | 21,26784 |
+| Xad (Ω) | 18,495 | 18,30835 |
+| Xaq (Ω) | 8,587 | 8,50030 |
+| Xd (Ω) | 21,286 | 21,09918 |
+| Xq (Ω) | 11,378 | 11,29114 |
+| xd (p.u.) | 1,4212 | 1,40874 |
+| xq (p.u.) | 0,7596 | 0,75388 |
+
+![Boyuna ve enine reaktansların esas alan ve dağılma bileşenleri.](Figures/dq-reaktans-karsilastirma.svg){width=100%}
+
+Güncel fark Xd için yaklaşık -%0,88 ve Xq için -%0,76. Ana sebep hava aralığı doğrusunun güncellenmesidir; geometri değiştirilmedi. Ayrı tabakalı 2,77124 Ω dağılma hesabıyla Xd=21,07959 Ω ve Xq=11,27154 Ω olur. Eski FEM R09/R10 değerleri farklı model ve çalışma kabullerine aittir; analitik sonuçlar FEM doğrulaması olarak sunulmaz. Diş harmoniklerinin ilave dağılma reaktansı s. 86'da belirtilir; ayrı harmonik analizi bulunmadığından bu ön hesapta eklenmemiştir. Katsayılar, gerçek doyum, amortisör sargısı, eksik 84–85. sayfalar ve FEM doğrulaması açık.
+
+**Sıradaki bölüm:** F.c.2. Geçici rejim reaktansları (s. 86 ve devamı), geçici ve darbe reaktansları. Amortisör ve uyartım sargısı geometrisi henüz kesinleşmediğinden sonuçların koşullu niteliği korunacak.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–82, 175–176, 179–181, 185–191, 193–195. PDF sayfaları: 6–35, 38–47, 92–95, 98–102.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–48, 92–95, 98–103.

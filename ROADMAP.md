@@ -37,7 +37,8 @@
     - [x] F.b.2 Diş başı: 0,09635 Ω
     - [x] F.b.3 Bobin başı: 1,01741 Ω
     - [x] F.b.4 Toplam: 2,79084 Ω; ayrı tabakalı 2,77124 Ω
-  - [ ] F.c.1 Esas ve sürekli rejim reaktansları
+  - [x] F.c.1 Esas ve sürekli rejim reaktansları: Xah 21,26784 Ω; Xd 21,09918 Ω; Xq 11,29114 Ω (geçici kd/kq)
+  - [ ] F.c.2 Geçici rejim reaktansları
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim

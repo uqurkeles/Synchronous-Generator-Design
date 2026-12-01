@@ -33,3 +33,5 @@ v0.22: s. 73, (127)–(130), s. 195 örneği kontrol edildi; (127) metin/denklem
 v0.23: s. 73–77, 193–194 kontrol edildi; s. 193 orijinal örnek kesiti eklendi (42 kaynak PNG).
 
 v0.24: s. 77–82 ve 194–195; Şekil 42 ve 44 eklendi (44 kaynak PNG).
+
+v0.25: s. 82–83, 86 ve 197 kontrol edildi. Basılı 84–85 taramada eksik; Cilt III Kısım 1 Şekil 31 mevcut değil. S. 197 örnek kesiti eklendi.

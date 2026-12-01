@@ -43,3 +43,5 @@ v0.22: stator-omik-kayip.svg, stator-paralel-kol-direnci.svg, stator-direnc-sica
 v0.23: stator-kacak-reaktans-bolgeleri.svg, oluk-tabaka-mmk-profili.svg, oluk-reaktans-karsilastirma.svg — oluk dağılma ve iki tabakalı hesap.
 
 v0.24: dis-basi-kacak-aki.svg, dis-basi-iletkenlik-grafik.svg, bobin-basi-yol-uzunlugu.svg, stator-toplam-dagilma-reaktansi.svg — diş başı, bobin başı ve toplam dağılma.
+
+v0.25: esas-ve-kacak-aki.svg, dq-manyetik-yollar.svg, dq-hava-araligi-dogrusu.svg, dq-reaktans-karsilastirma.svg — esas reaktans, dq alanı ve hava aralığı doğrusu.
