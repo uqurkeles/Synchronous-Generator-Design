@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.41"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.42"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5968,6 +5968,142 @@ Bu bir fan seçimi değildir. Kanal ayırıcıları, bobin başı eğimi, mekani
 J.b.3 ön hesap olarak tamamlandı. Sırada J.c, dönen kısımların ısı verme katsayıları (s. 158 ve devamı), özellikle konsantre uyarma sargısının soğutulması. J.d birleşik ısınma hesabında bu senaryolar tekrar kullanılacak; mutlak bobin/demir/hava sıcaklığı henüz bilinmiyor.
 
 
+### c. Dönen kısımların ısı verme katsayıları
+
+**Kaynak:** Boduroğlu, basılı s. 158–162 (PDF s. 84–86), Şekil 87–91; Bölüm II.B, s. 218–219 (PDF s. 114). Rotorun dönmesi nedeniyle yüzey–hava bağıl hareketi de konveksiyonu etkiler.
+
+![24 kutuplu rotor, soğutma bölgeleri için şematik gösterim.](Figures/rotor-sogutma-genel.svg){width=90%}
+
+#### 1. Aksiyal soğutma kanallarının ve hava ile aksiyal soğutulan silindir yüzeylerinin havaya ısı verme katsayıları
+
+S. 158 Şekil 87: aynı hava hızında kısa aksiyal kanalların ısı verme katsayısı daha büyüktür. Genel fiziksel açıklama, girişteki ısıl sınır tabakasının henüz tam gelişmemiş olmasıdır. Şekil 88 (s. 159) aksiyal soğutulan silindir yüzeyleri için farklı silindir uzunluklarının etkisini gösterir. Mevcut çıkık kutuplu rotor için bu eğriler doğrudan seçilmedi.
+
+![Isıl sınır tabakasının gelişimi; açıklayıcı çizim, CFD sonucu değil.](Figures/aksiyal-kanal-sinir-tabakasi.svg){width=100%}
+
+#### 2. Radyal ve aksiyal soğutulan yuvarlak rotorlu senkron makinalarda rotorun havaya ısı vermesi
+
+S. 160 Şekil 89 ölçüm eğrisinde 10–20 m/s arasında yaklaşık $h\propto v_{\mathrm{hava}}^{0{,}65}$; 20 m/s üzerinde artış yavaşlar. Bu, yuvarlak rotorlu makineler içindir. Kitaptaki toplam havanın yaklaşık %50'sinin hava aralığından, %10'unun soğutma kanallarından geçmesi kabulü de turbo-generatörlere özgü olduğundan bizim modele taşınmadı.
+
+#### 3. Konsantre uyarma sargılarının (kutup sargılarının) ısı verme katsayılarının hesabı
+
+H'de 34×1 mm şerit, 103 aktif sarım/kutup, 104 yerleşim sırası (bir ölü sarım dahil), 1,25 mm hesap adımı ve 130 mm yerleşim yüksekliğiyle bir katlı uyarma sargısı seçilmişti. Sarım sayısı kat sayısı değildir. S. 161 Şekil 90 bir katlı, s. 162 Şekil 91 çok katlı sargılar içindir; bizim hesapta Şekil 90 kullanılacak.
+
+![Bir ve çok katlı uyarma sargısı karşılaştırması.](Figures/uyartim-sogutma-katlari.svg){width=100%}
+
+##### Alın ve yan yüzeyler (HESAP-163)
+
+S. 161: yataklara bakan alın yüzeylerinde kutupların ortalama çevre hızı; birbirine bakan kutup sargısı yanlarında kutuplar arasındaki aksiyal hava hızı esas alınır. S. 218 örneği bu iki bölgeyi sırasıyla (1) ve (2) olarak ayırır; $h_1$ alın, $h_2$ yan. Sargının yalnız dış yüzeyi serbest kabul edilmiştir. Gerçek bağıl hız ve temasla çekirdeğe aktarılan ısı açık.
+
+![Uyarma bobininde alın ve yan yüzeyler.](Figures/uyartim-alin-yan-yuzeyleri.svg){width=100%}
+
+##### Ortalama kutup çevre hızı (HESAP-164)
+
+D.d ve D.e: kutup kökü yarıçapı 1058,5 mm, brüt çekirdek yüksekliği 157,6 mm. H'deki 130 mm bobinin merkezi çekirdek orta yüksekliğinde kabul edilir. Türetilen geometri:
+
+$
+r_{ort}=1058{,}5+\frac{157{,}6}{2}=1137{,}3\ \mathrm{mm}
+$
+
+$
+v=\frac{2\pi n r_{ort}}{60}=\frac{2\pi\cdot250\cdot1{,}1373}{60}
+=29{,}77444\ \mathrm{m/s}
+$
+
+Kutup tepesindeki 32,869 m/s ile karıştırılmaz. S. 161 yaklaşımında alın için çevre hızı kullanılır; havanın birlikte dönmesi nedeniyle gerçek bağıl hız farklı olabilir.
+
+![Ortalama radyal konum ve çevre hızı.](Figures/uyartim-ortalama-cevre-hizi.svg){width=100%}
+
+##### Kutuplar arasındaki hava geçiş alanı ve hız (HESAP-165)
+
+S. 218 örneğinde rotorun serbest hava kesiti $A_h=2p\,b_{ort}\,L_p$; $b_{ort}=0{,}115-2(0{,}03+0{,}003)=0{,}049$ m, $L_p=0{,}365$ m ile yaklaşık 0,43 m². Ardından stator radyal kanal debisi $Q_{hk}=v_kA_d$, yan hava hızı $Q_{hk}/A_h$ hesaplanır. Kitap örneğindeki $L_p$ boyunun bizim aksiyal geçiş düzlemindeki karşılığı doğrulanmadan eksenel kutup boyu 380 mm doğrudan kullanılmamalı. Aksiyal akış kesiti akışa dik radyal-teğetsel düzlemde bulunur.
+
+H'de bobin dahil teğetsel dış zarf 244,5 mm. D ve H'deki 24 kutuplu geometri için kutup eksenine göre yarım sektör açısı $\beta=\pi/24=7{,}5^\circ$. Yerel radyal koordinat $r$ için sektör genişliği $2r\tan\beta$; sabit genişlikli dikdörtgen bobin zarfı çıkarılarak türetilen trapez boşluk yaklaşımı:
+
+$
+b(r)=2r\tan\beta-0{,}2445
+$
+
+$
+b_{ort}=2\cdot1{,}1373\tan7{,}5^\circ-0{,}2445
+=0{,}05495677\ \mathrm m
+$
+
+Kökte yaklaşık 34,21 mm, çekirdek üst sınırında 75,71 mm. HESAP-117'deki 33,9 mm farklı açıortay tanımındadır; bu türetilen sektör genişliği ile birebir aynı değildir. Brüt çekirdek yüksekliği boyunca sabit zarf ön kabulüyle:
+
+$
+A_{hava}=24\cdot0{,}1576\cdot0{,}05495677=0{,}20786849\ \mathrm{m^2}
+$
+
+![Kutup arası aksiyal akış kesiti, açıklayıcı trapez modeli.](Figures/rotor-aksiyal-hava-kesiti.svg){width=100%}
+
+Bu, gerçek CAD kesiti değil; bobin yerleşim yüksekliği, pabuç, destek ve ek geçiş alanları sonucu değiştirebilir. Kitap örneğinin $L_p$ yerine doğrudan eksenel 0,380 m yazılsa 0,501206 m² çıkardı. Bu yaklaşımın fiziksel kesit tanımı doğrulanmadığından ana modelde kullanılmıyor; karşılaştırma olarak korunur.
+
+HESAP-162'de $a_{ok}=0{,}2807973$ m², $v_k=5$ m/s koşullu senaryo. S. 218 gibi yalnız stator radyal kanallarına giden debi:
+
+$
+Q_{hk}=a_{ok}v_k=0{,}2807973\cdot5=1{,}4039865\ \mathrm{m^3/s}
+$
+
+$
+v_{yan}=\frac{Q_{hk}}{A_{hava}}=\frac{1{,}4039865}{0{,}20786849}
+=6{,}75421\ \mathrm{m/s}
+$
+
+Bu debinin tamamının bu kutup arası geçiş alanından bir kez geçtiği kabulüdür; iki taraflı besleme, akış yönleri ve kaçak dallar çözülmedi. Toplam makine hava debisi 3,27597 m³/s burada kullanılmaz. Alternatif 0,501206 m² ile 2,8012 m/s çıkar; gerçek hava hızının kesit modeline duyarlılığını gösterir.
+
+##### Isı verme katsayılarının yaklaşık okunması (HESAP-166)
+
+Şekil 90, s. 161 (Liwschitz), bir katlı sargı için yaklaşık okuma noktaları: 5 m/s → 43, 10 → 73, 20 → 115, 30 → 148, 40 → 175, 50 → 200 W/(m²·K). Tarama çözünürlüğü ve perspektif nedeniyle birkaç W/(m²·K) okuma belirsizliği vardır. 6,754 m/s için $h_2\approx55$; 29,774 m/s için $h_1\approx150$ W/(m²·K) ön değerleri seçildi. Bunlar numaralı denklem sonucu değil, yaklaşık grafik okumalarıdır. S. 218 örneğinde 2,76 m/s için Şekil 90'dan 34 W/(m²·K), 31,4 m/s çevre hızında ise Şekil 85'in kesik eğrisinden 165 W/(m²·K) alınır. Kendi 29,77 m/s hızımızda Şekil 85 yaklaşık 160 W/(m²·K) alternatif verir. Kaynak örneğinin bu farklı grafik tercihi saklanır; ana senaryo s. 161 ve Şekil 90, alternatif alın değeri 160.
+
+![Şekil 90'ın yaklaşık okuma noktalarından kendi çizimimiz; asıl tarama değil.](Figures/uyartim-sekil90-yaklasik.svg){width=100%}
+
+| Yüzey | Referans hız (m/s) | Ön h (W/m²·K) |
+|---|---:|---:|
+| Alın | 29,774 | 150 |
+| Yan | 6,754 | 55 |
+
+##### Rotor bakırı için yüzeysel ısıl ön kontrol (HESAP-167, türetilen)
+
+HESAP-119: ortalama sarım yolu 1,225522 m, ofset köşe yarıçapı 19,5 mm. Yuvarlatılmış yolun her çeyrek yayı komşu yüzeylere yarı yarıya ayrılır:
+
+$
+l_{yan}=2(0{,}380+\pi\cdot0{,}0195/2)=0{,}8212611\ \mathrm m
+$
+
+$
+l_{alın}=2(0{,}1715+\pi\cdot0{,}0195/2)=0{,}4042611\ \mathrm m
+$
+
+S. 218 örneğinde yalnız bobin dış yüzeyi serbest ve çevre u=0,13 m alınır. Bizde de 130 mm yerleşim yüksekliğini u olarak kullanarak, ortalama sarım yolu üzerinden türetilen alan ön modeli:
+
+$
+A_1=24\cdot0{,}13\cdot0{,}4042611=1{,}2612945\ \mathrm{m^2}
+$
+
+$
+A_2=24\cdot0{,}13\cdot0{,}8212611=2{,}5623345\ \mathrm{m^2}
+$
+
+Bu alan gerçek dış çevre yolu değil, ortalama sarım yolu ile yaklaşıktır; açık bakır kenarları, yalıtım ve destekler ayrıca incelenecek. Alanların tamamı etkin ve aynı yüzey/yerel hava sıcaklığı kabulünde:
+
+$
+G=h_1 A_1+h_2 A_2=150\cdot1{,}2612945+55\cdot2{,}5623345
+=330{,}1226\ \mathrm{W/K}
+$
+
+HESAP-121 pay hariç nominal rotor bakır kaybı 75 °C referansında 31,049 kW; uyartıcı ve bağlantı kaybı hariç.
+
+$
+\Delta T_{yüzey-hava}=\frac{31049}{330{,}1226}=94{,}053\ \mathrm K
+$
+
+Şekil 85 alternatif $h_1=160$ ile yaklaşık 90,592 K. Bu yalnız sabit 75 °C kayıp, üniform yüzey/hava, tek konvektif yol ön kontrolüdür; sıcaklık tahmini değil. 40 °C ile toplanıp gerçek sıcaklık ilan edilmez. Direncin sıcaklıkla değişimi, farklı alın/yan sıcaklıkları, ısı iletimi, hava ısınması ve etkin yüzeyler J.d'de birlikte çözülecek. H'nin tarihsel 130 °C sınırıyla karşılaştırmak için gerçek sıcaklık modeli gerekir; mevcut senaryo termik tasarıma dikkat edilmesi gerektiğini gösterir.
+
+![İki yüzey grubunun paralel konvektif ısı aktarımı.](Figures/uyartim-termik-on-kontrol.svg){width=100%}
+
+J.c koşullu ön hesap tamamlandı. J.d s. 162–173, (328) ve devamı: sürekli rejim bir boyutlu ısı dengesi, sıcaklığa bağlı Joule ısısı, bobin/saç paketi ve rotor sıcaklık dağılımı; s. 205–219 çözülmüş örnek. 75 °C kayıp referansları gerçek çalışma sıcaklığıyla iterasyon gerektirir.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–158, 175–176, 179–181, 185–191, 193–195, 197–209. PDF sayfaları: 6–35, 38–84, 92–95, 98–109.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–162, 175–176, 179–181, 185–191, 193–195, 197–209, 218–219. PDF sayfaları: 6–35, 38–86, 92–95, 98–109, 114.

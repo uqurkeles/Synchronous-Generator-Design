@@ -79,3 +79,6 @@ v0.40: cebri-serbest-konveksiyon.svg, reynolds-akis-rejimleri.svg, radyal-sogutm
 
 
 v0.41: bobin-basi-aksiyal-kesit.svg, bobin-basi-isi-yollari.svg, bobin-basi-uzunluk-paylari.svg, bobin-basi-esdeger-cap.svg, bobin-basi-konveksiyon-katsayilari.svg, sogutma-hava-gecis-kesitleri.svg — bobin başı geometrisi, ısı yolları, eş çevreli çap, katsayı uyuşmazlığı ve hava kesiti ön hesabı.
+
+
+v0.42: rotor-sogutma-genel.svg, aksiyal-kanal-sinir-tabakasi.svg, uyartim-sogutma-katlari.svg, uyartim-alin-yan-yuzeyleri.svg, uyartim-ortalama-cevre-hizi.svg, rotor-aksiyal-hava-kesiti.svg, uyartim-sekil90-yaklasik.svg, uyartim-termik-on-kontrol.svg — rotor soğutma, ısıl sınır tabakası, sargı katları, yüzeyler, radyal kesit ve yaklaşık grafik okumaları.

@@ -68,7 +68,8 @@
     - [x] J.b.3 giriş ve α radyal kanallar (HESAP-156–158): 5 m/s koşullu; h=33,203/39,405 W/(m²·K), l=21,5 cm; fan ve hidrolik çap doğrulaması açık
     - [x] J.b.3 β Bobin başları (HESAP-159–161): (323)+(324) / (326) katsayı uyuşmazlığı; 38,199 / 63,332 W/(m²·K) koşullu; ξw ve gerçek hız açık
     - [x] HESAP-162: 0,655194 m² toplam ön çıkış kesiti, 5 m/s için 3,276 m³/s; gerçek fan debisi, basınç kaybı ve sıcaklık açık
-  - [ ] J.c–d Rotor, demir, hava sıcaklığı ve birleşik termik model
+  - [x] J.c Rotor soğutma (HESAP-163–167): 29,774 m/s çevre; 6,754 m/s koşullu yan akış; h1≈150, h2≈55; 94,05 K sabit kayıp yüzey–hava ön kontrolü, gerçek akış/sıcaklık açık
+  - [ ] J.d Demir, hava, bobin ve rotor sıcaklığı; birleşik termik model ve iterasyon
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
