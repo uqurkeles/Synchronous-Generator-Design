@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.26"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.27"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3767,6 +3767,154 @@ $$
 **Açık:** Rotor sargı geometrisi, $\gamma$ grafik okuması, (174) birim yorumu, doyma, net/geometrik kesit ayrımı ve FEM doğrulaması. H bölümünde bobin seçildikten sonra hesap yeniden yapılacak. Sonraki bölüm F.c.2.β: alt geçici (sübtransiyent) reaktans, s. 90 ve devamı.
 
 
+##### β. Alt geçici (sübtransiyent) veya darbe reaktansı (HESAP-094–097)
+
+**Kaynak:** Boduroğlu, basılı s. 90–91 (PDF s. 50), Şekil 48, (181)–(184).
+
+Amortisör çubukları kutup pabucu içinde eksenel doğrultuda uzanır ve uçlarından elektriksel olarak bağlanır. Dengeli senkron temel alan altında sürekli temel bileşen akımı oluşmaz. Ani akı değişiminde uyartım ve amortisör devreleri birlikte akı değişimine karşı koyar. Amortisör akımları söndüğünde transiyent rejime, uyartım devresindeki geçici akımlar da söndüğünde sürekli rejime yaklaşılır. Bunlar kesin zaman sınırları değil, örtüşen elektromanyetik süreçlerdir.
+
+![Amortisör çubuklarının kutup üzerindeki temsili yerleşimi. Çubuk sayısı ve boyutları tasarım kararı değildir.](Figures/amortisor-cubuklari.svg){width=95%}
+
+![Simetrik AC kısa devre akımının üç rejime yaklaşması. Zaman ölçeği ve sönüm sabitleri temsilidir; hesaplanmış dalga şekli değildir.](Figures/subtransiyent-rejimler.svg){width=100%}
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-48.png" caption="Boduroğlu, s. 90, Şekil 48 — Boyuna ve enine eksenlerin alt geçici reaktans eşdeğer devreleri."}
+Şekil 48, s. 90.
+:::
+
+$$
+X_d''=X_{\sigma a}+
+\frac{1}{\frac1{X_{hd}}+\frac1{X'_{\sigma m}}+\frac1{X'_{\sigma Dd}}}
+\qquad (181)
+$$
+
+$$
+X_q''=X_{\sigma a}+
+\frac{1}{\frac1{X_{hq}}+\frac1{X'_{\sigma Dq}}}
+\qquad (182)
+$$
+
+$X'_{\sigma Dd}$ ve $X'_{\sigma Dq}$ boyuna ve enine amortisör devresinin statora indirgenmiş dağılma reaktansları; $X_{hd}=18{,}308348$ Ω, $X_{hq}=8{,}500305$ Ω, $X_{\sigma a}=2{,}790835$ Ω ve önceki koşullu $X'_{\sigma m}=2{,}49402$ Ω. (181)'de uyartım sargısı da paralel kola dahilken (182)'de ayrı enine uyartım sargısı yoktur.
+
+![Şekil 48'in açıklayıcı eşdeğer devreleri.](Figures/subtransiyent-esdeger-devreler.svg){width=100%}
+
+##### Amortisör reaktansının geometrik hesabı (HESAP-094, açık)
+
+S. 91:
+
+$$
+X'_{\sigma Dd}=5{,}6\cdot\xi_a\cdot
+\frac{\Lambda_{\sigma D}/Z_{Dp}}{l}\cdot\frac{A_a}{B_{\delta1}}\qquad (183)
+$$
+
+$Z_{Dp}$ bir kutuptaki amortisör çubuğu sayısı; $\Lambda_{\sigma D}$ amortisör çubuklarının dağılma iletkenliği (Vs/A). Kitap $\Lambda_{\sigma D}=L_ç\lambda_{\sigma o}$ yazar ve oluk dağılma hesabı için F.b.1'e atıf yapar. Bu gösterim kitaptaki birim sistemiyle uygulanmalıdır; SI girdileriyle (183) boyutsuz olduğundan önceki (174) gibi bağıl reaktans olarak yorumlanır. Kitap pratik hesapta (182) için $X'_{\sigma Dq}\approx X'_{\sigma Dd}$ alınabileceğini belirtir.
+
+D.c'de amortisör sargısının işlevi ve yerleşimi ele alındı ancak çubuk sayısı, kesiti, oluk açıklığı, derinliği ve uç bağlantısı kesinleştirilmedi. Dolayısıyla (183) bağımsız geometrik hesapla tamamlanamaz. Şekildeki temsili çubuk sayısı kullanılmadı.
+
+##### Ampirik alt geçici reaktans (HESAP-095, koşullu)
+
+Kitap s. 91:
+
+$$
+x'_d\approx1{,}4\,x''_d+0{,}02\qquad (184)
+$$
+
+Bu bağıntı per-unit değerler içindir. Önceki 30 mm örnek uyartım bobiniyle bulunan $X'_d=4{,}98585$ Ω ve $Z_b=14{,}97735849$ Ω:
+
+$$
+x'_d=\frac{4{,}98585}{14{,}97735849}=0{,}33289248
+$$
+
+$$
+x''_d=\frac{x'_d-0{,}02}{1{,}4}\approx0{,}22349463
+$$
+
+$$
+X''_d=x''_d Z_b\approx3{,}347359\ \Omega
+$$
+
+Eski 5,16 Ω geçici reaktansı kullanılsaydı (184) 3,471752 Ω verirdi. Bunlar ampirik ön tahmindir; gerçek damper geometrisini doğrulamaz. (184) yalnız boyuna ekseni verir.
+
+##### Ters kontrol ve enine alt geçici reaktans (HESAP-096, koşullu)
+
+(181) ters çözülürse:
+
+$$
+X'_{\sigma Dd}=
+\left[\frac1{X''_d-X_{\sigma a}}-\frac1{X_{hd}}-\frac1{X'_{\sigma m}}\right]^{-1}
+\approx0{,}745552\ \Omega
+$$
+
+(183) için önceki $\xi_a=0{,}951436445$, $l=0{,}330$ m, $A_a=44155{,}4658$ A/m, $B_{\delta1}=0{,}907216495$ T ile gereken eşdeğer iletkenlik/çubuk oranı (türetilen ters kontrol):
+
+$$
+\frac{\Lambda_{\sigma D}}{Z_{Dp}}=
+\frac{(X'_{\sigma Dd}/Z_b)l B_{\delta1}}{5{,}6\xi_a A_a}
+\approx6{,}335\cdot10^{-8}\ \mathrm{Vs/A}
+$$
+
+Bu bir hedef oranıdır; çubuk boyutunu veya sayısını belirlemez. Pratik eşit amortisör reaktansı kabulüyle (182):
+
+$$
+X_q''=2{,}790835+\frac1{1/8{,}500305+1/0{,}745552}
+\approx3{,}476268\ \Omega
+$$
+
+$$
+x_q''\approx0{,}232102
+$$
+
+Bu sonuç (184), geçici bobin genişliği ve eşit amortisör reaktansı kabullerinin tümüne bağlıdır.
+
+![Alt geçici reaktansın amortisör reaktansına duyarlılığı.](Figures/subtransiyent-duyarlilik.svg){width=100%}
+
+##### Kısa devre akımı büyüklüğü (HESAP-097, türetilen açıklayıcı kontrol)
+
+Anma hızında boşta 6300 V hat geriliminden başlayan simetrik üç faz kısa devresi için, sabit eşdeğer 3637,3067 V faz EMK'sı ve ihmal edilen omik direnç ile reaktanslara karşılık gelen simetrik RMS akım büyüklükleri yaklaşık $I''_k=1086{,}6$ A, $I'_k=729{,}5$ A, $I_k=172{,}4$ A olur. Bu karşılaştırma başlangıç AC bileşeni ve ideal sabit uyartım sınırlarını açıklar; DC ofset, gerçek uyartım sistemi, doyma ve zaman sabitleri yoktur. Tepe darbe akımı veya mekanik dayanım hesabı değildir.
+
+![Üç reaktans ve karşılık gelen ideal simetrik kısa devre akım büyüklükleri.](Figures/subtransiyent-akim-karsilastirma.svg){width=100%}
+
+#### 3. Ters reaktans (HESAP-098, koşullu)
+
+S. 91, (185). Negatif sıra alanı rotora göre ters yönde döner ve rotor devrelerinde çift frekanslı akımlar endükler. Kitabın yaklaşık ifadesi:
+
+$$
+x_2=\frac{x_d''+x_q''}{2}\qquad (185)
+$$
+
+$$
+x_2\approx0{,}227798,\qquad X_2\approx3{,}411814\ \Omega
+$$
+
+Bu değer alt geçici reaktansların kabullerine bağlıdır.
+
+#### 4. Sıfır reaktansı (HESAP-099)
+
+S. 91:
+
+$$
+x_0=0{,}8\cdot x_{\sigma a}\qquad (186)
+$$
+
+$$
+X_0=0{,}8\cdot2{,}790835=2{,}232668\ \Omega,\qquad
+x_0=0{,}149070
+$$
+
+Bu ampirik değer sıfır sıra reaktansının ön tahminidir. Yıldız nötrünün bağlantısı, sargı düzeni, gövde ve topraklama empedansı arıza akımını ayrıca belirler. Nötr bağlantısı belirlenmedi.
+
+| Parametre | Ω | p.u. |
+|---|---:|---:|
+| Xd | 21,09918 | 1,408739 |
+| Xq | 11,29114 | 0,753881 |
+| X′d (30 mm örnek) | 4,98585 | 0,332892 |
+| X″d (ampirik) | 3,34736 | 0,223495 |
+| X″q (koşullu) | 3,47627 | 0,232102 |
+| X2 (koşullu) | 3,41181 | 0,227798 |
+| X0 (ampirik) | 2,23267 | 0,149070 |
+
+**Açık:** Amortisör devresi gerçek geometrisi ve bağlantısı, uyartım bobini, doyma, FEM, kısa devre termik/mekanik dayanımı. S. 92 Cetvel 15 tipik değerler ve s. 93'ten itibaren F.c.5 zaman sabiteleri sonraki adımda ele alınacak.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–89, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–49, 92–95, 98–103.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–91, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–50, 92–95, 98–103.

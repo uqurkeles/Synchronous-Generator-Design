@@ -47,3 +47,5 @@ v0.24: dis-basi-kacak-aki.svg, dis-basi-iletkenlik-grafik.svg, bobin-basi-yol-uz
 v0.25: esas-ve-kacak-aki.svg, dq-manyetik-yollar.svg, dq-hava-araligi-dogrusu.svg, dq-reaktans-karsilastirma.svg — esas reaktans, dq alanı ve hava aralığı doğrusu.
 
 v0.26: transiyent-aki-tepkisi.svg, transiyent-esdeger-devre.svg, transiyent-kutup-geometrisi.svg, transiyent-reaktans-duyarlilik.svg — transiyent reaktans, eşdeğer devre ve geometrik duyarlılık.
+
+v0.27: amortisor-cubuklari.svg, subtransiyent-rejimler.svg, subtransiyent-esdeger-devreler.svg, subtransiyent-duyarlilik.svg, subtransiyent-akim-karsilastirma.svg — amortisör, alt geçici reaktans ve kısa devre karşılaştırması.

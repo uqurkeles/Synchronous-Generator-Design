@@ -40,7 +40,9 @@
   - [x] F.c.1 Esas ve sürekli rejim reaktansları: Xah 21,26784 Ω; Xd 21,09918 Ω; Xq 11,29114 Ω (geçici kd/kq)
   - [ ] F.c.2 Geçici rejim reaktansları
     - [x] α Transiyent: 4,986 Ω koşullu 30 mm örneği; eski 5,16 Ω ters kontrolü; rotor bobini H bölümünde doğrulanacak
-    - [ ] β Sübtransiyent
+    - [x] β Sübtransiyent: X″d ≈ 3,347 Ω ampirik, X″q ≈ 3,476 Ω koşullu; amortisör geometrisi açık
+  - [x] F.c.3–4 Ters ve sıfır reaktansları: X2 ≈ 3,412 Ω, X0 ≈ 2,233 Ω
+  - [ ] F.c.5 Zaman sabiteleri
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim
