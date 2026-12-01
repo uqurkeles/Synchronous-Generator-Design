@@ -28,4 +28,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetvel 2–3 ve denklem (39) kesiti ham PDF'den çıkarıldı; 18 PNG paketinde hazır; depoya ikili dosya aktarımı henüz tamamlanmadı.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetvel 2–3 ve denklem (39) kesiti ham PDF'den çıkarıldı; 18 PNG olarak depoya eklendi.
