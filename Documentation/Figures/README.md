@@ -76,3 +76,6 @@ v0.39: bobin-sonlu-kesit.svg, oluk-temas-termik-duyarlilik.svg, serbest-konveksi
 
 
 v0.40: cebri-serbest-konveksiyon.svg, reynolds-akis-rejimleri.svg, radyal-sogutma-kanali-geometri.svg, hava-hacimsel-isi-kapasitesi.svg, hava-kinematik-viskozite.svg, radyal-kanal-cebri-konveksiyon.svg — cebri konveksiyon, Re, kanal geometrisi, Cetvel 20 ve (318)/(322) hesap karşılaştırması.
+
+
+v0.41: bobin-basi-aksiyal-kesit.svg, bobin-basi-isi-yollari.svg, bobin-basi-uzunluk-paylari.svg, bobin-basi-esdeger-cap.svg, bobin-basi-konveksiyon-katsayilari.svg, sogutma-hava-gecis-kesitleri.svg — bobin başı geometrisi, ısı yolları, eş çevreli çap, katsayı uyuşmazlığı ve hava kesiti ön hesabı.

@@ -64,9 +64,10 @@
   - [x] J.b.1 Bobin bileşke iletkenliği, ısı üretimi ve iç sıcaklık farkları: AC merkez–dış kılıf 19,624 K (koşullu)
   - [x] J.b.1 devamı: sonlu kesit ve seri yalıtım/temas duyarlılığı
   - [x] J.b.2 Serbest konveksiyon (310–313)
-  - [ ] J.b.3 Cebri konveksiyon
+  - [x] J.b.3 Cebri konveksiyon (koşullu ön hesap)
     - [x] J.b.3 giriş ve α radyal kanallar (HESAP-156–158): 5 m/s koşullu; h=33,203/39,405 W/(m²·K), l=21,5 cm; fan ve hidrolik çap doğrulaması açık
-    - [ ] J.b.3 β Bobin başları, gerçek debi ve kanal hızı
+    - [x] J.b.3 β Bobin başları (HESAP-159–161): (323)+(324) / (326) katsayı uyuşmazlığı; 38,199 / 63,332 W/(m²·K) koşullu; ξw ve gerçek hız açık
+    - [x] HESAP-162: 0,655194 m² toplam ön çıkış kesiti, 5 m/s için 3,276 m³/s; gerçek fan debisi, basınç kaybı ve sıcaklık açık
   - [ ] J.c–d Rotor, demir, hava sıcaklığı ve birleşik termik model
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları

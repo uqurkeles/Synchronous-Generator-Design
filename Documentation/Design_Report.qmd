@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.40"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.41"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5814,6 +5814,160 @@ S. 208–209 çözülmüş örneğinde 5,04 m/s, 19 cm kanal için kitap yaklaş
 Şekil 84 (s. 155) rotorla ilişkili vantilatör çevre hızı ve L/τ_p oranına bağlı kanal hızı için deneysel referanstır. Bağımsız fan seçeneğimizde bu oranı doğrudan rotor çevre hızına uygulamıyoruz. S. 208–209 örneği debiyi akış alanına bölerek kanal hızına ulaşır; sonraki adımda gerçek akış alanı ve fan debisi kurulacak. J.b.3.β bobin başları için (323)–(326), ardından rotor ve birleşik termik model. Bu adımda fan seçimi ve gerçek sıcaklıklar açık.
 
 
+##### β. Bobin başlarındaki ısı verme katsayısı (HESAP-159–161)
+
+**Kaynak:** Boduroğlu, s. 155–158 (PDF s. 82–84), (323)–(327), Şekil 85–86; s. 208–209 çözülmüş örneği. Olukta ısı bakırdan yalıtım ve demire, sonra havaya geçer. Bobin başında yerel yol bakır–yalıtım–hava şeklindedir. Bobin başından oluğa eksenel ısı iletimi J.d'de ayrıca ele alınacaktır.
+
+![Bobin başları ve radyal soğutma kanalları, eksenel kesit.](Figures/bobin-basi-aksiyal-kesit.svg){width=100%}
+
+![Oluk içi ve bobin başı yerel ısı yolları.](Figures/bobin-basi-isi-yollari.svg){width=100%}
+
+C.a (HESAP-020) ortalama sarım uzunluğu 204,24 cm, paket içi $2L_{topl}=78$ cm, iki bobin başı toplamı 126,24 cm. Bir bobin başının yolu 63,12 cm; bu, eksenel taşma T değildir. Bobin başlarının payı $126{,}24/204{,}24=0{,}618096$. Üniform özdirenç ve kesitte DC kaybın aynı payı bobin başlarında meydana gelir; AC ilave oluk kaybı aynı oranda dağıtılmaz.
+
+![Sarım uzunluğu dağılımı, %38,19 paket içi ve %61,81 bobin başı.](Figures/bobin-basi-uzunluk-paylari.svg){width=100%}
+
+HESAP-159: s. 155 (323) ve (324), iki tabakalı sargı, hava soğutması:
+
+$
+h=c\,v_{bb}\,1{,}1\left(\frac{Nu}{Pe}\xi_w\right)\qquad (323)
+$
+
+$
+\frac{Nu}{Pe}=\frac{0{,}2769}{Re^{0{,}39}}\qquad (324)
+$
+
+c hacimsel ısı kapasitesi J/(m³·K), v_bb bobin başları arasından geçen havanın hızı m/s, ξ_w girdap faktörü, h W/(m²·K). S. 156'da $Re=v_{bb}d/\nu$ ve $d=\text{ç}/\pi$ verilir. Kitap cm/s, cm ve cm²/s kullanır; SI birimleriyle aynı boyutsuz sonuç elde edilir. Çevreyi bobin başı kesitinin dış çevresi olarak yorumluyoruz; gerçek bobin başı kesiti CAD ile doğrulanmalı. d, radyal kanal için kullanılan hidrolik çap değildir. Hidrojen bağıntısı (325) hava soğutmasına uygulanmaz.
+
+C.b.5 ve J.b.1'de kılıfsız paket 11,2 × 28,8 mm, 2,4 mm ana yalıtım ön kabulü. Bobin başında da aynı kalınlık kabul edilirse (gerçek bobin başı bandajı, reçine ve şekil henüz seçilmedi):
+
+$
+b=11{,}2+2\cdot2{,}4=16\ \mathrm{mm},\qquad h_b=28{,}8+2\cdot2{,}4=33{,}6\ \mathrm{mm}
+$
+
+$
+\text{ç}=2(16+33{,}6)=99{,}2\ \mathrm{mm},\qquad
+d=\frac{99{,}2}{\pi}=31{,}5763\ \mathrm{mm}
+$
+
+![Eş çevreli daire; alan eşitliği değil.](Figures/bobin-basi-esdeger-cap.svg){width=90%}
+
+(323) ve (324)'ü cebirsel birleştirirsek:
+
+$
+h=c\,v_{bb}\,1{,}1\,0{,}2769\left(\frac{\nu}{v_{bb}d}\right)^{0{,}39}\xi_w
+=0{,}30459\,c\,v_{bb}^{0{,}61}\left(\frac{\nu}{d}\right)^{0{,}39}\xi_w
+$
+
+Ancak s. 156'da basılı (326):
+
+$
+h=0{,}505\,c\,v_{bb}^{0{,}61}\left(\frac{\nu}{d}\right)^{0{,}39}\xi_w\qquad (326)
+$
+
+**Kaynak tutarsızlığı:** (323) ve (324)'ün basılı katsayılarının çarpımı 0,30459 olup (326)'daki 0,505 ile uyuşmaz. Aynı diğer girdilerde oran 1,65797; %65,8 fark oluşur. Olası basım hatasının hangi denklemde olduğu doğrulanmadı. İki yöntem ayrı tutulur; orijinal formül sessizce düzeltilmez.
+
+HESAP-160: s. 209 örneği bobin başı hızını vantilatör çevre hızının %10'u kabul eder. Bağımsız fanlı tasarımımızda gerçek v_bb bilinmediğinden, sadece örneğe benzer duyarlılık senaryosu için rotor kutup tepe çapından:
+
+$
+v_v=\frac{\pi D_r n}{60}=\frac{\pi\cdot2{,}511\cdot250}{60}=32{,}8689\ \mathrm{m/s}
+$
+
+$
+v_{bb}=0{,}1v_v=3{,}28689\ \mathrm{m/s}
+$
+
+Bu, bağımsız fanın hız hesabı değil; kitap örneği benzetimidir. Önceki 30 K Cetvel 20 referansı $c=1171$ J/(m³·K), $\nu=1{,}597\cdot10^{-5}$ m²/s korunur. S. 158 girdap faktörünün kesin büyüklüğünü vermenin mümkün olmadığını belirtir; $\xi_w=1$ sadece normalizasyon senaryosu, gerçek değer seçimi değildir.
+
+$
+Re=\frac{3{,}28689\cdot0{,}0315763}{1{,}597\cdot10^{-5}}=6498{,}94
+$
+
+$
+h_{323+324}=0{,}30459\cdot1171\cdot3{,}28689^{0{,}61}
+\left(\frac{1{,}597\cdot10^{-5}}{0{,}0315763}\right)^{0{,}39}=38{,}1988\ \mathrm{W/(m^2K)}
+$
+
+$
+h_{326}=0{,}505\cdot1171\cdot3{,}28689^{0{,}61}
+\left(\frac{1{,}597\cdot10^{-5}}{0{,}0315763}\right)^{0{,}39}=63{,}3323\ \mathrm{W/(m^2K)}
+$
+
+| v_bb (m/s) | (323)+(324) türetimi | Basılı (326) |
+|---:|---:|---:|
+| 3 | 36,13 | 59,90 |
+| 4 | 43,06 | 71,39 |
+| 5 | 49,34 | 81,80 |
+| 8 | 65,72 | 108,96 |
+| 10 | 75,30 | 124,85 |
+| 15 | 96,43 | 159,88 |
+| 20 | 114,93 | 190,55 |
+| 25 | 131,69 | 218,34 |
+| 30 | 147,18 | 244,02 |
+
+![Denklem katsayısı ve hız duyarlılığı; Şekil 85'in kopyası değil, kendi koşullu hesabımız.](Figures/bobin-basi-konveksiyon-katsayilari.svg){width=100%}
+
+Şekil 85, 3–30 m/s aralığında Luke ve Roth deneysel eğrilerini gösterir. S. 209 örneğinde 3,14 m/s için h_1=40 W/(m²·K) ve kanaldaki bobin parçasında 5,04 m/s için h_2=50 W/(m²·K) seçilmiştir. Bizim türetilen yöntemde 3,287 m/s için 38,20, 5 m/s için 49,34 W/(m²·K) elde edilir; örnekle benzer mertebededir ama örneğin geometrisi ve girdap faktörü farklı/belirsiz olduğu için bu tek başına (326)'nın yanlış olduğunu kanıtlamaz. Geçici modelde 38,20 ve 63,33 iki ayrı senaryo olarak tutulur. Bobin başlarında hız iki katına çıkarsa $h$ $2^{0{,}61}=1{,}526$ katına çıkar. S. 158, radyal hava aralıklarına bakan bobin kılıfları için (323) ve (324)'ün kullanılabileceğini de belirtir. 5 m/s kanal hızıyla 49,34 / 81,80 W/(m²·K) senaryoları oluşur; bunlar demirin 39,405 W/(m²·K) katsayısından ayrıdır.
+
+HESAP-161: I.d AC stator bakır kaybı 31,688606 kW; ilave AC kayıp 0,936774 kW yalnız aktif bölgeye ayrılan önceki kabuldür. 75 °C'de DC kayıp 30,751832 kW. Fiziksel paket içi (kanallar dahil) ve bobin başı ayrımında:
+
+$
+P_{cu,bb}=30{,}751832\frac{1{,}2624}{2{,}0424}=19{,}0076\ \mathrm{kW}
+$
+
+$
+P_{cu,paket}=30{,}751832-19{,}0076+0{,}936774=12{,}6810\ \mathrm{kW}
+$
+
+Toplamı 31,688606 kW'dır; 12,681 kW içinde kanal kısımlarındaki DC bakır da bulunur, saf demir içi iletken kaybı değildir. Cephe bağlantılarındaki 9,108 kW ek Foucault kaybının tamamı bobin başı bakırına aktarılmaz. Gerçek sıcaklık ve AC kayıp dağılımı doğrulandığında iterasyon yapılacak.
+
+##### Hava geçiş alanı ve koşullu debi (HESAP-162)
+
+S. 157 Şekil 86 rotorla ilişkili vantilatör çevre hızına bağlı, makinenin bir tarafındaki debinin vantilatör çevre uzunluğuna oranını verir. (327):
+
+$
+v_b=\frac{V_b}{A_b}\quad[\mathrm{m/s}]\qquad (327)
+$
+
+V_b ilgili bobin başı boşluklarından geçen hacimsel debi, A_b toplam ortalama geçiş kesitidir. Bizde bağımsız fan seçildiği için Şekil 86 doğrudan rotor çevre hızına uygulanmaz. S. 208–209 örneğindeki radyal kanal ve iki uç çıkış kesiti hesabını kendi geometriyle kuruyoruz. Kitap örneğinde bir taraf debisi ile iki uç alanı birlikte yazılmıştır; bizim modelde debi açıkça toplam modellenen çıkış kesitlerine ait kabul edilir; tek/çift fan dağıtımı CAD'de çözülecek.
+
+$D=2{,}521$ m, N=180, b_o=0,018 m, b_k=0,01 m, z_k=6, b_1=0,04 m. C.b.6 nominal diş başı genişliği:
+
+$
+b_d=\frac{\pi D}{N}-b_o=0{,}02599975\ \mathrm m
+$
+
+Kitap s. 208 örneğindeki numarasız alan ilişkisiyle:
+
+$
+a_{ok}=(\pi D-Nb_o)b_k z_k
+=(\pi\cdot2{,}521-180\cdot0{,}018)\cdot0{,}01\cdot6
+=0{,}2807973\ \mathrm{m^2}
+$
+
+S. 209 örneğindeki iki uç için aynı geometrik yaklaşım:
+
+$
+a_{ob}=N b_d b_1\cdot2=180\cdot0{,}02599975\cdot0{,}04\cdot2
+=0{,}3743964\ \mathrm{m^2}
+$
+
+$
+a_{oh}=a_{ok}+a_{ob}=0{,}6551937\ \mathrm{m^2}
+$
+
+![Radyal kanallar ve iki uçtaki bobin çıkışları için geçiş alanı şeması.](Figures/sogutma-hava-gecis-kesitleri.svg){width=100%}
+
+Önceki 5 m/s senaryosu, bu paralel çıkışlarda eşit ortalama hız varsayımıyla:
+
+$
+Q=a_{oh}v_k=0{,}6551937\cdot5=3{,}2759686\ \mathrm{m^3/s}
+$
+
+Bu bir fan seçimi değildir. Kanal ayırıcıları, bobin başı eğimi, mekanik destek, değişken radyal kesit, giriş ve çıkış kayıpları ile dallar arasında debi dağılımı henüz hesaplanmadı. Bobin başı aralarındaki yerel v_bb ile bu çıkış kesitlerindeki v_k aynı olmak zorunda değildir. Örnek hava ısı kapasitesi debisi $cQ=3836{,}16$ W/K; yalnız 100 kW havaya aktarılan ısı varsayımında karışım sıcaklık artışı $100000/(cQ)=26{,}07$ K olur. Bu enerji dengesi örneğidir; 113,203 kW sistem kaybının tümünün makine içindeki havaya aktarıldığı varsayılmamıştır. Gerçek fan debisi, basınç kaybı ve termik ağ J.d/sonraki doğrulama aşamasına açık.
+
+J.b.3 ön hesap olarak tamamlandı. Sırada J.c, dönen kısımların ısı verme katsayıları (s. 158 ve devamı), özellikle konsantre uyarma sargısının soğutulması. J.d birleşik ısınma hesabında bu senaryolar tekrar kullanılacak; mutlak bobin/demir/hava sıcaklığı henüz bilinmiyor.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–155, 175–176, 179–181, 185–191, 193–195, 197–209. PDF sayfaları: 6–35, 38–82, 92–95, 98–109.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–158, 175–176, 179–181, 185–191, 193–195, 197–209. PDF sayfaları: 6–35, 38–84, 92–95, 98–109.
