@@ -27,3 +27,5 @@ v0.14: dis-geometrisi.svg, dis-enduksiyon-oluk-genisligi.svg, dis-enduksiyon-der
 v0.15: kutup-tekerlegi.svg, kutup-profili-karsilastirma.svg, kutup-hava-araligi-profili.svg, kutup-pabucu-radyal.svg, kutup-yayi-oranlari.svg, amortisor-sargisi.svg — D.a–D.c öğretici şema ve hesap grafikleri.
 
 v0.16: kutup-boyutlari.svg, kutup-yay-kiris.svg, kutup-eksenel-boy.svg, kutup-yukseklik-interpolasyon.svg, kutup-cekirdek-aki.svg, kutup-cekirdek-enduksiyon.svg — D.d öğretici çizimler ve hesap grafikleri.
+
+v0.17: rotor-boyunduruk-aki.svg, rotor-boyunduruk-enduksiyon.svg, rotor-ana-kesit.svg — D.e akı yolu, kalınlık-endüksiyon grafiği ve rotor ana kesiti.

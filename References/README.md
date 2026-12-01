@@ -17,3 +17,5 @@ v0.14: Şekil 25, 26 ve 31 eklendi; toplam 28 kaynak kesiti.
 v0.15: Şekil 27–29 ve Cetvel 12 eklendi; toplam 32 kaynak kesiti.
 
 v0.16: Şekil 30 ve Cetvel 13–14 eklendi; toplam 35 kaynak kesiti.
+
+v0.17: s. 56–57, (91)–(92) doğrudan ham PDF üzerinden kontrol edildi. Şekil 31 zaten depoda bulunduğundan tekrar eklenmedi.

@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.16"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.17"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2309,6 +2309,117 @@ Pabucun çekirdekten iki yana taşması kitap genişlikleri üzerinden $(247{,}1
 **Sıradaki bölüm:** D.e. Kutup tekerleği boyunduruğu, s. 56–57. Eski 105 mm rotor boyunduruğu seçimi kontrol edilecek. Uyartım bobini, köşe yuvarlatmaları, amortisör geometrisi ve ambalman devrinde mekanik dayanım açık tutulmuştur.
 
 
+### e. Kutup tekerleği boyunduruğu
+
+**Kaynak:** Boduroğlu, basılı s. 56–57 (PDF s. 34), denklemler (91)–(92). Manyetik devrenin akı yolu için s. 58, Şekil 31 (raporda C.c bölümünde orijinal görüntüsü bulunuyor).
+
+Kutup tekerleği boyunduruğu, kutupların oturduğu demir çemberdir. Hem akının dönüş yolunu sağlar hem de kutuplardan gelen mekanik kuvvetleri taşır. Stator boyunduruğundan farklı olarak burada faydalı kutup akısı ile kutup kaçak akısının toplamını kullanıyoruz. Simetrik boşta çalışma yaklaşımında bir kutup çekirdeğindeki toplam akı komşu kutuplara doğru ikiye ayrılır.
+
+![Rotor boyunduruğu ve toplam kutup akısının ikiye ayrılması. Sekiz kutuplu temsili kesit; gerçek makinemiz 24 kutupludur.](Figures/rotor-boyunduruk-aki.svg){width=95%}
+
+##### Boyunduruk endüksiyonu seçimi
+
+Kitap s. 57'de dökme çelik, hadde çeliği ve çelik saç için $B_{br}=1{,}00\ldots1{,}20$ T, pik döküm için $B_{br}=0{,}50\ldots0{,}70$ T öneriyor. Çelik için orta değer $B_{br}=1{,}10$ T ön hedef olarak seçildi; belirli bir malzeme kalitesi veya üretim yöntemi henüz kesinleşmedi.
+
+##### Boyunduruk kesiti (HESAP-057)
+
+Boduroğlu s. 57:
+
+$$
+Q_{br}=\frac{\Phi_{br}}{B_{br}}=\frac{\Phi_0+\Phi_{p\sigma0}}{2B_{br}}\qquad (91)
+$$
+
+Burada $Q_{br}$ manyetik kesit, $\Phi_{br}$ boyunduruğun bir kolundaki akı, $\Phi_0$ faydalı kutup akısı, $\Phi_{p\sigma0}$ boşta kutup kaçak akısı ve $B_{br}$ boyunduruk endüksiyonudur.
+
+D.d'de eski 0,88 T kutup ortası endüksiyonu ve faydalı akının %20'si kadar kaçak akı ön kabulüyle:
+
+$$
+\Phi_{br}=\frac{0{,}070380514+0{,}014076103}{2}
+=0{,}0422283085\ \mathrm{Wb}
+$$
+
+$$
+Q_{br}=\frac{0{,}0422283085}{1{,}10}
+=0{,}0383893714\ \mathrm{m^2}
+=383{,}893714\ \mathrm{cm^2}
+$$
+
+Stator boyunduruğu akısı $\Phi_0/2=0{,}035190257$ Wb iken rotor boyunduruğu akısı 0,0422283085 Wb'dir. Bu fark önceki %20 kaçak akı kabulünün sonucudur; E bölümünde kaçak akı yeniden hesaplanacak.
+
+##### Boyunduruk yüksekliği (HESAP-058)
+
+Kitap, boyunduruğun eksenel uzunluğunu kutup çekirdeği uzunluğuna eşit alıyor: $L_{br}=L_{pç}=380$ mm.
+
+$$
+h_{br}=\frac{Q_{br}}{L_{br}}\qquad (92)
+$$
+
+$$
+h_{br}=\frac{0{,}0383893714}{0{,}380}
+=0{,}101024662\ \mathrm m=101{,}025\ \mathrm{mm}
+$$
+
+(92)'de doldurma faktörü ayrıca bulunmuyor. Net demir alanının geometrik kesite eşit olduğu masif çelik ön kabulünde 101,025 mm hesap değeridir. Eski $h_{br}=105$ mm seçimini koruyoruz.
+
+$$
+B_{br}=\frac{0{,}0422283085}{0{,}380\cdot0{,}105}
+=1{,}058354\ \mathrm T
+$$
+
+Saç paketli boyunduruk seçilirse net alan geometrik alandan küçük olur. D.d'deki 0,96 değeri kutup çekirdeğine aittir; rotor boyunduruğu için kitap burada özel bir değer vermiyor. Yalnızca duyarlılık kontrolü olarak aynı 0,96 faktörü kabul edilirse (raporun türettiği geometrik düzeltme):
+
+$$
+h_{br}=\frac{Q_{br}}{0{,}96L_{br}}=105{,}234\ \mathrm{mm}
+$$
+
+$$
+B_{br}(105\ \mathrm{mm})=\frac{\Phi_{br}}{0{,}96L_{br}h_{br}}
+=1{,}102452\ \mathrm T
+$$
+
+Her iki kabulde 105 mm seçim 1,00–1,20 T aralığındadır. 0,96 durumunda 1,10 T ön hedefi 0,00245 T aşılır; 1,20 T sınırı aşılmaz. Koşullu 0,888528 T gerilim kapanışı için bu değerler sırasıyla 1,06861 ve 1,11314 T olur. Malzeme ve gerçek doldurma faktörü belirlenene kadar her iki senaryo açık tutulacak.
+
+![Boyunduruk kalınlığı ile endüksiyon arasındaki ilişki. Masif kesit ve 0,96 koşullu doldurma faktörü; iki durumda da 105 mm seçim kitabın aralığında.](Figures/rotor-boyunduruk-enduksiyon.svg){width=100%}
+
+##### Rotor ana çapları (HESAP-059, geometrik türetim)
+
+Kutup ortası rotor yarıçapı 1255,5 mm ve toplam kutup yüksekliği 197 mm olduğuna göre:
+
+$$
+R_{br,dış}=1255{,}5-197=1058{,}5\ \mathrm{mm}
+$$
+
+$$
+R_{br,iç}=1058{,}5-105=953{,}5\ \mathrm{mm}
+$$
+
+$$
+D_{br,dış}=2117\ \mathrm{mm},\qquad D_{br,iç}=1907\ \mathrm{mm}
+$$
+
+Ortalama boyunduruk yarıçapı 1006 mm ve ortalama daire çapı 2012 mm. Bir kutup taksimatına karşılık gelen ortalama yay uzunluğu $\pi\cdot2012/24=263{,}370$ mm. Bu, E bölümünde kullanılabilecek geometrik yol referansıdır; kitabın gerçek manyetik yol bağıntısı E'de ayrıca takip edilecektir.
+
+![Stator iç çapı, kutup ortası rotor çapı ve boyunduruk iç-dış çapları. Ana radyal ölçüler gerçek oranlarla gösterilmiştir; kutup uç şekli ve bağlantılar temsilidir.](Figures/rotor-ana-kesit.svg){width=100%}
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Rotor boyunduruk akısı | 0,0422283 Wb |
+| Hedef boyunduruk endüksiyonu | 1,10 T |
+| Gerekli net kesit | 383,894 cm² |
+| Eksenel boy | 380 mm |
+| Kitap (92), masif kesit yüksekliği | 101,025 mm |
+| 0,96 koşullu doldurma faktörüyle | 105,234 mm |
+| Seçilen yükseklik | 105 mm |
+| Seçilen yükseklikte endüksiyon (masif) | 1,05835 T |
+| Seçilen yükseklikte endüksiyon (0,96 kabulü) | 1,10245 T |
+| Boyunduruk dış çapı | 2117 mm |
+| Boyunduruk iç çapı | 1907 mm |
+
+Kitap s. 57'de manyetik kesitin mukavemet hesabıyla kontrol edilmesini, çok kutuplu makinelerde mekanik olarak gerekli kesitin daha büyük olabileceğini belirtiyor. Burada 105 mm yalnızca elektromanyetik ön boyutlandırma sonucu olarak korunmuştur. Boyunduruk iç çapı mil çapı değildir. Rotor göbeği, kolları, kutup bağlantıları, merkezkaç yükleri ve ambalman devrindeki dayanım hesaplanmadı.
+
+**D bölümü tamamlandı (ön tasarım).** Sıradaki bölüm E.a: boşta çalışmadaki uyarma amper-sarımı ve boşta doyma eğrisi (s. 57 ve devamı). Hava aralığı, dişler, stator boyunduruğu, kutup çekirdeği ve rotor boyunduruğu boyunca manyetik gerilim düşümleri ayrı hesaplanacak. Malzeme mıknatıslanma eğrileri, Carter faktörü ve kaçak akı kontrolleri yapılmadan nihai uyartım amper-sarımı belirlenmeyecek.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–56, 58, 175–176 ve 179–181. PDF sayfaları: 6–34, 35, 92–95.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 175–176 ve 179–181. PDF sayfaları: 6–34, 35, 92–95.

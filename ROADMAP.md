@@ -19,12 +19,12 @@
     - [x] C.b.7 Bakır ağırlığı
     - [x] C.b.8 İlk hesap kontrolü
   - [x] C.c Stator saçları ve dış çap: 110 mm boyunduruk, 2951 mm dış çap
-- [ ] D Kutup tekerleği
+- [x] D Kutup tekerleği (elektromanyetik ön tasarım)
   - [x] D.a Kutup ayağı şekli: (85), 13,0656 mm uç aralığı
   - [x] D.b Kutup ayağı yayı: 0,75 ve 247,5 mm
   - [x] D.c Amortisör sargısı: işlev ve yerleşim, boyutlar açık
   - [x] D.d Kutbun boyutlandırılması: 247,103 mm, 380 mm, 39,4 mm, 197 mm, 171,5 mm; bobin ve mekanik doğrulama açık
-  - [ ] D.e Kutup tekerleği boyunduruğu
+  - [x] D.e Kutup tekerleği boyunduruğu: 105 mm, dış çap 2117 mm, iç çap 1907 mm; mukavemet açık
 - [ ] E Magnetik devre
 - [ ] F Direnç ve reaktanslar
 - [ ] G Yükteki uyarma amper-sarımı
