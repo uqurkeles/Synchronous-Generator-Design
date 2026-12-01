@@ -43,3 +43,5 @@ v0.27: s. 90–91 (181)–(186), Şekil 48 eklendi; amortisör geometrisi kesinl
 v0.28: s. 92–97, Cetvel 15 ve Şekil 49–51; (187) işaret tutarsızlığı, (194) alt indis, s. 94 gamma cetveli açıklandı.
 
 v0.29: s. 98–100, (201)–(208), Şekil 52; Şekil 98 yüksek endüksiyon okuması ve s. 198 sonraki örneği kontrol edildi.
+
+v0.30: s. 101–104 (209)–(214), Şekil 53–54, s. 198–199 örneği. Şekil 98 yüksek alan düğümleri yaklaşık.

@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.29"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.30"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4250,6 +4250,144 @@ Kutup başına yaklaşık 11917,34 A·sarım. Bu, G.a.1'in yaklaşık sonucudur,
 Sıradaki G.a.2 (s. 101 ve devamı), (209)–(214): yükte kutup dağılma akısının değişimi. S. 198 örneğinde yükte kaçak akı ayrıca hesaplanır. Önceki yaklaşık rotor modelinin yüksek endüksiyon B–H kapsamı gerektiğinde genişletilecek. AC direnç, alan faktörleri, malzeme ve FEM doğrulaması açık.
 
 
+#### 2. Kutup dağılma akısının yüke bağlı olmasının uyarma amper-sarımına etkisi (HESAP-110)
+
+**Kaynak:** s. 101–104 (PDF s. 55–57), (209)–(214), Şekil 53–54; s. 198–199 (PDF s. 104) çözülmüş örnek.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-53.png" caption="Boduroğlu, s. 101, Şekil 53 — Boştaki kutup dağılma akısı."}
+Şekil 53.
+:::
+
+![Faydalı ve komşu kutuplar arasında kapanan kaçak akı.](Figures/yukte-kutup-kacak-yolu.svg){width=90%}
+
+Yükte zayıflatıcı endüvi reaksiyonunu telafi etmek için uyartım artar; kutuplar arası kaçak akı da artar. S. 101:
+
+$$
+V_{p0}=2(V_\delta+V_{da}+V_{ba})\qquad (209)
+$$
+
+$$
+V_p=2(V_\delta+V_{da}+V_{ba})+k_d\Theta_a\sin\psi\qquad (210)
+$$
+
+Buradaki $V_{ba}$ stator boyunduruğunun yarısının MMK'sıdır; E.a'da toplam boyunduruk MMK'sı kullanılmıştır, yeniden ikiyle çarpılmaz. Önceki nominal 0,8 gecikmeli senaryoda $E_D=3970{,}95953$ V/faz, $V_{p0}=13557{,}071$ A·sarım, $k_d\Theta_a\sin\psi=8992{,}555$ A·sarım.
+
+$$
+V_p=13557{,}071+8992{,}555=22549{,}626\ \mathrm{A\cdot sarım}
+$$
+
+(211) rotor demirindeki MMK'nın yükte arttığını ifade eder. Aynı faydalı akı için kutuplar arasındaki sürücü MMK %66,33 büyür.
+
+#### 3. Uyarma amper-sarımı ihtiyacının bulunması (HESAP-111–113)
+
+**Kaynak:** s. 102–103 (212)–(214), Şekil 54; s. 198 örneği. Kitap örneğinde 9000 ve 9500 A·sarım arasında metin/yerine koyma farkı görülür; kendi stator MMK hesabımızı kullanıyoruz.
+
+$$
+E_D=\frac{2\pi}{\sqrt2} f w_a\xi_a\Phi_1\qquad (212)
+$$
+
+$$
+\Phi=\frac{\pi}{2}\varphi\Phi_1=\frac{\pi}{2}\alpha_i\beta\Phi_1\qquad (213)
+$$
+
+(212) tam katsayısı 4,44288294 ile $\Phi_1=0{,}0782816$ Wb, $\Phi\approx0{,}07753085$ Wb verir. Önceki E.a ve G.a.1'de kullanılan 4,44 yuvarlak katsayı ile $\Phi=0{,}07758119$ Wb elde edilmişti. Fark yaklaşık %0,065; önceki kısmi karakteristik ile tutarlılık için 4,44 kullanılan akı korunur. Bu bölümde $\varphi$ (213)'te alan şekli katsayısı, güç faktörü açısı değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-54.png" caption="Boduroğlu, s. 103, Şekil 54 — Uyarma ihtiyacının bulunması."}
+Şekil 54.
+:::
+
+Şekil 54(c)'deki doğrusal kaçak karakteristiği E.a (107)–(109)'dan elde edilir. $\Lambda_p+\Lambda_ç=63{,}72949$ cm eşdeğer iletkenlik; SI dönüşümü $10^{-8}$ Vs/A/cm. Şekil 54'teki $V_p$ E.a'daki kaçak akı sürücü MMK'sı yerine geçer.
+
+$$
+\Phi_{\sigma r}=2 V_p(\Lambda_p+\Lambda_ç)10^{-8}
+=2\cdot22549{,}626\cdot63{,}72949\cdot10^{-8}
+=0{,}02874152\ \mathrm{Wb}
+$$
+
+Aynı ED eşdeğer boşta noktada 0,0172797 Wb; yükte %66,33 artış. Faydalı akıya oranı %37,05. Bu değer normal 6300 V boşta referansıyla değil, aynı ED noktasındaki kaçak akıyla karşılaştırılır.
+
+$$
+\Phi_{pç}=\Phi+\Phi_{\sigma r}=0{,}07758119+0{,}02874152
+=0{,}10632271\ \mathrm{Wb}
+$$
+
+![Aynı ED noktasında boşta eşdeğer ve yükte akı paylaşımı.](Figures/yukte-kutup-aki-karsilastirma.svg){width=100%}
+
+E.a (112), (119), mevcut net kutup kesiti $Q_{pç}=0{,}96\cdot0{,}1715\cdot0{,}38=0{,}0625632$ m², masif boyunduruk $Q_{br}=0{,}38\cdot0{,}105=0{,}0399$ m²:
+
+$$
+B_p=\frac{0{,}10632271}{0{,}0625632}=1{,}699445\ \mathrm T,\qquad
+B_{br}=\frac{0{,}10632271}{2\cdot0{,}0399}=1{,}332365\ \mathrm T
+$$
+
+Şekil 98'in önceki yaklaşık B–H tablosu korunur. Dökme çelik için 1,31 T, 15 A/cm düğümünün üstünde yeni yaklaşık düğümler (1,36 T, 20 A/cm), (1,45 T, 30 A/cm), (1,50 T, 40 A/cm), (1,56 T, 50 A/cm) kullanılır. Bunlar ×10 ölçekli eğriden yuvarlak okumalar, kesin dijitalleştirme değil. Sac için önceki düğümler arasındaki doğrusal interpolasyon:
+
+$$
+H_p\approx79{,}63\ \mathrm{A/cm},\qquad H_{br}\approx17{,}24\ \mathrm{A/cm}
+$$
+
+(123)–(124), $l_p=19{,}7$ cm, $l_{br}=27{,}7115$ cm (tam boyunduruk yolu):
+
+$$
+2V_{pç}=2\cdot19{,}7\cdot79{,}62996=3137{,}42\ \mathrm{A\cdot sarım}
+$$
+
+$$
+2V_{br}=27{,}7115\cdot17{,}23648=477{,}65\ \mathrm{A\cdot sarım}
+$$
+
+Burada (214)'teki $V_{br}$ yarım rotor boyunduruk yolunun MMK'sıdır; (124)'teki tam yol ifadesi iki kere toplanmaz. Rotor MMK toplamı 3615,07 A·sarım. Eşdeğer boşta ED noktasında rotor MMK toplamı 1285,05 A·sarım idi.
+
+$$
+\Theta_m=2(V_\delta+V_{da}+V_{ba}+V_{pç}+V_{br})+k_d\Theta_a\sin\psi\qquad (214)
+$$
+
+$$
+\Theta_m=13557{,}071+3615{,}068+8992{,}555=26164{,}694\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+Kutup başına 13082,347 A·sarım. G.a.1'in 23834,67 sonucuna göre +2330,02 A·sarım (%9,78). Şekil 54'teki (b), (c), (d) eğrilerinin sayısal karşılığı bu hesap zinciridir.
+
+![Yükte MMK bütçesi ve önceki yaklaşık hesabın karşılaştırılması.](Figures/yukte-mmk-duzeltme.svg){width=100%}
+
+Kutup çekirdeğinin 1,699 T ve rotor boyunduruğunun 1,332 T endüksiyonu kitapta boşta ön tasarım için kullanılan 1,2–1,5 T ve 1–1,2 T aralıklarının üstündedir. Bu bir doyma/uyartım bütçesi uyarısıdır; tek başına anma yükünde başarısızlık hükmü değildir. Mevcut geometriyi henüz değiştirmiyoruz. H bölümünde bobin penceresi, termik ve kayıp hesapları başarısız olursa D–G'ye geri dönülecek.
+
+#### 4. İşletmedeki en büyük uyarma amper-sarımı ihtiyacı (HESAP-114)
+
+S. 104, kitap nominal güç, hız ve güç faktöründe nominal gerilimin ±%5'i için uyartımın kontrol edilmesini ister (kitabın aktardığı tarihsel VDE koşulu; güncel standart uygunluğu iddiası değildir). S. 198 örneği yaklaşık %10 pay ekler. Bizim nominal sonucumuzla:
+
+$$
+\Theta_{m,max,10\%}=1{,}1\cdot26164{,}694=28781{,}164\ \mathrm{A\cdot sarım/çift\ kutup}
+$$
+
+Nominal görünür güç 2,65 MVA, 50 Hz, 0,8 gecikmeli güç faktörü sabitken $I=S/(\sqrt3 U_{hat})$ ile akımı tekrar hesapladık. Her senaryoda G.a.1 fazörleri, E.a stator manyetik devresi ve (210), (214) yeniden hesaplandı; doymamış reaktanslar sabit tutuldu. B–H eğrileri yaklaşıktır, gerilim aralığındaki her nokta ve gerçek kapasite eğrisi doğrulanmadı.
+
+| Hat gerilimi (V) | I (A) | ED (V/faz) | Bp (T) | Bbr (T) | Θm (A·sarım/çift kutup) |
+|---:|---:|---:|---:|---:|---:|
+| 5985 | 255,635 | 3808,979 | 1,63718 | 1,28355 | 24290,40 |
+| 6300 | 242,854 | 3970,960 | 1,69944 | 1,33236 | 26164,69 |
+| 6615 | 231,289 | 4136,020 | 1,77249 | 1,38963 | 29667,58 |
+
++%5 uç gerilimi senaryosu %10 paylı nominal değeri aşar. H bölümüne koşullu boyutlandırma hedefi olarak **en az 29667,58 A·sarım/çift kutup** (14833,79 A·sarım/kutup) taşınır. Bu hedef ek güvenlik payı veya gerçek termik sınır değildir. 0,8 ilerlemeli anma gerilimindeki aynı düzeltmeli hesap 8739,25 A·sarım/çift kutup verir; kullanıcı güç faktörü yönünü henüz kesinleştirmedi.
+
+![Sabit görünür güçte ±%5 gerilim senaryoları ve %10 pay karşılaştırması.](Figures/yukte-maksimum-uyartim.svg){width=100%}
+
+##### Yükteki gerilim değişimi (HESAP-115, s. 199 örnek yöntemi)
+
+Sabit nominal yük uyartımı ile yük kaldırıldığında OCC'deki boşta EMK bulunur. Şekil 98 yüksek alan bölgesinde sac için ilave yaklaşık (2,075 T, 400 A/cm), (2,10 T, 600 A/cm) düğümleri kullanılmıştır. E.a'nın bütün manyetik devresi 26164,694 A·sarım hedefiyle sayısal ters çözülünce kutup ortası endüksiyonu 1,081568 T, hat gerilimi yaklaşık 7668,73 V olur. Diş $H\approx432$ A/cm, kutup $B_p\approx1{,}787$ T, rotor boyunduruk $B_{br}\approx1{,}401$ T. Doyumlu bölgede yaklaşık grafik okumasına çok duyarlıdır.
+
+$$
+\Delta e=\frac{E_0-U_n}{U_n}\cdot100
+=\frac{7668{,}73-6300}{6300}\cdot100\approx21{,}73\%
+$$
+
+Bu, sabit uyartım ve hızda analitik ön tahmindir; AVR cevabı veya gerçek yük atma tepe gerilimi değildir. Şekil 98'den yüksek alan okumaları, gerçek malzeme ve doyumlu FEM ile doğrulanacak.
+
+![Nominal yük uyartımına karşılık gelen koşullu boşta gerilim noktası.](Figures/yukte-gerilim-degisimi.svg){width=100%}
+
+G bölümü ön hesap olarak tamamlandı. H.a–b s. 104 ve devamı: uyartım sargısının yapılışı ve boyutlandırılması. Kitap örneğindeki tarihsel yalıtım malzemeleri güncel güvenlik ve malzeme seçimiyle aynen kullanılmamalı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–100, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–55, 92–95, 98–103.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–104, 175–176, 179–181, 185–191, 193–195, 197–199. PDF sayfaları: 6–35, 38–57, 92–95, 98–104.

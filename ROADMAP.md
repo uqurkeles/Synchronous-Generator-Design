@@ -43,9 +43,10 @@
     - [x] β Sübtransiyent: X″d ≈ 3,347 Ω ampirik, X″q ≈ 3,476 Ω koşullu; amortisör geometrisi açık
   - [x] F.c.3–4 Ters ve sıfır reaktansları: X2 ≈ 3,412 Ω, X0 ≈ 2,233 Ω
   - [x] F.c.5 Zaman sabiteleri: Ta ≈ 62,485 ms koşullu; rotor dirençlerine bağlı ifadeler, H ve amortisör tasarımı açık
-- [ ] G Yükteki uyarma amper-sarımı
+- [x] G Yükteki uyarma amper-sarımı (koşullu ön hesap)
   - [x] G.a.1 Yükte fazör ve OCC: 23,835 kA·sarım/çift kutup (0,8 gecikmeli, yükte kaçak düzeltmesi hariç)
-  - [ ] G.a.2 Yükte kutup kaçak akısı düzeltmesi
+  - [x] G.a.2–3 Yükte kutup kaçak akısı: nominal 26,165 kA·sarım/çift kutup
+  - [x] G.a.4 ±%5 gerilim kontrolü: +%5 için 29,668 kA·sarım/çift kutup, H hedefi; doyum doğrulaması açık
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim
 - [ ] J Isınma ve soğuma

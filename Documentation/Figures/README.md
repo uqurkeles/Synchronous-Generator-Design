@@ -53,3 +53,5 @@ v0.27: amortisor-cubuklari.svg, subtransiyent-rejimler.svg, subtransiyent-esdege
 v0.28: reaktans-cetvel15-kontrol.svg, zaman-sabiti-rl.svg, dc-ofset-sonum.svg, zaman-sabiti-oranlari.svg — Cetvel 15 ve zaman sabiteleri.
 
 v0.29: yukte-enduvi-mmk.svg, yukte-fazor.svg, yukte-occ-ve-mmk.svg — yükte MMK, fazör ve OCC.
+
+v0.30: yukte-kutup-kacak-yolu.svg, yukte-kutup-aki-karsilastirma.svg, yukte-mmk-duzeltme.svg, yukte-maksimum-uyartim.svg, yukte-gerilim-degisimi.svg — yükte kaçak, MMK, maksimum uyartım ve gerilim değişimi.
