@@ -69,3 +69,5 @@ v0.35: dis-pulsasyonu.svg, dis-pulsasyon-duyarlilik.svg, ilave-demir-kayip-yonte
 v0.36: cephe-baglanti-kacak-alani.svg, cephe-baglanti-kaybi.svg, surtunme-kaybi-kontrol.svg, kayip-butcesi-i-c.svg — cephe bağlantıları ve mekanik kayıplar.
 
 v0.37: ac-bakir-akim-dagilimi.svg, ac-bakir-oluk-parametreleri.svg, ac-bakir-kayip-butcesi.svg, toplam-kayip-verim.svg — AC bakır ve toplam kayıplar.
+
+v0.38: sogutma-turleri.svg, bobin-isi-yolu.svg, bobin-termik-kesiti.svg, bobin-sicaklik-profili.svg, bobin-yalitim-termik-duyarlilik.svg, ac-bakir-aktif-uzunluk.svg, ac-bakir-sirkulasyon.svg, ac-bakir-faz-farki.svg, ac-bakir-frekans-yukseklik.svg — J.a/b.1 ve v0.37 açıklayıcı grafik tamamlama.

@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.37"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.38"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -5154,9 +5154,15 @@ $$
 \lambda=\frac{L}{l_{ort}/2}=\frac{0{,}330}{1{,}0212}=0{,}32314924
 $$
 
-$L$ fiziksel kanalsız paket uzunluğu (330 mm), $l_{ort}=2,0424$ m. C.b.5'teki %5 montaj paylı 3,78 mm fiziksel yalıtım değil; ikinci senaryo olarak ayrıca kontrol edilir.
+$L$ fiziksel kanalsız paket uzunluğu (330 mm), $l_{ort}=2,0424$ m. C.b.5'teki %5 montaj paylı 3,78 mm fiziksel yalıtım değil; ikinci senaryo olarak ayrıca kontrol edilir. λ, oluk çapraz alanının etkili olduğu demir paketinin ortalama yarım sarım içindeki payıdır.
+
+![Aktif iletken uzunluğu ve bobin başları.](Figures/ac-bakir-aktif-uzunluk.svg){width=90%}
 
 ![Olukta 8+8 radyal sıra, iki yan yana kısmi iletken.](Figures/ac-bakir-oluk-parametreleri.svg){width=90%}
+
+Paralel iletkenler arasında farklı endüklenen gerilimler dolaşım akımı oluşturabilir; bu akım toplam faz akımına ek bir net akım olarak görünmese de Joule kaybına neden olur.
+
+![Paralel iletkenler arasındaki sirkülasyon.](Figures/ac-bakir-sirkulasyon.svg){width=90%}
 
 S. 131–134 (254)–(271) direnç artışını indirgenmiş iletken yüksekliği ve fazör akı halkalanmasıyla ifade eder; (259)–(260) küçük indirgenmiş yükseklik yaklaşımıdır. S. 201 örneğindeki normal, iki tabakalı bobin için (271):
 
@@ -5181,6 +5187,8 @@ $$
 $$
 
 Burada gamma üst ve alt bobin yanı akımları arasındaki faz farkıdır; G'nin iç faz açısı değildir. Şekil 77'deki ortalama katsayı, önceki F.b.1 15 olukluk sargı tekrarının doğrudan faz analiziyle hesaplanabilir. 12 olukta 0°, 3 olukta 60° fark (eşit büyüklükte akımlar kabulü). Dolayısıyla $\psi'_{ort}=[12+3(1-0{,}75\cdot0{,}25)]/15=0{,}9625$. Bu, grafik okuması değil (276)'nın gerçek sargı dağılımına uygulanmasıdır.
+
+![Faz farkının direnç artış katsayısına etkisi.](Figures/ac-bakir-faz-farki.svg){width=90%}
 
 ::: {.local-book-figure path="Figures/Private/boduroglu-sekil-77.png" caption="Boduroğlu, s. 137, Şekil 77 — Kirişlenmenin direnç artmasına etkisi."}
 Şekil 77.
@@ -5214,6 +5222,10 @@ $$
 DC 30,751833 kW'a göre 0,936774 kW ilave. Bunun yaklaşık 55,28 W sirkülasyon, 881,49 W kısmi iletken içi akım yığılmasıdır. %5 montaj paylı 3,78 mm kullanılırsa $r=0{,}7$, $K_R=1{,}033584757$, $R_{AC}=0{,}179641408$ Ω ve 31,784626 kW; ana sonuç gerçek yalıtımlı 3,6 mm ile alınmıştır.
 
 ![AC bakır kaybı ve iki katkının karşılaştırılması.](Figures/ac-bakir-kayip-butcesi.svg){width=100%}
+
+Diğer parametreler sabitken (271) ve (277)'deki ilave direnç faktörleri f² ve iletken yüksekliğinin dördüncü kuvvetiyle değişir. Bu, ince kısmi iletkenlerin tercih edilmesinin nedenlerinden biridir; gerçek yeniden boyutlandırmada r, n ve λ da değişebilir. Küçük indirgenmiş yükseklik yaklaşımının geçerliliği kontrol edilmelidir.
+
+![Frekans ve iletken yüksekliği duyarlılığı; sohbet hesaplayıcısının statik karşılığı.](Figures/ac-bakir-frekans-yukseklik.svg){width=100%}
 
 S. 138–139 (278)–(282) kritik iletken yüksekliği kavramını açıklar. Daha önce C.b.4'te yapılan (54)–(55) kritik yükseklik kontrolü korunur, buradaki farklı modelle karıştırılmaz. S. 139 (283)–(284) yüksek akımlı makinelerde bobin başındaki bakırın ilave kaybını ele alır; s. 129 genel metninde küçük olduğu için özel durumlar dışında ihmal edilmesi önerilir. Bu katkı henüz ayrı hesaplanmadı; I.b.5 metal konstrüksiyon kaybı ile aynı değildir. F.a'daki AC direnç açık hesabı bu ön sonuçla güncellenir. Gerçek paralel bağlantı, transpozisyon ve alan çözümü ile doğrulama gerekir.
 
@@ -5268,6 +5280,251 @@ Kutup başına 2650/24=110,417 kVA. Şekil 78'de A, B, C farklı yatay ölçekle
 I bölümü koşullu ön hesap olarak tamamlanmıştır. Sıradaki J: Senkron makinaların ısınma ve soğuması, s. 140 ve devamı. Nihai verim ve termik uygunluk henüz onaylanmadı.
 
 
+## J. Senkron makinaların ısınma ve soğuması
+
+**Kaynak:** s. 140–148 (PDF s. 75–79), (291)–(306), Şekil 79–81. S. 206 örneğinin aktif bölge ve bobin başı kayıplarını ayrı dağıtma yaklaşımı da incelendi. Önceki 113,203 kW toplam kayıp farklı bölgelerde üretilir; tamamı stator sargısına uygulanmaz. Harici uyartıcı kaybı makine içinde olmak zorunda değildir.
+
+### a. Elektrik makinalarında uygulanan soğutma türleri (HESAP-148)
+
+S. 141, soğumanın meydana gelme şekli: kendi kendine (doğal dolaşım ve radyasyon); zati (rotorun tahrik ettiği fan); yabancı kaynak yardımıyla (bağımsız fan veya başka soğutucu). Rotor tahrikli fanın debisi hıza bağlı, bağımsız fanın kontrolü hızdan ayrıdır.
+
+![Doğal, zati ve yabancı kaynakla soğutma karşılaştırması.](Figures/sogutma-turleri.svg){width=100%}
+
+S. 142, etki şekline göre içten soğutma (makineden geçen hava), dış yüzeyden soğutma (gövde), devri daim (ara soğutucu ve ısı eşanjörü), sıvı ile soğutma ve doğrudan iletken soğutması (iletken içinden gaz veya sıvı). Birkaç yöntem birlikte de kullanılabilir. 250 rpm, altı radyal kanal ve 113 kW mertebesi kayıp için ön modelde bağımsız fanla içten hava soğutması, 40 °C giriş havası kabul edilir. Fan debisi, akış direnci, kanal hızları ve soğutma tipi nihai değildir. 40 °C giriş sıcaklığı her noktadaki yerel hava sıcaklığı değildir.
+
+### b. Duran kısımların ısınma hesabı
+
+#### 1. Bobin içerisindeki bileşke ısı iletkenliği (HESAP-149–152)
+
+##### Isı akısı ve yalıtımda sıcaklık farkı (HESAP-149)
+
+Bir bobinde üretilen ısı bakırdan kısmi iletken yalıtımlarına, ana yalıtıma, oluk demirine ve nihayet soğutucuya geçer. Elektrik devresindeki direnç gibi ısıl direnç de bir akışı engeller: aynı ısı gücünü iletmek için düşük ısı iletkenliği veya kalın yalıtım daha büyük sıcaklık farkı gerektirir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-79.png" caption="Boduroğlu, s. 143, Şekil 79 — Bir bobin yanı kesiti."}
+Şekil 79.
+:::
+
+Kitap (291) ile ısı üretilmeyen bir yalıtım tabakasından birim alanda geçen ısı akısını, (292) ile toplam ısı gücünü verir:
+
+$$
+q=\frac{Q}{A}=\lambda\frac{t_{cu}-t_h}{\delta}\quad[\mathrm{W/cm^2}]\qquad (291)
+$$
+
+$$
+Q=\lambda A\frac{t_{cu}-t_h}{\delta}\quad[\mathrm W]\qquad (292)
+$$
+
+Burada $\delta$ yalıtım kalınlığı cm (hava aralığı değil), $\lambda$ W/(cm·K), $A$ cm², $t_h$ tabakanın dış tarafındaki sınır sıcaklığı, $t_{cu}$ iç taraf sıcaklığı. Bu tek tabakada ısı üretimi yoktur. Dış sınır hava değilse doğrudan 40 °C kullanılamaz. SI'da $\lambda$ W/(m·K), $\delta$ m, $q$ W/m².
+
+Türetilen ısıl direnç $R_{th}=\delta/(\lambda A)$ K/W; $\Delta T=Q R_{th}$. Bu benzetme katman boyunca 1B, sürekli rejim ısı iletimi içindir.
+
+![Bobin içinden soğutucuya ısı yolu; yalıtım, temas, demir ve konveksiyon ayrı.](Figures/bobin-isi-yolu.svg){width=100%}
+
+##### Isı üreten bobinin sıcaklık dağılımı (HESAP-150)
+
+Bobinin içinde Joule ısısı üretilir, bu yüzden yalıtımdaki doğrusal sıcaklık dağılımından farklıdır. S. 144, (293):
+
+$$
+\lambda_x\frac{\partial^2\theta}{\partial x^2}+
+\lambda_y\frac{\partial^2\theta}{\partial y^2}+
+\lambda_z\frac{\partial^2\theta}{\partial z^2}+w=0\qquad (293)
+$$
+
+$\theta$ çevre referansına göre sıcaklık artışı K; $w$ hacimsel ısı üretimi W/cm³. Sabit, yönlere göre farklı iletkenlikler kabul edilir. Kitap iki yan yüzden soğuyan ideal geniş bobin için 1B yaklaşımı yapar:
+
+$$
+\lambda\frac{d^2\theta}{dx^2}+w=0\qquad (294)
+$$
+
+İki defa integral:
+
+$$
+\frac{d\theta}{dx}=-\frac w\lambda x+C_1,\qquad
+\theta=-\frac{wx^2}{2\lambda}+C_1x+C_2\qquad (295)
+$$
+
+Sınır koşulları $\theta(-b/2)=\theta_1,\theta(b/2)=\theta_2$. Buradan $C_1=(\theta_2-\theta_1)/b$ ve $C_2=(\theta_1+\theta_2)/2+wb^2/(8\lambda)$.
+
+$$
+\theta=\frac{\theta_1+\theta_2}{2}+\frac{\theta_2-\theta_1}{2}\frac{2x}{b}
++\frac{wb^2}{8\lambda}\left[1-\left(\frac{2x}{b}\right)^2\right]\qquad (296)
+$$
+
+$$
+x_{max}=(\theta_2-\theta_1)\frac{\lambda}{wb}\qquad (297)
+$$
+
+$$
+\theta_{max}=\frac{\theta_1+\theta_2}{2}+
+\frac{\lambda(\theta_2-\theta_1)^2}{2wb^2}+\frac{wb^2}{8\lambda}\qquad (298)
+$$
+
+(297)–(298) içteki maksimum nokta $|x_{max}|\le b/2$ ise geçerlidir; aksi durumda sıcaklığın maksimumu sınırdadır. Ortalama sıcaklık artışı:
+
+$$
+\theta_{ort}=\frac{1}{b}\int_{-b/2}^{b/2}\theta\,dx
+=\frac{\theta_1+\theta_2}{2}+\frac{wb^2}{12\lambda}\qquad (299)
+$$
+
+Simetrik yan yüz sıcaklıkları $\theta_1=\theta_2=\theta_{iy}$:
+
+$$
+\theta'_{max}=\frac{wb^2}{8\lambda}
+$$
+
+$$
+\theta=\theta_{iy}+\left[1-(2x/b)^2\right]\theta'_{max}\qquad (300)
+$$
+
+$$
+\theta_{max}=\theta_{iy}+\theta'_{max}\qquad (301)
+$$
+
+$$
+\theta_{ort}=\theta_{iy}+\frac23\theta'_{max}\qquad (302)
+$$
+
+$$
+\theta_{max}=1{,}5\theta_{ort}-0{,}5\theta_{iy}\qquad (303)
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-80.png" caption="Boduroğlu, s. 145, Şekil 80 — Bobin kesitinde sıcaklık dağılımı."}
+Şekil 80.
+:::
+
+Merkezdeki ek sıcaklık artışı genişliğin karesiyle ve hacimsel ısı üretimiyle artar, ısı iletkenliğiyle azalır. Bu sıcaklık farkı tek başına ortam üstü sıcaklık değildir.
+
+##### Birim hacimde üretilen ısı ve bileşke iletkenlik (HESAP-151)
+
+S. 146:
+
+$$
+w=k_{cu}\rho s^2\quad[\mathrm{W/cm^3}]\qquad (304)
+$$
+
+$s$ A/mm², $\rho$ Ω·mm²/m. $k_{cu}$ kılıfsız bobin paketinin bakır doldurma faktörüdür; 18×105 mm brüt oluk doldurma faktörü değildir. Bir bobin yanında 16 adet 3×5 mm çıplak iletken, iki yan yana ve sekiz radyal sıra. Kılıfsız nominal paket 11,2×28,8 mm; montaj payı ayrı.
+
+$$
+k_{cu}=\frac{16\cdot3\cdot5}{11{,}2\cdot28{,}8}=0{,}744047619
+$$
+
+F.a, $R_{a,75}$ hesabıyla aynı $\rho_{75}=0{,}0175(235+75)/(235+20)=0{,}02127451$ Ω·mm²/m. İki paralel kol ve her kolda iki paralel 15 mm² kısmi iletken:
+
+$$
+s=\frac{242{,}853685}{2\cdot30}=4{,}0475614\ \mathrm{A/mm^2}
+$$
+
+$$
+w_{DC}=0{,}744047619\cdot0{,}02127451\cdot4{,}0475614^2
+=0{,}2593267\ \mathrm{W/cm^3}
+$$
+
+S. 146 bakırın ısı iletkenliğini yalıtımınkine göre çok büyük kabul ederek:
+
+$$
+\lambda=x\lambda_{izo}\qquad (305)
+$$
+
+$$
+x\cong\frac{h_b}{h'_b}\frac{b'}{b'-b}\qquad (306)
+$$
+
+Buradaki $x$ iletkenlik çarpanıdır, (295)'teki konum koordinatı değildir. $b,b'$ çıplak/yalıtılmış kısmi iletken genişliği; $h_b,h'_b$ çıplak/yalıtılmış yüksekliği. Yalıtımın ısı iletkenliği bilinmediği için s. 146 örneğinin 0,0025 W/(cm·K) değerini yalnızca duyarlılık referansı olarak alıyoruz. Örnek lak emdirilmiş pamuk içindir; gerçek 6,3 kV yalıtım malzemesi olarak seçilmemiştir.
+
+$$
+x=\frac{3}{3{,}6}\frac{5{,}6}{5{,}6-5}=7{,}777778
+$$
+
+$$
+\lambda=7{,}777778\cdot0{,}0025=0{,}01944444\ \mathrm{W/(cm\cdot K)}
+=1{,}944444\ \mathrm{W/(m\cdot K)}
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-81.png" caption="Boduroğlu, s. 147, Şekil 81 — Yuvarlak iletkenler için ısı iletkenliği oranı; bizim dikdörtgen iletken hesabında (306) kullanılır."}
+Şekil 81.
+:::
+
+![İki yan yana ve sekiz radyal sıradan oluşan kılıfsız paket; ısı akışı genişlik doğrultusunda.](Figures/bobin-termik-kesiti.svg){width=90%}
+
+##### Gerçek bobin için sıcaklık farkları (HESAP-152)
+
+Bobin genişliği $b=11{,}2$ mm = 1,12 cm, ana yalıtım hariç. DC referans:
+
+$$
+\theta'_{max,DC}=\frac{0{,}2593267\cdot1{,}12^2}{8\cdot0{,}01944444}
+=2{,}09121\ \mathrm K
+$$
+
+$$
+\theta'_{ort,DC}=\frac23\theta'_{max,DC}=1{,}39414\ \mathrm K
+$$
+
+I.d'deki 936,774 W ilave AC bakır kaybı oluk çapraz alanına bağlıdır. S. 206 örneği gibi aktif bölgeye ayrılır; tüm sarım boyunca eşit dağıtılmaz. Bu aşamada 330 mm kanalsız paket boyunca üniform ilave ısı üretimi kabulü:
+
+$$
+V_{paket,aktif}=180\cdot2\cdot0{,}0112\cdot0{,}0288\cdot0{,}330
+=0{,}038320128\ \mathrm{m^3}
+$$
+
+$$
+w_{ilave}=\frac{936{,}774}{0{,}038320128}=24445{,}99\ \mathrm{W/m^3}
+=0{,}0244460\ \mathrm{W/cm^3}
+$$
+
+$$
+w_{AC}=0{,}2593267+0{,}0244460=0{,}2837727\ \mathrm{W/cm^3}
+$$
+
+$$
+\theta'_{max,AC}=\frac{0{,}2837727\cdot1{,}12^2}{8\cdot0{,}01944444}
+=2{,}288343\ \mathrm K
+$$
+
+$$
+\theta'_{ort,AC}=\frac23\theta'_{max,AC}=1{,}525562\ \mathrm K
+$$
+
+Burada 75 °C direnç/kayıp referansı korunur; gerçek sıcaklıkla iterasyon sonraki J hesaplarında yapılacak. S. 148'de kitap simetrik soğumada her yan yüzün taşıdığı ısı akısını $q=wb/2$ olarak kullanır. Ana yalıtım (C.b.5, 2,4 mm) için eski J kaydındaki koşullu $\lambda_{kılıf}=0{,}0022$ W/(cm·K)=0,22 W/(m·K) korunur; gerçek malzeme verisi değildir.
+
+$$
+q_{DC}=\frac{0{,}2593267\cdot1{,}12}{2}=0{,}14522294\ \mathrm{W/cm^2}
+$$
+
+$$
+q_{AC}=\frac{0{,}2837727\cdot1{,}12}{2}=0{,}15891269\ \mathrm{W/cm^2}
+$$
+
+(291)'den kılıf iç ve dış yüz sıcaklık farkı:
+
+$$
+\theta_{\delta,DC}=\frac{0{,}14522294\cdot0{,}24}{0{,}0022}=15{,}84250\ \mathrm K
+$$
+
+$$
+\theta_{\delta,AC}=\frac{0{,}15891269\cdot0{,}24}{0{,}0022}=17{,}33593\ \mathrm K
+$$
+
+| Büyüklük | DC referansı | AC ilave kayıplı |
+|---|---:|---:|
+| Hacimsel ısı üretimi (W/cm³) | 0,259327 | 0,283773 |
+| Merkez–bobin yanı (K) | 2,091 | 2,288 |
+| Ana yalıtım sıcaklık farkı (K) | 15,843 | 17,336 |
+| Merkez–ana yalıtım dış yüzü (K) | 17,934 | 19,624 |
+| Ortalama bobin–ana yalıtım dış yüzü (K) | 17,237 | 18,861 |
+
+**Defterine yaz:** $\theta'_{max,AC}=2{,}288$ K; $\theta_{\delta,AC}=17{,}336$ K; $\Delta T_{merkez-dış\,kılıf}=19{,}624$ K. Bunlar sıcaklık farkları, mutlak sıcaklık veya ortam üstü toplam ısınma değildir.
+
+![DC ve AC sıcaklık dağılımı; referans ana yalıtım dış yüzü.](Figures/bobin-sicaklik-profili.svg){width=100%}
+
+Örneğin ana yalıtım dış yüzeyi 80 °C **olsaydı** merkez yaklaşık 99,62 °C olurdu; 80 °C hesaplanmış bir sınır değildir. Ana yalıtımın dış yüzünden stator demirine temas direnci, demirde iletim, havaya konveksiyon, havanın ısınması ve bobin başı soğutması henüz hesaplanmadı. Dolayısıyla 40+19,624=59,624 °C sonucunu gerçek stator sıcaklığı olarak kullanamayız.
+
+Sıcaklık farkının büyük kısmı ana yalıtımda meydana gelir. Aynı $q$ ile $\lambda_{kılıf}$ 0,15 / 0,22 / 0,30 W/(m·K) alınırsa AC kılıf farkı sırasıyla 25,426 / 17,336 / 12,713 K. Yalıtım kalınlığını yalnız termik kazanç için azaltmak uygun değildir; 6,3 kV elektriksel dayanım gereksinimleri ayrı doğrulanmalıdır.
+
+![Ana yalıtım iletkenliğinin sıcaklık farkına etkisi.](Figures/bobin-yalitim-termik-duyarlilik.svg){width=100%}
+
+**Sonraki adım:** s. 148 devamında duran kısımların ısı transferi ve stator sıcaklığının gerçek dış sınır koşullarıyla hesabı. Kitap s. 206 ve devamındaki çözülmüş örnek izlenecek.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–140, 175–176, 179–181, 185–191, 193–195, 197–205. PDF sayfaları: 6–35, 38–75, 92–95, 98–107.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–148, 175–176, 179–181, 185–191, 193–195, 197–206. PDF sayfaları: 6–35, 38–79, 92–95, 98–108.

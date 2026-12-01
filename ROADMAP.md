@@ -60,6 +60,9 @@
   - [x] I.d AC bakır: KR=1,030462, RAC=0,179099 Ω, 31,689 kW
   - [x] I.e Koşullu toplam: 113,203 kW, %94,931 (uyartıcı %95 senaryosu); açık kayıplar doğrulanmadı
 - [ ] J Isınma ve soğuma
+  - [x] J.a Soğutma türleri; bağımsız hava soğutma 40 °C ön kabulü
+  - [x] J.b.1 Bobin bileşke iletkenliği, ısı üretimi ve iç sıcaklık farkları: AC merkez–dış kılıf 19,624 K (koşullu)
+  - [ ] J.b devamı: dış sınır koşulları, demir ve hava sıcaklığı, rotor ve soğutma
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
