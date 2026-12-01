@@ -61,3 +61,5 @@ v0.31: uyartim-bobin-tipleri.svg, uyartim-bobin-kesiti.svg, uyartim-ortalama-sar
 v0.32: uyartim-sonrasi-transiyent.svg, generator-kayip-gruplari.svg, ozgul-demir-kaybi.svg — H sonrası F kontrolü, kayıp grupları ve özgül demir kaybı.
 
 v0.33: stator-demir-kayip-bolgeleri.svg, stator-demir-kutleleri.svg, stator-demir-kaybi-karsilastirma.svg, kayip-butcesi-i-b2.svg — stator demir kütleleri ve kayıp bütçesi.
+
+v0.34: kutup-yuzey-pulsasyonu.svg, kutup-yuzey-kayip-profili.svg, kutup-yuzey-kaybi-malzeme.svg — kutup yüzey kayıpları.

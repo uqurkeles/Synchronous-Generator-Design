@@ -51,3 +51,5 @@ v0.31: s. 104–108, 199–200, Şekil 55–56, 101 ve Cetvel 17; (218) ilk/son 
 v0.32: s. 87–94 geri kontrolü; s. 108–112 kayıp sınıfları ve (223)–(227). Gerçek sac seçimi açık.
 
 v0.33: s. 112–114, 203–204, (228)–(230), Şekil 58–59. Grafik katsayıları duyarlılık; kesin okuma değil.
+
+v0.34: s. 113–117, 204; (231)–(237), Cetvel 18 ve Şekil 60–61. Yaklaşık grafik okuması.

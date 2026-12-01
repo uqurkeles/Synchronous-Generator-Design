@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.33"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.34"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4793,6 +4793,124 @@ $D/D_{bd}=2521/2951=0{,}854287$ ve $p=12$ ile grafiklerin sol kolu kullanılır.
 Sıradaki I.b.3: kutup ayağı yüzey kayıpları, s. 113–115 ve devamı, (231)–(235), Cetvel 18, Şekil 60. Malzeme, yerel B dağılımı, harmonikler, CAD ve FEM doğrulaması açık.
 
 
+#### 3. Kutup ayağı yüzey kayıpları (HESAP-131–134)
+
+**Kaynak:** basılı s. 113–117 (PDF s. 61–63), (231)–(237), Cetvel 18, Şekil 60–61; çözülmüş örnek s. 204 (PDF s. 106). Rotorun temel alanı senkron referansta DC olsa da stator diş ve oluklarının geçişi yerel endüksiyon pulsasyonuna yol açar.
+
+![Oluk geçişi ve rotor kutup yüzeyindeki yerel endüksiyon pulsasyonu.](Figures/kutup-yuzey-pulsasyonu.svg){width=100%}
+
+Türetilen oluk geçiş frekansı $f_o=Nn/60=180\cdot250/60=750$ Hz, periyot 1,333 ms.
+
+##### Pulsasyon genliği (HESAP-131)
+
+S. 113–115:
+
+$$
+B_c=\frac{B_{\delta\,max}-B_{\delta\,min}}2\qquad (231)
+$$
+
+$$
+B_c=\frac{B_{\delta\,max}-B_{\delta\,min}}2\cong B_{\delta\,max}\frac{k_c-1}{k_c}=B_\delta(k_c-1)\qquad (232)
+$$
+
+$B_\delta$ olukların yerel etkisi dışında, kutup ortası referansındaki hava aralığı endüksiyonudur. 6300 V boşta çalışma için 0,888528017 T; güncel Carter katsayısı 1,20663265. Hızlı yöntem $B_c=0{,}183599$ T. Daha hassas yöntem s. 116:
+
+$$
+B_c=\beta\cdot k_c\cdot B_\delta\qquad (235)
+$$
+
+Buradaki beta Şekil 60'ın oluk pulsasyon faktörüdür; önceki alan şekli beta=0,97 ile aynı değildir. $b_o/\delta_{orta}=18/5=3{,}6$. Şekil 60'tan yaklaşık 0,25 (duyarlılık 0,24–0,26) alınır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-60.png" caption="Boduroğlu, s. 116, Şekil 60 — Oluk açıklığı/hava aralığı oranına bağlı beta."}
+Şekil 60.
+:::
+
+$$
+B_c=0{,}25\cdot1{,}20663265\cdot0{,}888528017=0{,}268032\ \mathrm T
+$$
+
+##### Özgül yüzey kaybı (HESAP-132)
+
+S. 115:
+
+$$
+p_y=k_0\left(\frac{Nn}{10000}\right)^{1{,}5}
+\left(\frac{B_c\tau_o}{0{,}10}\right)^2\quad[\mathrm{W/m^2}]\qquad (233)
+$$
+
+$n$ rpm, $\tau_o$ cm, $B_c$ T. (234) $k_0$ için geçirgenlik ve demir özdirencine bağlı bağıntı verir:
+
+$$
+k_0=\frac{100}{8\pi\sqrt{\mu_r\rho_{Fe}}}\left(\frac{100}{6}\right)^{1{,}5}\cong\frac{272}{\sqrt{\mu_r\rho_{Fe}}}\qquad (234)
+$$
+
+Gerçek geçirgenlik ve özdirenç bilinmediğinden doğrudan Cetvel 18 kullanılır. S. 204 çözülmüş örnekteki gibi 1 mm dinamo sacından kutup pabucu (k0=4,6) koşullu ana senaryodur. Bu statorun 0,5 mm sac seçimiyle karıştırılmaz; rotor sacı üretim/tedarik açısından henüz kesinleşmemiştir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-18.png" caption="Boduroğlu, s. 115, Cetvel 18 — Kutup ayağı yapılışına göre k0."}
+Cetvel 18.
+:::
+
+| Kutup ayağı | k0 |
+|---|---:|
+| 0,5 mm dinamo sacı | 2,5 |
+| 1 mm dinamo sacı | 4,6 |
+| 1 mm çelik sac | 2,0 |
+| Dökme demir | 17,5 |
+| Döğme demir | 23,3 |
+
+$$
+p_y=4{,}6(180\cdot250/10000)^{1{,}5}
+(0{,}268032\cdot4{,}399975/0{,}10)^2
+=6107{,}30\ \mathrm{W/m^2}
+$$
+
+Bu kutup ortasındaki maksimum özgül kayıptır. Tüm yüzeyde üniform kabul edilmez.
+
+##### Kutup yayı boyunca ortalama (HESAP-133)
+
+S. 116 (236):
+
+$$
+p_{y\,ort}=\frac{p_y}{b_p B_{c\,max}^2}\int_{-b_p/2}^{+b_p/2}(\beta k_c B_\delta)^2 dx\qquad (236)
+$$
+
+D.a'daki kutup profili $\delta_x=\delta_0/\cos(\pi x/\tau_p)$ yaklaşımıyla sinüs alanı hedefler. S. 117, Şekil 61, $b_p/\tau_p=0{,}75$, $b_o/\delta_{orta}=3{,}6$ için $p_{y\,ort}/p_y\approx0{,}485$ (yaklaşık grafik okuması, tam integral çözümü değil).
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-61.png" caption="Boduroğlu, s. 117, Şekil 61 — Sinüs alanlı çıkık kutuplarda ortalama/maksimum yüzey kaybı oranı."}
+Şekil 61.
+:::
+
+$$
+p_{y\,ort}=0{,}485\cdot6107{,}30=2962{,}04\ \mathrm{W/m^2}
+$$
+
+![Kutup profili ve merkez/maksimum yüzey kaybının ortalama değere indirgenmesi.](Figures/kutup-yuzey-kayip-profili.svg){width=100%}
+
+##### Toplam kutup ayağı yüzey kaybı (HESAP-134)
+
+S. 204 örneğindeki yüzey yaklaşımı $O_p=2p b_p L_p$. $b_p=0{,}2475$ m yay genişliği, $L_p=0{,}380$ m eksenel uzunluk. Gerçek profilli yüzey ve amortisör olukları dahil değildir.
+
+$$
+O_p=24\cdot0{,}2475\cdot0{,}380=2{,}2572\ \mathrm{m^2}
+$$
+
+S. 117:
+
+$$
+P_{Ky}=p_{y\,ort}\cdot O_p\qquad (237)
+$$
+
+$$
+P_{Ky}=2962{,}04\cdot2{,}2572=6685{,}92\ \mathrm W
+$$
+
+S. 204 örneği (233) ile (235)'i kullanıp tüm yüzeyi doğrudan çarpar; (236)–(237)'deki kutup ortalaması ayrıca gösterilmemiştir. Örnekteki gibi ortalama faktörü olmadan 13,785 kW, (232) hızlı yaklaşımı ve üniform yüzeyle 6,468 kW elde edilir; iki yöntem birbirinin üzerine çarpılmaz. Ana hesap (235)–(237) sinüs profilli kutup yöntemidir. Beta=0,24–0,26 aralığında, 0,485 ortalama oranı sabitken 6,162–7,231 kW. 0,5 mm dinamo sacı alternatifi aynı geometriyle 3,634 kW.
+
+![Cetvel 18'e göre malzeme ve sac kalınlığı duyarlılığı.](Figures/kutup-yuzey-kaybi-malzeme.svg){width=100%}
+
+Ara kayıp bütçesi 84,194+6,686=90,880 kW (75 °C DC bakır, 6300 V boşta temel stator demiri ve kutup yüzey kaybı). Diğer kayıplar dahil değildir. Amortisör çubukları, rotor malzeme verisi, alan harmonikleri ve FEM doğrulaması açık. Bir sonraki adımda kitabın yüzey kaybı devamı ve ilave demir kayıpları incelenecektir. Taramada basılı 117'den sonra 120 görünmektedir; eksik sayfalar doğrulanmadan bağıntılar uydurulmayacaktır.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–114, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–62, 92–95, 98–107.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–117, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–63, 92–95, 98–107.
