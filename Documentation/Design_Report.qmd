@@ -4290,7 +4290,7 @@ $$
 \Phi=\frac{\pi}{2}\varphi\Phi_1=\frac{\pi}{2}\alpha_i\beta\Phi_1\qquad (213)
 $$
 
-(212) tam katsayısı 4,44288294 ile $\Phi_1=0{,}0782816$ Wb, $\Phi\approx0{,}07753085$ Wb verir. Önceki E.a ve G.a.1'de kullanılan 4,44 yuvarlak katsayı ile $\Phi=0{,}07758119$ Wb elde edilmişti. Fark yaklaşık %0,065; önceki kısmi karakteristik ile tutarlılık için 4,44 kullanılan akı korunur. Bu bölümde $\varphi$ (213)'te alan şekli katsayısı, güç faktörü açısı değildir.
+(212) tam katsayısı 4,44288294 ile $\Phi_1=0{,}07828338$ Wb, $\Phi\approx0{,}07753085$ Wb verir. Önceki E.a ve G.a.1'de kullanılan 4,44 yuvarlak katsayı ile $\Phi=0{,}07758119$ Wb elde edilmişti. Fark yaklaşık %0,065; önceki kısmi karakteristik ile tutarlılık için 4,44 kullanılan akı korunur. Bu bölümde $\varphi$ (213)'te alan şekli katsayısı, güç faktörü açısı değildir.
 
 ::: {.local-book-figure path="Figures/Private/boduroglu-sekil-54.png" caption="Boduroğlu, s. 103, Şekil 54 — Uyarma ihtiyacının bulunması."}
 Şekil 54.
