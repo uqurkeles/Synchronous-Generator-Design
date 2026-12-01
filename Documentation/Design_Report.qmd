@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.7"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.8"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -845,8 +845,180 @@ A.c'deki (20) numaralı bağıntı, bu başlangıç yüklemeleriyle yaklaşık 5
 
 Bu bölümde yeni bir boyut veya malzeme seçimi yapmadık. Başlangıç yüklemeleri eski tasarımla aynı. Daha sonraki 441,55 A/cm ve 0,88 T değerlerinin yeniden elde edilmesi C ve E bölümlerinin konusu.
 
-**Sıradaki bölüm:** C. Stator — a. Stator sargısının yapılışı (s. 16 ve devamı). Sargı tipini, bobin başlarını ve kitap Şekil 9 ile Cetvel 3'te verilen geometrik uzaklıkları inceleyeceğiz.
+**Devam:** C.a bölümünde stator sargısının yapısını ve ortalama sarım boyunu belirliyoruz.
+
+## C. Stator
+
+### a. Stator sargısının yapılışı
+
+**Kaynak:** Boduroğlu, basılı s. 16–22 (PDF s. 14–17), Şekil 9–10, Cetvel 3–6, denklemler (32)–(38). Önceki tasarımın 180 oluk ve 7 olukluk bobin adımı seçimleri korunuyor.
+
+#### Sargı tipinin seçimi
+
+Rotor döndüğünde stator bobinlerinin bağladığı manyetik akı değişiyor ve bobinlerde alternatif EMK endükleniyor. Stator sargısı bu gerilimi ve yük akımını taşıyacak şekilde tasarlanmalı.
+
+Kitap s. 16'da büyük çıkık kutuplu senkron makinelerde açık oluklu, iki tabakalı kesirli oluk sargılarının tercih edildiğini belirtiyor. İki tabakalı sargıda aynı olukta iki ayrı bobinin birer yanı bulunur. Bobinler önceden şekillendirilebilir, yalıtılabilir ve açık oluklara yerleştirilebilir. Bu, özellikle 6,3 kV seviyesindeki form verilmiş bobinler için kullanışlıdır. Açık olukların manyetik etkileri ise E ve F bölümlerinde ayrıca hesaplanacak.
+
+![Tek ve iki tabakalı olukların temsili karşılaştırması. A ve B farklı bobinlerdir; faz adları değildir.](Figures/sargi-tabakalari.svg){#fig-tabaka width=94%}
+
+#### Kesirli oluk ve simetri kontrolü (HESAP-018)
+
+Önceki tasarımda toplam oluk sayısı $N=180$ seçilmişti. Üç faz ve 24 kutup için kutup ve faz başına oluk sayısı tanımından
+
+$$
+q=\frac{N}{2p\cdot m}=\frac{180}{24\cdot3}=2{,}5
+$$
+
+elde edilir. Bu tanım, ayrı bir kitap denklem numarası olarak aktarılmamıştır. Her kutup başına ortalama 7,5 oluk düşüyor; dolayısıyla sargı düzeni tek kutupta değil, birden fazla kutupta tekrarlanmalı. İki kutup altında toplam 15 oluk bulunur.
+
+Boduroğlu s. 19, tüm olukları sarılmış üç fazlı kesirli oluk sargıları için simetri koşullarını şöyle veriyor:
+
+$$
+\frac{N}{2m}=W=p\cdot q=\text{tam sayı}
+\qquad (35)
+$$
+
+$$
+\frac{N}{mt}=\frac{2W}{t}=\text{tam sayı}
+\qquad (36)
+$$
+
+Burada $W$ kitabın kısmi bobin sayısı için kullandığı büyüklük, $t$ ise $p$ ve $N$'yi ortak bölen en büyük tam sayıdır. $W$'yi iki tabakalı sargıdaki fiziksel toplam bobin sayısıyla karıştırmamak gerekiyor.
+
+$$
+W=\frac{180}{2\cdot3}=12\cdot2{,}5=30
+$$
+
+$$
+t=\operatorname{EBOB}(12,180)=12
+$$
+
+$$
+\frac{N}{mt}=\frac{180}{3\cdot12}=\frac{2\cdot30}{12}=5
+$$
+
+Her iki sayısal simetri koşulu da sağlanıyor. Bu kontrol, gerçek faz bağlantılarının ve paralel kolların eşit EMK ürettiğinin ispatı değildir. Bunlar sargı dağılımı ve bağlantı çizimiyle daha sonra doğrulanacak. Kitabın Cetvel 4–6'sı belirli simetri durumları için harmonik sargı faktörleri veriyor. Özellikle üç sarılmamış oluklu düzenlere ait (37)–(38) ve Cetvel 5–6 bizim tüm olukları sarılmış düzenimize doğrudan uygulanmayacak. Temel sargı faktörü daha sonra kendi sargı düzenimizden hesaplanacak.
+
+#### Oluk taksimatı ve bobin genişliği (HESAP-019)
+
+Stator iç çevresini 180 oluğa bölerek oluk taksimatını buluyoruz. Bu geometrik bağıntı daha sonra kitabın stator boyutlandırması bölümünde de kullanılıyor:
+
+$$
+\tau_o=\frac{\pi D}{N}
+=\frac{\pi\cdot252{,}1}{180}
+=4{,}399975\ \mathrm{cm}
+\simeq4{,}40\ \mathrm{cm}
+$$
+
+Bir kutup taksimatı 7,5 oluğa karşılık geliyor. Önceki tasarımımızda bobin adımı 7 oluk seçilmişti. Şekil 9'da $y$, $D$ çapına indirgenmiş bobin genişliğini ifade ediyor. Oluk adımının tam sayı değeri ile uzunluğu birbirinden ayırarak:
+
+$$
+y=7\cdot\tau_o=7\cdot4{,}40=30{,}80\ \mathrm{cm}
+$$
+
+$$
+\frac{y}{\tau_p}\simeq\frac{7}{7{,}5}=0{,}933333
+$$
+
+Bir oluk 24 elektriksel dereceye, 7 oluk 168 elektriksel dereceye karşılık gelir. Tam adım 180 elektriksel derecedir. Kirişlenme açısı 12 elektriksel derecedir.
+
+![Açılmış statorda bir bobinin üst ve alt tabakadaki iki yanı. Yedi olukluk bobin adımı ile 7,5 olukluk tam kutup adımı karşılaştırılmıştır. Diğer bobinler çizilmemiştir.](Figures/bobin-adimi.svg){#fig-bobinadimi width=100%}
+
+Bobin adımını az miktarda kısaltmak bazı harmonikleri azaltır ve bobin başlarının boyunu etkiler; temel EMK da bir miktar azalır. Bu bölümde eski adımı koruyoruz. Nihai harmonik ve sargı faktörü hesabı C.b'de yapılacak.
+
+#### Bobin başı geometrisi ve Cetvel 3
+
+Bobinin oluk içinde kalan iki aktif yanı, stator paketinin her iki ucundaki bobin başlarıyla birbirine bağlanıyor. Bobin başları aktif hava aralığı bölgesinin dışında yer alıyor, fakat iletken uzunluğuna, dirence, bakır kaybına ve kaçak reaktansa katkı yapıyor.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-09.png" caption="Boduroğlu, s. 17, Şekil 9: iki tabakalı sargının ortalama sarım uzunluğu ile sargı başı taşmasına ait şema. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 17, Şekil 9 (PDF s. 14, sağ sayfa).
+:::
+
+Kitap s. 16–17'de bobin başı eğim açısının genel olarak 15–30 derece arasında yapıldığını, ilgili yalıtım uzaklıklarının gerilim seviyesine göre seçildiğini anlatıyor.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-03.png" caption="Boduroğlu, s. 17, Cetvel 3: nominal gerilimlere göre b_1, b_2 ve b_a uzaklıkları. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 17, Cetvel 3 (PDF s. 14, sağ sayfa).
+:::
+
+6,3 kV satırı için önceki hesapta kullanılan değerler:
+
+| Sembol | Değer | Açıklama |
+|---|---:|---|
+| $b_1$ | 4,0 cm | Üst tabaka için tabloda verilen bobin çıkış uzaklığı |
+| $b_2$ | 5,5 cm | Alt tabaka için tabloda verilen bobin çıkış uzaklığı |
+| $b_a$ | 0,5 cm | Yalıtkan tabaka ile ilgili uzaklık |
+
+Bunlar kitaptaki gerilim sınıfına bağlı ön geometrik uzaklıklardır; güncel yalıtım sisteminin dielektrik dayanımının doğrulanması değildir.
+
+#### Ortalama sarım uzunluğu (HESAP-020)
+
+Boduroğlu s. 16, denklem (32), bobin sargısı ve mafsallı çubuk sargı için:
+
+$$
+l_{ort}=2(L_{topl}+1{,}4y+2{,}5b_1+20b_a)\quad[\mathrm{cm}]
+\qquad (32)
+$$
+
+Burada $L_{topl}$ kanallar dahil fiziksel stator boyudur, fiktif manyetik boy değildir. $y$ bobin genişliği, $b_1$ ve $b_a$ Cetvel 3'teki uzaklıklardır.
+
+$$
+l_{ort}=2(39+1{,}4\cdot30{,}8+2{,}5\cdot4+20\cdot0{,}5)
+$$
+
+$$
+l_{ort}=2(39+43{,}12+10+10)
+=204{,}24\ \mathrm{cm}=2{,}0424\ \mathrm{m}
+$$
+
+Önceki tasarımın 2,0424 m ortalama sarım uzunluğu aynen elde edildi. Bu, bir turun toplam iletken boyudur; sekiz turlu bir bobinin tamamının boyu değildir.
+
+![Bir turun iki aktif yanı ve iki bobin başı. Çizim elektriksel bağlantıyı ve uzunlukların anlamını gösterir; üretim geometrisi değildir.](Figures/bobin-turu.svg){#fig-bobintur width=95%}
+
+Ortalama tur boyunu fiziksel paket içindeki ve dışındaki kısımlara ayırırsak (geometrik türetim, ayrı kitap denklem numarası değildir):
+
+$$
+2L_{topl}=2\cdot39=78\ \mathrm{cm}
+$$
+
+$$
+l_{ort}-2L_{topl}=204{,}24-78=126{,}24\ \mathrm{cm}
+$$
+
+Simetrik iki bobin başı kabulüyle bir bobin başının ortalama iletken yolu 63,12 cm olur. Bu, sıkıştırma levhasından itibaren eksenel taşma miktarı $T$ ile aynı büyüklük değildir.
+
+![Ortalama sarım uzunluğunun aktif paket içindeki ve bobin başlarındaki payı. Denklem (32) sonucundan oluşturulmuştur.](Figures/sarim-uzunluk-paylari.svg){#fig-sarimpay width=100%}
+
+Kitap $T$ için s. 16'da (33) numaralı ayrı bir bağıntı veriyor. Taramanın mevcut çözünürlüğünde bu bağıntının tüm indisleri güvenilir biçimde okunamadığından denklemi tahmin ederek aktarmıyorum. Eksenel taşma ölçüsü henüz hesaplanmış değil; CAD ve bobin başı konstrüksiyonu öncesinde net kaynak üzerinden tamamlanacak. Tek tabakalı sargı için verilen (34) numaralı bağıntı ise seçtiğimiz sargı tipine uygulanmayacak.
+
+#### Kısmi iletkenler
+
+Kitap s. 22'de büyük akımlı makinelerde iletkenlerin kısmi iletkenlere ayrılmasını ve uygun yer değiştirme düzenlerini anlatıyor. Amaç, iletkenler arasındaki dengesiz akım dağılımını ve ek kayıpları azaltmaktır. Şekil 10 bu tür bir çubuğu ve kısmi iletkenleri gösterir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-10.png" caption="Boduroğlu, s. 22, Şekil 10: kısmi iletkenlerden meydana gelen demet iletkenli çubuk. Kişisel kitap kopyasından."}
+Kitap görseli: Boduroğlu, s. 22, Şekil 10 (PDF s. 17, sol sayfa).
+:::
+
+Bizim iletken sayımız, çıplak ve yalıtılmış kesitimiz C.b'de hesaplanacak. Önceki 3 × 5 mm kısmi iletken seçimini ancak hesap doğrularsa koruyacağız. Bu aşamada özel bir transpozisyon düzeni belirlenmedi.
+
+#### C.a. Hesap özeti
+
+| Büyüklük | Sonuç | Durum |
+|---|---:|---|
+| Toplam oluk sayısı $N$ | 180 | Eski seçim, ön kontrol |
+| Kutup ve faz başına oluk $q$ | 2,5 | Hesap |
+| $W$, $t$ | 30, 12 | Simetri kontrolü |
+| Oluk taksimatı $\tau_o$ | 44 mm | Hesap |
+| Bobin adımı | 7 oluk | Eski seçim |
+| Bobin genişliği $y$ | 308 mm | Hesap |
+| Kirişlenme oranı | 0,933333 | Hesap |
+| Bobin adımı elektriksel açı | 168° | Hesap |
+| $b_1$, $b_2$, $b_a$ | 40, 55, 5 mm | Cetvel 3 |
+| Ortalama sarım uzunluğu $l_{ort}$ | 2042,4 mm | (32) |
+| Bir bobin başının ortalama iletken yolu | 631,2 mm | Türetilen, simetrik kabul |
+| Eksenel taşma $T$ | Açık | (33) okunaklı kaynak gerekli |
+
+**Sıradaki adım:** C.b.1. Stator (endüvi) sargısında endüklenen alternatif EMK (s. 23). Burada gerilim, kutup akısı ve sarım sayısı arasındaki ilişkiyi kuracağız.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–16 ve 175–176. PDF sayfaları: 6–14 ve 92–93.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–22 ve 175–176. PDF sayfaları: 6–17 ve 92–93.
