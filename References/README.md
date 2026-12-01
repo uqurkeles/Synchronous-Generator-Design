@@ -53,3 +53,5 @@ v0.32: s. 87–94 geri kontrolü; s. 108–112 kayıp sınıfları ve (223)–(2
 v0.33: s. 112–114, 203–204, (228)–(230), Şekil 58–59. Grafik katsayıları duyarlılık; kesin okuma değil.
 
 v0.34: s. 113–117, 204; (231)–(237), Cetvel 18 ve Şekil 60–61. Yaklaşık grafik okuması.
+
+v0.35: s. 118–122, (238)–(243), Şekil 62–65; s. 118–119 PDF s. 64'te bulundu. Şekil 64 P10 birimi açık.

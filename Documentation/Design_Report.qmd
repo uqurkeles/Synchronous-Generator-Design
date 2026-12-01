@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.34"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.35"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4908,9 +4908,123 @@ S. 204 örneği (233) ile (235)'i kullanıp tüm yüzeyi doğrudan çarpar; (236
 
 ![Cetvel 18'e göre malzeme ve sac kalınlığı duyarlılığı.](Figures/kutup-yuzey-kaybi-malzeme.svg){width=100%}
 
-Ara kayıp bütçesi 84,194+6,686=90,880 kW (75 °C DC bakır, 6300 V boşta temel stator demiri ve kutup yüzey kaybı). Diğer kayıplar dahil değildir. Amortisör çubukları, rotor malzeme verisi, alan harmonikleri ve FEM doğrulaması açık. Bir sonraki adımda kitabın yüzey kaybı devamı ve ilave demir kayıpları incelenecektir. Taramada basılı 117'den sonra 120 görünmektedir; eksik sayfalar doğrulanmadan bağıntılar uydurulmayacaktır.
+Ara kayıp bütçesi 84,194+6,686=90,880 kW (75 °C DC bakır, 6300 V boşta temel stator demiri ve kutup yüzey kaybı). Diğer kayıplar dahil değildir. Amortisör çubukları, rotor malzeme verisi, alan harmonikleri ve FEM doğrulaması açık. Bir sonraki adımda kitabın yüzey kaybı devamı ve ilave demir kayıpları incelenecektir. Yeniden incelemede s. 118–119 PDF s. 64'te doğrulandı; I.b.4'te devam edilir.
+
+
+#### 4. Diş pulzasyon kayıpları (HESAP-135–137)
+
+**Kaynak:** s. 118–121 (PDF s. 64–65), (239)–(243), Şekil 62–65. Önceki sürümde 118–119'un eksik olduğu düşünülmüştü; yeniden incelemede bu iki sayfanın PDF s. 64'te bulunduğu doğrulandı. S. 118 başındaki (238a,b) silindirik yüzey için $p_{y\,ort}=p_y/2$, $P_{Ky}=(\pi/2)p_y D L_p$ bağıntılarıdır; turboalternatörlere ait bu yöntem çıkık kutuplu makinemizin (237) hesabının yerine kullanılmaz.
+
+Stator ve rotorun her ikisinde de oluklar olduğunda, dişlerin karşılıklı konumunun değişmesi diş içerisindeki toplam akıyı periyodik değiştirir. Bu, önceki kutup yüzeyi kaybından ayrı fiziksel etkidir.
+
+![Karşılıklı olukların diş akısına etkisi; geometri temsili.](Figures/dis-pulsasyonu.svg){width=95%}
+
+##### Stator diş pulsasyon kaybı (HESAP-135, parametrik)
+
+S. 118:
+
+$$
+p_{dpa}=\frac{k_p}{2}\sigma_W\frac1{36}
+\left(\frac{\Delta N_r n}{1000} B_{pa}\right)^2
+\quad[\mathrm{W/kg}]\qquad (239)
+$$
+
+$$
+B_{pa}=\frac{\gamma_r\delta}{2\tau_{oa}}B_{da\,orta}\qquad (240)
+$$
+
+$k_p$ işlenmeden kaynaklanan girdap kaybı artış faktörü (1,8–2,0), $\Delta$ stator sac kalınlığı mm, $N_r$ rotor oluk sayısı, $n$ rpm, $B_{pa}$ pulsasyon genliği T, $\tau_{oa}$ stator oluk adımı. $\delta$ ve $\tau_{oa}$ aynı uzunluk biriminde kullanılır. $B_{da\,orta}$ ortalama stator diş endüksiyonudur. S. 119 numarasız bağıntı:
+
+$$
+\gamma_r=\frac{(b_{or}/\delta)^2}{5+b_{or}/\delta}
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-62.png" caption="Boduroğlu, s. 119, Şekil 62 — Oluk açıklığı/hava aralığı oranına bağlı gamma."}
+Şekil 62.
+:::
+
+Önceki III tipi sac senaryosu: $\sigma_W=6{,}4$, $\Delta=0{,}5$ mm; $k_p=1{,}9$ aralık orta noktası. $n=250$, $\tau_{oa}=43{,}99975$ mm, $\delta=5$ mm; 6300 V boşta gerçek orta diş endüksiyonunun 1,733089 T değerini ortalama diş endüksiyonu için yaklaşık referans alıyoruz. Bu, pulsasyonun gerçek uzaysal ortalaması değildir. $G_{da}=1208{,}449$ kg.
+
+$$
+B_{pa}=0{,}0984715\gamma_r\ \mathrm T,\quad
+P_{dpa}=G_{da}p_{dpa}
+$$
+
+$N_r$ ve $b_{or}$ kesinleştirilmedi. Amortisör çubukları kapalı oluk/delik içinde de olabilir; yalnız iletken sayısını açık oluk sayısına eşitlemek doğru değildir. (239) düzenli oluklu rotor için yaklaşım olduğundan çıkık kutuplardaki kesintili amortisör düzenine uygulanabilirliği ayrıca kontrol edilmeli. Yalnız denklemin duyarlılığını göstermek için düzenli dağıtılmış 144 açık rotor oluğu varsayımıyla:
+
+| Varsayımsal açıklık (mm) | gamma_r | Bpa (T) | P_dpa (W) |
+|---:|---:|---:|---:|
+| 2 | 0,029630 | 0,002918 | 0,563 |
+| 5 | 0,166667 | 0,016412 | 17,811 |
+| 10 | 0,571429 | 0,056269 | 209,373 |
+
+Bu örnekler tasarım seçimi değildir ve kayıp bütçesine aktarılmaz. S. 119 rotor diş pulsasyonu için a ve r indislerinin yer değiştirmesini önerir; gerçek rotor diş/pabuç geometrisi, sac kayıp katsayıları, etkin diş kütlesi ve oluk adımı belirsiz olduğundan sayısal rotor hesabı açık. Stator oluklarından dolayı hesaplanan 750 Hz yüzey pulsasyonu doğrudan (239)'daki rotor oluk frekansı değildir.
+
+![Varsayımsal açık rotor oluklarının stator diş pulsasyon kaybına etkisi.](Figures/dis-pulsasyon-duyarlilik.svg){width=100%}
+
+##### Yüzey ve diş pulsasyon kayıpları için birleşik yaklaşık yöntem (HESAP-136)
+
+S. 119–121: Şekil 63 ve 64 yüzey + pulsasyon kaynaklı ilave demir kayıplarını deneysel olarak tahmin etmeye yarar. Bunlar (237) sonucu ile toplanacak bağımsız kayıplar değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-63.png" caption="Boduroğlu, s. 120, Şekil 63 — Sinüs alanlı makinalarda k_v ilave faktörü."}
+Şekil 63.
+:::
+
+$$
+\tau_o\frac{b_o}{\delta_{orta}}=4{,}399975\cdot3{,}6=15{,}83991\ \mathrm{cm}
+$$
+
+Şekil 63'teki 1 mm, 3,6 W/kg dinamo sacı eğrisi önceki 1 mm rotor sacı senaryosuna yakın bir karşılaştırma verir; rotor sacının gerçek özgül kaybı seçilmemiştir. Grafikten kaba $k_v\approx1{,}55$ (1,50–1,60) okunur.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-65.png" caption="Boduroğlu, s. 121, Şekil 65 — Yardımcı c faktörü."}
+Şekil 65.
+:::
+
+$b_p/\tau_p=0{,}75$, $b_o/\delta_{orta}=3{,}6$ için Şekil 65'ten yaklaşık $c=0{,}495$ (kesin dijitalleştirme değil).
+
+$$
+c'=\frac{c+b_p/\tau_p}{2}=\frac{0{,}495+0{,}75}{2}=0{,}6225\qquad (243)
+$$
+
+$$
+P_{Fe\,ilave}=\frac{k_v-1}{c'}(P_{Kd}+P_{Kb})\qquad (241)
+$$
+
+Kitaptaki $P_{Kd}+P_{Kb}$ burada I.b.2'nin stator diş ve boyunduruk temel demir kayıpları toplamı 22,39398 kW'dır.
+
+$$
+P_{Fe\,ilave}\approx\frac{1{,}55-1}{0{,}6225}\cdot22{,}39398
+=19{,}786\ \mathrm{kW}
+$$
+
+$k_v=1{,}50$–1,60 için 17,987–21,585 kW. Bu birleşik modelin merkez tahmini, doğrudan kutup yüzeyi hesabı 6,686 kW'dan yaklaşık 13,100 kW büyük; fark doğrudan diş pulsasyon kaybı olarak yorumlanamaz, yöntemler ve malzeme kabulleri farklıdır.
+
+##### Tittel yöntemi ve kayıp bütçesi kararı (HESAP-137)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-64.png" caption="Boduroğlu, s. 120, Şekil 64 — Amortisörlü/amortisörsüz k_Fe ilave faktörü (Tittel)."}
+Şekil 64.
+:::
+
+$$
+\frac{b_o}{\delta_{orta}}\frac{\tau_o}{\delta_{orta}}
+=3{,}6\cdot\frac{43{,}99975}{5}=31{,}67982
+$$
+
+Şekil 64'te $k_{Fe}=1+x\,30/P_{10}$ biçimindeki basılı ifade görülür. $P_{10}$ referansının birimi/tanımı bu metinde açıkça doğrulanamadığından sayısal $k_{Fe}$ atanmadı. S. 121:
+
+$$
+P_{Fe\,ilave}=\frac{k_{Fe}-1}{c'}(P_{Kd}+P_{Kb})\qquad (242)
+$$
+
+Kitap (241) ve (242) ile hesaplanan sonuçların ortalamasını önerir; ikinci yöntem tamamlanmadan ortalama uydurulmaz. Şekil 66 s. 122 turbo-generatörlerde kirişlenme etkisini gösterir; çıkık kutuplu makineye doğrudan sayısal uygulanmadı.
+
+Ana ara bütçe önceki doğrudan yüzey kaybıyla 90,880 kW olarak korunur ve diş pulsasyonu açık olarak işaretlenir. Birleşik yöntem alternatifiyle, 6,686 kW yüzey kaybı yerine 19,786 kW konulursa ara toplam 103,980 kW (nihai verim değil); her iki değer aynı anda eklenmez. Kitabın s. 204–205 çözülmüş örneğinde yüzey kaybı doğrudan hesaplanmış, diş pulsasyonu ayrı satır olarak verilmemiştir. Bu durum gerçek kaybın sıfır olduğunu kanıtlamaz.
+
+![Doğrudan ve birleşik ilave kayıp yöntemlerinin alternatif bütçeleri.](Figures/ilave-demir-kayip-yontemleri.svg){width=100%}
+
+**Açık:** gerçek amortisör olukları, rotor sac özellikleri, Şekil 64 referans birimi, yerel harmonik akı, CAD ve FEM. Sıradaki I.b.5, s. 122–123: cephe bağlantıları civarındaki Foucault kayıpları.
 
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–117, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–63, 92–95, 98–107.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–122, 175–176, 179–181, 185–191, 193–195, 197–200, 203–204. PDF sayfaları: 6–35, 38–66, 92–95, 98–107.

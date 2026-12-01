@@ -54,7 +54,8 @@
   - [x] I.b.1 Özgül demir kaybı (223), III tipi 0,5 mm örneği
   - [x] I.b.2 Diş ve boyunduruk kayıpları: 22,394 kW, 6300 V boşta, III tipi 0,5 mm örneği
   - [x] I.b.3 Kutup ayağı yüzey kayıpları: 6,686 kW, 1 mm dinamo sacı örneği ve Şekil 61 ortalaması
-  - [ ] I.b devamı: ilave demir kayıpları
+  - [x] I.b.4 Diş pulsasyonu: parametrik; amortisör geometrisi açık; birleşik (241) alternatif 19,786 kW
+  - [ ] I.b.5 Cephe bağlantıları civarı girdap akımı kayıpları
 - [ ] J Isınma ve soğuma
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları

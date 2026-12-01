@@ -63,3 +63,5 @@ v0.32: uyartim-sonrasi-transiyent.svg, generator-kayip-gruplari.svg, ozgul-demir
 v0.33: stator-demir-kayip-bolgeleri.svg, stator-demir-kutleleri.svg, stator-demir-kaybi-karsilastirma.svg, kayip-butcesi-i-b2.svg — stator demir kütleleri ve kayıp bütçesi.
 
 v0.34: kutup-yuzey-pulsasyonu.svg, kutup-yuzey-kayip-profili.svg, kutup-yuzey-kaybi-malzeme.svg — kutup yüzey kayıpları.
+
+v0.35: dis-pulsasyonu.svg, dis-pulsasyon-duyarlilik.svg, ilave-demir-kayip-yontemleri.svg — diş pulsasyonu ve alternatif ilave kayıp bütçesi.
