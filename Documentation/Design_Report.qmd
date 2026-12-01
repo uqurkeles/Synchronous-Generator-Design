@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.15"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.16"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2161,6 +2161,154 @@ Bu aşamada amortisör sargısının işlevi ve yerleşim bölgesi belirlenmişt
 **Sıradaki bölüm:** D.d. Kutbun boyutlandırılması, s. 53 ve devamı; Şekil 30, kutup çekirdeği kesiti, kutup ayağı kalınlığı ve uyartım sargısına ayrılacak hacim. Eski rotor geometrisi yalnızca karşılaştırma için kullanılacak.
 
 
+### d. Kutbun boyutlandırılması
+
+**Kaynak:** Boduroğlu, basılı s. 53–56 (PDF s. 32–34), Şekil 30, Cetvel 13–14, (86)–(90).
+
+Kitap masif ve saç paketli kutupları ayırır; saç kutupların çekirdeği ve ayağı için 1–2 mm çelik saç anlatılır. Önceki tasarımla uyumlu olarak saç kutup kabul edilir. Malzeme sınıfı ve mekanik bağlantı henüz kesinleşmemiştir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-30.png" caption="Boduroğlu, s. 54, Şekil 30 — Kutup boyutları."}
+Şekil 30, s. 54.
+:::
+
+![Kutup geometrisinin boyutları, uyartım bobini ve boyunduruk; temsili kesit.](Figures/kutup-boyutlari.svg){width=95%}
+
+##### Kutup ayağı genişliği (HESAP-051)
+
+Boduroğlu s. 54:
+
+$$
+b_{p1}=\frac{\sin\frac{\alpha\cdot\pi}{2p}}{\frac{\alpha\pi}{2p}}\cdot\alpha\cdot\tau_p\quad[\mathrm{cm}]\qquad (86)
+$$
+
+$\alpha=0{,}75$, $p=12$ ve $\tau_p=33$ cm:
+
+$$
+b_{p1}=\frac{\sin(0{,}75\pi/24)}{0{,}75\pi/24}\cdot0{,}75\cdot33
+=24{,}710261\ \mathrm{cm}
+$$
+
+Eski 247,1 mm elde edildi. (86) stator çapındaki yaydan kirişe geçişi ifade eder. D.b'deki (85) profiliyle radyal aralık da hesaba katılırsa gerçek uç noktaları arasındaki kiriş 244,541 mm'dir. Bunlar farklı geometrik referanslar. CAD'de çelişkiyi gidermek için profil ve genişlik referansları açıkça tanımlanmalı, iki değer aynı anda gerçek uç genişliği olarak dayatılmamalıdır.
+
+![Yay ve kiriş farkı; eğimli profilde gerçek uç noktaları için ayrı radyal referans kullanılır.](Figures/kutup-yay-kiris.svg){width=95%}
+
+##### Kutup ayağı eksenel uzunluğu (HESAP-052)
+
+$$
+L_p\approx L_{topl}\quad[\mathrm{cm}]\qquad (87)
+$$
+
+Kitap s. 54, orta ve büyük makinelerde cephe yüzeyleri arasındaki alanı azaltmak için $L_p$'yi $L_{topl}$'dan 1–2 cm küçük yapmayı öneriyor. Eski 1 cm eksiltme ile:
+
+$$
+L_p=39-1=38\ \mathrm{cm}=380\ \mathrm{mm}
+$$
+
+Simetrik eksenel yerleşimde iki uçta 5 mm fark vardır. Fiktif stator uzunluğu 372,857 mm ile fiziksel 390 mm paket boyunu karıştırmıyoruz.
+
+![Stator ve kutup eksenel uzunlukları; simetrik yerleşim.](Figures/kutup-eksenel-boy.svg){width=95%}
+
+##### Kutup ayağı ve toplam kutup yüksekliği (HESAP-053)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-13.png" caption="Boduroğlu, s. 55, Cetvel 13 — Kutup ayağı yüksekliği."}
+Cetvel 13, s. 55.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-14.png" caption="Boduroğlu, s. 55, Cetvel 14 — Toplam kutup yüksekliği."}
+Cetvel 14, s. 55.
+:::
+
+$p\ge6$ satırında 30 ve 35 cm kutup taksimatları için Cetvel 13'te 3,7 ve 4,1 cm, Cetvel 14'te 18,5 ve 20,5 cm verilir. Kitap tablosundan 33 cm için doğrusal ara değer hesaplıyoruz:
+
+$$
+h_{p1}=3{,}7+\frac{33-30}{35-30}(4{,}1-3{,}7)=3{,}94\ \mathrm{cm}
+$$
+
+$$
+h_p=18{,}5+\frac{33-30}{35-30}(20{,}5-18{,}5)=19{,}7\ \mathrm{cm}
+$$
+
+Eski 39,4 mm pabuç ve 197 mm toplam yükseklik aynen elde edildi. Kitap bağıntısı değil, geometrik fark olarak nominal çekirdek yüksekliği $h_{pç}=h_p-h_{p1}=157{,}6$ mm. Bu, yalıtım, bağlantı ve sıkıştırma payları hariç brüt bobin yüksekliği üst sınırıdır.
+
+![Cetvel 13 ve 14'ün ilgili iki noktası arasında doğrusal ara değer; 33 cm işaretli.](Figures/kutup-yukseklik-interpolasyon.svg){width=100%}
+
+##### Kutup çekirdeği kesiti (HESAP-054)
+
+Boduroğlu s. 55:
+
+$$
+B_p=\frac{\Phi_{p0}}{Q_{pç}}=1{,}20\ldots1{,}50\quad[\mathrm{tesla}]\qquad (88)
+$$
+
+$Q_{pç}$ net manyetik demir kesiti, $\Phi_{p0}$ boşta çekirdek akısıdır. Kitap s. 56, boyutlandırma henüz tamamlanmadığı için kaçak akıyı faydalı akının %20'si kabul eder:
+
+$$
+\Phi_{p0}=\Phi_0+\Phi_{p\sigma0}\approx1{,}2\Phi_0\qquad (89)
+$$
+
+$$
+Q_{pç}=1{,}2\frac{\Phi_0}{B_p}\qquad (90)
+$$
+
+S. 56 metninde önceki bağıntıya 74 diye gönderme yapılmış; kesit bağıntısı bu bölümde (88)'dir. (90) doğrudan (88) ve (89)'dan elde edilir.
+
+Eski 0,88 T kutup ortası çalışma değeriyle faydalı akı 0,070380514 Wb; çekirdek endüksiyonunun orta değeri 1,35 T alınarak eski çekirdek genişliğinin hesabı yeniden kuruluyor. Bu, eski CAD ölçüsünden bağımsız doğrulanmış malzeme seçimi değil, kitap aralığına uygun ön kabuldür.
+
+$$
+\Phi_{p\sigma0}=0{,}2\cdot0{,}070380514=0{,}014076103\ \mathrm{Wb}
+$$
+
+$$
+\Phi_{p0}=1{,}2\cdot0{,}070380514=0{,}084456617\ \mathrm{Wb}
+$$
+
+$$
+Q_{pç}=\frac{0{,}084456617}{1{,}35}=0{,}062560457\ \mathrm{m^2}=625{,}60457\ \mathrm{cm^2}
+$$
+
+![Kutup çekirdeği akısının faydalı ve kaçak akıya ayrılması. Kaçak %20 faydalı akı esaslıdır.](Figures/kutup-cekirdek-aki.svg){width=95%}
+
+##### Kutup çekirdeği genişliği (HESAP-055)
+
+Kitap s. 56 uzun kutuplarda $L_{pç}\approx L_p$, saç kutuplarda $k_e=0{,}96$ alınmasını anlatır. Dikdörtgen kesit yaklaşımıyla (raporda türetilen bağıntı):
+
+$$
+Q_{pç}=k_e b_{pç}L_{pç}
+$$
+
+$$
+b_{pç}=\frac{0{,}062560457}{0{,}96\cdot0{,}380}
+=0{,}17149248\ \mathrm m
+$$
+
+Eski $b_{pç}=171{,}5$ mm korunur. Bu değer keskin köşeli eşdeğer dikdörtgen içindir. Kitap bobin sarım yarıçapına uygun köşe yuvarlatmalarının da kesitte hesaba katılmasını ister. Gerçek köşe yarıçapı verilmediğinden bu düzeltme henüz yapılmadı.
+
+Seçilen genişlikte yaklaşık $B_p=1{,}34994$ T. 0,888528 T koşullu kutup ortası değeri kullanılırsa yaklaşık 1,363 T çıkar; ikisi de 1,2–1,5 T ön tasarım aralığında.
+
+![Kutup çekirdeği genişliğine göre endüksiyon; net kesit, 380 mm boy ve 0,96 doldurma faktörü.](Figures/kutup-cekirdek-enduksiyon.svg){width=100%}
+
+##### Uyartım bobinine ayrılan geometrik pencere (HESAP-056, türetim)
+
+Kutup ortası rotor yarıçapı 1255,5 mm, kutup yüksekliği 197 mm ile kutup kökü yarıçapı 1058,5 mm. Bir kutup adımında kök dairesinin yay uzunluğu yaklaşık 277,115 mm. Komşu kutup eksenleri arasındaki açısal mesafe 15 mekanik derecedir. Aynı yarıçapta eksenler arasındaki kiriş 276,324 mm. Çekirdek genişliğini bu kirişten çıkarmak yaklaşık 104,824 mm açıklık ölçeği verir; gerçek iki paralel olmayan çekirdek yüzeyi arasındaki en dar açıklık değildir. Bu değer bobin sığma doğrulaması olarak kullanılmaz.
+
+Pabucun çekirdekten iki yana taşması kitap genişlikleri üzerinden $(247{,}1026-171{,}5)/2=37{,}8013$ mm. Gerçek pabuç profili, bobin sarım köşe yarıçapı ve mekanik paylar belirlenecek. H bölümündeki uyartım amper-sarımı ve iletken kesiti olmadan nihai rotor bobini seçilmez.
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Kitap kutup ayağı genişliği | 247,103 mm |
+| Eksenel kutup boyu | 380 mm |
+| Kutup ayağı yüksekliği | 39,4 mm |
+| Toplam kutup yüksekliği | 197 mm |
+| Nominal çekirdek yüksekliği | 157,6 mm |
+| Çekirdek akısı (koşullu) | 0,0844566 Wb |
+| Net çekirdek kesiti | 625,605 cm² |
+| Çekirdek genişliği (seçilen) | 171,5 mm |
+| Çekirdek endüksiyonu | 1,34994 T |
+| Kutup kökü yarıçapı | 1058,5 mm |
+
+**Sıradaki bölüm:** D.e. Kutup tekerleği boyunduruğu, s. 56–57. Eski 105 mm rotor boyunduruğu seçimi kontrol edilecek. Uyartım bobini, köşe yuvarlatmaları, amortisör geometrisi ve ambalman devrinde mekanik dayanım açık tutulmuştur.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–53, 58, 175–176 ve 179–181. PDF sayfaları: 6–32, 35, 92–95.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–56, 58, 175–176 ve 179–181. PDF sayfaları: 6–34, 35, 92–95.

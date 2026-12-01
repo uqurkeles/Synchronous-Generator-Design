@@ -23,7 +23,8 @@
   - [x] D.a Kutup ayağı şekli: (85), 13,0656 mm uç aralığı
   - [x] D.b Kutup ayağı yayı: 0,75 ve 247,5 mm
   - [x] D.c Amortisör sargısı: işlev ve yerleşim, boyutlar açık
-  - [ ] D.d Kutbun boyutlandırılması
+  - [x] D.d Kutbun boyutlandırılması: 247,103 mm, 380 mm, 39,4 mm, 197 mm, 171,5 mm; bobin ve mekanik doğrulama açık
+  - [ ] D.e Kutup tekerleği boyunduruğu
 - [ ] E Magnetik devre
 - [ ] F Direnç ve reaktanslar
 - [ ] G Yükteki uyarma amper-sarımı

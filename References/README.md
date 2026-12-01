@@ -15,3 +15,5 @@ v0.13: Şekil 21–24, Cetvel 11, Şekil 96 ve s. 180 örnek iletken kesiti depo
 v0.14: Şekil 25, 26 ve 31 eklendi; toplam 28 kaynak kesiti.
 
 v0.15: Şekil 27–29 ve Cetvel 12 eklendi; toplam 32 kaynak kesiti.
+
+v0.16: Şekil 30 ve Cetvel 13–14 eklendi; toplam 35 kaynak kesiti.

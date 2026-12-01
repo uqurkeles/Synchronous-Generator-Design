@@ -25,3 +25,5 @@ C.b.5: yalimli iletken ve oluk ölçülerini açıklayan yalıtım SVG'leri, 7 y
 v0.14: dis-geometrisi.svg, dis-enduksiyon-oluk-genisligi.svg, dis-enduksiyon-derinlik.svg, stator-bakir-kutlesi.svg, ilk-hesap-kontrol.svg, stator-boyunduruk-aki.svg, boyunduruk-enduksiyon.svg, stator-final-kesit.svg, yalitim-doluluk-kontrol.svg, yalitim-genislik-zinciri.svg — açıklayıcı şemalar ve analitik grafikler; Şekil 25–26 ve 31 kaynak PNG.
 
 v0.15: kutup-tekerlegi.svg, kutup-profili-karsilastirma.svg, kutup-hava-araligi-profili.svg, kutup-pabucu-radyal.svg, kutup-yayi-oranlari.svg, amortisor-sargisi.svg — D.a–D.c öğretici şema ve hesap grafikleri.
+
+v0.16: kutup-boyutlari.svg, kutup-yay-kiris.svg, kutup-eksenel-boy.svg, kutup-yukseklik-interpolasyon.svg, kutup-cekirdek-aki.svg, kutup-cekirdek-enduksiyon.svg — D.d öğretici çizimler ve hesap grafikleri.
