@@ -45,3 +45,5 @@ v0.28: s. 92–97, Cetvel 15 ve Şekil 49–51; (187) işaret tutarsızlığı, 
 v0.29: s. 98–100, (201)–(208), Şekil 52; Şekil 98 yüksek endüksiyon okuması ve s. 198 sonraki örneği kontrol edildi.
 
 v0.30: s. 101–104 (209)–(214), Şekil 53–54, s. 198–199 örneği. Şekil 98 yüksek alan düğümleri yaklaşık.
+
+v0.31: s. 104–108, 199–200, Şekil 55–56, 101 ve Cetvel 17; (218) ilk/son eşitlik farkı ve modern asbestsiz izolasyon kararı.

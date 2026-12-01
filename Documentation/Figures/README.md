@@ -55,3 +55,5 @@ v0.28: reaktans-cetvel15-kontrol.svg, zaman-sabiti-rl.svg, dc-ofset-sonum.svg, z
 v0.29: yukte-enduvi-mmk.svg, yukte-fazor.svg, yukte-occ-ve-mmk.svg — yükte MMK, fazör ve OCC.
 
 v0.30: yukte-kutup-kacak-yolu.svg, yukte-kutup-aki-karsilastirma.svg, yukte-mmk-duzeltme.svg, yukte-maksimum-uyartim.svg, yukte-gerilim-degisimi.svg — yükte kaçak, MMK, maksimum uyartım ve gerilim değişimi.
+
+v0.31: uyartim-bobin-tipleri.svg, uyartim-bobin-kesiti.svg, uyartim-ortalama-sarim.svg, uyartim-elektriksel-kontrol.svg — uyartım bobini, ölçüler, gerilim ve akım yoğunluğu.

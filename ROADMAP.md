@@ -47,7 +47,7 @@
   - [x] G.a.1 Yükte fazör ve OCC: 23,835 kA·sarım/çift kutup (0,8 gecikmeli, yükte kaçak düzeltmesi hariç)
   - [x] G.a.2–3 Yükte kutup kaçak akısı: nominal 26,165 kA·sarım/çift kutup
   - [x] G.a.4 ±%5 gerilim kontrolü: +%5 için 29,668 kA·sarım/çift kutup, H hedefi; doyum doğrulaması açık
-- [ ] H Uyarma sargısı
+- [x] H Uyarma sargısı (ön tasarım): 103 sarım/kutup, 34×1 mm, 151,22 A paylı; mekanik/termik ve F geri kontrolü açık
 - [ ] I Kayıplar ve verim
 - [ ] J Isınma ve soğuma
 - [ ] Python parametrik hesapları ve CAD

@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.30"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.31"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -4388,6 +4388,152 @@ Bu, sabit uyartım ve hızda analitik ön tahmindir; AVR cevabı veya gerçek y�
 G bölümü ön hesap olarak tamamlandı. H.a–b s. 104 ve devamı: uyartım sargısının yapılışı ve boyutlandırılması. Kitap örneğindeki tarihsel yalıtım malzemeleri güncel güvenlik ve malzeme seçimiyle aynen kullanılmamalı.
 
 
+## H. Uyarma sargısı
+
+**Kaynak:** s. 104–108 (PDF s. 57–59), (215)–(219), Şekil 55–56, Cetvel 17; s. 199–200 (PDF s. 104–105), Şekil 101. G'den gelen koşullu en büyük MMK 29667,575 A·sarım/çift kutup (14833,788 A·sarım/kutup). H bölümünde kitap örneğindeki ilave %5 amper-sarım payı ayrıca uygulanır. Bu pay hesaplanan işletme ihtiyacının kendisi değildir.
+
+### a. Yapılışı (HESAP-116)
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-55.png" caption="Boduroğlu, s. 105, Şekil 55 — Bir iletken tabakalı uyarma sargısı."}
+Şekil 55.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-56.png" caption="Boduroğlu, s. 106, Şekil 56 — Çok iletken tabakalı uyarma sargısı."}
+Şekil 56.
+:::
+
+Kitap büyük makinelerde bir iletken tabakalı yassı bakır şerit bobini önerir; dış yüzeyden soğutma avantajı vardır. 2,65 MVA makine için bu konstrüksiyon seçildi. Şekil 55'ten çekirdek yalıtımı 2–3 mm, uç yalıtımı 4–5 mm, uç çelik desteği 4–6 mm; s. 104 sarımlar arası 0,2 mm. Asbest kullanılmayacak; modern asbestsiz mika esaslı veya uygun eşdeğer yalıtım sistemi ve üretici termik/elektriksel verileri doğrulanacak.
+
+![Tek ve çok tabakalı bobin karşılaştırması.](Figures/uyartim-bobin-tipleri.svg){width=90%}
+
+### b. Uyarma sargısının boyutlandırılması
+
+##### Sargı yüksekliği, iletken ve sarım sayısı (HESAP-117)
+
+S. 108, 2p ≥ 12 için:
+
+$$
+h_s\cong\frac{17\tau_p+225}{60}\quad[\mathrm{cm}]\qquad (219)
+$$
+
+$$
+h_s=\frac{17\cdot33+225}{60}=13{,}1\ \mathrm{cm}=131\ \mathrm{mm}
+$$
+
+S. 106–107 bir tabakalı sargıda $b_{cu}\approx(0{,}09\ldots0{,}11)\tau_p$ (29,7–36,3 mm); $h_{cu}=0{,}6+b_{cu}/100$ mm üretilebilirlik önerisidir. S. 200 örneğinde 1 mm şerit, 0,2 mm yalıtım ve 0,05 mm işleme payı, bir ölü sarım kabul edilir. Bizim geçici seçimimiz $b_{cu}=34$ mm, $h_{cu}=1$ mm (öneri 0,94 mm), $q_m=34$ mm². Üretilebilirlik ve tedarik doğrulanmadı.
+
+$$
+\frac{w_m}{2}=\left\lfloor\frac{131}{1+0{,}2+0{,}05}\right\rfloor-1=103\ \mathrm{sarım/kutup}
+$$
+
+Bu s. 200 örneğindeki yaklaşımın uyarlamasıdır. (217)'de $w_m$ çift kutuptaki sarım sayısıdır: 206; 24 bobinin tümü seri bağlanırsa toplam 2472 aktif sarım. Önceki E.a (126) ve F.c'de kullanılan toplam makine sarımı sembolü ile karıştırılmaz. Bir ölü sarım yalnız mekanik yer ayırma kabulüdür, elektriksel aktif sarım değildir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-101.png" caption="Boduroğlu, s. 199, Şekil 101 — Örnek makinenin kutup boyutları ve bobin yerleşimi."}
+Şekil 101.
+:::
+
+(103+1) × 1,25 = 130 mm yerleşim yüksekliği, 131 mm hedefe sığar. Uçlarda 5 mm çelik ve 4,5 mm yalıtım (iki tarafta 19 mm) seçilirse toplam 149 mm; brüt çekirdek yüksekliği 157,6 mm, fark 8,6 mm (131 mm ayrılan pencereyle 7,6 mm). Çekirdek yalıtımı 2,5 mm, bobin toplam yan genişliği 36,5 mm; dıştan dışa 244,5 mm. Pabuç gerçek uç kirişinin yaklaşık 244,541 mm olması yalnız kaba dış zarf karşılaştırmasıdır (0,041 mm toplam fark); pabuç alt yüzeyi, destek levhası, gerçek yuvarlatma, tolerans ve merkezkaç yükü doğrulanmadığından mekanik uyum onaylanamaz. Kutup kökünde iki komşu bobin ideal dikdörtgen kesit yaklaşımıyla açıortay doğrultusunda yaklaşık $2(1058{,}5\sin(7{,}5^\circ)-122{,}25\cos(7{,}5^\circ))=33{,}9$ mm aralık bırakır. Eksenel dış zarf yaklaşık 453 mm, bağlantılar hariç. Gerçek CAD kesiti zorunlu.
+
+![Bobin ölçü zinciri ve pabuç altında kritik dış zarf.](Figures/uyartim-bobin-kesiti.svg){width=95%}
+
+##### Uyartım akımları ve akım yoğunluğu (HESAP-118)
+
+$$
+\Theta_{m\,max}=w_m I_m\quad[\mathrm{amper\cdot sarım/çift\ kutup}]\qquad (217)
+$$
+
+S. 200 örneği gibi %5 ilave payla $I_m=1{,}05\Theta_m/w_m$. Fiziksel çalışma ihtiyacı ile paylı akım ayrılır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-17.png" caption="Boduroğlu, s. 107, Cetvel 17 — Uyarma sargısı sınır ısınma ve sıcaklık değerleri."}
+Cetvel 17.
+:::
+
+S. 107 tek tabakalı B sınıfı için nominal $s_m=3{,}0\ldots4{,}5$ A/mm²; Cetvel 17 tarihsel 40 °C soğutucu ortam, 90 K sıcaklık artışı, 130 °C sınır sıcaklık. Modern malzeme ve termik doğrulama yerine geçmez.
+
+| Çalışma noktası | Θm (A·sarım/çift kutup) | I_m (A), pay hariç | I_m (A), %5 paylı | Paylı J (A/mm²) |
+|---|---:|---:|---:|---:|
+| Boşta 6300 V | 11697,27 | 56,78 | 59,62 | 1,754 |
+| Nominal yük | 26164,694 | 127,01 | 133,36 | 3,922 |
+| +%5 gerilim | 29667,575 | 144,02 | 151,22 | 4,448 |
+
+Paylı en yüksek akım yoğunluğu bile 4,5 A/mm² altında kalır; bu yalnız akım yoğunluğu kontrolüdür, sıcaklık/soğutma kabulü değildir.
+
+##### Ortalama iletken uzunluğu (HESAP-119, geometrik türetim)
+
+S. 199 örneğinde $l_{cu\,m}$ ortalama yarım sarım uzunluğudur. Çekirdek kesiti 171,5 × 380 mm, bobin orta hattı çekirdekten $d=2{,}5+34/2=19{,}5$ mm dışarıda. Dört yuvarlatılmış dış köşeli, keskin köşeli çekirdeğin paralel ofset yolu varsayımıyla (türetilen):
+
+$$
+2l_{cu\,m}=2(0{,}1715+0{,}380)+2\pi\cdot0{,}0195=1{,}225522\ \mathrm m
+$$
+
+$$
+l_{cu\,m}=0{,}612761\ \mathrm m
+$$
+
+Keskin dikdörtgen dış sınırla üst karşılaştırma 1,259 m. Gerçek köşe radyüsü, bobin bağlantıları ve üretim payı henüz bilinmiyor. Toplam bakır uzunluğu $24\cdot103\cdot1{,}225522=3029{,}491$ m; $\gamma_{cu}=8900$ kg/m³ ile aktif sarım bakır kütlesi yaklaşık 916,72 kg (ölü sarım ve bağlantılar hariç).
+
+![Ortalama bir sarımın çekirdek çevresindeki yolu.](Figures/uyartim-ortalama-sarim.svg){width=95%}
+
+##### Uyarma gerilimi ve omik direnç (HESAP-120)
+
+S. 105:
+
+$$
+U_m=R_m I_m\qquad (215)
+$$
+
+$$
+R_m=\frac{\rho_t\cdot p\cdot w_m\cdot2l_{cu\,m}}{q_m}\qquad (216)
+$$
+
+S. 200 örneğindeki 75 °C için $\rho_t=0{,}0216$ Ω·mm²/m kullanılır; bu önceki stator 75 °C bakır referansına yakındır, ancak aynı sayısal özdirenç olarak sunulmaz. $p=12,w_m=206,q_m=34$ mm²:
+
+$$
+R_{m,75}=\frac{0{,}0216\cdot12\cdot206\cdot1{,}225522}{34}
+=1{,}924618\ \Omega
+$$
+
+130 °C duyarlılığı (bakır için 235 sabitli yaklaşık sıcaklık bağıntısı):
+
+$$
+R_{m,130}=R_{m,75}\frac{235+130}{235+75}=2{,}266082\ \Omega
+$$
+
+S. 106 (218) ilk eşitliğinde 1,05 bulunur, son yazımında eksiktir; s. 200 örneği 1,05 ve %5 bağlantı gerilim düşümünü açıkça içerir. Aynı yöntemi uyguluyoruz:
+
+$$
+q_m=\frac{\rho_t p\,2l_{cu\,m}\cdot1{,}05\Theta_{m\,max}}{0{,}95U_{besleme}}
+$$
+
+400 V DC besleme üst sınırı yalnız ön tasarım kabulü (gerçek uyartıcı seçilmedi). 75 °C'de minimum 26,04 mm², 130 °C kontrolünde 30,66 mm²; 34 mm² her ikisinden büyük. Paylı akımla gerekli bobin ve besleme gerilimleri:
+
+| Durum | Bobin U, 75 °C | Besleme U, 75 °C | Bobin U, 130 °C | Besleme U, 130 °C |
+|---|---:|---:|---:|---:|
+| Boşta | 114,75 V | 120,79 V | 135,11 V | 142,22 V |
+| Nominal | 256,67 V | 270,18 V | 302,21 V | 318,12 V |
+| +%5 gerilim | 291,04 V | 306,36 V | 342,67 V | 360,71 V |
+
+%5 bağlantı düşümü, besleme geriliminin %5'i kabul edildi. 400 V üst sınırı statik gerilim bütçesinde yeterli görünür; AVR zorlama gerilimi, geçici tepki, uyartıcı tipi ve izolasyon koordinasyonu açık. Pay hariç nominal akım 127,013 A; paylı akım 133,364 A tasarım senaryosu.
+
+##### Rotor bakır kaybı (HESAP-121, I bölümü girdisi)
+
+$$
+P_{cu\,m}=I_m^2R_m
+$$
+
+| Durum | 75 °C, %5 paylı | 130 °C, %5 paylı |
+|---|---:|---:|
+| Boşta | 6,842 kW | 8,055 kW |
+| Nominal | 34,231 kW | 40,304 kW |
+| +%5 gerilim | 44,010 kW | 51,818 kW |
+
+Pay hariç nominal kayıp 75 °C'de yaklaşık 31,049 kW, 130 °C'de 36,557 kW. Bunlar yalnız rotor DC bakır kaybı; uyartıcı ve bağlantı kayıpları ayrıca. I–J'de çalışma sıcaklığı ve kayıplar birlikte kontrol edilecek.
+
+![Akım yoğunluğu, sıcaklık ve uyartım gerilimi bütçesi.](Figures/uyartim-elektriksel-kontrol.svg){width=100%}
+
+**H ön tasarım kararı:** 103 aktif sarım/kutup, 34 × 1 mm bakır şerit, 24 seri bobin, 151,22 A paylı maksimum akım. 400 V DC üst sınırı örnek besleme kabulü. D–G geometrisi korunmuştur, fakat pabuç desteği kritik olduğundan CAD ve mekanik kontrol olmadan nihai tasarım değildir. 34 mm gerçek aday bobin genişliği ve s. 94'teki gamma 0,7275 ile F.c.2 ve F.c.5 uyartım hesapları yeniden ele alınmalı; (188)'de birim ve toplam/çift kutup sarım referansı ayrıca doğrulanmalı. Amortisör boyutları açık. Sonraki bölüm I. Kayıplar, s. 108 ve devamı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–104, 175–176, 179–181, 185–191, 193–195, 197–199. PDF sayfaları: 6–35, 38–57, 92–95, 98–104.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–108, 175–176, 179–181, 185–191, 193–195, 197–200. PDF sayfaları: 6–35, 38–59, 92–95, 98–105.
