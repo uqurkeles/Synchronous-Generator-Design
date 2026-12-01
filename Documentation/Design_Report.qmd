@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.44"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.45"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6503,6 +6503,248 @@ Bobin sıcaklığı sabit tutulduğu için daha zayıf temas demirin daha soğuk
 **Sıradaki:** J.d.1.γ (355)–(358) soğutma kanalındaki bobin parçası, δ (359)–(369) birleştirilmiş bobin denklemi; (364)–(365) sıcaklık/akı sürekliliği ile birleşim sıcaklığı. Bu bölümde gerçek stator sıcaklığı ve rotor çözümü tamamlanmadı.
 
 
+##### γ. Soğutma kanalındaki bobin parçası (HESAP-179)
+
+**Kaynak:** Boduroğlu, s. 169–170 (PDF s. 89–90), (355)–(358), çözülmüş örnek s. 210–211. Bobin başı ve kanal bobini yerel olarak kılıf üzerinden doğrudan havaya, paket içi bobin ise demir üzerinden havaya ısı verir.
+
+![Sargının üç soğutma bölgesi.](Figures/kanal-bobin-isi-yolu.svg){width=100%}
+
+$
+Q_k=\frac{\lambda_2}{\delta_2}(\theta-\theta_s)u_2Nb_k\qquad (355)
+$
+
+$
+Q_k=h_2(\theta_s-\theta_{h2})u_2Nb_k\qquad (356)
+$
+
+$
+Q_k=h_{r2}(\theta-\theta_{h2})u_2Nb_k\qquad (357)
+$
+
+$
+h_{r2}=\frac{h_2\lambda_2}{\lambda_2+h_2\delta_2}\qquad (358)
+$
+
+θ_s kılıf dış yüzeyi, θ_h2 yerel kanal havası, h_2 dış konveksiyon, h_r2 seri yalıtım dahil katsayı. (363)'te h_2 sembolü eşdeğer stator katsayısı için tekrar kullanıldığından burada kanal dış konveksiyonu h_{2,k} ile ayrılır. Tek kanal bobin yüzeyi u_2 N b_k=0,1792×180×0,01=0,32256 m²; altı kanal 1,93536 m². Bu demir alanı değildir. Önceki J.b.3'teki 5 m/s bobin katsayıları 49,338 ve 81,80 W/(m²·K). Kitabın s. 211 örneğinde (340b) ile aynı λ_2/δ_2 kanal kılıfı için de kullanılır. HESAP-174 0,10 mm eşdeğer temas senaryosu ile 69,058296 W/(m²·K) korunursa:
+
+$
+h_{r2}=\frac{1}{1/h_{2,k}+1/69{,}058296}
+$
+
+Model 1: 28,777912 W/(m²·K); Model 2: 37,445528 W/(m²·K). Temas tabakasının kanal kılıfında da bulunması bir eşdeğer modeldir, gerçek kanal yüzey koşulu değildir.
+
+![Kanal bobininde konveksiyon ile indirgenmiş katsayı karşılaştırması.](Figures/kanal-bobin-indirgenmis-h.svg){width=100%}
+
+##### δ. Soğutma kanalı ve bir saç paketi içinde bulunan bobin parçası (HESAP-180–184)
+
+**Kaynak:** s. 170–171 (PDF s. 90), (359)–(369); örnek s. 210–213 (PDF s. 110–111).
+
+###### Eşdeğer stator ısı geçişi (HESAP-180)
+
+(359) numaralı kitap bağıntısı bir paket ve kanal periyodu için ortalama yüzey akısı:
+
+$
+q=\frac{Q_{Fe}+Q_k}{u_2N(l'+b_k)}\qquad (359)
+$
+
+(353) ve (357)'yi (359)'a yerleştirince kitap (363):
+
+$
+h_2=\frac{b_k h_{r2}+c l'h_{Fe}}{l'+b_k}\qquad (363)
+$
+
+Bunun fiziksel anlamı, doğrudan kanal soğutması ve demir üzerinden soğutmanın uzunluk ağırlıklı birleştirilmesidir. Kitabın periyodu 7 kez kullanılsa bizim geometride fazladan bir kanal sayılmış olur. Bu nedenle ana hesapta gerçek 330 mm net paket ve 60 mm kanal toplamlarını kullanıyoruz (türetilen sonlu uzunluk düzeltmesi):
+
+$
+f=\frac{0{,}330}{0{,}390}=0{,}846153846,\qquad
+g=\frac{0{,}060}{0{,}390}=0{,}153846154
+$
+
+$
+h_2=g h_{r2}+fc h_{Fe}
+$
+
+$
+q=h_2(\theta-\theta_{h2})-f h_{Fe}P'_{Fek}/A
+$
+
+c=0,48635150, h_Fe=69,058296 W/(m²·K), 1/A=0,004891294 K/W, P'_Fek=3199,14 W önceki tek orta paket modeli. Model 1 h_2=32,846807; Model 2 h_2=34,180286 W/(m²·K). Kitap periyodik ağırlığında f=0,825, g=0,175; h_2=32,745085 / 34,261917 W/(m²·K). Uç paketlerin farklı soğutma koşulları bu homogenizasyonla çözülmez.
+
+![Gerçek uzunluk ağırlıkları ve ortalama model.](Figures/stator-esdeger-uzunluk-agirliklari.svg){width=100%}
+
+###### Stator içi kaynak ve katsayılar (HESAP-181)
+
+HESAP-171 w_10=213317,09596 W/m³ (20 °C DC). İlave AC kayıp 936,774 W, önceki 75 °C hesabından; bobin başına dağıtılmıyor. Kitap s. 206 örneğinde ilave AC kaybı w_20 hesabına doğrudan ekler. Burada toplam 390 mm üzerinde ortalama:
+
+$
+w_{AC}=\frac{936{,}774}{180\cdot0{,}00064512\cdot0{,}390}
+=20685{,}08026\ \mathrm{W/m^3}
+$
+
+$
+w_{20}=w_{10}+w_{AC}=234002{,}17621\ \mathrm{W/m^3}
+$
+
+Ana model kitabın (361)'ine uygun olarak toplam w_20'yi α ile ölçekler. 936,774 W'ın 75 °C'den alınarak 20 °C kaynak terimine eklenmesi tarihsel örneğe benzer yaklaşık kabuldür; AC kaybın sıcaklık bağımlılığı ayrıca doğrulanmalı. Sabit AC kayıp alternatifi de hesaplanır. İlave kayıp gerçekte aktif 330 mm'dedir, 390 mm boyunca ortalama modelde enerji korunarak dağıtılır.
+
+(330) ve (359)'dan (334) biçiminde stator denklemi ve s. 170 (360):
+
+$
+\theta_2=2A_2\cosh(a_2 z_2)+\frac{b_2}{a_2^2}\qquad (360)
+$
+
+Kitabın (361), (362) denklemleri, (363)'teki periyodik ağırlık f=l'/(l'+b_k) yerine ana modelde gerçek f kullanılarak:
+
+$
+a_2^2=\frac{1}{\lambda}\left(\frac{u_2h_2}{a_{02}}-\alpha w_{20}\right)\qquad (361)
+$
+
+$
+b_2=\frac1\lambda\left(
+h_{Fe}\frac{P'_{Fek}}{A}f\frac{u_2}{a_{02}}+
+h_2\frac{u_2}{a_{02}}\theta_{h2}+w_{20}\right)\qquad (362)
+$
+
+a_02=a_01=0,00064512 m², u_2=0,1792 m, λ=380 W/(m·K), α=0,004 K⁻¹. Yerel hava bobin başında 40 °C (θ_h1=20 K), statorda 50 °C (θ_h2=30 K). Bunlar fan/rotor hava ısınması çözülmeden seçilen senaryo.
+
+Model 1: u_2 h_2/a_02=9124,11306 W/(m³·K); demir kaybından gelen kaynak terimi 253991,79599 W/m³.
+
+$
+a_2^2=(9124{,}11306-0{,}004\cdot234002{,}17621)/380
+$
+
+$
+b_2=(253991{,}79599+9124{,}11306\cdot30+234002{,}17621)/380
+$
+
+| Parametre | Model 1 | Model 2 |
+|---|---:|---:|
+| a_1 (m⁻¹) | 4,179033 | 5,013364 |
+| b_1 (K/m²) | 955,55602 | 1108,94610 |
+| a_2 (m⁻¹) | 4,641944 | 4,745778 |
+| b_2 (K/m²) | 2004,51938 | 2033,76235 |
+| b_1/a_1² (K) | 54,714760 | 44,121665 |
+| b_2/a_2² (K) | 93,027315 | 90,299505 |
+
+###### Sıcaklık ve ısı akışı sürekliliği (HESAP-182)
+
+S. 171, (338) ve (360). z_1 bobin başı ortasından birleşime, z_2 stator ortasından birleşime pozitif. L_1=0,6312 m, L=0,390 m. Aynı λ ve kesit ile sıcaklıklar eşit, türevler z eksenlerinin ters yönleri nedeniyle zıt işaretli:
+
+$
+\theta_1(L_1/2)=\theta_2(L/2),\qquad
+\theta'_1(L_1/2)=-\theta'_2(L/2)
+$
+
+![Birleşim sınır koşulları.](Figures/stator-bobin-sinir-kosullari.svg){width=100%}
+
+E_i=b_i/a_i², C_i=2A_i ve x_i=a_i L_i/2 (x_2=a_2L/2) yardımcı gösterimleriyle:
+
+$
+C_1\cosh x_1-C_2\cosh x_2=E_2-E_1
+$
+
+$
+C_1a_1\sinh x_1+C_2a_2\sinh x_2=0
+$
+
+Kitabın (364a,b), (365) çözümü:
+
+$
+e=a_1\sinh x_1\cosh x_2+a_2\sinh x_2\cosh x_1\qquad (365)
+$
+
+$
+2A_1=\frac{(E_2-E_1)a_2\sinh x_2}{e}\qquad (364a)
+$
+
+$
+2A_2=\frac{(E_1-E_2)a_1\sinh x_1}{e}\qquad (364b)
+$
+
+Model 1 e=20,050417 m⁻¹; 2A_1=9,171032 K; 2A_2=−13,862108 K. Model 2 e=29,846344 m⁻¹; 2A_1=7,807322 K; 2A_2=−18,073731 K. Model 1 birleşimde T=93,087754 °C iki tarafta aynı; Fourier akıları kendi eksenlerine göre −16,309997 ve +16,309997 W (iki yan eşdeğer kesit). Model 2 birleşimde 83,918121 °C, akılar −22,357928 ve +22,357928 W. Önceki 100 °C varsayımı kaldırıldı; diğer model girdileri koşullu.
+
+###### Stator sargısı sıcaklıkları (HESAP-183)
+
+Kitap (366a,b) stator ortası ve bobin başı ortası:
+
+$
+\theta_{max}=\frac{b_2}{a_2^2}+2A_2,\qquad
+\theta_{min}=\frac{b_1}{a_1^2}+2A_1\qquad (366a,b)
+$
+
+Bu senaryoda merkezler gerçekten max/min; başka soğutma koşullarında sıralama kontrol edilmelidir. Ortalama (367):
+
+$
+\theta_{ort}=\frac{2}{L+L_1}\left[
+\frac{2A_1}{a_1}\sinh x_1+\frac{b_1L_1}{2a_1^2}
++\frac{2A_2}{a_2}\sinh x_2+\frac{b_2L}{2a_2^2}
+\right]\qquad (367)
+$
+
+T=20+θ. Sonuçlar:
+
+| Sıcaklık (°C) | Model 1 | Model 2 |
+|---|---:|---:|
+| Bobin başı orta noktası | 83,886 | 71,929 |
+| Bobin başı ortalama | 86,786 | 75,619 |
+| Birleşim | 93,088 | 83,918 |
+| Stator orta noktası | 99,165 | 92,226 |
+| Stator içi ortalama | 97,193 | 89,533 |
+| Tüm sarım ortalama | 90,760 | 80,933 |
+
+![Birleştirilmiş sarım sıcaklığı, iki konveksiyon modeli.](Figures/stator-birlesik-sicaklik-profili.svg){width=100%}
+
+Grafikte stator merkezinden ölçülen x, iç bölge |x|≤L/2 için z_2=|x|; dış bölge için z_1=(L+L_1)/2−|x|. Bu x bir sarım yolu koordinatıdır; gerçek eksenel bobin başı taşma mesafesi değildir. S. 212–213 örneği kendi makinesinde sıcaklık artışları 51,55 K (stator ortası), 40,38 K (baş ortası), 45,6 K (ortalama) bulur. Bizim ortak 20 °C referansımız ve farklı kayıp/soğutma değerlerimiz nedeniyle doğrudan aynı sonuç beklenmez.
+
+###### Orta saç paketinin sıcaklığı ve enerji kontrolü (HESAP-184)
+
+Kitap (368) orta pakette bobin sıcaklığını yaklaşık sabit ve stator merkezindeki değere eşit kabul eder:
+
+$
+\theta_{Fe}=\frac{P'_{Fek}}A+(1-c)\theta_{max}+c\theta_{h2}\qquad (368)
+$
+
+(369) yan yüzey sıcaklığı için (341), (349), (351) ve (353)'ün eşdeğer biçimi:
+
+$
+\theta_y=\theta_{h2}+\frac{\theta_{Fe}-\theta_{h2}}d
+$
+
+Son olarak (350) θ_Fe,max=1,5 θ_Fe−0,5 θ_y. Model 1: 90,90157 °C ortalama demir, 81,23176 °C yüzey, 95,73647 °C maksimum. Model 2: 87,33714 / 78,51002 / 91,75070 °C. Bunlar orta paket ve seçilen hava senaryosu içindir, tüm makine sıcaklığı değildir.
+
+Sargı ısı üretimini sıcaklık profili üzerinden integre ederek (türetilen kontrol):
+
+$
+P_1=Na_{01}L_1w_{10}(1+\alpha\bar\theta_1),\quad
+P_2=Na_{02}Lw_{20}(1+\alpha\bar\theta_2)
+$
+
+$
+Q_1=Nu_1L_1 h_{r1}(\bar\theta_1-\theta_{h1})
+$
+
+$
+Q_2=Nu_2(0{,}060)h_{r2}(\bar\theta_2-\theta_{h2}),\quad
+Q_{Fe,topl}=7F[c(\bar\theta_2-\theta_{h2})-P'_{Fek}/A]
+$
+
+| Güç (kW) | Model 1 | Model 2 |
+|---|---:|---:|
+| Bobin başı üretimi P_1 | 19,812133 | 19,113779 |
+| Stator üretimi P_2 | 13,869529 | 13,544830 |
+| Toplam sargı kaybı | 33,681661 | 32,658609 |
+| Bobin başı havaya Q_1 | 25,683731 | 27,162633 |
+| Kanal bobin havaya Q_2 | 2,628451 | 2,864998 |
+| Bobinden demire | 5,369478 | 2,630978 |
+
+P_1+P_2−Q_1−Q_2−Q_Fe,topl sayısal artık 2×10⁻¹¹ W altında. Model 1 stator içinden başlara 5,871599 kW eksenel net transfer; birleşim akısının büyüklüğü 2N×16,309997 W ile uyumlu. Model 2 8,048854 kW. Bu enerji dengesi homogenize modelin iç tutarlılığı, gerçek fan/ısı transferinin doğrulanması değildir. Demirin 22,39398 kW kendi kaybı sargı kontrolüne tekrar eklenmez.
+
+![Sargı enerji dengesi, Model 1.](Figures/stator-sargi-enerji-dengesi.svg){width=100%}
+
+**Duyarlılık:** kitabın periyodik ağırlığıyla Model 1 stator ortası 98,774 °C, tüm sarım 90,503 °C; Model 2 91,710 / 80,625 °C. AC ek kaybı sabit tutulursa gerçek uzunluk ağırlıklarıyla Model 1 98,668 / 90,436 °C; Model 2 91,815 / 80,690 °C. Ana geometrinin gerçek ağırlığı korunur, AC kaynak modeli açık. Bobin merkezinin enine sıcaklık farkı (J.b.1), yalıtım sıcaklık sınıfı, uç paket koşulları ve gerçek λ doğrulanmadan sıcaklık sınırı PASS ilan edilmez. 75 °C kayıplarıyla yeni sargı kaybı arasında fark var; toplam verim ve hava enerji dengesi rotor sıcaklığı ile birlikte yeniden hesaplanacak.
+
+J.d.1.γ–δ ön analitik çözümü tamamlandı. Sırada s. 172–173 rotor uyarma sargısının ayrıntılı ısınması ve rotor hava ön ısınması; ardından ortak termik iterasyon. 
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–169, 175–176, 179–181, 185–191, 193–195, 197–213, 218–219. PDF sayfaları: 6–35, 38–89, 92–95, 98–111, 114.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–171, 175–176, 179–181, 185–191, 193–195, 197–213, 218–219. PDF sayfaları: 6–35, 38–90, 92–95, 98–111, 114.

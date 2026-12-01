@@ -88,3 +88,6 @@ v0.43: sarim-boyuna-isi-iletimi.svg, isi-diferansiyel-eleman.svg, bakir-kayip-si
 
 
 v0.44: stator-paket-isi-kaynaklari.svg, stator-yedi-paket.svg, stator-bobin-demir-temas.svg, stator-paket-temas-katsayisi.svg, stator-paket-sogutma-yuzeyleri.svg, stator-paket-isi-dengesi.svg, stator-paket-sicaklik-profili.svg — stator paketi geometrisi, temas, ısıl denge ve koşullu sıcaklık dağılımı.
+
+
+v0.45: kanal-bobin-isi-yolu.svg, kanal-bobin-indirgenmis-h.svg, stator-esdeger-uzunluk-agirliklari.svg, stator-bobin-sinir-kosullari.svg, stator-birlesik-sicaklik-profili.svg, stator-sargi-enerji-dengesi.svg — kanal bobini, uzunluk ağırlıkları, sınır koşulları, birleşik sargı profili ve enerji dengesi.

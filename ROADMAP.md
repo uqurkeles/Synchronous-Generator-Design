@@ -72,7 +72,7 @@
   - [ ] J.d Demir, hava, bobin ve rotor sıcaklığı; birleşik termik model ve iterasyon
     - [x] J.d giriş ve J.d.1.α (HESAP-168–172): (328)–(338), sıcaklığa bağlı Joule kaybı, bobin başı parametrik çözümü; birleşim sıcaklığı açık
     - [x] J.d.1.β (HESAP-173–178): bir saç paketi 3199,14 W demir kaybı, (339)–(354) ısıl ağ; koşullu demir profili, enerji dengesi doğrulandı
-    - [ ] J.d.1.γ–δ Kanal içi bobin, eşdeğer stator denklemi ve sınırların birleştirilmesi
+    - [x] J.d.1.γ–δ (HESAP-179–184): kanal bobini, gerçek uzunluk ağırlıklı (359)–(369), birleşim ve enerji dengesi; Model 1 stator 99,165 °C, ortalama 90,760 °C; Model 2 92,226 / 80,933 °C; koşullu hava/temas
     - [ ] Rotor ayrıntılı ısınma ve sıcaklık iterasyonu
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
