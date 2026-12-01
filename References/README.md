@@ -13,3 +13,5 @@ Yeni bölümlerde gerekirse orijinal PDF'den yeni kesitler üretmek için Refere
 v0.13: Şekil 21–24, Cetvel 11, Şekil 96 ve s. 180 örnek iletken kesiti depoya eklendi; toplam 25 kaynak PNG.
 
 v0.14: Şekil 25, 26 ve 31 eklendi; toplam 28 kaynak kesiti.
+
+v0.15: Şekil 27–29 ve Cetvel 12 eklendi; toplam 32 kaynak kesiti.

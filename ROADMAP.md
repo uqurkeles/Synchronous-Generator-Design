@@ -20,6 +20,10 @@
     - [x] C.b.8 İlk hesap kontrolü
   - [x] C.c Stator saçları ve dış çap: 110 mm boyunduruk, 2951 mm dış çap
 - [ ] D Kutup tekerleği
+  - [x] D.a Kutup ayağı şekli: (85), 13,0656 mm uç aralığı
+  - [x] D.b Kutup ayağı yayı: 0,75 ve 247,5 mm
+  - [x] D.c Amortisör sargısı: işlev ve yerleşim, boyutlar açık
+  - [ ] D.d Kutbun boyutlandırılması
 - [ ] E Magnetik devre
 - [ ] F Direnç ve reaktanslar
 - [ ] G Yükteki uyarma amper-sarımı

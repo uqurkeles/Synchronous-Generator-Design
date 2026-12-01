@@ -23,3 +23,5 @@ C.b.4: sargi-faz-kusaklari.svg ve kismi-iletken-kesiti.svg; özgün temsili çiz
 C.b.5: yalimli iletken ve oluk ölçülerini açıklayan yalıtım SVG'leri, 7 yeni orijinal kaynak kesiti.
 
 v0.14: dis-geometrisi.svg, dis-enduksiyon-oluk-genisligi.svg, dis-enduksiyon-derinlik.svg, stator-bakir-kutlesi.svg, ilk-hesap-kontrol.svg, stator-boyunduruk-aki.svg, boyunduruk-enduksiyon.svg, stator-final-kesit.svg, yalitim-doluluk-kontrol.svg, yalitim-genislik-zinciri.svg — açıklayıcı şemalar ve analitik grafikler; Şekil 25–26 ve 31 kaynak PNG.
+
+v0.15: kutup-tekerlegi.svg, kutup-profili-karsilastirma.svg, kutup-hava-araligi-profili.svg, kutup-pabucu-radyal.svg, kutup-yayi-oranlari.svg, amortisor-sargisi.svg — D.a–D.c öğretici şema ve hesap grafikleri.

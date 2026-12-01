@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.14"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.15"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2022,6 +2022,145 @@ $$
 Eski 18 × 105 mm oluk, 110 mm boyunduruk ve 2951 mm dış çap seçimleri korunmuştur. Gerçek diş endüksiyonu, kama çentiği, malzeme ve mekanik/ısıl doğrulama açık. **Sıradaki bölüm: D. Kutup tekerleği (s. 49 ve devamı).**
 
 
+## D. Kutup tekerleği
+
+**Kaynak:** Boduroğlu, basılı s. 49–53 (PDF s. 30–32).
+
+Kutup tekerleği, rotor kutupları ile bunların oturduğu boyunduruk çemberinden meydana gelir. Uyartım bobini DC akımla kutup akısını oluşturur; kutup çekirdeği ve pabucu akıyı hava aralığına taşır, rotor boyunduruğu dönüş yolunu sağlar. Büyük çıkık kutuplu makinelerde kutup ve boyunduruk bağlantısı, ambalman devrindeki mekanik zorlanmalara göre ayrıca kontrol edilir. Önce elektromanyetik geometri, sonra dayanım ve uyartım sargısı doğrulaması yapılacak.
+
+![Kutup tekerleğinin bileşenleri; sekiz kutuplu temsili kesit. Gerçek makinemiz 24 kutupludur.](Figures/kutup-tekerlegi.svg){width=92%}
+
+### a. Kutup ayağı şekli
+
+**Kaynak:** s. 50–52, Şekil 27–29 ve denklem (85).
+
+Generatörlerde yaklaşık sinüs biçimli hava aralığı alanı elde etmek için kutup ayağı, ortasından uçlarına doğru hava aralığı artacak şekilde eğimli yapılır. Demire göre hava aralığının relüktansı yüksek olduğundan, aynı uyartım altında genişleyen aralık yerel endüksiyonu düşürür. Bu, doyum ve saçaklanma ihmal edilerek yapılan ilk yaklaşımdır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-27.png" caption="Boduroğlu, s. 50, Şekil 27 — Sinüse yakın alan için kutup ayağı şekli."}
+Şekil 27, s. 50.
+:::
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-29.png" caption="Boduroğlu, s. 52, Şekil 29 — Dikdörtgene yakın alan için sabit hava aralıklı kutup ayağı."}
+Şekil 29, s. 52.
+:::
+
+![Sabit ve değişken hava aralıklı kutup geometrilerinin karşılaştırılması. Açıklayıcı şema; FEM sonucu değildir.](Figures/kutup-profili-karsilastirma.svg){width=100%}
+
+##### Hava aralığı profili (HESAP-048)
+
+Boduroğlu s. 51:
+
+$$
+\delta_x=\delta_0\cdot\frac{1}{\cos(\pi x/\tau_p)}\quad[\mathrm{mm}]
+\qquad (85)
+$$
+
+$\delta_0$ kutup ortasındaki en küçük hava aralığıdır (5 mm), $x$ stator iç çevresinde kutup ortasından ölçülen uzaklık, $\tau_p$ kutup taksimatıdır (330 mm). $x$ ve $\tau_p$ aynı uzunluk biriminde yazılmalıdır. $\pi x/\tau_p$ elektriksel açıdır; mekanik açı ile karıştırılmamalıdır.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-28.png" caption="Boduroğlu, s. 51, Şekil 28 — Hava aralığı oranının kutup taksimatı üzerindeki konuma bağlı değişimi."}
+Şekil 28, s. 51.
+:::
+
+İdeal, hava aralığı baskın manyetik devre yaklaşımında $B_\delta(x)\simeq B_\delta(0)\delta_0/\delta_x$ olduğundan (85), kutup yüzeyi altında kosinüse yakın bir alan sağlar. Bu, kitabın (85)'inden fiziksel yaklaşımla türetilen bir açıklamadır; gerçek alan çözümü değildir.
+
+Önceki $b_p/\tau_p=0{,}75$ seçimiyle $b_p=247{,}5$ mm ve kutup ucu $x=b_p/2=123{,}75$ mm konumundadır.
+
+$$
+\delta_{x=123{,}75}=\frac{5}{\cos(\pi\cdot123{,}75/330)}
+=\frac{5}{\cos(67{,}5^\circ)}=13{,}06563\ \mathrm{mm}
+$$
+
+Eski 13,07 mm kutup ucu aralığı aynen elde edildi.
+
+| Kutup ortasından uzaklık $x$ (mm) | $x/\tau_p$ | Hava aralığı (mm) |
+|---:|---:|---:|
+| 0 | 0 | 5,000 |
+| 33 | 0,10 | 5,257 |
+| 66 | 0,20 | 6,180 |
+| 99 | 0,30 | 8,507 |
+| 123,75 | 0,375 | 13,066 |
+
+$$
+\delta_{uç}-\delta_0=13{,}06563-5=8{,}06563\ \mathrm{mm}
+$$
+
+![Denklem (85) ile hesaplanan simetrik hava aralığı profili ve kutup ucu. Grafik yalnızca kutup pabucu altında geçerlidir.](Figures/kutup-hava-araligi-profili.svg){width=100%}
+
+Denklem (85) kutup ortasından yarım kutup taksimatına gidildiğinde sonsuza yaklaşır; ancak gerçek kutup pabucu 123,75 mm'de bittiğinden bu tekillik rotor geometrisine uygulanmaz. Kutup arası bölgede saçaklanma ve komşu kutuplar nedeniyle alan sinüsten sapar.
+
+##### CAD geometrisi için radyal referans (HESAP-049, türetim)
+
+Stator iç yarıçapı $R=D/2=1260{,}5$ mm. Pabuç yüzeyi için ideal radyal profil, stator iç yüzeyindeki yay konumu $x$ ile:
+
+$$
+r(x)=R-\delta_x,\qquad \theta_m(x)=x/R
+$$
+
+Kutup ortasında $r(0)=1255{,}5$ mm; kutup ucunda $r(123{,}75)=1247{,}43437$ mm. Kutup ortası çapı 2511 mm, karşılıklı uç noktalarının radyal çapı yaklaşık 2494,87 mm olur. Bunlar nominal geometrik değerlerdir; mekanik tolerans, merkezkaç deformasyonu, yatak boşluğu ve gerçek pabuç profili henüz doğrulanmamıştır.
+
+![Kutup pabucunun stator iç yüzeyine göre yerel radyal geometrisi. Yay boyu, merkezdeki ve uçtaki hava aralığı birbirinden ayrılmıştır; hava aralığı görselde büyütülmüştür.](Figures/kutup-pabucu-radyal.svg){width=100%}
+
+### b. Kutup ayağı yayı
+
+**Kaynak:** s. 52, Cetvel 12.
+
+Kitabın numarasız tanımı, $D$ çapına indirgenmiş kutup ayağı yayı için:
+
+$$
+b_p=\alpha\cdot\tau_p
+$$
+
+Burada $\alpha$ gerçek kutup örtme faktörüdür; C.b.2'deki fiktif örtme faktörü $\alpha_i=0{,}65$ ile aynı değildir. Örtme oranı büyüdüğünde aynı kutup ortası endüksiyonunda temel alan bileşeni büyüyebilir. Fakat uyartım bobini için kalan yer azalır ve komşu kutuplar arasındaki kaçak akı artabilir. Kitap bu nedenle 0,75'in aşılmamasını önerir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-cetvel-12.png" caption="Boduroğlu, s. 52, Cetvel 12 — Çift kutup sayısına göre önerilen gerçek kutup örtme faktörü."}
+Cetvel 12, s. 52.
+:::
+
+$p=12$ için Cetvel 12'nin 6 ve daha büyük çift kutup sayısı sütunundan $\alpha=0{,}7\ldots0{,}75$ okunur. Eski 0,75 seçimi bu aralığın üst ucudur ve korunur.
+
+##### Kutup arası açıklık (HESAP-050, geometrik türetim)
+
+$$
+b_p=0{,}75\cdot330=247{,}5\ \mathrm{mm}
+$$
+
+$$
+\tau_p-b_p=330-247{,}5=82{,}5\ \mathrm{mm}
+$$
+
+Bu fark stator iç çapına indirgenmiş yay uzunluğudur; gerçek rotor bobin penceresi veya kutup ayakları arasındaki doğrusal açıklık değildir.
+
+![Bir kutup taksimatında gerçek kutup yayı, fiktif kutup yayı ve kutup arası açıklık.](Figures/kutup-yayi-oranlari.svg){width=100%}
+
+Eski R06 CAD'deki 247,1 mm pabuç genişliği ile 247,5 mm stator çapına indirgenmiş yay uzunluğunu eşitlemiyoruz. (85)'i radyal profil olarak uygulayıp iki kutup ucu arasındaki doğru parçasını hesapladığımızda yaklaşık 244,53 mm elde edilir. Eski CAD ölçüsünün hangi geometrik referansta tanımlandığı D.d'de kontrol edilmeli; bu aşamada CAD değiştirilmedi.
+
+### c. Amortisör sargısı
+
+**Kaynak:** s. 53.
+
+Amortisör sargısı, kutup ayağındaki oluklara yerleştirilen ve uçlarında kısa devre edilen çubuklardan oluşur. Dengeli senkron işletmede ideal temel alan rotora göre durgundur. Dengesiz yükün ters sıra alanı ve rotorun geçici salınımları ise çubuklarda akım endükler. Endüklenen akımlar bu değişimlere karşı koyan alan ve sönümleyici moment meydana getirir.
+
+![Kutup pabucunda amortisör çubukları ve kısa devre bağlantılarının kavramsal gösterimi. Çubuk sayısı ve ölçüleri tasarım seçimi değildir.](Figures/amortisor-sargisi.svg){width=95%}
+
+Kitap, çubukların genellikle yuvarlak kesitli olduğunu; yarı kapalı oluklarda kaçak akıyı azaltmak için yüzeye yakın yerleştirilmesini anlatır. Sabit hava aralıklı kutuplar için stator ve amortisör oluk adımlarının eşit seçilmesi önerisi verilir. Bizim kutup ayaklarımız eğimli olduğundan bu son öneriyi doğrudan uygulamıyoruz.
+
+Bu aşamada amortisör sargısının işlevi ve yerleşim bölgesi belirlenmiştir. Çubuk çapı, sayısı, malzemesi ve uç bağlantılarının ölçüsü için yeterli dengesiz yük ve geçici rejim gereksinimi bulunmadığından sayısal seçim yapılmadı. Sonraki reaktans ve kayıp hesaplarında ilgili kabuller açık tutulacak.
+
+| Büyüklük | Sonuç |
+|---|---:|
+| Minimum hava aralığı | 5 mm |
+| Kutup örtme faktörü | 0,75 |
+| Stator çapına indirgenmiş kutup yayı | 247,5 mm |
+| Fiktif kutup yayı | 214,5 mm |
+| Kutup arası indirgenmiş yay | 82,5 mm |
+| Kutup ucu hava aralığı | 13,06563 mm |
+| Merkezden uca aralık artışı | 8,06563 mm |
+| Kutup ortası rotor çapı | 2511 mm |
+| Kutup ucu radyal çapı | 2494,87 mm |
+
+**Sıradaki bölüm:** D.d. Kutbun boyutlandırılması, s. 53 ve devamı; Şekil 30, kutup çekirdeği kesiti, kutup ayağı kalınlığı ve uyartım sargısına ayrılacak hacim. Eski rotor geometrisi yalnızca karşılaştırma için kullanılacak.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–49, 58, 175–176 ve 179–181. PDF sayfaları: 6–30, 35, 92–95.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–53, 58, 175–176 ve 179–181. PDF sayfaları: 6–32, 35, 92–95.
