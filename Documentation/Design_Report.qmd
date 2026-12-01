@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.25"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.26"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3619,6 +3619,154 @@ Güncel fark Xd için yaklaşık -%0,88 ve Xq için -%0,76. Ana sebep hava aral�
 **Sıradaki bölüm:** F.c.2. Geçici rejim reaktansları (s. 86 ve devamı), geçici ve darbe reaktansları. Amortisör ve uyartım sargısı geometrisi henüz kesinleşmediğinden sonuçların koşullu niteliği korunacak.
 
 
+#### 2. Geçici rejim reaktansları
+
+##### α. Geçici veya transiyent reaktans (HESAP-090–093)
+
+**Kaynak:** Boduroğlu, basılı s. 86–89 (PDF s. 48–49), (172)–(180), Şekil 45–47.
+
+Ani akım değişiminde rotor uyartım sargısının akı halkalanması bir anda değişmez. Endüklenen rotor akımının alanı değişime karşı koyar; statorun gördüğü artımsal endüktans azalır. Amortisör sargısı varsa ilk anda ek ekranlama da oluşur. Bu adım amortisör akımlarının söndüğü, uyartım sargısının geçici tepkisinin devam ettiği rejime aittir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-45.png" caption="Boduroğlu, s. 87, Şekil 45 — Omik dirençler ihmal edilmiş geçici reaktans eşdeğer devresi."}
+Şekil 45, s. 87.
+:::
+
+![Geçici rejimde rotor sargısının akı değişimine karşı tepkisi.](Figures/transiyent-aki-tepkisi.svg){width=95%}
+
+$$
+X'_d=X_{\sigma a}+\frac{X_{hd}\cdot X'_{\sigma m}}{X_{hd}+X'_{\sigma m}}\qquad (172)
+$$
+
+$$
+X'_q=X_q\qquad (173),\ (180)
+$$
+
+$X_{hd}=X_{ad}=18{,}308348$ Ω, $X_{\sigma a}=2{,}790835$ Ω, $X_q=11{,}29114$ Ω. $X'_{\sigma m}$ statora indirgenmiş uyartım sargısı dağılma reaktansıdır. S. 87 dipnotunda doyma için 0,88 katsayısı yer alıyor; yazım ve doyma referansı ayrıca doğrulanmadığından kullanılmadı. Doymamış ön model üzerinden devam ediyoruz.
+
+![Şekil 45'in açıklayıcı eşdeğer devresi.](Figures/transiyent-esdeger-devre.svg){width=90%}
+
+##### Uyartım sargısı dağılma reaktansı
+
+S. 87, (174):
+
+$$
+X'_{\sigma m}=1{,}65\cdot\xi_a\cdot\gamma\cdot\frac{\Lambda_{\sigma m}}{l}\cdot\frac{A_a}{B_{\delta1}}\qquad (174)
+$$
+
+Kitap s. 88, $\gamma$ çevre akım yoğunluğu dönüştürme faktörü, $l$ aktif demir uzunluğu, $B_{\delta1}$ temel harmonik endüksiyon genliği ve $\Lambda_{\sigma m}$ Vs/A birimindeki dağılma iletkenliğidir. (174)'ün sağ tarafı tutarlı SI birimleriyle boyutsuzdur; bu nedenle sonucu bağıl reaktans $x'_{\sigma m}$ olarak değerlendirip ohm için $Z_b$ ile çarpıyoruz. Bu birim yorumu raporun boyut analiziyle açıklandı.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-46.png" caption="Boduroğlu, s. 89, Şekil 46 — Kutup örtme oranına göre gamma dönüşüm faktörü."}
+Şekil 46, s. 89.
+:::
+
+$b_p/\tau_p=0{,}75$ için sinüs alanı eğrisinden yaklaşık $\gamma=0{,}72$ seçildi. Bu değer grafik okumasıdır; kesin malzeme parametresi değildir. $\xi_a=0{,}951436445$, $A_a=44155{,}4658$ A/m, $l=0{,}330$ m (net aktif demir), $B_{\delta1}=0{,}88/0{,}97=0{,}907216495$ T. $Z_b=14{,}97735849$ Ω.
+
+##### Dağılma iletkenliği (HESAP-091)
+
+S. 88, (175)–(178), Şekil 47:
+
+$$
+\Lambda_{\sigma m}=\Lambda_{\sigma p}+\Lambda_{\sigma ç}\qquad (175)
+$$
+
+$$
+\Lambda_{\sigma p}=4h_{p0}\log\left(1+\frac{\pi}{2}\frac{b_p}{a_p}\right)
++2{,}5\frac{h'_p+\delta_{max}/2}{a_p}L'_p\qquad (176)
+$$
+
+$$
+\Lambda_{\sigma ç}=\frac43 h'_ç\log\left(1+\frac{\pi}{2}\frac{b_ç}{a_{çm}}\right)
++\frac{2{,}5}{3}h'_ç\frac{L'_ç}{a_{çm}}\qquad (177)
+$$
+
+$$
+h_{p0}=\frac{h_p+h'_p}{2},\qquad L'_p=L_ç+b_{cu},\qquad
+L'_ç=\frac{Q_ç}{b_ç}\qquad (178a,b,c)
+$$
+
+Bu bölümde $h_p$ Şekil 47'de pabuç ortasındaki kalınlıktır; D.d bölümündeki toplam kutup yüksekliği ile karıştırılmaz. (178a)'nın ortalama pabuç kalınlığı E.a'daki ağırlıklı ortalamadan farklıdır. $b_{cu}$ rotor uyartım bobininin fiziksel genişliğidir, stator kısmi iletken genişliği değildir. $a_{çm}$ ve $h'_ç$ gerçek Şekil 47 geometrisine göre belirlenmelidir; önceki orta açıklık ve brüt çekirdek yüksekliği sadece yaklaşık girdidir.
+
+::: {.local-book-figure path="Figures/Private/boduroglu-sekil-47.png" caption="Boduroğlu, s. 89, Şekil 47 — Uyartım sargısı ve kutup boyutları."}
+Şekil 47, s. 89.
+:::
+
+![Uyartım bobini genişliği ve dağılma hesabında kullanılan kutup boyutları.](Figures/transiyent-kutup-geometrisi.svg){width=95%}
+
+Kitabın eski birim sistemindeki (176)–(177) katsayılarıyla cm kullanılırsa elde edilen cm eşdeğer iletkenlik $10^{-8}$ ile çarpılarak Vs/A'ya çevrilir. Logaritma 10 tabanlıdır. Bu dönüşüm, E.a'daki kaçak akı bağıntılarının birim sistemiyle tutarlıdır; (174) ise SI girdileriyle değerlendirilir. Küçük kutup sayıları için:
+
+$$
+\Lambda'_{\sigma m}=\Lambda_{\sigma m}\left(1+\frac2p\right)\qquad (179)
+$$
+
+24 kutuplu makine için büyük kutup sayısı yaklaşımı seçilerek düzeltme uygulanmadı. Kitap bu sayfada kesin eşik vermiyor; %16,67 artışlı alternatif yalnızca duyarlılık olarak ele alınabilir.
+
+##### Koşullu sayısal örnek (HESAP-092)
+
+H bölümünde uyartım bobini henüz boyutlandırılmadı. Eski 5,16 Ω hesabının tam türetimi elde değil. Bu nedenle kesin sonuç vermek yerine, 30 mm bobin genişliğini yalnızca örnek kabul olarak kullanıyoruz. D.d ve E.a'daki geometrik referanslar üzerinden: $b_p=24{,}71026$ cm, $a_p=7{,}832252$ cm, $h_p=3{,}94$ cm, $h'_p=2{,}532756$ cm, $\delta_{max}=1{,}306563$ cm, $h'_ç=15{,}76$ cm, $b_ç=17{,}15$ cm, $a_{çm}\approx12{,}686208$ cm, $L_ç=38$ cm. $Q_ç$ için net demir kesiti yaklaşımı $0{,}96\cdot17{,}15\cdot38=625{,}632$ cm² kullanılır; gerçek yuvarlatılmış kesit ve kitap geometrik/net kesit yorumu daha sonra kontrol edilecek.
+
+$$
+h_{p0}=(3{,}94+2{,}532756)/2=3{,}236378\ \mathrm{cm}
+$$
+
+$$
+L'_p=38+3=41\ \mathrm{cm},\qquad L'_ç=625{,}632/17{,}15=36{,}48\ \mathrm{cm}
+$$
+
+(176) ve (177) ile $\Lambda_{\sigma p}=51{,}72736$ cm, $\Lambda_{\sigma ç}=48{,}15980$ cm:
+
+$$
+\Lambda_{\sigma m}=99{,}88716\cdot10^{-8}=9{,}988716\cdot10^{-7}\ \mathrm{Vs/A}
+$$
+
+$$
+x'_{\sigma m}\approx1{,}65\cdot0{,}951436445\cdot0{,}72\cdot
+\frac{9{,}988716\cdot10^{-7}}{0{,}330}
+\frac{44155{,}4658}{0{,}907216495}=0{,}16652
+$$
+
+$$
+X'_{\sigma m}=x'_{\sigma m} Z_b\approx2{,}49402\ \Omega
+$$
+
+$$
+X'_d\approx2{,}790835+\frac{18{,}308348\cdot2{,}49402}{18{,}308348+2{,}49402}
+=4{,}98585\ \Omega
+$$
+
+Bu yaklaşık 4,99 Ω, kesin rotor tasarım sonucu değildir. $b_{cu}=20,30,40$ mm örnek değerleri sırasıyla 4,966; 4,986; 5,005 Ω verir. (179) uygulanırsa 30 mm senaryosunda yaklaşık 5,30 Ω olur; küçük kutup sayısı düzeltmesini esas sonuç olarak kullanmıyoruz.
+
+##### Eski 5,16 Ω sonucunun ters kontrolü (HESAP-093, türetilen)
+
+(172)'yi $X'_{\sigma m}$ için çözersek:
+
+$$
+X'_{\sigma m}=\frac{X_{hd}(X'_d-X_{\sigma a})}{X_{hd}-(X'_d-X_{\sigma a})}
+$$
+
+Eski $X'_d=5{,}16$ Ω hedefi ile güncel stator parametreleri:
+
+$$
+X'_{\sigma m}=2{,}72131\ \Omega,\qquad x'_{\sigma m}=0{,}181695
+$$
+
+(174) ön kabulleriyle gerekli $\Lambda_{\sigma m}\approx1{,}08990\cdot10^{-6}$ Vs/A olur. Bu, eski değerin mümkün olabileceğini gösteren ters kontroldür; eski hesabın bağımsız doğrulaması değildir. $X'_q=X_q=11{,}29114$ Ω yalnız ayrı enine uyartım sargısının bulunmadığı transiyent rejim için geçerli.
+
+![Rotor dağılma reaktansına göre transiyent reaktans ve eski değerin ters kontrolü.](Figures/transiyent-reaktans-duyarlilik.svg){width=100%}
+
+| Parametre | Sonuç |
+|---|---:|
+| Xd | 21,09918 Ω |
+| Xq | 11,29114 Ω |
+| X′q (koşullu) | 11,29114 Ω |
+| X′d, eski kayıt | 5,16 Ω |
+| X′σm, eski X′d için gereken | 2,72131 Ω |
+| X′σm, 30 mm örnek bobin | 2,49402 Ω |
+| X′d, 30 mm örnek bobin | 4,98585 Ω |
+| x′d, 30 mm örnek bobin | 0,33289 p.u. |
+
+**Açık:** Rotor sargı geometrisi, $\gamma$ grafik okuması, (174) birim yorumu, doyma, net/geometrik kesit ayrımı ve FEM doğrulaması. H bölümünde bobin seçildikten sonra hesap yeniden yapılacak. Sonraki bölüm F.c.2.β: alt geçici (sübtransiyent) reaktans, s. 90 ve devamı.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–48, 92–95, 98–103.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–89, 175–176, 179–181, 185–191, 193–195, 197. PDF sayfaları: 6–35, 38–49, 92–95, 98–103.

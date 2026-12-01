@@ -35,3 +35,5 @@ v0.23: s. 73–77, 193–194 kontrol edildi; s. 193 orijinal örnek kesiti eklen
 v0.24: s. 77–82 ve 194–195; Şekil 42 ve 44 eklendi (44 kaynak PNG).
 
 v0.25: s. 82–83, 86 ve 197 kontrol edildi. Basılı 84–85 taramada eksik; Cilt III Kısım 1 Şekil 31 mevcut değil. S. 197 örnek kesiti eklendi.
+
+v0.26: s. 86–89, (172)–(180), Şekil 45–47 eklendi; rotor bobini henüz seçilmedi.

@@ -39,6 +39,8 @@
     - [x] F.b.4 Toplam: 2,79084 Ω; ayrı tabakalı 2,77124 Ω
   - [x] F.c.1 Esas ve sürekli rejim reaktansları: Xah 21,26784 Ω; Xd 21,09918 Ω; Xq 11,29114 Ω (geçici kd/kq)
   - [ ] F.c.2 Geçici rejim reaktansları
+    - [x] α Transiyent: 4,986 Ω koşullu 30 mm örneği; eski 5,16 Ω ters kontrolü; rotor bobini H bölümünde doğrulanacak
+    - [ ] β Sübtransiyent
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim

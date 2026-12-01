@@ -45,3 +45,5 @@ v0.23: stator-kacak-reaktans-bolgeleri.svg, oluk-tabaka-mmk-profili.svg, oluk-re
 v0.24: dis-basi-kacak-aki.svg, dis-basi-iletkenlik-grafik.svg, bobin-basi-yol-uzunlugu.svg, stator-toplam-dagilma-reaktansi.svg — diş başı, bobin başı ve toplam dağılma.
 
 v0.25: esas-ve-kacak-aki.svg, dq-manyetik-yollar.svg, dq-hava-araligi-dogrusu.svg, dq-reaktans-karsilastirma.svg — esas reaktans, dq alanı ve hava aralığı doğrusu.
+
+v0.26: transiyent-aki-tepkisi.svg, transiyent-esdeger-devre.svg, transiyent-kutup-geometrisi.svg, transiyent-reaktans-duyarlilik.svg — transiyent reaktans, eşdeğer devre ve geometrik duyarlılık.
