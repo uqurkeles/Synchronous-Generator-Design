@@ -37,3 +37,5 @@ v0.19: dis-orta-kesit-mmk.svg, dis-bh-duzeltme.svg, stator-boyunduruk-mmk-yol.sv
 v0.20: kutup-kacak-aki-yollari.svg, kutup-kacak-geometri.svg, kutup-kacak-bilesenleri.svg, kutup-kacak-yontem-kontrol.svg — kutup kaçak akıları, Şekil 38–39.
 
 v0.21: kutup-mmk-yolu.svg, bosta-mmk-butce.svg, bosta-calisma-karakteristigi.svg, kismi-miknatislanma.svg — rotor MMK, toplam ve kısmi boşta karakteristikler.
+
+v0.22: stator-omik-kayip.svg, stator-paralel-kol-direnci.svg, stator-direnc-sicaklik.svg, stator-bakir-kaybi-sicaklik.svg — direnç, paralel bağlantı, sıcaklık ve Joule kaybı.

@@ -25,13 +25,14 @@
   - [x] D.c Amortisör sargısı: işlev ve yerleşim, boyutlar açık
   - [x] D.d Kutbun boyutlandırılması: 247,103 mm, 380 mm, 39,4 mm, 197 mm, 171,5 mm; bobin ve mekanik doğrulama açık
   - [x] D.e Kutup tekerleği boyunduruğu: 105 mm, dış çap 2117 mm, iç çap 1907 mm; mukavemet açık
-- [ ] E Magnetik devre
+- [x] E Magnetik devre (yaklaşık malzeme modeli; doğrulama açık)
   - [x] E.a giriş, faydalı akı ve Carter faktörü: 1,206633; iki hava aralığı MMK 8494,694 A·sarım
   - [x] E.a.2 stator dişleri ve boyunduruk: yaklaşık 1890 ve 204,73 A·sarım; B–H doğrulaması açık
   - [x] E.a.2 kutup kaçak akısı: yaklaşık %19,18; geometri/FEM doğrulaması açık
   - [x] E.a.2 rotor MMK ve OCC: yaklaşık 11169 A·sarım/çift kutup, Şekil 98 yaklaşık modeli; doğrulama açık
-  - [ ] E.b Yükte çalışma
 - [ ] F Direnç ve reaktanslar
+  - [x] F.a Stator omik direnci: 0,142968 Ω (20 °C), 0,173804 Ω (75 °C); AC katsayısı açık
+  - [ ] F.b Stator dağılma reaktansı
 - [ ] G Yükteki uyarma amper-sarımı
 - [ ] H Uyarma sargısı
 - [ ] I Kayıplar ve verim

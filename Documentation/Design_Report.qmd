@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.21"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.22"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -3007,9 +3007,145 @@ $U_0$ faz gerilimidir; yıldız bağlantı varsayımında hat gerilimi $\sqrt3 U
 
 ![Kitabın Şekil 40 yöntemine uygun kısmi mıknatıslanma karakteristikleri; akı türleri ve MMK eksenleri farklıdır.](Figures/kismi-miknatislanma.svg){width=100%}
 
-**Sonraki adım:** E.b. Yükte çalışma için magnetik devre hesabı (s. 72 ve devamı). Boşta eğri henüz yaklaşık; G ve H bölümlerinde kullanılacak değerler malzeme ve kaçak akı doğrulamasına bağlıdır.
+**Sonraki adım:** F.a. Stator sargısının omik direnci (s. 73). Yükte uyartım hesabı G bölümünde. Boşta eğri henüz yaklaşık; G ve H bölümlerinde kullanılacak değerler malzeme ve kaçak akı doğrulamasına bağlıdır.
+
+
+## F. Senkron makinanın stator sargısının omik direnci ve dağılma reaktansları
+
+### a. Stator sargısının omik direnci
+
+**Kaynak:** Boduroğlu, basılı s. 73 (PDF s. 42), (127)–(130); s. 195'teki örnek 75 °C faz direncini kullanır. E bölümü s. 72'de tamamlanır; yükte uyartım G bölümündedir.
+
+Bakır direnci, sargıdaki omik gerilim düşümünü ve Joule kaybını belirler. Sıcaklık arttıkça özgül direnç artar. Alternatif akımda akım yığılması da etkin direnci artırabilir.
+
+![Omik gerilim düşümü ve bakırda ısı üretimi.](Figures/stator-omik-kayip.svg){width=90%}
+
+##### Doğru akım faz direnci (HESAP-075)
+
+Boduroğlu s. 73:
+
+$$
+R_a=\frac{\rho_{cu}\cdot L_a}{a^2\cdot q_{cu\,a}}\qquad (127)
+$$
+
+Kitabın metninde $L_a$ bir sargı kolundaki toplam iletken uzunluğu olarak açıklanıyor. Ancak (127)'deki $a^2$ ile bu açıklama, $a>1$ olduğunda fiziksel olarak birlikte kullanılamaz. (127)'nin tutarlı yorumu $L_a$ bir fazın bütün paralel kollarındaki eşdeğer iletken uzunluklarının toplamı, $R_a$ uçlardan görülen faz DC direncidir. Tek kol uzunluğu kullanılacaksa payda yalnızca $a$ içerir. Aşağıdaki bağımsız seri-paralel devre türetimi bu ayrımı doğruluyor.
+
+C.b.4 ve C.b.7'den $a=2$, $w_a=240$, $l_{ort}=2{,}0424$ m, $q_{cu\,a}=30$ mm² (iki paralel 15 mm² kısmi iletken), $L_{am}=2941{,}056$ m (üç fazın tamamı). Eşit akım paylaşımı ve eşit kol uzunlukları kabul edilir.
+
+$$
+L_{kol}=w_a l_{ort}=240\cdot2{,}0424=490{,}176\ \mathrm m
+$$
+
+$$
+L_a=aL_{kol}=980{,}352\ \mathrm m=\frac{L_{am}}{m}
+$$
+
+20 °C'de kitap elektrolitik bakır için $\rho_{20}=0{,}0175$ Ω·mm²/m verir. Bir kolun direnci (türetilen):
+
+$$
+R_{kol,20}=\frac{\rho_{20}L_{kol}}{q_{cu\,a}}
+=\frac{0{,}0175\cdot490{,}176}{30}=0{,}285936\ \Omega
+$$
+
+İki eşit paralel kol:
+
+$$
+R_{a,20}=\frac{R_{kol,20}}a=0{,}142968\ \Omega
+$$
+
+(127) ile bağımsız kontrol:
+
+$$
+R_{a,20}=\frac{0{,}0175\cdot980{,}352}{2^2\cdot30}
+=0{,}142968\ \Omega
+$$
+
+![Bir fazın iki paralel kolu, her kolda 240 sarım ve her aktif iletkende iki kısmi iletken.](Figures/stator-paralel-kol-direnci.svg){width=100%}
+
+Gerçek kol bağlantıları, eşit akım paylaşımı, uç bağlantı dirençleri ve üretim toleransları henüz doğrulanmadı.
+
+##### Isının etkisi (HESAP-076)
+
+Boduroğlu s. 73:
+
+$$
+\alpha=\frac{\rho_{(\theta_2)}}{\rho_{(\theta_1)}}=\frac{235+\theta_2}{235+\theta_1}\qquad (128)
+$$
+
+$$
+R_{(\theta_2)}=\alpha R_{(\theta_1)}\qquad (129)
+$$
+
+Eski J.b hesabındaki 75 °C referansı korunur (gerçek işletme sıcaklığı değildir). $\theta_1=20$ °C, $\theta_2=75$ °C:
+
+$$
+\alpha=\frac{235+75}{235+20}=\frac{310}{255}=1{,}21568627
+$$
+
+$$
+\rho_{75}=0{,}0175\cdot\frac{310}{255}=0{,}0212745098\ \Omega\mathrm{\,mm^2/m}
+$$
+
+Eski 0,0212745 değeri aynen yeniden elde edilir.
+
+$$
+R_{a,75}=0{,}142968\cdot\frac{310}{255}=0{,}1738042353\ \Omega
+$$
+
+![Bakır sıcaklığına göre faz DC direnci; (128)–(129).](Figures/stator-direnc-sicaklik.svg){width=100%}
+
+##### Alternatif akım direnci
+
+Kitap, akım yığılmasını temsil eden $K_R$ direnç oranını kullanır. (130)'un sol tarafı taramada P harfine benzer; metnin açıkça dirençten söz etmesi ve ohm birimi nedeniyle burada fiziksel büyüklüğü $R_{a,AC}$ olarak ayırıyoruz:
+
+$$
+R_{a,AC}(\theta_2)=K_R\cdot R_a(\theta_1)\frac{235+\theta_2}{235+\theta_1}
+\quad[\mathrm{ohm}]\qquad (130)
+$$
+
+$$
+R_{a,AC}(75^\circ\mathrm C)=K_R\cdot0{,}1738042353\ \Omega
+$$
+
+$K_R$ henüz hesaplanmadı; kitap bunu kayıplar bölümünde ele alır. 50 Hz olması tek başına $K_R=1$ demek değildir; oluk kaçak alanı ve komşu iletkenlerin yakınlık etkisi de önemlidir. Bu nedenle 0,173804 Ω değerini DC referans olarak kullanıyoruz, nihai AC direnç olarak değil.
+
+##### Anma akımındaki omik düşüm ve bakır kaybı (HESAP-077, türetilen kontrol)
+
+$ I_n=242{,}853685$ A, yıldız bağlantıda faz gerilimi 3637,3067 V:
+
+$$
+U_{Ra}=I_nR_{a,75}=42{,}2090\ \mathrm V
+$$
+
+$$
+\frac{U_{Ra}}{U_n}\cdot100=1{,}16045\%
+$$
+
+Bu fazörün akım doğrultusundaki büyüklüğüdür; yükte uç gerilimi değişimi doğrudan bu yüzdeye eşit değildir.
+
+$$
+P_{Cu,a,DC}=mI_n^2R_{a,75}=30751{,}83\ \mathrm W
+$$
+
+20 °C'de 25295,86 W. 75 °C'deki artış yaklaşık %21,57. AC kaybı bu eşdeğer direnç modelinde $K_R P_{Cu,a,DC}$ olur; diğer makine kayıpları dahil değildir. Gerçek sıcaklık J bölümünde, AC kayıp artışı I bölümünde doğrulanacak.
+
+![Anma akımında 20 ve 75 °C bakır kaybı; DC referans.](Figures/stator-bakir-kaybi-sicaklik.svg){width=95%}
+
+| Parametre | Sonuç |
+|---|---:|
+| Bir kol iletken uzunluğu | 490,176 m |
+| Bir faz toplam iletken uzunluğu | 980,352 m |
+| 20 °C tek kol DC direnci | 0,285936 Ω |
+| 20 °C faz DC direnci | 0,142968 Ω |
+| 75 °C bakır özgül direnci | 0,02127451 Ω·mm²/m |
+| 75 °C faz DC direnci | 0,173804 Ω |
+| 75 °C faz AC direnci | $K_R\cdot0{,}173804$ Ω |
+| Anma akımında DC referans omik düşüm | 42,209 V/faz |
+| Üç faz DC referans bakır kaybı (75 °C) | 30,752 kW |
+
+**Sıradaki bölüm:** F.b. Stator sargısının dağılma reaktansı, s. 73–82. Oluk, diş başı ve bobin başı dağılma iletkenlikleri hesaplanacak; önceki 2,791 Ω sonucu yeniden kontrol edilecek.
 
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–72, 175–176, 179–181, 185–191. PDF sayfaları: 6–35, 38–41, 92–95, 98–99.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–73, 175–176, 179–181, 185–191, 195. PDF sayfaları: 6–35, 38–42, 92–95, 98–102.
