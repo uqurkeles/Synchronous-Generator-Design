@@ -11,3 +11,5 @@ A.d: stator-paketleri.svg, kanal-aki-yayilmasi.svg, indirgenmis-kanal.svg ve uzu
 B: elektriksel-manyetik-yukleme.svg, akim-yukleme-farki.svg, yukleme-araliklari.svg, manyetik-doyum-kavram.svg, alan-temel-harmonik.svg, yukleme-c-tutarlilik.svg, manyetik-zorlanma-bolgeleri.svg; özgün açıklayıcı şema ve hesap grafikleri, gerçek FEM veya malzeme ölçümü değil.
 
 C.a: sargi-tabakalari.svg, bobin-adimi.svg, bobin-turu.svg, sarim-uzunluk-paylari.svg; açıklayıcı sargı şemaları ve hesap grafiği.
+
+C.b.1: rotor-stator-emk.svg, aki-emk-faz.svg, emk-seri-gruplar.svg, emk-sarim-aki.svg; açıklayıcı şemalar ve koşullu EMK hesap grafikleri.

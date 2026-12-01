@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.8"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.9"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -1017,8 +1017,139 @@ Bizim iletken sayımız, çıplak ve yalıtılmış kesitimiz C.b'de hesaplanaca
 | Bir bobin başının ortalama iletken yolu | 631,2 mm | Türetilen, simetrik kabul |
 | Eksenel taşma $T$ | Açık | (33) okunaklı kaynak gerekli |
 
-**Sıradaki adım:** C.b.1. Stator (endüvi) sargısında endüklenen alternatif EMK (s. 23). Burada gerilim, kutup akısı ve sarım sayısı arasındaki ilişkiyi kuracağız.
+**Devam:** C.b.1'de gerilim, kutup akısı ve sarım sayısı arasındaki ilişkiyi kuruyoruz.
+
+### b. Stator (endüvi) sargısının boyutlandırılması
+
+#### 1. Endüvi sargısında endüklenen alternatif EMK
+
+**Kaynak:** Boduroğlu, basılı s. 23 (PDF s. 17, sağ sayfa), denklemler (39a) ve (39b). Kitabın s. 179'daki çözülmüş örneği de faz sargısındaki toplam EMK ile temel harmonik akısını ilişkilendiriyor. Alan faktörlerini s. 24–25'te, bir sonraki adımda inceleyeceğiz.
+
+##### Rotorun manyetik alanından stator gerilimine
+
+Rotorun DC uyartım sargısı bir manyetik alan oluşturur. Rotor döndüğünde stator bobininin bağladığı akı değişir. Bu değişim bobinde alternatif EMK meydana getirir.
+
+![Rotor kutuplarının stator iletkenleri önünden geçmesi. Açılmış temsili kesit; alan çizgileri FEM sonucu değildir.](Figures/rotor-stator-emk.svg){#fig-rotorstator-emk width=95%}
+
+Genel Faraday kanunu (kitapta (39) olarak numaralandırılan bağıntı değildir):
+
+$$
+e(t)=-w\frac{d\Phi(t)}{dt}
+$$
+
+Burada örnek olarak $w$ eşit akıyı bağlayan tur sayısıdır. Bir sinüs biçimli akı maksimumdayken değişim hızı sıfır, sıfırdan geçerken değişim hızı en büyüktür.
+
+![Sinüs biçimli akı ve buna karşılık endüklenen EMK. Her iki büyüklük kendi genliğiyle normalize edilmiştir. Faraday kanunundan elde edilmiş açıklayıcı grafik.](Figures/aki-emk-faz.svg){#fig-akiemk width=95%}
+
+Gerilim yalnızca akı miktarına değil, değişim hızına ve seri sarım sayısına da bağlı. Bizim makinemiz 250 dev/dak ile dönmesine rağmen 12 çift kutbu sayesinde 50 Hz temel elektriksel frekans üretiyor.
+
+##### Kitabın harmonik EMK bağıntıları
+
+Gerçek hava aralığı alanı tam bir sinüs olmayabilir. Boduroğlu s. 23'te temel dalganın yanında tek dereceli harmonikleri ele alıyor. Bir sargı kolunun bir çift kutba karşılık gelen bobin grubunda endüklenen efektif gerilimi aşağıdaki şekilde veriyor (kitapta harmonik derecesi için kullanılan Yunan harfi $\nu$ korunmuştur).
+
+$$
+E_\nu=4{,}44\cdot k_{f\nu}\cdot\xi_\nu\cdot\nu\cdot f_1\cdot\frac{w_a}{p}\cdot\Phi_{m\nu}\quad\mathrm{volt}
+\qquad (39a)
+$$
+
+Temel harmonik için:
+
+$$
+E_1=4{,}44\cdot k_{f1}\cdot\xi_1\cdot f_1\cdot\frac{w_a}{p}\cdot\Phi_{m1}\quad\mathrm{volt}
+\qquad (39b)
+$$
+
+::: {.local-book-figure path="Figures/Private/boduroglu-denklem-39.png" caption="Boduroğlu, s. 23, denklemler (39a) ve (39b) ve açıklamaları. Kişisel kitap kopyasından kaynak kesiti."}
+Kaynak kesiti: Boduroğlu, s. 23 (PDF s. 17, sağ sayfa), (39a)–(39b). Yerel kitap görselleri betiği bu kesiti de çıkarır.
+:::
+
+| Sembol | Fiziksel anlamı |
+|---|---|
+| $E_\nu$ | Bir çift kutba ait bobin grubunun $\nu$'üncü harmonik efektif EMK'si |
+| $E_1$ | Aynı grubun temel harmonik efektif EMK'si |
+| $k_{f\nu}$ | Form faktörünün $\nu$'üncü harmoniği |
+| $\xi_\nu$ | Kirişlenme ve yayılma faktörlerinin çarpımı olan toplam harmonik sargı faktörü |
+| $\nu$ | Harmonik derecesi |
+| $f_1$ | Temel frekans (Hz) |
+| $w_a$ | Bir sargı kolundaki toplam seri sarım sayısı |
+| $p$ | Çift kutup sayısı |
+| $\Phi_{m\nu}$ | İlgili harmonik için kitapta kullanılan maksimum kutup akısı büyüklüğü (Wb) |
+
+Kitapta (39a) ve (39b)'nin altında bir sargı kolunda endüklenen toplam EMK için bu bağıntıların $p$ ile çarpılması gerektiği belirtiliyor. Burada $p=12$. Aşağıdaki $E_{\nu,\mathrm{kol}}$ gösterimi rapora aittir; bağıntı (39a)'dan türetilmiştir:
+
+$$
+E_{\nu,\mathrm{kol}}=p E_\nu
+=4{,}44\cdot k_{f\nu}\cdot\xi_\nu\cdot\nu\cdot f_1\cdot w_a\cdot\Phi_{m\nu}
+$$
+
+Temel bileşen için:
+
+$$
+E_{1,\mathrm{kol}}=4{,}44\cdot k_{f1}\cdot\xi_1\cdot f_1\cdot w_a\cdot\Phi_{m1}
+$$
+
+Buradaki 4,44 katsayısı sinüs biçimli akının türevinden ve tepe geriliminin efektif gerilime çevrilmesinden gelir: $2\pi/\sqrt{2}\simeq4{,}44$. Bu açıklama genel Faraday kanunundan türetilmiştir. Alan faktörünün akıyla ilişkisini C.b.2'de kitabın (40)–(43) numaralı bağıntılarıyla ele alacağız.
+
+![Bir sargı kolunda 12 çift kutup grubunun seri EMK toplamının temsili gösterimi. Gerçek oluk bağlantı şeması değildir.](Figures/emk-seri-gruplar.svg){#fig-emkgrup width=100%}
+
+##### Bizim generatörde hedef gerilim (HESAP-021)
+
+Önceki tasarımda yıldız bağlantı ve faz başına iki paralel kol kullanılmıştı. Bu varsayımları koruyoruz; C.b.4'te sarım sayısı ve bağlantı yeniden kontrol edilecek.
+
+Anma hat gerilimi 6300 V olduğundan yıldız bağlantı için faz gerilimi:
+
+$$
+U_n=\frac{6300}{\sqrt{3}}=3637{,}3067\ \mathrm{V}
+$$
+
+Boşta anma geriliminde, sargı akımından kaynaklanan gerilim düşümü ihmal edilirse temel faz EMK'si yaklaşık faz gerilimine eşittir. Paralel kolların her biri aynı faz gerilimini üretmelidir; iki paralel kol kullanmak gerilimi ikiye bölmez.
+
+Önceki 240 seri tur/kol ve $\xi_1=0{,}951436$ değerlerini henüz yeniden elde etmedik. Bunlarla yalnızca eski tasarımın gerilim şartını sayısal olarak kontrol edelim. (39b)'nin $p$ ile çarpılmış biçiminden:
+
+$$
+k_{f1}\Phi_{m1}=\frac{E_{1,\mathrm{kol}}}{4{,}44\cdot\xi_1\cdot f_1\cdot w_a}
+$$
+
+$$
+k_{f1}\Phi_{m1}=\frac{3637{,}3067}{4{,}44\cdot0{,}951436\cdot50\cdot240}
+=0{,}0717523\ \mathrm{Wb}
+$$
+
+Bu, kitabın temel harmonik EMK'sindeki etkili akı çarpımı için gereksinimdir. Henüz kutup ortası endüksiyonundan hesapladığımız toplam faydalı akı değildir. Önceki tasarımdaki yaklaşık 0,07038 Wb toplam faydalı kutup akısını bunun yerine doğrudan koymak doğru olmaz. C.b.2'de alan şekli, form faktörü ve temel harmonik akısı arasındaki bağlantıyı kuracağız.
+
+Seri bir tur başına gerekli ortalama efektif gerilim (önceki 240 tur kabulüyle):
+
+$$
+\frac{3637{,}3067}{240}=15{,}1554\ \mathrm{V/tur}
+$$
+
+Bir çift kutba karşılık gelen grubun EMK'si, eşdeğer simetrik dağılım kabulüyle:
+
+$$
+E_1=\frac{3637{,}3067}{12}=303{,}1089\ \mathrm{V}
+$$
+
+![Seri sarım sayısı ile gereken etkili kutup akısının ilişkisi. 50 Hz, 3637,31 V ve eski sargı faktörü koşulunda (39b) üzerinden hesaplandı.](Figures/emk-sarim-aki.svg){#fig-emksarim width=98%}
+
+Bu grafik tasarım kararının neden akı ve tur sayısını birlikte ilgilendirdiğini gösteriyor. Aynı faz gerilimini daha az turla elde etmek istiyorsak daha yüksek etkili akıya ihtiyacımız var. Ancak demir doyumu ve olukta sığabilecek bakır miktarı iki büyüklüğün de sınırlarını belirleyecek.
+
+##### C.b.1. Sonuç
+
+| Büyüklük | Değer | Durum |
+|---|---:|---|
+| Temel frekans $f_1$ | 50 Hz | Anma gereksinimi |
+| Çift kutup sayısı $p$ | 12 | Önceden hesaplandı |
+| Faz gerilimi $U_n$ | 3637,31 V | Yıldız bağlantı kabulü |
+| Seri sarım $w_a$ | 240 | Eski tasarımdan koşullu kontrol |
+| Temel sargı faktörü $\xi_1$ | 0,951436 | Eski tasarımdan koşullu kontrol |
+| Gerekli $k_{f1}\Phi_{m1}$ | 0,0717523 Wb | (39b), koşullu |
+| Bir tur başına gerekli EMK | 15,1554 V | Koşullu |
+| Çift kutup grubu başına EMK | 303,1089 V | Eşdeğer grup kabulü |
+
+Bu bölümde eski tur sayısını veya akıyı değiştirmedik ve yeni bir sargı tasarımını kesinleştirmedik. Gerilim denklemini kurduk; sıradaki hesaplar için gereken akı büyüklüğünü belirledik.
+
+**Sıradaki adım:** C.b.2. Alan faktörleri ve fiktif kutup örtme faktörü (s. 24–25 ve devamı), denklemler (40)–(43), Şekil 11–15. Eski $\alpha_i=0{,}65$ ve $b_p/\tau_p=0{,}75$ seçimlerini kaynak eğrilerle kontrol edeceğiz.
 
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–22 ve 175–176. PDF sayfaları: 6–17 ve 92–93.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–23, 175–176 ve 179. PDF sayfaları: 6–17, 92–94.

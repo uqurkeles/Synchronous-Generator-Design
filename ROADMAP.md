@@ -10,6 +10,8 @@
 - [ ] C Stator
   - [x] C.a Sargı yapısı ve ortalama sarım boyu: 180 oluk, 7 oluk adımı, 2,0424 m; denklem (33) ve bağlantı doğrulaması açık
   - [ ] C.b Stator sargısının boyutlandırılması
+    - [x] C.b.1 Endüklenen alternatif EMK: gerilim bağıntısı, eski sarım/faktör ile koşullu akı kontrolü
+    - [ ] C.b.2 Alan faktörleri ve fiktif kutup örtme faktörü
   - [ ] C.c Stator saçları ve dış çap
 - [ ] D Kutup tekerleği
 - [ ] E Magnetik devre
@@ -23,4 +25,4 @@
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor
 
-Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–10 ve Cetvel 2–3 yerel kişisel kopyadan eklenebilir.
+Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–10, Cetvel 2–3 ve denklem (39) kesiti yerel kişisel kopyadan eklenebilir.
