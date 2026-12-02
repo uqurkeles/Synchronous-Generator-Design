@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.46"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.47"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6889,6 +6889,111 @@ Sabit 40 °C yerel hava, h_1=150, nominal 127,013 A ve geometri sabitken h_2 de�
 **Kaynak:** s. 173, Şekil 94. Kitap bobin kılıfı-oluk cidarı oynaklığı, saç paketi uzunluğu, demir ve soğutucu ısı iletkenliğini kritik parametreler olarak verir; oynaklık artışı iletim için olumsuzdur. Şekil 94, çeşitli akım yoğunlukları için stator demir boyu/bobin başı boyu oranına bağlı izin verilebilir paket uzunluğu eğrileridir. Bizde kitabın L/L_1 tanımıyla 0,390/0,6312=0,61787; l'=47,14 mm. Grafik taramasından hassas sınır okunup PASS verilmedi. Stator için temas, paket, λ ve h duyarlılıkları HESAP-173–184'te; rotor için HESAP-191'de ele alındı. Gerçek fan ve termik doğrulama olmadan A–J tasarımı kabul edilmez.
 
 **Tasarım durumu:** J.d.2–3 kitap yöntemlerinin ön hesabı tamamlandı. Rotor nominal senaryosu 130 °C kriterine göre **FAIL (koşullu analitik model)**. Önceki H akım yoğunluğu kontrolünün geçmesi termik kabul değildir. Rotor demirinin ısınması, gerçek hava ağı ve ortak kayıp/verim iterasyonu açık. Sonraki adım J genel termik kapanış: ısı yükü sistem sınırları, soğutma alternatifleri, gerekli debi/basınç, kayıp bütçesi ve H geri kontrolü; daha sonra parametrik CAD/FEM. Geometri henüz değiştirilmedi.
+
+
+### J sonrası genel termik kapanış ve tasarım iterasyonu (HESAP-192–197)
+
+Bu yeni bir Boduroğlu numaralı bölümü değil, A–J hesaplarından türetilen tasarım geri kontrolüdür. Kaynak denklemleri (322), (323)–(324), (335)–(369), (289)–(290), Şekil 90. H'deki 130 °C tarihsel B sınıfı ön kriteri korunur; modern yalıtım sistemi ve gerçek sıcak nokta doğrulanmamıştır. Rotor demiri ve gerçek basınç ağı hâlâ açık. Geometri ve 103 sarım/kutup değiştirilmedi.
+
+#### Birleşik hava ağı (HESAP-192)
+
+HESAP-162,165 ve 190'daki iki paralel dalı statorla seri bağlayan yeni senaryo: 40 °C taze hava → rotor alın → stator bobin başı; diğer dal 40 °C → rotor yan → stator radyal kanal ve demir. Bu topoloji gerçek konstrüksiyonun sonucu değildir. İki stator çıkış bölgesinde eşit ortalama hız varsayımı ile:
+
+$
+\dot V_k=0{,}2807973048 v_k,\quad
+\dot V_b=0{,}3743964064 v_k,\quad
+\dot V_{topl}=0{,}6551937112 v_k
+$
+
+$
+v_{yan}=\dot V_k/0{,}20786849=1{,}3508411v_k
+$
+
+Hava c_h=1171 J/(m³·K) sabit tutuldu. Her bölgede $T_{out}=T_{in}+Q/(c_h\dot V)$ ve $T_h=(T_{in}+T_{out})/2$ alınır. Rotor çıkışı stator girişidir. Her dal için 50 sabit nokta adımı kullanıldı; ısı dengesi sayısal artık kontrolü yapıldı. Fan/rotor basınç ağı çözülmedi, iki dal debi oranı dayatıldı.
+
+#### Hava hızı ve katsayıların güncellenmesi (HESAP-193)
+
+(322) ile $h_y=39{,}4055(v_k/5)^{0{,}75}$; (323)+(324) ile $h_{bobin,k}=49{,}338(v_k/5)^{0{,}61}$ ve $h_{bb}=38{,}1988(v_k/5)^{0{,}61}$. Bobin başı hızının da debi oranıyla arttığı varsayıldı; gerçek yerel hız CAD/CFD ile doğrulanmalıdır. (326) alternatifi 81,80 ve 63,3323 taban katsayıları ile ayrı korunur. Rotor alın h_1=150 sabit; yan h_2 Şekil 90'ın yaklaşık noktaları arasında doğrusal interpolasyon, önceki 6,75421 m/s→55 yuvarlatılmış çalışma noktası başlangıç düğümü; 10→73, 20→115, 30→148, 40→175, 50→200. Eski grafik okumasının sayısal yaklaşımı, yeni deneysel bağıntı değildir.
+
+![Hız ve ısı geçiş katsayıları.](Figures/termik-hiz-katsayilari.svg){width=100%}
+
+#### Rotor ve statorun ortak iterasyonu (HESAP-194)
+
+Her v_k için HESAP-187–189 rotor iki bölgeli diferansiyel çözümü yeniden kurulur; rotor kayıp ve yerel hava değerleri birlikte güncellenir. $T_{in,b}=40+Q_{rot,1}/(c_h\dot V_b)$, $T_{in,k}=40+Q_{rot,2}/(c_h\dot V_k)$. Statorda HESAP-174–177 katsayıları yeniden hesaplanır: h_y=h_ort (322), A_T sabit, H_y=h_y A_y, H_ç=h_y A_ç; d, A_k, c ve 1/A yeni h ile güncellenir. h_Fe=69,058296 W/(m²·K) sabit 0,10 mm eşdeğer temas; h_r1, h_r2 önceki seri direnç modeli. HESAP-180–184 ile (361)–(367) tekrar çözülür.
+
+$
+T_{h,bb}=T_{in,b}+\frac{Q_{bb}}{2c_h\dot V_b},
+\quad T_{h,k}=T_{in,k}+\frac{Q_k+Q_{Fe,topl}+P_{KFe}}{2c_h\dot V_k}
+$
+
+Burada Q_Fe,topl bobinden demire gelen ısı; P_KFe=22,39398 kW temel demir kaybı, yalnız bir kez sayılır. Stator sargı enerji dengesi P_st=Q_bb+Q_k+Q_Fe,topl. Ana modelde nominal rotor 31,049 kW/75 °C, w10=213317,096 ve w20=234002,176 W/m³, α=0,004, λ=380, önceki AC kaynak yaklaşımı ve geometriler korunur. Kutup yüzeyi, cephe konstrüksiyon ve sürtünme kayıpları bu ana sıcaklık modeline henüz dağıtılmadı.
+
+| v_k (m/s) | Toplam debi (m³/s) | Rotor maks. °C | Stator maks. °C | Rotor bakır kW | Stator bakır kW |
+|---:|---:|---:|---:|---:|---:|
+| 5,000 | 3,276 | 174,884 | 113,423 | 40,953 | 35,325 |
+| 8,000 | 5,242 | 145,202 | 95,305 | 38,077 | 33,453 |
+| 10,000 | 6,552 | 134,224 | 89,072 | 37,015 | 32,823 |
+| 10,905 | 7,145 | 130,000 | 86,962 | 36,607 | 32,611 |
+| 11,000 | 7,207 | 129,581 | 86,760 | 36,566 | 32,590 |
+| 12,000 | 7,862 | 125,384 | 84,810 | 36,161 | 32,395 |
+| 13,000 | 8,518 | 121,568 | 83,139 | 35,792 | 32,228 |
+| 14,000 | 9,173 | 118,082 | 81,691 | 35,455 | 32,084 |
+| 15,000 | 9,828 | 115,004 | 80,421 | 35,158 | 31,958 |
+| 16,000 | 10,483 | 112,632 | 79,297 | 34,929 | 31,848 |
+| 18,000 | 11,793 | 108,317 | 77,394 | 34,512 | 31,661 |
+| 20,000 | 13,104 | 104,489 | 75,841 | 34,142 | 31,509 |
+
+![Birleşik rotor ve stator sıcaklıkları.](Figures/termik-hiz-sicaklik-optimizasyonu.svg){width=100%}
+
+Nominal 130 °C model sınırı v_k=10,905291 m/s, V_topl=7,145078 m³/s, yan hız=14,731315 m/s, h_2=92,871523 W/(m²·K). Önceki sabit hava h_2=88,70 hedefinin üzerinde. Nominal %5 akım payında sınır v_k=13,666414 m/s, V=8,954148 m³/s. +%5 gerilim ve %5 paylı akım sürekli istenirse v_k≈24,6690 m/s, V≈16,1630 m³/s model eşiği; bu yüksek hızda deneysel geçerlilik, basınç ve mekanik koşullar ayrıca doğrulanmadan uygulanmaz.
+
+#### 15 m/s ön aday ve enerji kontrolü (HESAP-195)
+
+15 m/s yalnız karşılaştırma adayıdır; fan satın alma/nihai geometri kararı değildir. V_k=4,211960, V_b=5,615946, V_topl=9,827906 m³/s (35380,46 m³/h), v_yan=20,262617 m/s. h_y=89,825115, h_bb=74,660980, h_bobin,k=96,432962, h_rot,yan=115,866636 W/(m²·K).
+
+| Büyüklük | Ana model |
+|---|---:|
+| Rotor ortalama / maksimum | 114,14193 / 115,00390 °C |
+| Stator ortalama / maksimum | 74,40266 / 80,42053 °C |
+| Orta paket maksimum demir | 75,83023 °C |
+| Rotor kaybı | 35,157962 kW |
+| Stator kaybı | 31,958359 kW |
+| Rotor alın / yan ısı | 13,664768 / 21,493194 kW |
+| Rotor çıkışı, alın / yan dal | 42,07789 / 44,35773 °C |
+| Stator ortalama yerel hava, baş / kanal | 43,84348 / 47,51355 °C |
+| Stator çıkışı, baş / kanal | 45,60906 / 50,66938 °C |
+
+Stator bobin başından havaya 23,221960 kW, kanal bobininden 2,452103 kW, bobinden demire 6,284297 kW. Toplam radyal stator dalı 2,452103+6,284297+22,39398=31,13038 kW. Sargı enerji artığı 10⁻⁸ W altında. Toplam modellenen ısı 35,157962+31,958359+22,39398=89,510301 kW. Fan ısısı ve diğer makine kayıpları hariç.
+
+![15 m/s adayı, dal debileri ve sıcaklıklar.](Figures/termik-birlesik-hava-agi.svg){width=100%}
+
+Aynı akışta nominal %5 paylı rotor 124,10738 °C ort., 125,08722 °C maks., 39,88348 kW; +%5 gerilim paylı rotor 158,69898 / 160,09065 °C, 56,28637 kW. Bu nedenle tüm çalışma aralığı termik PASS değildir. Maksimum uyarma sürekli mi geçici mi, görev süresi ve geçici termik kapasite açık. (326) stator alternatifi 77,40005 °C maksimum ve 31,489364 kW; rotor değişmez. 6,68592 kW kutup yüzey kaybı yan dalda ve 9,10795 kW cephe metal kaybı alın dalında rotor sonrasında stator öncesi havaya eklenirse stator maks. 81,90749 °C; rotor sıcaklığı bu duyarlılıkta değişmez, gerçek rotor demir-bakır ısıl kuplajı değildir.
+
+![15 m/s için çalışma noktaları.](Figures/termik-aday-rotor-calisma-noktalari.svg){width=100%}
+
+#### Fan gücü ve toplam kayıp (HESAP-196)
+
+Türetilen akış gücü $P_{fan,el}=\dot V_{topl}\Delta p/\eta_{fan,topl}$, burada toplam verim elektrik girişinden akış gücüne. Δp gerçek sistem eğrisinden bulunmalı; 0,60 ve 250/500/1000 Pa yalnız senaryo. 15 m/s için sırasıyla 4,09496 / 8,18992 / 16,37984 kW. Sabit geometrik dirençte yaklaşık Δp∝V² ve P∝V³; 5→15 m/s aynı direnç varsayımında debi üç kat, güç yaklaşık 27 kat. Bu, gerçek basınç kaybı hesabının yerine geçmez.
+
+I.e (289)–(290): P_uyarma=1,05 P_rot/0,95. Önceki 38,08990 kW bilinen boşta ve 9,10795 kW cephe metal kaybı korunur. Rotor bakırı uyartım grubunda zaten dahil. 5 m/s birleşik durumda P_uyarma=45,26363 kW, toplam 127,78648 kW, verim %94,31501 (fan hariç). 15 m/s adayında 38,85880 kW, toplam 118,01501 kW, %94,72680. Eski 75 °C referansı 113,203282 kW, %94,931. Yuvarlatılmış 31,049 kW ile eski uyarma kaybında 0,00049 kW fark oluşur; eski tarihsel kayıt değiştirilmedi.
+
+| 15 m/s fan basıncı | Fan elektrik kW | Toplam bilinen sistem kaybı kW | Koşullu verim |
+|---:|---:|---:|---:|
+| 250 Pa | 4,095 | 122,110 | %94,554 |
+| 500 Pa | 8,190 | 126,205 | %94,381 |
+| 1000 Pa | 16,380 | 134,395 | %94,039 |
+
+5 m/s fan hariç referansa göre sargı ve uyarma kaynaklı toplam tasarruf 9,77147 kW. Aday fan gücü tek başına bu değere eşit olduğunda Δp≈596,55 Pa (0,60). Bu yalnız muhafazakâr karşılaştırma; asıl fark P_fan,15−P_fan,5 olup iki çalışma noktasının basınç ve verim eğrileri gerekir. Eski I.c 9,010 kW içinde rotor hava sürtünmesi bulunur; harici fanın aynı kayıp kaleminde olup olmadığı ayrıştırılmalı; burada harici fan ek güç senaryosu olarak tutuldu. Bilinen kayıplarla verim nihai garanti değildir.
+
+![Fan basıncı duyarlılığı, 15 m/s.](Figures/termik-fan-basinc-verim.svg){width=100%}
+
+#### H geri kontrolü ve ısı yükü sistem sınırı (HESAP-197)
+
+Nominal I_m=127,013 A, aday P_rot=35,157962 kW: R_m=P/I²≈2,17935 Ω; U_m=P/I≈276,806 V; %5 bağlantı düşümü yaklaşımıyla U_besleme≈291,37 V (<400 V ön sınırı). Nominal %5 akım payında ≈314,80 V; +%5 gerilim paylı ≈391,81 V, ancak termik FAIL. HESAP-120'nin 400 V kabulü AVR dinamik zorlama ve gerçek uyartıcı seçimi değildir.
+
+Makine içindeki bilinen kayıplar: 22,39398 demir +6,68592 kutup yüzeyi +9,010 sürtünme/yatak +9,10795 cephe metal +31,958359 stator bakır +35,157962 rotor bakır =114,314171 kW. Bunların tamamı havaya girerse karışmış çıkış 49,933 °C (40 °C giriş); yatak kaybı/harici fan/uyartıcı sınırı nedeniyle gerçek ısı yükü farklı olabilir. 89,510301 kW modellenen ısı ile karışmış çıkış yaklaşık 47,78 °C. Uyartıcı ve bağlantı kaybı tekrar rotor kaybına eklenmez.
+
+**Karar:** 15 m/s ve 9,828 m³/s aday olarak saklandı, 130 °C nominal model hedefi sağlandı fakat paylı maksimum sürekli görev sağlanmadı. Henüz hava ağı, fan basıncı, rotor demir sıcaklığı, yalıtım ve temas, gerçek sıcak nokta, geçici uyarma görevi, ek kayıplar ve FEM/CFD doğrulanmadı. J kapanış ön optimizasyon seviyesinde, tasarım onaylanmadı. Sonraki adım: bütün A–J hesaplarının parametrik veri setine aktarımı ve geometri/CAD; akış kesitleri ile fan basıncı için gerçek geometri, rotor termik tasarım geri kontrolü. Mevcut A–J değerleri korunur ve yeni aday eski varsayımların üstüne yazılmaz.
 
 
 # Kaynaklar

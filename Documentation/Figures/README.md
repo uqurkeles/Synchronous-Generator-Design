@@ -94,3 +94,6 @@ v0.45: kanal-bobin-isi-yolu.svg, kanal-bobin-indirgenmis-h.svg, stator-esdeger-u
 
 
 v0.46: rotor-sargi-termik-geometri.svg, rotor-birlesik-sicaklik-profili.svg, rotor-yan-sogutma-duyarlilik.svg, rotor-calisma-noktasi-sicaklik.svg, rotor-hava-on-isinma.svg — rotor sargısı, sıcaklık profili, çalışma noktaları, yan soğutma duyarlılığı ve koşullu hava ön ısınması.
+
+
+v0.47: termik-birlesik-hava-agi.svg, termik-hiz-katsayilari.svg, termik-hiz-sicaklik-optimizasyonu.svg, termik-fan-basinc-verim.svg, termik-aday-rotor-calisma-noktalari.svg — ortak hava ağı, hız/katsayı, sıcaklık, çalışma noktaları ve fan basınç duyarlılığı.
