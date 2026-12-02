@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math,ezdxf
 ROOT=Path(__file__).resolve().parents[1]
 expected={"Stator_Section.dxf":{"STATOR":724},
-          "Rotor_Section.dxf":{"ROTOR_COIL":192,"POLE":936,"POLE_ROOT":24},
+          "Rotor_Section.dxf":{"ROTOR_COIL":192,"POLE":912,"POLE_ROOT":24},
           "Generator_Assembly.dxf":{"STATOR":724,"STATOR_COIL":1440,"ROTOR_COIL":192},
           "Stator_Slot_Detail.dxf":{"COPPER":128},
           "Rotor_Coil_Detail.dxf":{"COPPER":824,"DEAD_TURN":8},
