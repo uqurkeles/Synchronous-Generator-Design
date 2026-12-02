@@ -102,3 +102,7 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [ ] FEM-001 çözüm, mesh yakınsaması ve sonuç doğrulaması. FEM-002–005 bekliyor.
 
 - [x] FEM hava aralığı CSV Fourier işleme ve karşılaştırma tablosu hazır. Sayısal FEM sonuçları bekliyor.
+
+## Güncel CAD ve ileri doğrulama sırası
+
+[Validation/VALIDATION_PLAN.md](Validation/VALIDATION_PLAN.md) adım adım CAD, FEMM, RMxprt, Maxwell, FreeCAD, termik, CFD ve mekanik doğrulama planıdır. DXF okuyucu testi başarılı. CAD-000 mühendislik kontrolü ve gerçek solver çıktıları bekliyor. Bu güncelleme hesapları değiştirmez.
