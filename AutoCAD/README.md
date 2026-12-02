@@ -28,3 +28,7 @@ Rotor_Technical_Drawing.dxf sunum dosyasıdır. Rotor_Section.dxf ham geometri o
 ## CAD-003
 
 Stator_Slot_Technical_Drawing.dxf, 32 kısmi iletken ve iki bobin yanının ölçülendirilmiş ön tasarım çizimi. `node AutoCAD/generate_slot_sheet.cjs` ile yeniden üret. Ana görünüş 1:1, D detayı 8x. A3 yatay plot. CAD-002 gerçek PDF doğrulaması ../Validation/CAD-002_plot.md.
+
+## CAD-004
+
+Rotor_Coil_Technical_Drawing.dxf, 103 aktif ve bir ölü sarımlı bobinin iki kesit yüzü. `node AutoCAD/generate_rotor_coil_sheet.cjs` ile yeniden üret. Ana görünüş 1:1, F detayı 16x ve kırpılmış şerit genişliği. A3 yatay plot. Pabuç mekanik uyumu açık. CAD-003 gerçek PDF doğrulaması ../Validation/CAD-003_plot.md.

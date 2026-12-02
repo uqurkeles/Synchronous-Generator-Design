@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.60"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.61"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7661,6 +7661,47 @@ Brüt oluk bakır doluluk oranı yüzde 25,397. Bu oran yüksek gerilim ana yal�
 ![CAD-003 stator oluk ve kısmi iletken teknik resmi. Ortak DXF çizgilerinden üretilen ön izleme.](Figures/cad003-slot.svg){width=100%}
 
 Stator_Slot_Technical_Drawing.dxf dosyasında ana görünüş 1:1, D detayı sekiz kat büyütülmüştür. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel ve A3 baskı kontrolü bekliyor.
+
+
+## CAD-004. Rotor uyarma sargısı teknik resmi
+
+CAD-003 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-003_Stator_Slot.pdf) incelendi. Tek sayfada oluk ölçüleri, iki bobin yanı, tek iletken detayı ve antet okunabilir. Doğrulama kaydı Validation/CAD-003_plot.md dosyasındadır.
+
+HESAP-116–119 ve Boduroğlu s. 104–108, Şekil 55, (219), s. 199–200 örneği ile belirlenen tek tabakalı yassı bakır şerit bobini kullanıyoruz. Rotor_Coil_Detail.dxf ham geometrisindeki 860 çizgi korunuyor. E detayında her iki bobin yanı ve çekirdek gösterilir. F detayı bir sarımın radyal yerleşim adımını büyütür, bakır şeridin tam genişliğini göstermez.
+
+| Büyüklük | Değer |
+|---|---:|
+| Kutup çekirdeği genişliği | 171,5 mm |
+| Brüt çekirdek yüksekliği | 157,6 mm |
+| Çekirdek yalıtımı | 2,5 mm |
+| Bakır şerit | 34 × 1 mm |
+| Sarımlar arası yalıtım | 0,2 mm |
+| İşleme payı | 0,05 mm |
+| Aktif / ölü sarım | 103 / 1 |
+| Yerleşim yüksekliği | 130 mm |
+| Bir uç destek yığını | 5 mm çelik + 4,5 mm yalıtım |
+| Toplam yükseklik | 149 mm |
+| Bobin dış genişliği | 244,5 mm |
+
+$$
+t_s=1+0{,}2+0{,}05=1{,}25\ \mathrm{mm},\qquad
+h_{bobin}=104t_s=130\ \mathrm{mm}
+$$
+
+$$
+h_{toplam}=130+2(5+4{,}5)=149\ \mathrm{mm},\qquad
+h_{kalan}=157{,}6-149=8{,}6\ \mathrm{mm}
+$$
+
+Ölü sarım elektriksel aktif sarım değildir. 104 yerleşim adımı için 130 mm ayrılır. Ham DXF'de destek ve uç yalıtımı tek bölgeydi. Sunum çiziminde 5 mm çelik ve 4,5 mm yalıtım sınırı ayrı çizgiyle gösterildi. F detayında 0,05 mm işleme payı fiziksel yalıtım olarak tanımlanmaz.
+
+24 bobinin seri bağlanmasıyla 2472 aktif sarım elde edilir. Bakır kesiti 34 mm² ve nominal uyarma akımı 127,013 A. Nominal akım yoğunluğu yaklaşık 3,736 A/mm². HESAP-119 ortalama sarım yolu 1225,522 mm. Bu, yuvarlatılmış ofset yol kabulüdür ve gerçek köşe radyüsü doğrulanmadı.
+
+Bobin dış genişliği 244,5 mm ile önceki nominal pabuç uç kirişinin yaklaşık 244,541 mm olması arasındaki fark yalnız 0,041 mm. Bu fark montaj açıklığı değildir. Pabuç altındaki gerçek destek yüzeyi ve toleranslar ile merkezkaç dayanımı belirlenmeden mekanik uyum onaylanamaz. Yalıtım malzemesi ve bağlantı biçimi açık.
+
+![CAD-004 rotor uyarma sargısı teknik resmi. DXF ile aynı çizgilerden üretilen ön izleme.](Figures/cad004-rotor-coil.svg){width=100%}
+
+E detayındaki iki kesit aynı bobinin karşılıklı yanlarını gösterir, iki ayrı bobin değildir. Ana görünüş 1:1, F detayının radyal büyütmesi 16 kattır. A3 yatay gerçek AutoCAD baskı kontrolü bekliyor.
 
 # Kaynaklar
 
