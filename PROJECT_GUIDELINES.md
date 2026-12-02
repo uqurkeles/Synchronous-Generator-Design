@@ -13,3 +13,6 @@ Her tamamlanan hesap grubu GitHub'a anlamlı bir commit ile eklenir. Henüz çal
 Sohbette hesapları öğretmek için kullanılan açıklayıcı çizimler, karşılaştırma grafikleri ve ölçü şemaları da ilgili rapor bölümünde yer almalı. Etkileşimli sohbet grafikleri rapor için aynı verilerle statik SVG olarak hazırlanır. Kullanıcı yalnızca git pull çalıştırır; tüm dosyalar ve commit işlemleri depoda tamamlanır.
 
 Kullanıcının 1 Aralık 2026 güncellemesi: rapor bizzat ders defteri olarak kullanılacak; yeni bölümlerde ayrı “Defterine yaz” başlığı veya tekrarlı not kutusu kullanılmayacak. Öğretici anlatım ve hesaplar doğrudan bölümde bulunacak.
+
+
+2 Aralık 2026 güncellemesi: Rapor bir ders defteridir. Doğal Türkçe ve birinci tekil/çoğul kişiyle, önce neyi niçin hesapladığımızı açıklayarak ilerle. Cümlelerde noktalı virgül ve uzun çizgi kullanma. Sembolleri tanımla, kitap formüllerini ve sonuçları koru. Blok denklemleri mutlaka çift dolar işaretli ayrı satırlarla yaz. Her commit öncesi denklem ve görsel yolu kontrolü yap, PDF render sonucunu doğrulamadan tamamlandı deme.

@@ -1,0 +1,36 @@
+name: Report render and math check
+on:
+  push:
+    paths:
+      - 'Documentation/**'
+      - '.github/workflows/report-render.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Check equation delimiters and figures
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path('Documentation/Design_Report.qmd')
+          s = p.read_text(encoding='utf-8')
+          assert not re.search(r'^\$\s*$', s, re.M), 'Single dollar block delimiter'
+          assert len(re.findall(r'^\$\$\s*$', s, re.M)) % 2 == 0
+          for x in re.findall(r'\]\((Figures/[^)]+)\)', s):
+              assert (p.parent / x).is_file(), x
+          print('Equation delimiters and figure paths OK')
+          PY
+      - name: Render Quarto Typst PDF
+        working-directory: Documentation
+        run: quarto render Design_Report.qmd --to typst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Design_Report
+          path: Documentation/Design_Report.pdf
+          if-no-files-found: error
