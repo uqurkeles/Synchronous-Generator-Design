@@ -10,3 +10,7 @@
 Kaynak parametreleri değiştirmeden yeniden üretmek için Node.js ile depo kökünde `node AutoCAD/generate_geometry.cjs`. Bu sürüm mevcut geometriye özgü, üretim toleranslarını doğrulamaz. Geometry checks: ../Validation/cad_geometry_checks.json.
 
 Rotor alın bobinleri eksenel kesitte kutup boyunun dışında gösterilir. Boyunduruk eksenel boyu geçici olarak 380 mm kabul edildi. DXF R12 birim bilgisi saklamaz, sayısal koordinatlar mm olarak hazırlanmıştır.
+
+## CAD-000
+
+`python Validation/check_geometry.py` gerçek DXF ölçülerini denetler (ezdxf gerekli). AutoCAD'de Generator_Assembly.dxf aç, ZOOM Extents ve AUDIT çalıştır. Stator_Slot_Detail.dxf ve Rotor_Coil_Detail.dxf ayrıntılarını gözden geçir. Geometrik ön kontrol üretim onayı değildir.

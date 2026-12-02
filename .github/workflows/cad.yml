@@ -19,8 +19,11 @@ jobs:
           python-version: '3.12'
       - run: pip install ezdxf
       - name: Parse and audit DXF
-        run: python Validation/check_cad.py
+        run: |
+          python Validation/check_cad.py
+          python Validation/check_geometry.py
       - name: Reproduce generated geometry
         run: |
           node AutoCAD/generate_geometry.cjs
           python Validation/check_cad.py
+          python Validation/check_geometry.py

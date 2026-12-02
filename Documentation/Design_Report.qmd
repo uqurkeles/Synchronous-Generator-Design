@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.56"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.57"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7560,6 +7560,33 @@ AutoCAD klasöründe altı DXF dosyası bulunuyor. Çizimler mm cinsinden 1:1 mo
 İlk FEMM modelinde tam makineyi kullanıyoruz. Böylece henüz doğrulanmayan sargı periyodikliğiyle uğraşmadan boşta alanı inceleyebiliriz. Stator akımı sıfır, rotor uyarma akımı 56,78146 A. 48 rotor bobin kesitinde işaretli 103 sarım tanımlanıyor. Etkin derinlik 372,857 mm. Yaklaşık B–H eğrileri E bölümünden geliyor. Dış hava sınırı stator dış yarıçapının 200 mm ötesinde ve A=0. No_Load.lua betiği modeli oluşturur, çözer ve hava aralığı radyal B değerlerini CSV olarak kaydeder. FEMM çözücüsü bu ortamda çalıştırılamadı. Bu nedenle henüz FEM sonuçları veya yakınsama doğrulaması yok. İlk çözümden sonra ekran görüntüsünü, CSV verisini ve analitik karşılaştırmayı ekleyeceğiz.
 
 FEMM çözümü elde edildiğinde airgap_B.csv dosyasından temel harmonik endüksiyonunu Fourier analiziyle hesaplayacağız. (41) ile temel kutup akısı ve (39b) ile yaklaşık hat gerilimi bulunur. FEMM/analyze_airgap.py bu işlemi yapar. Validation/analytical_vs_fem.csv dosyasında analitik referansları koruyoruz. FEM sonuçları çözüm elde edilene kadar boş bırakıldı. DXF dosyaları bağımsız ezdxf okuyucusu ile kontrol edilecek. Bu kontrol AutoCAD uygulamasında görsel inceleme veya FEMM çözümü değildir.
+
+
+## CAD-000. Geometrik tasarım kontrolü
+
+İlk DXF çizimleri hazır olsa da bunları doğrudan üretim resmi olarak kullanmıyoruz. Önce çizgileri, yayları ve sargı bölgelerini önceki analitik hesaplarla karşılaştırıyoruz. Ölçüler mm cinsinden, model uzayında 1:1.
+
+| Kontrol | Sonuç |
+|---|---:|
+| Stator iç / dış çap | 2521 / 2951 |
+| Oluk sayısı / adımı | 180 / 2 derece |
+| Oluk genişliği / derinliği | 18 / 105 |
+| Stator iç kontur kenarı | 720, kapalı |
+| Rotor kutup sayısı / adımı | 24 / 15 derece |
+| Rotor tepe çapı | 2511 |
+| Kutup orta / uç hava aralığı | 5 / 13,06563 |
+| Stator bobin bölgesi | 360 |
+| Rotor bobin bölgesi | 48 |
+| Rotor komşu bakır bölgeleri en küçük açıklığı | 36,39568 |
+| Stator paketleri / kanalları | 7 / 6 |
+
+HESAP-038 ve (65) ile 17,76 mm oluk genişliği ihtiyacı bulmuştuk. Mevcut 18 mm genişlikte 0,24 mm ilave pay var. 1,2 mm işleme payı zaten hesaba dahil. HESAP-039 ve (66) ile 80,58 mm minimum derinlik gerekiyor. 105 mm olukta kalan 24,42 mm ilave destek ve dolgu bölgesinin konumu henüz kesin değil. İki bobin paketinde toplam 32 adet 5 × 3 mm kısmi iletken var. Birleşik çizimde ayrı iletkenler yerine 30,24 × 11,76 mm bobin paketleri bulunuyor. Oluk detayında iletkenler ve ana yalıtım ayrıca gösteriliyor. Düz oluk tabanı nedeniyle boyunduruk orta eksende 110 mm, taban köşesinde 109,97034 mm. Bu fark geometri yaklaşımından kaynaklanıyor.
+
+Kutup (85) profili 33 noktadan oluşturulmuş. Komşu bakır bölgelerinin en yakın mesafesi çizimde 36,39568 mm. H bölümündeki 130 mm bobin paketi ve iki adet 9,5 mm destek kabulüyle toplam 149 mm kullanılıyor. 157,6 mm brüt çekirdek yüksekliğinden 8,6 mm kalıyor. Bakır bölgelerinin açıklığı mekanik destek, yalıtım ve montaj toleransı dahil gerçek minimum açıklık değildir.
+
+Eksenel kesitte 390 mm boy, yedi adet 47,142857 mm sac paketi ve altı adet 10 mm kanal korunuyor. Gerçek stator bobin başı çıkıntısı, mil, amortisör ve destek tasarımı açık. Bunları kesin ölçü olarak eklemiyorum.
+
+Validation/check_geometry.py dosyası mevcut DXF çizgilerinden kontur bağlantılarını, oluk ölçülerini, kutup profil noktalarını, bakır bölgelerini ve paket aralıklarını ölçer. Rotor bakır dikdörtgenleri arasındaki çakışmayı ayırıcı eksen testiyle kontrol eder. Bu test gerçek AutoCAD ekran kontrolü ve bütün mekanik kesişmelerin doğrulanması yerine geçmez. CAD-001 stator ölçülendirme aşamasından önce AutoCAD'de modelin açılması ve görsel kontrol gerekiyor.
 
 # Kaynaklar
 
