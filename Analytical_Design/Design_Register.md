@@ -1,3 +1,5 @@
+> **Tarihsel kayıt (30 Kasım 2026):** Bu dosyadaki eski değerler güncel tasarım girdisi değildir. v0.47 raporundan türetilen `parameters.json` ve `calculation_index.csv` kullanılır. E–I referansları henüz yeniden hesaplanmıyor.
+
 # ELK 516 — Senkron generatör analitik tasarım ana kaydı
 
 **Durum:** Ön tasarım, 30 Kasım 2026. Bu kayıt güncel Boduroğlu hesaplarından derlenmiştir; eski R06–R11 sayısal sonuçları yeni analitik sonuçların yerine geçirilmemiştir. Tam A–J hesap defteri değildir.

@@ -97,3 +97,6 @@ v0.46: rotor-sargi-termik-geometri.svg, rotor-birlesik-sicaklik-profili.svg, rot
 
 
 v0.47: termik-birlesik-hava-agi.svg, termik-hiz-katsayilari.svg, termik-hiz-sicaklik-optimizasyonu.svg, termik-fan-basinc-verim.svg, termik-aday-rotor-calisma-noktalari.svg — ortak hava ağı, hız/katsayı, sıcaklık, çalışma noktaları ve fan basınç duyarlılığı.
+
+
+v0.48: parametrik-model-akisi.svg — ilk hesap modelinin kapsamı.

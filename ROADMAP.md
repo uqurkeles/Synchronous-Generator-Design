@@ -77,6 +77,10 @@
     - [x] J termik kapanış ön optimizasyonu (HESAP-192–197): 15 m/s, 9,828 m³/s aday; rotor nominal maks. 115,00 °C, %5 akım paylı 125,09 °C; +%5 gerilim paylı 160,09 °C FAIL; fan hariç %94,727
     - [ ] J doğrulama: gerçek hava ağı ve fan basıncı, rotor demiri ve sıcak nokta, maksimum uyarma görev süresi, ek kayıplar, termik FEM/CFD; aday kesinleşmedi
 - [ ] Python parametrik hesapları ve CAD
+  - [x] A–J 197 hesap kimliği indeksi, anma/geometri modülü ve sabit E–I referanslı J iterasyonu (v0.48)
+  - [ ] E–I formüllerinin yeniden hesaplanması, B–H/grafik verileri, tüm bağımlılıkların doğrulanması
+  - [ ] Geometri değişiminde termik yeniden boyutlandırma, CAD üretimi
+  - [ ] Python regresyon çalıştırma sonucu ve PDF render doğrulaması
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)
 - [ ] Nihai rapor

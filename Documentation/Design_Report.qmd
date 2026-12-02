@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.47"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.48"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6994,6 +6994,20 @@ Nominal I_m=127,013 A, aday P_rot=35,157962 kW: R_m=P/I²≈2,17935 Ω; U_m=P/I�
 Makine içindeki bilinen kayıplar: 22,39398 demir +6,68592 kutup yüzeyi +9,010 sürtünme/yatak +9,10795 cephe metal +31,958359 stator bakır +35,157962 rotor bakır =114,314171 kW. Bunların tamamı havaya girerse karışmış çıkış 49,933 °C (40 °C giriş); yatak kaybı/harici fan/uyartıcı sınırı nedeniyle gerçek ısı yükü farklı olabilir. 89,510301 kW modellenen ısı ile karışmış çıkış yaklaşık 47,78 °C. Uyartıcı ve bağlantı kaybı tekrar rotor kaybına eklenmez.
 
 **Karar:** 15 m/s ve 9,828 m³/s aday olarak saklandı, 130 °C nominal model hedefi sağlandı fakat paylı maksimum sürekli görev sağlanmadı. Henüz hava ağı, fan basıncı, rotor demir sıcaklığı, yalıtım ve temas, gerçek sıcak nokta, geçici uyarma görevi, ek kayıplar ve FEM/CFD doğrulanmadı. J kapanış ön optimizasyon seviyesinde, tasarım onaylanmadı. Sonraki adım: bütün A–J hesaplarının parametrik veri setine aktarımı ve geometri/CAD; akış kesitleri ile fan basıncı için gerçek geometri, rotor termik tasarım geri kontrolü. Mevcut A–J değerleri korunur ve yeni aday eski varsayımların üstüne yazılmaz.
+
+
+
+# Parametrik hesap modeline geçiş — aşama 1
+
+Boduroğlu A–J hesapları HESAP-001–197 olarak v0.47 sabit kaynak sürümünde indekslendi. Analytical_Design/calculation_index.csv tüm hesap kimliklerini ve kaynak satırlarını tutar. Eski Design_Register.md güncel kaynak değildir. Bu aşamada bütün 197 formülün kodlandığı iddia edilmez.
+
+![Parametrik modelin ilk kapsamı.](Figures/parametrik-model-akisi.svg){width=100%}
+
+Analytical_Design/parameters.json anma girdileri, seçilen geometri, termik kabuller ve E–I referans sonuçlarını ayırır. design_model.py standart Python ile anma akımı/gücü, kutup sayısı, D=2pτ_p/π (mm yuvarlatılmış), D_r=D−2δ_0, stator dış çapı, (27)–(30) fiktif boy, sargı/iletken sayıları, (32) sarım uzunluğu, (85) kutup ucu boşluğu, rotor boyunduruk çapları, HESAP-119 sarım yolu, HESAP-162 ve 165 akış kesitlerini yeniden hesaplar. Örneğin δ_0 5→6 mm olursa D_r 2511→2509 mm olur; fiktif boy da değişir. Ancak E–I henüz parametrik çözülmediğinden, değişen geometri/anma ile termik çözüm otomatik engellenir.
+
+Termik modül önceki v0.47 ortak iki-dal akış ve iki-bölge diferansiyel çözümünü uygular. Hava hızı 5–25 m/s, üç uyarma akımı, iki stator konveksiyon modeli, fan basıncı değiştirilebilir; hesaplanmış geometri ve dondurulmuş referans kayıplar ayrı JSON alanlarıdır. 15 m/s adayında rapor referansı rotor 115,00 °C, stator 80,42 °C, 118,015 kW fan hariç kayıp; 500 Pa ve %60 fan toplam verimi ile %94,381 sistem verimi. Bunlar regresyon testlerinin referanslarıdır; model testleri deneysel doğrulama değildir. Testler sıcaklık/akı sürekliliği, enerji dengesi, nominal ve maksimum uyarma durumları ve geometri değişikliği korumasını içerir. Python test çalıştırma durumu bu commit sırasında henüz doğrulanmadı; CI iş akışı eklendi.
+
+Sonraki aşama E–I formülleri, B–H eğrileri ve bağımlılıkları yeniden hesaplayan modüller; ardından gerçek CAD kesiti. Rotor termik uygunluğu ve amortisör, fan, malzeme, mekanik doğrulama açık.
 
 
 # Kaynaklar
