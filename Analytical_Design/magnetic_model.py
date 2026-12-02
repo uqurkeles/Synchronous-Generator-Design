@@ -31,7 +31,7 @@ def tooth_solution(B_apparent, kd, points):
     H=field_strength(points,B)
     return B,H,B+c*H-B_apparent
 
-def magnetic(cfg,B_gap=None,voltage=None):
+def magnetic(cfg,B_gap=None,voltage=None,*,extended=False):
     g=geometry(cfg); d=cfg["geometry"]; r=cfg["rated"]
     for key in ("slots","coil_pitch_slots","pole_cover"):
         if d[key]!=BASE["geometry"][key]:
@@ -52,7 +52,8 @@ def magnetic(cfg,B_gap=None,voltage=None):
         voltage=r["U_LL_V"] if voltage is None else voltage
         B_gap=voltage/U_per_T
     U=B_gap*U_per_T
-    if not 0<=U<=min(r["U_LL_V"],6300)+1e-6:
+    upper=8000 if extended else min(r["U_LL_V"],6300)
+    if not 0<=U<=upper+1e-6:
         raise ValueError("No extrapolation beyond rated or original 6300 V OCC")
     if d["rotor_turns"]<=0:
         raise ValueError("Positive field turns required")
@@ -99,12 +100,12 @@ def magnetic(cfg,B_gap=None,voltage=None):
     Vp=2*d["pole_height_mm"]/10*field_strength(BH["lamination"],Bp)
     Vr=math.pi*g["rotor_yoke_OD_mm"]/10/g["poles"]*field_strength(BH["cast_steel"],Br)
     mmf=Vs+Vp+Vr
-    return {"status":"approximate_BH_no_load_only","B_gap_T":B_gap,"U_LL_V":U,
+    return {"status":"approximate_extended_OCC" if extended else "approximate_BH_no_load_only","B_gap_T":B_gap,"U_LL_V":U,
             "carter":kc,"gap_effective_mm":kc*gap,"flux_Wb":phi,"fundamental_flux_Wb":kf*phi,
             "B_tooth_apparent_T":Bapp,"B_tooth_T":Bd,"H_tooth_A_cm":Hd,"tooth_residual_T":res,
             "B_stator_yoke_T":Bba,"B_pole_T":Bp,"B_rotor_yoke_T":Br,
             "leakage_geometry_cm":{"ap":ap,"aco":aco,"hp0":hp0,"bp":bp},
-            "leakage_paths_Wb":leaks,"leakage_Wb":leak,"leakage_alt_Wb":2*Vs*(altp+altc)*1e-8,
+            "leakage_permeance_Vs_A":sum(paths)*1e-8,"leakage_paths_Wb":leaks,"leakage_Wb":leak,"leakage_alt_Wb":2*Vs*(altp+altc)*1e-8,
             "leakage_pct":100*leak/phi if phi else 0.,
             "mmf_At":{"air_gap_pair":Vd,"teeth_pair":Vt,"stator_yoke":Vba,
                       "pole_pair":Vp,"rotor_yoke":Vr,"stator_total":Vs,"total_pair":mmf},

@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.51"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.52"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7253,6 +7253,88 @@ python Analytical_Design/electrical_model.py --gap-mm 6 --steady-only
 ~~~
 
 Geometrisi değiştirilen makine için yalnız sürekli rejim duyarlılığına izin veriyorum. Geçici model mevcut geometri ve anma değerleriyle sınırlandırıldı. Amortisör tasarımı, doyum, alan faktörü ve gerçek üç boyutlu bobin başı geometrisi açık. G–I yükte uyarma ve kayıp hesapları henüz yeniden hesaplanmıyor. Termik modelin geometri değişikliği koruması devam ediyor.
+
+
+## Parametrik yükte uyarma ve rotor sargısı modeli (Aşama 4)
+
+E ve F modellerinden gelen sonuçları G ve H bölümlerine bağlıyoruz. HESAP-106–121, s. 98–108, (201)–(219) ve Şekil 52–54 bu hesabın temelini oluşturuyor. 0,8 gecikmeli güç faktörünü ana senaryo olarak koruyorum. Program mevcut geometri ve anma değerleriyle, %0–100 görünür yük, 0,8–1 güç faktörü ve ±%5 hat gerilimi aralığında çalışır. Bu aralık gerçek kapasite eğrisi değildir.
+
+### Yükte fazörler ve endüvi reaksiyonu
+
+(201) ile endüvi MMK'sını gerçek yük akımından hesaplıyoruz. Şekil 52'deki fazör yapımını karmaşık sayılarla uygulayalım:
+
+$$
+\underline E=\underline U+(R_a+jX_{\sigma a})\underline I,\qquad
+\underline{OD}=\underline E+jX_{aq}\underline I
+$$
+
+$$
+E_D=\operatorname{Re}(\underline E e^{-j\arg(OD)}),\qquad
+\psi=\arg(OD)+\varphi
+$$
+
+Nominal 6300 V ve 0,8 gecikmeli yükte $\varphi=36{,}8699^\circ$, $\psi=59{,}0588^\circ$ ve $E_D=3970{,}9596$ V/faz buluyoruz. (204) ile $\Theta'_{ad}=8992{,}555$ At. DC stator direnci 75 °C referansında kullanılıyor. AC direnç düzeltmesi I bölümüne bırakıldı.
+
+ED'nin hat eşdeğeri yaklaşık 6877,9 V olduğundan E bölümündeki 6300 V ile sınırlı karakteristik yeterli değil. HESAP-107–115'te Şekil 98'den daha önce aldığımız yüksek endüksiyon noktalarını B–H veri dosyasına ekledim. Bu değerler üretici ölçümü değil. Normal OCC komutunun 6300 V sınırı korunuyor. G hesabında yüksek endüksiyonlu karakteristik ayrı bir seçenekle çağrılıyor ve B–H veri aralığı dışında ekstrapolasyon yapılmıyor.
+
+### Yükte kutup kaçak akısı
+
+(209)–(214) ile rotorun kaçak akı hesabını tekrar yapıyoruz. ED noktasında stator manyetik gerilimi $V_\sigma=13557{,}003$ At. Boyuna endüvi reaksiyonunu eklediğimizde:
+
+$$
+V_p=V_\sigma+\Theta'_{ad}=22549{,}558\ \mathrm{At}
+$$
+
+$$
+\Phi_{\sigma r}=2 V_p(\Lambda_p+\Lambda_{\mathrm{ç}})10^{-8}
+=0{,}02874144\ \mathrm{Wb}
+$$
+
+Faydalı akı yaklaşık 0,0775812 Wb. Kutup çekirdeği bu iki akının toplamını taşır. Böylece $B_p=1{,}69944$ T ve $B_{br}=1{,}33236$ T elde ediyoruz. Şekil 98'deki yaklaşık eğrilerden rotor MMK'larını tekrar hesaplayınca:
+
+$$
+\Theta_m=V_p+2V_{pç}+2V_{br}=26164{,}586\ \mathrm{At/çift\ kutup}
+$$
+
+Önceki 26164,694 At elle hesap sonucundan 0,108 At fark var. Ara değerleri yuvarlamadan çözdüğümüz için ortaya çıkan küçük farkı koruyorum. Mevcut kutup çekirdeği doyuma yakın çalışıyor. Bu sonuç gerçek malzeme ve FEM ile doğrulanmalı.
+
+| Hat gerilimi (V) | Uyarma MMK (At/çift kutup) | Akım (A) | %5 paylı akım (A) |
+|---:|---:|---:|---:|
+| 5985 | 24290,315 | 117,914 | 123,810 |
+| 6300 | 26164,586 | 127,013 | 133,363 |
+| 6615 | 29667,412 | 144,017 | 151,217 |
+
+Nominal yükte %10 paylı MMK yaklaşık 28781 At. İncelediğimiz üç gerilim noktasında en büyük değer +%5 gerilimde 29667,412 At. Bu üç noktadan bütün çalışma aralığının güvenli olduğu sonucu çıkmaz. 0,8 ilerlemeli nominal yükte 8739,253 At ve 42,424 A, birim güç faktöründe 15862,209 At ve 77,001 A hesaplanıyor.
+
+![Yük oranının uyarma akımına etkisi.](Figures/parametrik-yuk-uyarma.svg){width=100%}
+
+HESAP-115 için sabit nominal yük MMK'sına karşılık gelen boşta gerilimi genişletilmiş OCC üzerinde ikiye bölme yöntemiyle arıyoruz. Önceki yaklaşık 7668,73 V ve %21,73 gerilim değişimi regresyon referansıdır. Bu AVR tepkisi veya yük atma tepe gerilimi değildir. Hedef B–H aralığının dışına çıkarsa program sonucu boş bırakır.
+
+### Rotor sargısı ve bakır kaybı
+
+(219) ile 131 mm sargı yüksekliği, 34 × 1 mm şerit, 0,2 mm sarımlar arası yalıtım ve 0,05 mm işleme payı kabul ediyoruz. Bir ölü sarım ayırınca 103 aktif sarım/kutup, 2472 aktif toplam sarım ve 130 mm yerleşim yüksekliği elde ediyoruz. Uç destekleriyle 149 mm yüksekliğe ulaşıyoruz. Brüt çekirdek yüksekliğinden geriye 8,6 mm kalır. Gerçek pabuç desteği ve mekanik toleranslar henüz doğrulanmadı.
+
+(217) ile nominal akım $I_m=\Theta_m/206=127{,}01255$ A. %5 paylı akım 133,36318 A. En yüksek incelenen gerilimde paylı akım 151,21739 A ve akım yoğunluğu 4,44757 A/mm². Bu, kitabın tarihsel 4,5 A/mm² üst önerisinin altında ancak termik uygunluk anlamına gelmez.
+
+(216) ile 75 °C rotor direnci 1,924618 Ω. Rotor için s. 200'deki 0,0216 Ω·mm²/m referansı korunuyor. (215) ve Joule bağıntısından:
+
+$$
+U_m=R_m I_m,\qquad P_{cu,m}=I_m^2R_m
+$$
+
+Nominal pay hariç rotor bakır kaybı 31,0483 kW, paylı kayıp yaklaşık 34,231 kW. 130 °C'de direnç 365/310 oranında artar. Gerçek rotor sıcaklığını J bölümü belirleyecek. 400 V besleme ve %5 bağlantı düşümü yalnız önceki statik ön kabullerimizdir.
+
+### Kullanım
+
+~~~powershell
+python Analytical_Design/excitation_model.py
+python Analytical_Design/excitation_model.py --leading
+python Analytical_Design/excitation_model.py --load 0.5 --pf 0.8
+python Analytical_Design/excitation_model.py --voltage 6615 --rotor-temperature 130
+python Analytical_Design/excitation_model.py --sweep
+~~~
+
+G ve H modeli mevcut geometri için çalışıyor. I bölümünün kayıpları yeniden hesaplanmadan J'deki dondurulmuş kayıpları değiştirmiyorum. Sonraki adım stator AC direnci, demir, mekanik ve ilave kayıpların parametrik hesabı. Sonrasında uyarma akımı ve sıcaklık değiştikçe kayıpları güncelleyen ortak model kurulacak.
 
 # Kaynaklar
 

@@ -106,3 +106,6 @@ v0.50: parametrik-hava-araligi-uyarma.svg, 6300 V boşta akım duyarlılığı.
 
 
 v0.51: parametrik-reaktans-dagilimi.svg, kaçak reaktans bileşenleri.
+
+
+v0.52: parametrik-yuk-uyarma.svg, yük/uyarma duyarlılığı.

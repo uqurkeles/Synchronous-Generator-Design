@@ -1,5 +1,5 @@
 {
-  "source": "Design_Report.qmd v0.49 HESAP-074, approximate Sekil 98 readings, not manufacturer data",
+  "source": "HESAP-074, 107–115, approximate Boduroglu Sekil 98 readings, not manufacturer data",
   "units": {
     "B": "T",
     "H": "A/cm"
@@ -96,6 +96,26 @@
     [
       1.75,
       130
+    ],
+    [
+      1.81,
+      150
+    ],
+    [
+      1.91,
+      200
+    ],
+    [
+      2.02,
+      300
+    ],
+    [
+      2.075,
+      400
+    ],
+    [
+      2.1,
+      600
     ]
   ],
   "cast_steel": [
@@ -150,6 +170,22 @@
     [
       1.31,
       15
+    ],
+    [
+      1.36,
+      20
+    ],
+    [
+      1.45,
+      30
+    ],
+    [
+      1.5,
+      40
+    ],
+    [
+      1.56,
+      50
     ]
   ]
 }
