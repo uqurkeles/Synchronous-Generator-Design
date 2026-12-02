@@ -115,3 +115,6 @@ v0.53: parametrik-ac-bakir.svg, parametrik-kayip-butcesi.svg, AC kayıp bileşen
 
 
 v0.54: ortak-model-akis.svg ve ortak-model-sogutma.svg, ortak çözüm akışı ve sıcaklık duyarlılığı.
+
+
+v0.55: cad-generatör-kesiti.svg, DXF ile aynı geometriden oluşturulan ön kesit.

@@ -1,0 +1,23 @@
+{
+  "slots": 180,
+  "poles": 24,
+  "stator_OD_mm": 2951,
+  "stator_ID_mm": 2521,
+  "rotor_tip_OD_mm": 2511,
+  "yoke_OD_mm": 2117,
+  "yoke_ID_mm": 1907,
+  "center_gap_mm": 5,
+  "edge_gap_mm": 13.065629648763762,
+  "slot_width_mm": 18,
+  "slot_depth_mm": 105,
+  "packets": 7,
+  "packet_mm": 47.142857142857146,
+  "channels": 6,
+  "coil_clearance_to_shoe_mm": 18.09999999999991,
+  "coil_clearance_to_yoke_mm": 9.5,
+  "stator_coil_layers": 360,
+  "rotor_coil_regions": 48,
+  "field_turn_balance": 0,
+  "fem_blocks": 77,
+  "profile_points_per_pole": 33
+}

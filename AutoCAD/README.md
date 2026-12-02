@@ -1,3 +1,10 @@
 # AutoCAD
 
-Native CAD drawings and ezdxf scripts. No new drawings yet.
+İlk enine ve eksenel ön tasarım çizimleri. DXF R12 ASCII, koordinatlar mm. AutoCAD'de UNITS ile Decimal ve millimeters ayarla, ZOOM Extents uygula. Assembly dosyasında geometrik oluk, kutup ve sargı paketleri ayrı katmanlarda. DWG olarak kaydedebilirsin. Slot ve rotor detay çizimlerinde açıklamalar mevcut. Mil, amortisör, kama/dolgu malzemesi ve gerçek bobin başı çıkıntısı açık. Eksenel kesit şematik ve üretim çizimi değildir.
+
+- Generator_Assembly.dxf: 180 açık oluk, 24 kutup, bobin bölgeleri.
+- Stator_Section.dxf ve Rotor_Section.dxf: bileşen kesitleri.
+- Stator_Slot_Detail.dxf ve Rotor_Coil_Detail.dxf: sarım yerleşimi.
+- Axial_Section.dxf: 7 paket ve 6 kanal. Bobin başı gerçek eksenel taşması verilmediği için çizilmedi.
+
+Kaynak parametreleri değiştirmeden yeniden üretmek için Node.js ile depo kökünde `node AutoCAD/generate_geometry.cjs`. Bu sürüm mevcut geometriye özgü, üretim toleranslarını doğrulamaz. Geometry checks: ../Validation/cad_geometry_checks.json.

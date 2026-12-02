@@ -96,3 +96,7 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] I kayıp ve verim modeli (v0.53), HESAP-125–147 bilinen kayıplar. J ortak çözümü, gerçek malzeme, amortisör, fan ve açık kayıplar bekliyor.
 
 - [x] Ortak E–J elektriksel-termik çözüm (v0.54), mevcut geometri ve yaklaşık katsayılarla. CAD, gerçek akış ağı ve FEM doğrulaması bekliyor.
+
+- [x] CAD-000–006: 6 DXF ön tasarım kesiti, ortak geometri ve ölçü kontrol JSON (v0.55).
+- [x] FEM-001: boşta tam makine Lua model kurucusu hazır.
+- [ ] FEM-001 çözüm, mesh yakınsaması ve sonuç doğrulaması. FEM-002–005 bekliyor.
