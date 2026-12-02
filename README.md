@@ -20,4 +20,4 @@ quarto preview Design_Report.qmd --to typst
 
 [Çalışma kuralları](PROJECT_GUIDELINES.md) · [Çalışma planı](ROADMAP.md) · [Kaynaklar ve yerel kitap görselleri](References/README.md)
 
-Önceki hesap kaydı Analytical_Design altında referans olarak korunur. CAD ve FEM henüz bu revizyon için tamamlanmadı.
+Önceki hesap kaydı Analytical_Design altında referans olarak korunur. CAD-000–006 ön tasarım teknik resimleri ve altı AutoCAD A3 PDF görsel kontrolü tamamlandı (v0.64). FEM-001 ilk gerçek çözümü bekliyor. Mekanik konstrüksiyon ve üretim doğrulaması açık.

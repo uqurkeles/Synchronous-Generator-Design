@@ -23,7 +23,7 @@ CAD-001 A3 plot kontrolü tamamlandı, özgün PDF kullanıcının bilgisayarın
 
 ## CAD-002
 
-Rotor_Technical_Drawing.dxf sunum dosyasıdır. Rotor_Section.dxf ham geometri olarak korunur. B detayı 4x büyütülmüştür. `node AutoCAD/generate_rotor_sheet.cjs` ile yeniden üretilebilir. CAD-001 A3 yatay baskı ayarlarını kullan. Gerçek AutoCAD kontrolü bekliyor.
+Rotor_Technical_Drawing.dxf sunum dosyasıdır. Rotor_Section.dxf ham geometri olarak korunur. B detayı 4x büyütülmüştür. `node AutoCAD/generate_rotor_sheet.cjs` ile yeniden üretilebilir. CAD-001 A3 yatay baskı ayarlarını kullan. Gerçek AutoCAD PDF kontrolü tamamlandı. Doğrulama: ../Validation/CAD-002_plot.md.
 
 ## CAD-003
 
@@ -40,3 +40,5 @@ Axial_Technical_Drawing.dxf, yedi stator paketi ve altı kanal ile rotorun eksen
 ## CAD-006
 
 Generator_Technical_Drawing.dxf birleşik sunum resmidir. Generator_Assembly.dxf temiz geometri olarak korunur. Parça işaretleri ve CAD-001–005 referansları ayrı sunum katmanlarında. `node AutoCAD/generate_assembly_sheet.cjs` ile yeniden üret. CAD-005 PDF kaydı ../Validation/CAD-005_plot.md.
+
+CAD-006 gerçek AutoCAD 2027 A3 PDF görsel kontrolü tamamlandı: ../Validation/CAD-006_plot.md. CAD-000–006 ön tasarım çizimleri doğrulandı. Orijinal PDF'ler kullanıcıda saklanır. Üretim onayı değildir. Sıradaki aşama FEM-001.
