@@ -14,3 +14,7 @@ Rotor alın bobinleri eksenel kesitte kutup boyunun dışında gösterilir. Boyu
 ## CAD-000
 
 `python Validation/check_geometry.py` gerçek DXF ölçülerini denetler (ezdxf gerekli). AutoCAD'de Generator_Assembly.dxf aç, ZOOM Extents ve AUDIT çalıştır. Stator_Slot_Detail.dxf ve Rotor_Coil_Detail.dxf ayrıntılarını gözden geçir. Geometrik ön kontrol üretim onayı değildir.
+
+## CAD-001
+
+Stator_Technical_Drawing.dxf sunum dosyasıdır. Stator_Section.dxf temiz geometri olarak kalır. Ana geometri 1:1, A detayı 6x. R12 çizgi/metin ölçüleri ilişkisel değildir. `node AutoCAD/generate_stator_sheet.cjs` ile yeniden üretilebilir. AutoCAD'de ZOOM Extents, AUDIT ve plot ön izlemesi yapılacak.

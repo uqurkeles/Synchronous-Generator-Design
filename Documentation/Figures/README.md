@@ -118,3 +118,6 @@ v0.54: ortak-model-akis.svg ve ortak-model-sogutma.svg, ortak çözüm akışı 
 
 
 v0.55: cad-generatör-kesiti.svg, DXF ile aynı geometriden oluşturulan ön kesit.
+
+
+v0.58: cad001-stator.svg, stator teknik resmi ön izlemesi.

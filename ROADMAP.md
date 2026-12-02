@@ -108,3 +108,6 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 [Validation/VALIDATION_PLAN.md](Validation/VALIDATION_PLAN.md) adım adım CAD, FEMM, RMxprt, Maxwell, FreeCAD, termik, CFD ve mekanik doğrulama planıdır. DXF okuyucu testi başarılı. CAD-000 mühendislik kontrolü ve gerçek solver çıktıları bekliyor. Bu güncelleme hesapları değiştirmez.
 
 - CAD-000: gerçek DXF kontur, ölçü, rotor bakır açıklığı ve paket aralığı kontrolü eklendi. AutoCAD görsel kontrolü ve açık konstrüksiyon ayrıntıları devam ediyor. Sonraki adım CAD-001 stator ölçülendirmesi.
+
+- [x] CAD-000: kullanıcının AutoCAD 2027 AUDIT kontrolü, 0 hata.
+- [ ] CAD-001: stator teknik resmi hazır (v0.58), AutoCAD görsel ve plot kontrolü bekliyor.

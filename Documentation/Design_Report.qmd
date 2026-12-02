@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.57"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.58"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7587,6 +7587,26 @@ Kutup (85) profili 33 noktadan oluşturulmuş. Komşu bakır bölgelerinin en ya
 Eksenel kesitte 390 mm boy, yedi adet 47,142857 mm sac paketi ve altı adet 10 mm kanal korunuyor. Gerçek stator bobin başı çıkıntısı, mil, amortisör ve destek tasarımı açık. Bunları kesin ölçü olarak eklemiyorum.
 
 Validation/check_geometry.py dosyası mevcut DXF çizgilerinden kontur bağlantılarını, oluk ölçülerini, kutup profil noktalarını, bakır bölgelerini ve paket aralıklarını ölçer. Rotor bakır dikdörtgenleri arasındaki çakışmayı ayırıcı eksen testiyle kontrol eder. Bu test gerçek AutoCAD ekran kontrolü ve bütün mekanik kesişmelerin doğrulanması yerine geçmez. CAD-001 stator ölçülendirme aşamasından önce AutoCAD'de modelin açılması ve görsel kontrol gerekiyor.
+
+
+## CAD-001. Stator teknik resmi
+
+CAD-000 için kullanıcının AutoCAD 2027 ortamında birleşik kesiti açtığı ve AUDIT komutunda 3400 nesnenin iki geçişte denetlendiği görüldü. Bulunan hata, düzeltilen hata ve silinen nesne sayısı sıfır. Bu AutoCAD dosya bütünlüğü kontrolüdür, üretilebilirlik kontrolü değildir.
+
+Stator_Section.dxf ham geometri olarak korunuyor. Stator_Technical_Drawing.dxf aynı 724 stator kenarını kullanıyor. Merkez çizgisi, ölçü çizgileri, detay işareti, büyütülmüş oluk kesiti ve çizim kimliği ayrı katmanlarda. Ana görünüş model uzayında 1:1 ve mm cinsinde. A detayı ana görünüşe göre altı kat büyütülmüş bir sunum görünüşüdür. FEM geometrisi olarak kullanılmaz. R12 uyumluluğu için ölçüler çizgi ve metinle gösteriliyor, ilişkisel AutoCAD DIMENSION nesneleri değil. Geometri değişirse sunum betiği ve ölçüler yeniden kontrol edilmeli.
+
+| Ölçü | Değer |
+|---|---:|
+| Stator dış çapı | 2951 mm |
+| Stator iç çapı | 2521 mm |
+| Oluk genişliği | 18 mm |
+| Oluk derinliği | 105 mm |
+| Boyunduruk | 110 mm, oluk orta ekseni |
+| Oluk sayısı / adımı | 180 / 2 derece |
+
+![CAD-001 stator teknik resmi. Aynı DXF geometrisi ve sunum çizgilerinden oluşturulan ön izleme, AutoCAD ekran görüntüsü değildir.](Figures/cad001-stator.svg){width=100%}
+
+Kama ve dolgu detayları CAD-003'te ayrıca gösterilecek. Keskin oluk tabanı, gerçek köşe radyüsleri ve üretim toleransları doğrulanmadığı için resim ön tasarım olarak işaretlendi. Baskı ölçeği henüz seçilmedi. AutoCAD'de görsel kontrol ve PDF plot sonraki kontrol noktasıdır.
 
 # Kaynaklar
 

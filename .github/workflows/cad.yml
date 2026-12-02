@@ -22,8 +22,11 @@ jobs:
         run: |
           python Validation/check_cad.py
           python Validation/check_geometry.py
+          python Validation/check_stator_sheet.py
       - name: Reproduce generated geometry
         run: |
           node AutoCAD/generate_geometry.cjs
+          node AutoCAD/generate_stator_sheet.cjs
           python Validation/check_cad.py
           python Validation/check_geometry.py
+          python Validation/check_stator_sheet.py
