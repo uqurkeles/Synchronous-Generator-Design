@@ -16,3 +16,7 @@ parameters.json: anma, seçilmiş geometri, termik varsayımlar ve henüz yenide
 Kapsam: HESAP-001–003, 006, 011, 014–016, 018–020, 031–035, 048–052, 053–059'un ilgili geometrik türetimleri, 119, 162, 165, 187–189 ve 192–197'nin birleşik termik kısmı. 197 hesap indekslendi; tümü kodlanmış değildir. E–I manyetik devre, reaktans, yükte MMK, kayıp ve AC düzeltmeleri gelecek aşama. 130 °C kriteri yalnız koşullu model kontrolüdür. Testler gerçek FEM/CFD veya deney değildir.
 
 `baseline_v047.json` dondurulmuş referanstır; tasarım denemeleri için `parameters.json` veya ayrı JSON düzenlenir. Varsayılan parametre dosyası değiştirilse bile eski EM/kayıp değerleriyle termik hesap engellenir.
+
+## E: boşta manyetik devre
+
+`python Analytical_Design/magnetic_model.py` ile 6300 V boşta nokta hesaplanır. `--B-gap 0.88`, `--gap-mm 6` ve `--occ --output occ.json` seçenekleri vardır. Yaklaşık B–H düğümleri `bh_approximate.json` içindedir. HESAP-060–074 yeniden hesaplanır. Alan ve sargı faktörleri mevcut düzen için sabit kabul edilir. Yükte uyarma ve F–I henüz yeniden hesaplanmadığından termik koruma sürer.

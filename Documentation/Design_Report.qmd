@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.49"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.50"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -2978,16 +2978,16 @@ $U_0$ faz gerilimidir. Yıldız bağlantı varsayımında hat gerilimi$\sqrt3 U_
 | 1,3000 | 9,0 | 1,2000 | 10,0 |
 | 1,3407 | 10,0 | 1,2600 | 12,0 |
 | 1,3800 | 13,0 | 1,3100 | 15,0 |
-| 1,4000 | 15,0 |: |: |
-| 1,4700 | 20,0 |: |: |
-| 1,5500 | 30,0 |: |: |
-| 1,6000 | 40,0 |: |: |
-| 1,6400 | 50,0 |: |: |
-| 1,6700 | 60,0 |: |: |
-| 1,7000 | 80,0 |: |: |
-| 1,7182 | 90,0 |: |: |
-| 1,7350 | 110,0 |: |: |
-| 1,7500 | 130,0 |: |: |
+| 1,4000 | 15,0 |  |  |
+| 1,4700 | 20,0 |  |  |
+| 1,5500 | 30,0 |  |  |
+| 1,6000 | 40,0 |  |  |
+| 1,6400 | 50,0 |  |  |
+| 1,6700 | 60,0 |  |  |
+| 1,7000 | 80,0 |  |  |
+| 1,7182 | 90,0 |  |  |
+| 1,7350 | 110,0 |  |  |
+| 1,7500 | 130,0 |  |  |
 
 | Kutup ortası B (T) | Faydalı akı (Wb) | Diş H (A/cm) | Vσ (A·sarım) | Rotor MMK (A·sarım) | Toplam MMK (A·sarım/çift kutup) | Hat gerilimi (V) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -7046,6 +7046,112 @@ Tasarım girdilerini `Analytical_Design/parameters.json` dosyasında anma, geome
 Termik modülde önceki iki kollu hava modeli ve iki bölgeli diferansiyel denklem çözümünü kullanıyoruz. Hava hızı 5–25 m/s arasında değiştirilebiliyor. Üç uyarma çalışma noktası, iki stator konveksiyon modeli ve farklı fan basınçları karşılaştırılabiliyor. Geometrik sonuçlar ve henüz yeniden hesaplanmayan kayıp referansları JSON çıktısında ayrı tutuluyor. 15 m/s adayında rotor 115,00 °C, stator 80,42 °C ve fan hariç kayıp 118,015 kW referanslarını elde ediyoruz. 500 Pa basınç ve %60 fan verimiyle sistem verimi %94,381. Python regresyon testlerinde bu değerleri, sıcaklık ve ısı akışı sürekliliğini, enerji dengesini, uyarma çalışma noktalarını ve geometri değişikliği korumasını kontrol ettik. GitHub Actions'taki v0.48 testleri başarılı. Bu testler deney veya FEM doğrulaması değildir.
 
 Bir sonraki aşamada E–I bölümlerinin bağıntılarını, B–H eğrilerini ve hesaplar arasındaki bağımlılıkları Python'a aktaracağız. Ardından gerçek CAD kesitini oluşturacağız. Rotorun termik uygunluğu, amortisör sargısı, fan, malzeme ve mekanik dayanım henüz doğrulanmadı.
+
+
+
+## Parametrik manyetik devre modeli (Aşama 2)
+
+Geometrik hesabımızı tamamladıktan sonra E bölümündeki manyetik devreyi Python'a aktarabiliriz. Amacımız hava aralığı veya makine boyutları değiştiğinde gerekli boşta uyarma amper-sarımını yeniden hesaplamak. HESAP-060–074'teki kitap bağıntılarını kullanıyoruz. Bu bölüm yeni bir kitap hesabı değil, daha önce yaptığımız hesapların çalıştırılabilir halidir.
+
+### Akı, Carter katsayısı ve stator manyetik gerilimi
+
+C.b.2'deki $\alpha_i=0{,}65$, $\beta=0{,}97$ ve $\xi_{a1}=0{,}951436445$ değerlerini koruyorum. Stator ve kutup doldurma faktörleri sırasıyla 0,91 ve 0,96. Bu alan ve sargı faktörleri mevcut 24 kutuplu, 180 oluklu ve 7 oluk adımlı tasarım için kullanılıyor. Kutup örtme oranı veya sargı düzeni değişirse program bu faktörleri yeniden belirlemeden hesap yapmıyor.
+
+(40), (43c) ve boşta EMK denkleminden:
+
+$$
+\Phi=\alpha_i\tau_p L_i B_\delta,\qquad
+k_{f1}=\frac{2}{\pi\alpha_i\beta}
+$$
+
+$$
+U_{0,hat}=\sqrt{3}\,4{,}44\,f w_a \xi_{a1} k_{f1}\Phi
+$$
+
+Örneğin 6300 V hat geriliminde gerekli faydalı kutup akısı 0,07106257 Wb ve mevcut 5 mm hava aralığında kutup ortası endüksiyonu 0,888528 T'dir. Bu değeri sabit gerilimden buluyoruz. Hava aralığı değiştiğinde (27)–(30) ile fiktif uzunluk da değiştiğinden aynı gerilim için gerekli kutup ortası endüksiyonu tekrar hesaplanır.
+
+HESAP-061'deki Carter bağıntısında raporla aynı şekilde 44,0 mm'ye yuvarlanan oluk taksimatını kullanıyorum. 5 mm hava aralığı ve 18 mm oluk ağzı için:
+
+$$
+k_c=\frac{44}{44-\frac{(18/5)^2}{5+18/5}\cdot5}=1{,}20663265
+$$
+
+$$
+\delta'=k_c\delta_0=6{,}03316327\ \mathrm{mm}
+$$
+
+(120) ile iki hava aralığının manyetik gerilimini hesaplıyoruz. Bu değer 0,88 T eski referansta 8494,694 At, tam 6300 V noktasında 8577,015 At'dir. Fiziksel hava aralığı değişmiyor. Açık olukların alan üzerindeki etkisini eşdeğer bir aralıkla temsil ediyoruz.
+
+### Diş doyumunun sayısal çözümü
+
+HESAP-063'te diş endüksiyonunu düzeltebilmek için (75)'i kullanmıştık. Programda görünen diş endüksiyonunu ve alan oranını geometriden hesapladıktan sonra aşağıdaki denklemi çözüyorum:
+
+$$
+B'_d=B_d+0{,}4\pi k_d H(B_d)\cdot10^{-4}
+$$
+
+$H$ A/cm cinsinden kullanılıyor. Demir doyuma yaklaştığında $H$ çok hızlı değiştiği için $B_d$ ile $H$ değerlerini birbirinden bağımsız seçemeyiz. HESAP-074'te kaydettiğimiz yaklaşık B–H noktalarını bh_approximate.json dosyasına aldım. Noktalar arasında doğrusal interpolasyon yapıp yukarıdaki denklemin kökünü ikiye bölme yöntemiyle buluyoruz. Bu veri üreticiye ait doğrulanmış malzeme eğrisi değildir. Program tablonun dışında ekstrapolasyon yapmaz.
+
+0,88 T eski referansta $B'_d=1{,}727303$ T, $B_d=1{,}718150$ T ve $H_d=89{,}97249$ A/cm bulunuyor. Önceki elle hesapta yaklaşık 90 A/cm seçmiştik. Bu nedenle toplam manyetik gerilimde küçük bir fark oluşuyor. Stator boyunduruğunda (117) ve (122) ile endüksiyon ve manyetik gerilimi hesapladıktan sonra HESAP-065'teki $V_\sigma=2V_\delta+2V_{da}+V_{ba}$ değerini buluyoruz.
+
+### Kutup kaçak akısı ve toplam uyarma
+
+HESAP-066–070'teki pabuç ve çekirdek açıklıklarını her geometri için tekrar hesaplıyorum. (104b), (105), (106b), (107)–(109) ile dört kaçak akı bileşeni elde ediliyor. (110)–(111) alternatifini de karşılaştırma için tutuyoruz.
+
+$$
+\Phi_{p\sigma}=2V_\sigma(\Lambda_p+\Lambda_{\mathrm{ç}})\cdot10^{-8}
+$$
+
+Burada iletkenlikler kitabın cm ve Maxwell birim sistemine göre hesaplanıyor. $10^{-8}$ çarpanı sonucu Weber'e dönüştürüyor. (112)–(126) ile kutup ve rotor boyunduruk endüksiyonlarını, ilgili B–H eğrilerinden alan şiddetlerini ve toplam MMK'yı buluyoruz. Rotor boyunduruğunda önceki masif dökme çelik kabulünü koruyoruz.
+
+| Büyüklük | Eski 0,88 T noktası | 6300 V boşta |
+|---|---:|---:|
+| Hat gerilimi (V) | 6239,533 | 6300,000 |
+| İki hava aralığı MMK (At) | 8494,694 | 8577,015 |
+| İki diş bölgesi MMK (At) | 1889,422 | 2262,092 |
+| Stator boyunduruğu MMK (At) | 204,734 | 209,048 |
+| İki kutup MMK (At) | 393,976 | 454,859 |
+| Rotor boyunduruğu MMK (At) | 185,662 | 193,966 |
+| Toplam MMK (At/çift kutup) | 11168,488 | 11696,980 |
+| Kutup kaçak akısı (%) | 19,176 | 19,816 |
+| Boşta uyarma akımı (A) | 54,216 | 56,781 |
+
+Kutup başına 103 sarımla bir kutup çiftinde 206 sarım bulunuyor. (126)'dan:
+
+$$
+I_{m0}=\frac{\Theta_m}{2\cdot103}
+=\frac{11696{,}980}{206}=56{,}78146\ \mathrm A
+$$
+
+Bu 6300 V boşta çalışma akımıdır. G ve H bölümlerinde ele aldığımız 127,013 A nominal yükteki uyarma akımı ile aynı değildir.
+
+### Hava aralığının boşta uyarma akımına etkisi
+
+Şimdi diğer geometrik seçimleri ve alan faktörlerini sabit tutarak hava aralığını değiştirelim. Her durumda fiktif boy, Carter katsayısı, kutup geometrisi, demir doyumu ve kaçak akıyı tekrar hesaplayıp boşta 6300 V gerilimini koruyoruz.
+
+| Fiziksel aralık (mm) | Carter | Etkin aralık (mm) | Bδ (T) | MMK (At/çift kutup) | Boşta akım (A) | Kaçak (%) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1,240356 | 4,961 | 0,895389 | 10147,377 | 49,259 | 17,275 |
+| 5 | 1,206633 | 6,033 | 0,888528 | 11696,980 | 56,781 | 19,816 |
+| 6 | 1,181208 | 7,087 | 0,883451 | 13241,642 | 64,280 | 22,279 |
+| 7 | 1,161355 | 8,129 | 0,879542 | 14764,243 | 71,671 | 24,680 |
+
+![Hava aralığının boşta uyarma akımına etkisi. 6300 V sabit gerilimde yaklaşık B–H modeli.](Figures/parametrik-hava-araligi-uyarma.svg){width=100%}
+
+5 mm'den 6 mm'ye çıktığımızda Carter katsayısı azalıyor ancak etkin hava aralığı artıyor. Dolayısıyla gerekli boşta uyarma akımı 56,781 A'den 64,280 A'e çıkıyor. Bu yaklaşık %13,2 artış demektir. Kaçak akı oranı da %19,816'dan %22,279'a yükseliyor. Bu yüzden hava aralığına yalnızca mekanik bir ölçü olarak bakamayız. 5 mm seçimini şimdilik değiştirmiyorum. Alan faktörlerinin geometriyle değişmesi, gerçek B–H verisi ve FEM doğrulaması henüz açık.
+
+### Modelin çalıştırılması
+
+Depo kökünden aşağıdaki komutla 6300 V boşta noktayı hesaplayabiliriz:
+
+~~~powershell
+python Analytical_Design/magnetic_model.py
+python Analytical_Design/magnetic_model.py --B-gap 0.88
+python Analytical_Design/magnetic_model.py --gap-mm 6
+python Analytical_Design/magnetic_model.py --occ --output occ.json
+~~~
+
+Son komut boşta çalışma eğrisi için 21 nokta hesaplıyor. Program mevcut 6300 V sınırının ve B–H veri aralığının dışına çıkmaz. Geometri değiştiğinde eski F–I kayıplarıyla termik hesap yapılmasını engelleyen koruma devam ediyor. Yeni manyetik modelin hesap testleri GitHub Actions ile çalıştırılacak. Yükte uyarma, reaktans ve kayıp hesapları sonraki aşamada tamamlanacak.
 
 
 # Kaynaklar

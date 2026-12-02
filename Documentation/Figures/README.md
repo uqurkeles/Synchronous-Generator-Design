@@ -100,3 +100,6 @@ v0.47: termik-birlesik-hava-agi.svg, termik-hiz-katsayilari.svg, termik-hiz-sica
 
 
 v0.48: parametrik-model-akisi.svg — ilk hesap modelinin kapsamı.
+
+
+v0.50: parametrik-hava-araligi-uyarma.svg, 6300 V boşta akım duyarlılığı.

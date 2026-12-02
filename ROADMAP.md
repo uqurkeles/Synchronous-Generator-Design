@@ -86,3 +86,5 @@
 - [ ] Nihai rapor
 
 Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetvel 2–3 ve denklem (39) kesiti ham PDF'den çıkarıldı; 18 PNG olarak depoya eklendi. C.b.5 ile Şekil 21–24, Cetvel 11, Şekil 96 ve s. 180 iletken örneği eklendi (toplam 25 kaynak kesiti; v0.14 ile Şekil 25, 26, 31 dahil 28).
+
+- [x] E bölümü parametrik boşta manyetik devre (HESAP-060–074, v0.50): yaklaşık B–H, Carter, diş doyumu, kaçak akı, OCC. F–I yükte model ve doğrulama açık.
