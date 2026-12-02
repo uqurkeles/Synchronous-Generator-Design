@@ -30,9 +30,12 @@ class MagneticRegression(unittest.TestCase):
         a=[magnetic(BASE,voltage=6300*i/20) for i in range(21)]
         self.assertAlmostEqual(a[0]["mmf_At"]["total_pair"],0,places=8)
         self.assertTrue(all(x["mmf_At"]["total_pair"]<y["mmf_At"]["total_pair"] for x,y in zip(a,a[1:])))
+    def test_extended_data(self):
+        self.assertAlmostEqual(field_strength(BH["lamination"],1.81),150)
+        self.assertGreater(magnetic(BASE,voltage=6800,extended=True)["B_tooth_T"],1.75)
     def test_domains(self):
         with self.assertRaises(ValueError):
-            field_strength(BH["lamination"],1.8)
+            field_strength(BH["lamination"],2.11)
         with self.assertRaises(ValueError):
             magnetic(BASE,voltage=6400)
         c=copy.deepcopy(BASE)

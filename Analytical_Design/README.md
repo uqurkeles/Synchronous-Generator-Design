@@ -27,4 +27,4 @@ Kapsam: HESAP-001–003, 006, 011, 014–016, 018–020, 031–035, 048–052, 0
 
 ## G–H: yükte uyarma
 
-`python Analytical_Design/excitation_model.py` nominal yükü hesaplar. `--leading`, `--load 0.5`, `--voltage 6615`, `--rotor-temperature 130`, `--sweep` seçenekleri var. `--sweep` nominal gerilimde ±%5 gerilim noktalarını hesaplar. Model mevcut geometriyle sınırlıdır. Yaklaşık genişletilmiş B–H verisi ve DC stator direnci kullanılır. J henüz dondurulmuş kayıplarla çalışır.
+`python Analytical_Design/excitation_model.py` nominal yükü hesaplar. `--leading`, `--load 0.5`, `--voltage 6615`, `--rotor-temperature 130`, `--sweep` seçenekleri var. `--sweep voltage` anma geriliminin ±%5 noktalarını, `--sweep load` seçilen gerilimde 21 yük noktasını hesaplar. Model mevcut geometriyle sınırlıdır. Yaklaşık genişletilmiş B–H verisi ve DC stator direnci kullanılır. J henüz dondurulmuş kayıplarla çalışır.

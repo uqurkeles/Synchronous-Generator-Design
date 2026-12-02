@@ -7331,7 +7331,8 @@ python Analytical_Design/excitation_model.py
 python Analytical_Design/excitation_model.py --leading
 python Analytical_Design/excitation_model.py --load 0.5 --pf 0.8
 python Analytical_Design/excitation_model.py --voltage 6615 --rotor-temperature 130
-python Analytical_Design/excitation_model.py --sweep
+python Analytical_Design/excitation_model.py --sweep voltage
+python Analytical_Design/excitation_model.py --sweep load
 ~~~
 
 G ve H modeli mevcut geometri için çalışıyor. I bölümünün kayıpları yeniden hesaplanmadan J'deki dondurulmuş kayıpları değiştirmiyorum. Sonraki adım stator AC direnci, demir, mekanik ve ilave kayıpların parametrik hesabı. Sonrasında uyarma akımı ve sıcaklık değiştikçe kayıpları güncelleyen ortak model kurulacak.

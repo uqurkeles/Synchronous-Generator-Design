@@ -116,14 +116,14 @@ def main():
     parser.add_argument("--voltage",type=float,default=6300)
     parser.add_argument("--stator-temperature",type=float,default=75)
     parser.add_argument("--rotor-temperature",type=float,default=75)
-    parser.add_argument("--sweep",action="store_true")
+    parser.add_argument("--sweep",nargs="?",const="voltage",choices=("voltage","load"))
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
     cfg=json.loads(args.parameters.read_text(encoding="utf-8"))
     def point(load,voltage):
         return loaded(cfg,load,args.pf,args.leading,voltage,args.stator_temperature,args.rotor_temperature)
     if args.sweep:
-        out=[point(args.load,args.voltage*f) for f in (.95,1,1.05)] if args.voltage==6300 else [point(i/20,args.voltage) for i in range(21)]
+        out=[point(args.load,cfg["rated"]["U_LL_V"]*f) for f in (.95,1,1.05)] if args.sweep=="voltage" else [point(i/20,args.voltage) for i in range(21)]
     else:
         out=point(args.load,args.voltage)
         try:
