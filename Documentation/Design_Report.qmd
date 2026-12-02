@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.65"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.66"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7858,6 +7858,42 @@ Analitik faydalı kutup akısı 71,063 mWb ile analitik temel harmonik akısı 7
 FEMM/Mesh_Study.lua, ilk geometrinin ve malzemelerin aynısını koruyarak bölge mesh boyutlarını 1,5 veya 0,8 ile çarpar. Her koşul ayrı çıktı klasörüne yazılmalıdır. Yay segmentasyon ayarı sabit tutuluyor. İlk karşılaştırmada 1,5 ve 0,8 katsayılarıyla temel alan, gerilim ve seçili yerel değerlerin değişimi izlenecek. Sonrasında gerekirse yay çözünürlüğü ve dış sınır için ayrı duyarlılık kontrolleri yapılacak. Mesh yakınsaması henüz tamamlanmadı. Ön değerlendirme için son iki mesh arasında temel bileşende yüzde 1 hedefi kullanacağız, bu hoca tarafından verilen sınır değildir.
 
 Doğrulama kaydı Validation/FEM-001_evidence.md. Tam hassasiyetli özet FEMM/Results/baseline/airgap_analysis.json dosyasında. Depodaki Br grafiği ve örnek CSV 1 mT'ye yuvarlatılmış görselleştirme kopyasıdır. Orijinal CSV, FEM, ANS ve BMP dosyaları kullanıcıda korunur. Gerçek çözücü dosyalarının ikili aktarımı bu commit kapsamında yapılmadı.
+
+
+### FEM-001.5. Kaba mesh çözümü (1,5)
+
+2 Aralık 2026 tarihinde ikinci gerçek FEMM çözümünü aldık. Yüklenen iki FEM dosyasını karşılaştırdım. 77 bölge etiketinin mesh boyutları dışında bütün satırlar ve diğer etiket sütunları aynı. Her bölge mesh boyutu 1,5 ile çarpılmış. Geometri, B–H, dış sınır, uyarma akımı, sarım yönü, derinlik, yay bölümlenmesi ve çözüm ayarları korunuyor. Yeni ANS çözümünde 298413 düğüm ve 596464 üçgen bulunuyor.
+
+| Bölge | Başlangıç (mm) | Kaba (mm) |
+|---|---:|---:|
+| Hava aralığı | 3 | 4,5 |
+| Stator demiri | 18 | 27 |
+| Rotor boyunduruğu | 20 | 30 |
+| Rotor kutbu | 12 | 18 |
+| Rotor bobini | 7 | 10,5 |
+| Dış hava | 45 | 67,5 |
+
+| Büyüklük | Kaba mesh | Başlangıç mesh | İnce mesh |
+|---|---:|---:|---|
+| Eleman sayısı | 596464 | 702750 | Bekliyor |
+| Temel endüksiyon (T) | 1,035367588 | 1,035611628 | Bekliyor |
+| Temel akı (mWb) | 81,101912 | 81,121029 | Bekliyor |
+| Tahmini temel hat gerilimi (V) | 7120,9137 | 7122,5921 | Bekliyor |
+| Uzaysal alan THD (%) | 25,0302 | 24,9687 | Bekliyor |
+| Analitik gerilimden fark (%) | +13,0304 | +13,0570 | Bekliyor |
+
+$
+\varepsilon_{\mathrm{mesh}}=
+100\frac{|1{,}035367588-1{,}035611628|}{1{,}035611628}
+=0{,}023565\%
+$
+
+Eleman sayısı yüzde 15,1243 azaldığı halde temel endüksiyon yüzde 0,023565 azaldı. İki örneklenmiş radyal alan arasındaki RMS fark 0,9555 mT, en büyük mutlak noktasal fark 5,7086 mT. Bu iki çözüm bölge mesh boyutu değişimine karşı düşük duyarlılık gösteriyor. Gerilim farkının 1,6784 V olması, analitik ile sayısal model arasındaki yaklaşık yüzde 13 farkın bu mesh değişimi ile açıklanamadığını gösteriyor.
+
+![İlk iki gerçek FEMM çözümünde temel endüksiyon ve eleman sayısı. Endüksiyon ekseni küçük değişimi görünür kılmak için daraltıldı.](Figures/fem001-mesh-study.svg){width=100%}
+
+İnce mesh 0,8 katsayısı ile aynı modelde çözülecek. Yay segmentasyonu ve dış sınır duyarlılığı bu iki çözümle sınanmış değildir. Yakınsama henüz onaylanmadı. B–H, etkin eksenel boy, demir doluluk modeli ve analitik alan faktörleri sonraki fiziksel kontrollerdir. Orijinal dört dosya kullanıcıda korunuyor. Özet ve dosya kimlikleri depoda, ham dosyalar aktarılmadı.
+
 
 # Kaynaklar
 

@@ -13,3 +13,5 @@ Kaynak: https://www.femm.info/doku/doku.php?id=Documentation
 ## Mesh çalışması
 
 Mesh_Study.lua dosyasını File > Open Lua Script ile çalıştır. Önce 1.5 (coarse), sonra 0.8 (fine) gir. Her çalışma için önceden oluşturulmuş ayrı klasör kullan; örneğin C:/ELK516/FEMM/Coarse ve C:/ELK516/FEMM/Fine. Orijinal No_Load.lua ve baseline sonuçları korunur. Her koşul için airgap_B.csv ve çözüm düğüm/eleman sayısını sakla. Yay segmentasyonu, malzeme ve akım değişmiyor. İlk mesh ile karşılaştırılacak. Mesh_Study.lua henüz FEMM'de çalıştırılmadı.
+
+Kaba mesh (1.5) kullanıcı ortamında çözüldü: 298413 düğüm, 596464 eleman, B1=1.035367588 T. Başlangıç çözümü ile fark %0.023565. Şimdi aynı betiği 0.8 ve ayrı Fine klasörüyle çalıştır. Bkz. Results/mesh_comparison.csv.
