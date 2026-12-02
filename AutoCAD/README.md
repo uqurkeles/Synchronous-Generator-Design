@@ -18,3 +18,9 @@ Rotor alın bobinleri eksenel kesitte kutup boyunun dışında gösterilir. Boyu
 ## CAD-001
 
 Stator_Technical_Drawing.dxf sunum dosyasıdır. Stator_Section.dxf temiz geometri olarak kalır. Ana geometri 1:1, A detayı 6x. R12 çizgi/metin ölçüleri ilişkisel değildir. `node AutoCAD/generate_stator_sheet.cjs` ile yeniden üretilebilir. AutoCAD'de ZOOM Extents, AUDIT ve plot ön izlemesi yapılacak.
+
+CAD-001 A3 plot kontrolü tamamlandı, özgün PDF kullanıcının bilgisayarında. Doğrulama: ../Validation/CAD-001_plot.md.
+
+## CAD-002
+
+Rotor_Technical_Drawing.dxf sunum dosyasıdır. Rotor_Section.dxf ham geometri olarak korunur. B detayı 4x büyütülmüştür. `node AutoCAD/generate_rotor_sheet.cjs` ile yeniden üretilebilir. CAD-001 A3 yatay baskı ayarlarını kullan. Gerçek AutoCAD kontrolü bekliyor.

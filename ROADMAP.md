@@ -110,4 +110,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - CAD-000: gerçek DXF kontur, ölçü, rotor bakır açıklığı ve paket aralığı kontrolü eklendi. AutoCAD görsel kontrolü ve açık konstrüksiyon ayrıntıları devam ediyor. Sonraki adım CAD-001 stator ölçülendirmesi.
 
 - [x] CAD-000: kullanıcının AutoCAD 2027 AUDIT kontrolü, 0 hata.
-- [ ] CAD-001: stator teknik resmi hazır (v0.58), AutoCAD görsel ve plot kontrolü bekliyor.
+- [x] CAD-001: gerçek AutoCAD 2027 A3 PDF görüntü kontrolü başarılı. Doğrulama: Validation/CAD-001_plot.md.
+- [ ] CAD-002: rotor teknik resmi hazır (v0.59). AutoCAD görsel ve plot kontrolü bekliyor.

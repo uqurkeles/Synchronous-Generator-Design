@@ -23,10 +23,13 @@ jobs:
           python Validation/check_cad.py
           python Validation/check_geometry.py
           python Validation/check_stator_sheet.py
+          python Validation/check_rotor_sheet.py
       - name: Reproduce generated geometry
         run: |
           node AutoCAD/generate_geometry.cjs
           node AutoCAD/generate_stator_sheet.cjs
+          node AutoCAD/generate_rotor_sheet.cjs
           python Validation/check_cad.py
           python Validation/check_geometry.py
           python Validation/check_stator_sheet.py
+          python Validation/check_rotor_sheet.py

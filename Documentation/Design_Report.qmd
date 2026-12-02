@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.58"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.59"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7606,7 +7606,30 @@ Stator_Section.dxf ham geometri olarak korunuyor. Stator_Technical_Drawing.dxf a
 
 ![CAD-001 stator teknik resmi. Aynı DXF geometrisi ve sunum çizgilerinden oluşturulan ön izleme, AutoCAD ekran görüntüsü değildir.](Figures/cad001-stator.svg){width=100%}
 
-Kama ve dolgu detayları CAD-003'te ayrıca gösterilecek. Keskin oluk tabanı, gerçek köşe radyüsleri ve üretim toleransları doğrulanmadığı için resim ön tasarım olarak işaretlendi. Baskı ölçeği henüz seçilmedi. AutoCAD'de görsel kontrol ve PDF plot sonraki kontrol noktasıdır.
+Kama ve dolgu detayları CAD-003'te ayrıca gösterilecek. Keskin oluk tabanı, gerçek köşe radyüsleri ve üretim toleransları doğrulanmadığı için resim ön tasarım olarak işaretlendi. AutoCAD 2027'de görsel kontrol ve gerçek A3 PDF baskısı tamamlandı. DWG To PDF.pc3, Extents, Center the plot, Fit to paper, monochrome.ctb, Landscape kullanıldı. Yaklaşık 1:14,3 baskı oranı standart bir üretim ölçeği değildir. Kullanıcının yüklediği SG-CAD-001_Stator.pdf dosyası tek sayfa, A3 yatay ve 30111 bayt. Başlık, antet ve ölçüler görüntü üzerinden kontrol edildi. Orijinal PDF baytları bu committe aktarılmadı. Doğrulama kaydı Validation/CAD-001_plot.md dosyasında bulunuyor.
+
+
+## CAD-002. Rotor teknik resmi
+
+Rotor_Section.dxf ham geometri olarak korunuyor. Yeni Rotor_Technical_Drawing.dxf aynı 1156 geometri elemanını içeriyor. Ana kesitte 24 kutup, bobin paketleri, rotor dış tepe çapı ve boyunduruk iç çapı gösteriliyor. B detayı ilk kutbun mevcut DXF çizgilerinden dört kat büyütülerek hazırlanmıştır. Stator iç dairesinin yerel parçası yalnız hava aralığı referansıdır.
+
+| Ölçü | Değer |
+|---|---:|
+| Rotor tepe çapı | 2511 mm |
+| Boyunduruk dış / iç çap | 2117 / 1907 mm |
+| Boyunduruk radyal kalınlığı | 105 mm |
+| Kutup yüksekliği | 197 mm, orta eksen |
+| Kutup çekirdeği genişliği | 171,5 mm |
+| Çekirdek yüksekliği | 157,6 mm, orta eksen |
+| Pabuç kalınlığı | 39,4 mm, orta eksen |
+| Merkez / uç hava aralığı | 5 / 13,06563 mm |
+| Nominal kutup yayı | 247,5 mm |
+
+(85) numaralı profilde kutup ucu hava aralığı radyal olarak ölçülür. B detayında merkezde ve uçlarda radyal açıklık çizgileri gösterilir. 247,5 mm değeri nominal kutup yay uzunluğu referansıdır, gerçek uç kiriş genişliği değildir. Üretim toleransları, amortisör, mil ve mekanik destekler henüz belirlenmedi. Ayrıntılı rotor sargısı CAD-004'te ele alınacak.
+
+![CAD-002 rotor teknik resmi. DXF ile aynı geometriden üretilen ön izleme, AutoCAD baskısı değildir.](Figures/cad002-rotor.svg){width=100%}
+
+CAD-001 ile aynı A3 yatay baskı ayarlarını kullanacağız. Ölçüler R12 çizgi ve metin gösterimidir. CAD-002 gerçek AutoCAD görsel ve PDF baskı kontrolü bekliyor.
 
 # Kaynaklar
 

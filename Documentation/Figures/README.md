@@ -121,3 +121,6 @@ v0.55: cad-generatör-kesiti.svg, DXF ile aynı geometriden oluşturulan ön kes
 
 
 v0.58: cad001-stator.svg, stator teknik resmi ön izlemesi.
+
+
+v0.59: cad002-rotor.svg, rotor teknik resmi ön izlemesi.
