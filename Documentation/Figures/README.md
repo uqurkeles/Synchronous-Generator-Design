@@ -128,3 +128,5 @@ v0.59: cad002-rotor.svg, rotor teknik resmi ön izlemesi.
 v0.60: cad003-slot.svg, oluk ve tek iletken detay teknik resmi.
 
 v0.61: cad004-rotor-coil.svg, rotor bobin teknik resmi.
+
+v0.62: cad005-axial.svg, eksenel teknik resim ön izlemesi.

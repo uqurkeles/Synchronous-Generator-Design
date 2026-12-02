@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.61"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.62"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7702,6 +7702,43 @@ Bobin dış genişliği 244,5 mm ile önceki nominal pabuç uç kirişinin yakla
 ![CAD-004 rotor uyarma sargısı teknik resmi. DXF ile aynı çizgilerden üretilen ön izleme.](Figures/cad004-rotor-coil.svg){width=100%}
 
 E detayındaki iki kesit aynı bobinin karşılıklı yanlarını gösterir, iki ayrı bobin değildir. Ana görünüş 1:1, F detayının radyal büyütmesi 16 kattır. A3 yatay gerçek AutoCAD baskı kontrolü bekliyor.
+
+
+## CAD-005. Eksenel kesit teknik resmi
+
+CAD-004 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-004_Rotor_Coil.pdf) incelendi. Tek sayfada E ve F detayları, ölçüler ve antet okunabilir. Doğrulama kaydı Validation/CAD-004_plot.md dosyasındadır.
+
+Axial_Section.dxf ham geometrisindeki 88 çizgi korunuyor. Ana görünüş kutup orta ekseni düzlemindeki brüt eksenel zarfları gösterir. G detayında pozitif radyal yarı dört kat büyütülmüştür. Stator sac paketleri, rotor kutbu, boyunduruk ve rotor alın bobin bölgeleri gösterilir. Bu çizim stator oluklarının veya gerçek üç boyutlu bobin başlarının tam kesiti değildir.
+
+HESAP-016 ve (27) ile belirlediğimiz toplam, net ve fiktif uzunlukları ayırıyoruz.
+
+$$
+L=390\ \mathrm{mm},\qquad
+L_{Fe}=390-6\cdot10=330\ \mathrm{mm}
+$$
+
+$$
+L_{paket}=\frac{330}{7}=47{,}142857\ \mathrm{mm}
+$$
+
+| Ölçü | Değer |
+|---|---:|
+| Stator toplam boyu | 390 mm |
+| Yedi sac paketinin toplam boyu | 330 mm |
+| Tek paket | 47,142857 mm |
+| Altı radyal hava kanalı | 6 × 10 mm |
+| Rotor kutup eksenel boyu | 380 mm |
+| Stator ile kutup eksenel uç farkı, her uç | 5 mm |
+| Kutup ortası radyal hava aralığı | 5 mm |
+| Fiktif manyetik uzunluk | 372,857143 mm |
+
+Stator ve rotorun eksenel olarak merkezlenmesi mevcut ön tasarım kabulüdür. Bu durumda stator her iki uçta kutuptan 5 mm taşar. Bu eksenel fark radyal hava aralığından farklı bir ölçüdür. Fiktif manyetik uzunluk fiziksel parça ölçüsü değildir ve teknik resimde ayrı bir bilgi olarak gösterilir.
+
+Rotor alın bobinlerinin yeri mevcut 34 mm şerit ve 2,5 mm çekirdek yalıtımıyla oluşturulmuş şematik zarftır. Boyunduruk eksenel uzunluğu geçici olarak kutup boyuna eşit alınmıştır. Gerçek stator bobin başı çıkıntısı, mil, yataklar ve bağlantı elemanları belirlenmedi. J bölümündeki soğutma hesabı altı fiziksel hava kanalına dayanır. Bu çizim akışın CFD çözümü değildir ve hava akış yönü veya basınç dağılımı doğrulanmış kabul edilmez.
+
+![CAD-005 eksenel kesit. Aynı DXF çizgilerinden üretilen ön izleme.](Figures/cad005-axial.svg){width=100%}
+
+Axial_Technical_Drawing.dxf dosyasının ana görünüşü 1:1, G detayı dört kat büyütülmüş. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel kontrolü ve A3 baskı bekliyor.
 
 # Kaynaklar
 

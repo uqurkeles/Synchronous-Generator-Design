@@ -32,3 +32,7 @@ Stator_Slot_Technical_Drawing.dxf, 32 kısmi iletken ve iki bobin yanının öl�
 ## CAD-004
 
 Rotor_Coil_Technical_Drawing.dxf, 103 aktif ve bir ölü sarımlı bobinin iki kesit yüzü. `node AutoCAD/generate_rotor_coil_sheet.cjs` ile yeniden üret. Ana görünüş 1:1, F detayı 16x ve kırpılmış şerit genişliği. A3 yatay plot. Pabuç mekanik uyumu açık. CAD-003 gerçek PDF doğrulaması ../Validation/CAD-003_plot.md.
+
+## CAD-005
+
+Axial_Technical_Drawing.dxf, yedi stator paketi ve altı kanal ile rotorun eksenel ön tasarım kesiti. Ana görünüş 1:1, G detayı 4x. `node AutoCAD/generate_axial_sheet.cjs` ile yeniden üret. Fiktif boy yalnız bilgi. Gerçek bobin başı, mil, yatak ve destekler açık. CAD-004 PDF kaydı ../Validation/CAD-004_plot.md.

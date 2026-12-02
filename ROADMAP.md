@@ -113,4 +113,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] CAD-001: gerçek AutoCAD 2027 A3 PDF görüntü kontrolü başarılı. Doğrulama: Validation/CAD-001_plot.md.
 - [x] CAD-002: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-002_plot.md.
 - [x] CAD-003: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-003_plot.md.
-- [ ] CAD-004: rotor bobin teknik resmi hazır (v0.61), AutoCAD kontrolü bekliyor.
+- [x] CAD-004: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-004_plot.md.
+- [ ] CAD-005: eksenel teknik resim hazır (v0.62), AutoCAD kontrolü bekliyor.
