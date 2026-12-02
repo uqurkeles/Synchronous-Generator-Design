@@ -1,7 +1,10 @@
 parameter,unit,analytical_reference,fem_value,status
-B_pole_center,T,0.888528,,pending
-B_fundamental_peak,T,0.9160083,,pending
-U_open_circuit_line,V,6300,,pending
-field_current,A,56.78146,,model_input
+B_pole_center,T,0.888528,,not_comparable_to_single_local_sample
+Br_at_0deg,T,,0.5473584205964792,actual_local_slot_aligned
+Br_at_15deg,T,,-1.192934559086698,actual_local_tooth_aligned
+B_fundamental_peak,T,0.9160083,1.035611628422897,initial_mesh_pending
+fundamental_flux,Wb,0.07175231853801305,0.08112102853682669,derived_initial
+U_open_circuit_line,V,6300,7122.592124053494,estimated_from_fundamental_not_direct_flux_linkage
+field_current,A,56.78146,56.78146,model_input
 Xd,ohm,21.099184,,pending
 Xq,ohm,11.291140,,pending

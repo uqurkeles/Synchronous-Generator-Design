@@ -118,3 +118,8 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] CAD-006: gerçek AutoCAD 2027 A3 PDF kontrolü tamamlandı. Validation/CAD-006_plot.md (v0.64).
 - [x] CAD-000–006 ön tasarım teknik resim aşaması kapandı. Üretim ve mekanik ayrıntılar açık.
 - [ ] Sıradaki: FEM-001 ilk boşta magnetostatik çözüm ve mesh doğrulaması.
+
+- [x] FEM-001: ilk gerçek boşta çözüm, 351556 düğüm ve 702750 eleman. Validation/FEM-001_evidence.md (v0.65).
+- [x] FEM-002: ilk CSV Fourier ve temel gerilim tahmini, 7122,59 V (+%13,057). Mesh ve fiziksel doğrulama açık.
+- [ ] FEM-001/002: 1,5 ve 0,8 bölge mesh katsayıları, yay ve sınır duyarlılığı, malzeme ve alan farkı araştırması.
+- [ ] FEM-003 OCC, FEM-004 dq, FEM-005 nominal yük, FEM-006 parametrik optimizasyon, VAL-001 karşılaştırma.

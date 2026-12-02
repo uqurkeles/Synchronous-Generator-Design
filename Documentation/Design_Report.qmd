@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.64"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.65"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7775,7 +7775,89 @@ CAD-006 gerçek AutoCAD 2027 görsel kontrolü ve SG-CAD-006_Generator_Assembly.
 
 ## AutoCAD aşamasının kapanışı
 
-Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Sıradaki aşama FEM-001, boşta magnetostatik modelin kurulması ve ilk gerçek çözümüdür. Mevcut No_Load.lua betiğinde 24 kutup, 180 oluk, 56,78146 A rotor uyarma akımı, sıfır stator akımı ve 372,857143 mm eşdeğer derinlik kullanılıyor. B–H eğrileri yaklaşık, mesh yakınsaması ve gerçek çözücü çıktısı henüz yok.
+Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Sıradaki aşama FEM-001, boşta magnetostatik modelin kurulması ve ilk gerçek çözümüdür. Mevcut No_Load.lua betiğinde 24 kutup, 180 oluk, 56,78146 A rotor uyarma akımı, sıfır stator akımı ve 372,857143 mm eşdeğer derinlik kullanılıyor. B–H eğrileri yaklaşık. İlk gerçek çözücü çıktısı sonraki FEMM bölümünde incelendi, mesh yakınsaması henüz yok.
+
+
+# FEMM ile elektromanyetik doğrulama
+
+## FEM-001. İlk gerçek boşta magnetostatik çözüm
+
+Ders planının 5, 7–11 ve 12. haftalarında FEM girdileri, geometri, malzeme, sınır koşulları, sonuç karşılaştırması ve parametrik optimizasyon bulunuyor. Herhangi bir FEM programı kabul edildiği için ilk bağımsız elektromanyetik çözümde FEMM kullanıyoruz. Maxwell ve RMxprt ilave karşılaştırma araçlarıdır.
+
+2 Aralık 2026 tarihinde No_Load.lua kullanılarak kullanıcının FEMM 4.2 ortamında gerçek çözüm elde edildi. No_Load.fem ve No_Load.ans dosyaları incelendi. No_Load_B.bmp gerçek renkli alan çıktısıdır. Model tam 360 derece, 180 oluk ve 24 kutup içeriyor. Stator akımı sıfır, rotor akımı 56,78146 A ve aktif sarım sayısı 103/kutup. Çözüm 351556 düğüm ve 702750 üçgen eleman içeriyor. 0 Hz seçimi rotorun sabit konumundaki magnetostatik çözüm içindir, anma frekansı 50 Hz değişmemiştir.
+
+| Girdi | Değer |
+|---|---:|
+| Planar derinlik | 372,857143 mm |
+| Sayısal tolerans | 1e-8 |
+| Minimum mesh açısı | 30 derece |
+| Dış sınır | A = 0, r = 1675,5 mm |
+| Hava aralığı örnek yarıçapı | 1258 mm |
+| Rotor uyarma MMK, kutup çifti | 11696,981 A·sarım |
+
+Malzemelerdeki B–H verileri yaklaşık. İki boyutlu eşdeğer uzunluk, paketleme ve kanal etkileri, kaçak akı ve malzeme modeli farkları ayrıca araştırılacak. Rotor mil ve amortisör yoktur. Bir başarılı çözücü çalışması doğruluk kanıtı değildir.
+
+## FEM-002. Hava aralığı alanı ve temel harmonik
+
+Gerçek airgap_B.csv dosyasında 0–30 mekanik derece arasında 361 eşit aralıklı örnek bulunuyor. Son örnek periyot sonu olduğu için Fourier hesabında 360 bağımsız nokta kullanıyorum. Elektriksel açı, çift kutup sayısı 12 ile mekanik açının çarpımıdır.
+
+$
+\theta_e=12\theta_m
+$
+
+Radyal endüksiyonun h mertebeli uzay harmonik genliğini ayrık Fourier katsayılarından hesaplıyorum.
+
+$
+a_h=\frac{2}{N}\sum_{i=0}^{N-1}B_{r,i}\cos(2\pi hi/N),\qquad
+b_h=\frac{2}{N}\sum_{i=0}^{N-1}B_{r,i}\sin(2\pi hi/N)
+$
+
+$
+B_h=\sqrt{a_h^2+b_h^2}
+$
+
+Temel harmonik 1,035611628 T. Analitik 0,9160083 T ile farkı yüzde 13,0570. Bu fark henüz açıklanmadı.
+
+![İlk gerçek FEMM hava aralığı CSV verisinin 1 mT hassasiyetle çizilmiş grafiği. Turuncu kesikli çizgi tam hassasiyetli temel Fourier bileşeni.](Figures/fem001-airgap.svg){width=100%}
+
+0 mekanik derecede rotor kutup merkezinin karşısında stator oluk ağzı var. 15 derecede diğer kutup merkezi stator dişinin karşısına geliyor. Radyal endüksiyon bu iki noktada sırasıyla +0,547358 ve -1,192935 T. Analitik 0,888528 T pürüzsüz/eşdeğer kutup ortası endüksiyonudur. Bu yerel değerlerden tek bir kutup ortası hata yüzdesi çıkarılmıyor. Yerel en büyük mutlak radyal değer 1,192935 T, teğetsel değer 0,266344 T.
+
+Olukların periyodik geçirgenlik değişimi 15 oluk/elektriksel periyot nedeniyle 14 ve 16, ayrıca 29 ve 31 mertebelerinde alan yan bantlarıyla uyumlu. Örneklenmiş radyal alanın temel dışı AC RMS değerinin temel RMS değerine oranı yüzde 24,969. Bu, gerilim THD değeri değildir.
+
+![Gerçek CSV'nin seçili uzay harmonikleri, temel genliğe göre yüzde.](Figures/fem001-harmonics.svg){width=100%}
+
+### Boşta gerilimin ilk tahmini
+
+HESAP-027 ve Boduroğlu (45) ile aynı seri tur, sargı faktörü, kutup taksimatı ve fiktif boyu kullanarak temel akıyı tahmin ediyorum.
+
+$
+\Phi_{1,FEM}=\frac{2}{\pi}\tau_p L_i B_1
+=\frac{2}{\pi}(0{,}330)(0{,}372857143)(1{,}035611628)
+=0{,}081121029\ \mathrm{Wb}
+$
+
+$
+U_{LL,1}\simeq\sqrt{3}\,4{,}44fw_a\xi_{a1}\Phi_1
+=\sqrt{3}\,4{,}44(50)(240)(0{,}951436445)(0{,}081121029)
+=7122{,}59\ \mathrm{V}
+$
+
+| Büyüklük | Analitik | FEMM / türetilen | Fark |
+|---|---:|---:|---:|
+| Temel endüksiyon (T) | 0,916008 | 1,035612 | +%13,057 |
+| Temel kutup akısı (mWb) | 71,7523 | 81,1210 | +%13,057 |
+| Boşta temel hat gerilimi (V) | 6300 | 7122,59 | +%13,057 |
+| Boşta uyarma (A) | 56,78146 | 56,78146 | Girdi |
+
+Analitik faydalı kutup akısı 71,063 mWb ile analitik temel harmonik akısı 71,7523 mWb aynı büyüklük değildir. Örneklenen radyal alanın 15 mekanik derecelik kutup bölgelerinde doğrudan integrali yaklaşık +80,835 ve -80,852 mWb. Bu iki değer modelin örnek yarıçapı ve etkin derinliği için işaretli akı integralleridir. Analitik faydalı akıyla birebir eşleştirmeden önce tanımları kontrol edeceğiz.
+
+İlk gerilim tahmini doğrudan sargı akı halkalanması veya geçici çözüm sonucu değildir. Geometri, sınır, malzeme, etkin boy, sargı faktörü ve mesh kontrolünden sonra farklı uyarma akımlarıyla OCC oluşturacağız. Hedefe uyması için girdiler değiştirilmedi.
+
+### Sıradaki kontrol: mesh duyarlılığı
+
+FEMM/Mesh_Study.lua, ilk geometrinin ve malzemelerin aynısını koruyarak bölge mesh boyutlarını 1,5 veya 0,8 ile çarpar. Her koşul ayrı çıktı klasörüne yazılmalıdır. Yay segmentasyon ayarı sabit tutuluyor. İlk karşılaştırmada 1,5 ve 0,8 katsayılarıyla temel alan, gerilim ve seçili yerel değerlerin değişimi izlenecek. Sonrasında gerekirse yay çözünürlüğü ve dış sınır için ayrı duyarlılık kontrolleri yapılacak. Mesh yakınsaması henüz tamamlanmadı. Ön değerlendirme için son iki mesh arasında temel bileşende yüzde 1 hedefi kullanacağız, bu hoca tarafından verilen sınır değildir.
+
+Doğrulama kaydı Validation/FEM-001_evidence.md. Tam hassasiyetli özet FEMM/Results/baseline/airgap_analysis.json dosyasında. Depodaki Br grafiği ve örnek CSV 1 mT'ye yuvarlatılmış görselleştirme kopyasıdır. Orijinal CSV, FEM, ANS ve BMP dosyaları kullanıcıda korunur. Gerçek çözücü dosyalarının ikili aktarımı bu commit kapsamında yapılmadı.
 
 # Kaynaklar
 
