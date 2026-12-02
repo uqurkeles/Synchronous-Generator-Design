@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.55"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.56"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7551,13 +7551,15 @@ r(x)=1260{,}5-\frac{5}{\cos(\pi x/330)},\quad
 |x|\le123{,}75\ \mathrm{mm}
 $$
 
-Kutup ortasında 5 mm, uçta 13,066 mm hava aralığı var. Profil her kutupta 33 noktayla örneklendi. Oluk ağızları gerçek stator iç dairesiyle kesişiyor. Oluk tabanı düz kabul edildi. Pabuç altı düz, kök dairesel boyundurukla birleştirildi. Bobin 34 mm genişlik, 130 mm yükseklik ve 2,5 mm çekirdek yalıtımından oluşturuldu. Uç destekleri için 9,5 mm alt ve üst pay varsayıldı. Stator paketinde iki katman ve 32 kısmi iletken bulunuyor. Mil, amortisör ve gerçek bobin başı eksenel çıkıntısı bilinmediği için çizilmedi.
+Kutup ortasında 5 mm, uçta 13,066 mm hava aralığı var. Profil her kutupta 33 noktayla örneklendi. Oluk ağızları gerçek stator iç dairesiyle kesişiyor. Oluk tabanı düz kabul edildi. Pabuç altı düz, kök dairesel boyundurukla birleştirildi. Bobin 34 mm genişlik, 130 mm yükseklik ve 2,5 mm çekirdek yalıtımından oluşturuldu. Uç destekleri için 9,5 mm alt ve üst pay varsayıldı. Stator paketinde iki katman ve 32 kısmi iletken bulunuyor. Mil, amortisör ve stator bobin başının gerçek eksenel çıkıntısı bilinmediği için çizilmedi. Rotor bobininin alın parçaları eksenel kesitte 380 mm kutup boyunun dışına 2,5 mm yalıtım ve 34 mm şerit kabulüyle yerleştirildi. Boyunduruk eksenel boyu şimdilik kutup boyuyla aynı varsayılmıştır.
 
 ![Ortak geometriden üretilen enine kesit. AutoCAD ekran görüntüsü değildir.](Figures/cad-generatör-kesiti.svg){width=100%}
 
 AutoCAD klasöründe altı DXF dosyası bulunuyor. Çizimler mm cinsinden 1:1 model uzayında. Stator ve rotor kesitleri, oluk detayı, rotor sarım detayı, eksenel kesit ve birleşik kesit ayrı saklanıyor. Validation klasöründeki JSON dosyası geometri sayılarını ve açıklık kontrollerini içeriyor.
 
 İlk FEMM modelinde tam makineyi kullanıyoruz. Böylece henüz doğrulanmayan sargı periyodikliğiyle uğraşmadan boşta alanı inceleyebiliriz. Stator akımı sıfır, rotor uyarma akımı 56,78146 A. 48 rotor bobin kesitinde işaretli 103 sarım tanımlanıyor. Etkin derinlik 372,857 mm. Yaklaşık B–H eğrileri E bölümünden geliyor. Dış hava sınırı stator dış yarıçapının 200 mm ötesinde ve A=0. No_Load.lua betiği modeli oluşturur, çözer ve hava aralığı radyal B değerlerini CSV olarak kaydeder. FEMM çözücüsü bu ortamda çalıştırılamadı. Bu nedenle henüz FEM sonuçları veya yakınsama doğrulaması yok. İlk çözümden sonra ekran görüntüsünü, CSV verisini ve analitik karşılaştırmayı ekleyeceğiz.
+
+FEMM çözümü elde edildiğinde airgap_B.csv dosyasından temel harmonik endüksiyonunu Fourier analiziyle hesaplayacağız. (41) ile temel kutup akısı ve (39b) ile yaklaşık hat gerilimi bulunur. FEMM/analyze_airgap.py bu işlemi yapar. Validation/analytical_vs_fem.csv dosyasında analitik referansları koruyoruz. FEM sonuçları çözüm elde edilene kadar boş bırakıldı. DXF dosyaları bağımsız ezdxf okuyucusu ile kontrol edilecek. Bu kontrol AutoCAD uygulamasında görsel inceleme veya FEMM çözümü değildir.
 
 # Kaynaklar
 

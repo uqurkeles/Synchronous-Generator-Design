@@ -54,8 +54,8 @@ function generate(cfg,bh){
  rotorDetail.push(label(-120,-15,"103 active + 1 dead turn, 34 x 1 mm",5),label(-120,-25,"130 mm winding, 149 mm with support",5));
  const axial=[],Ltotal=g.stator_length_mm,pk=(Ltotal-g.channels*g.channel_width_mm)/(g.channels+1);
  for(let i=0;i<=g.channels;i++){let x=-Ltotal/2+i*(pk+g.channel_width_mm);for(let s of [-1,1])axial.push(...rect(x,s*R,x+pk,s*Ro,"STATOR"))}
- for(let s of [-1,1]){axial.push(...rect(-190,s*ry,190,s*rt,"POLE"),...rect(-190,s*ri,190,s*ry,"YOKE"));axial.push(...rect(-190,s*(ry+9.5),190,s*(ry+139.5),"ROTOR_COIL"))}
- axial.push(label(-195,Ro+35,"390 mm stator / 7 x 47.143 mm / 6 x 10 mm ducts",10),label(-195,-Ro-35,"380 mm pole length; end winding projection not established",10));
+ for(let s of [-1,1]){axial.push(...rect(-190,s*ry,190,s*rt,"POLE"),...rect(-190,s*ri,190,s*ry,"YOKE"));axial.push(...rect(-190-ins-coilw,s*(ry+9.5),-190-ins,s*(ry+139.5),"ROTOR_COIL"),...rect(190+ins,s*(ry+9.5),190+ins+coilw,s*(ry+139.5),"ROTOR_COIL"))}
+ axial.push(label(-195,Ro+35,"390 mm stator / 7 x 47.143 mm / 6 x 10 mm ducts",10),label(-195,-Ro-35,"380 mm pole; rotor coil ends; stator end overhang open",10));
  const colors={STATOR:7,POLE:4,POLE_ROOT:4,YOKE:8,ROTOR_COIL:30,STATOR_COIL:30,COPPER:30,INSULATION:2,WEDGE:3,SUPPORT:8,DEAD_TURN:1,TEXT:7,BOUNDARY:9};
  function dxf(ents){
   let a=["0","SECTION","2","HEADER","9","$ACADVER","1","AC1009","9","$LUNITS","70","2","9","$LUPREC","70","3","0","ENDSEC","0","SECTION","2","TABLES","0","TABLE","2","LAYER","70",String(Object.keys(colors).length+1),"0","LAYER","2","0","70","0","62","7","6","CONTINUOUS"];

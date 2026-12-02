@@ -8,3 +8,5 @@
 - Axial_Section.dxf: 7 paket ve 6 kanal. Bobin başı gerçek eksenel taşması verilmediği için çizilmedi.
 
 Kaynak parametreleri değiştirmeden yeniden üretmek için Node.js ile depo kökünde `node AutoCAD/generate_geometry.cjs`. Bu sürüm mevcut geometriye özgü, üretim toleranslarını doğrulamaz. Geometry checks: ../Validation/cad_geometry_checks.json.
+
+Rotor alın bobinleri eksenel kesitte kutup boyunun dışında gösterilir. Boyunduruk eksenel boyu geçici olarak 380 mm kabul edildi. DXF R12 birim bilgisi saklamaz, sayısal koordinatlar mm olarak hazırlanmıştır.

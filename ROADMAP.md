@@ -100,3 +100,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] CAD-000–006: 6 DXF ön tasarım kesiti, ortak geometri ve ölçü kontrol JSON (v0.55).
 - [x] FEM-001: boşta tam makine Lua model kurucusu hazır.
 - [ ] FEM-001 çözüm, mesh yakınsaması ve sonuç doğrulaması. FEM-002–005 bekliyor.
+
+- [x] FEM hava aralığı CSV Fourier işleme ve karşılaştırma tablosu hazır. Sayısal FEM sonuçları bekliyor.

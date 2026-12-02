@@ -1,0 +1,7 @@
+parameter,unit,analytical_reference,fem_value,status
+B_pole_center,T,0.888528,,pending
+B_fundamental_peak,T,0.9160083,,pending
+U_open_circuit_line,V,6300,,pending
+field_current,A,56.78146,,model_input
+Xd,ohm,21.099184,,pending
+Xq,ohm,11.291140,,pending
