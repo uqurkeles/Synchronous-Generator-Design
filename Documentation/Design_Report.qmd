@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.45"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.46"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -6745,6 +6745,152 @@ P_1+P_2−Q_1−Q_2−Q_Fe,topl sayısal artık 2×10⁻¹¹ W altında. Model 1
 
 J.d.1.γ–δ ön analitik çözümü tamamlandı. Sırada s. 172–173 rotor uyarma sargısının ayrıntılı ısınması ve rotor hava ön ısınması; ardından ortak termik iterasyon. 
 
+#### 2. Rotorda sargı ve aktif demirin ısınması
+
+**Kaynak:** s. 172 (PDF s. 91), (370)–(371), çözülmüş konsantre uyarma örneği s. 218–220 (PDF s. 114–115). Kitap çıkık kutuplu makinelerin konsantre sargılarında oluk içindeki sargı gibi ısınma yöntemini uygular. (370)–(371) kolektör bayrakları bulunan DC makinelerine ilişkin sınır koşuludur; bizim generatöre doğrudan uygulanmaz. S. 218–220 örneğindeki (335)–(336), (364)–(367) zinciri kullanılacak. Rotor demirinin bağımsız kayıpları ve iletim yolu bu sargı modelinde çözülmedi.
+
+##### Rotor sargısının termik geometrisi (HESAP-185)
+
+HESAP-119 ve 167: 24 kutup, 103 aktif sarım/kutup, 34×1 mm bakır şerit, 130 mm yerleşim yüksekliği. Kitap s. 218 gibi dış yüzeyi serbest kabul edip paket geometrik kesiti $a_0=0{,}130\cdot0{,}034=0{,}00442$ m², etkin çevre $u=0{,}130$ m. Bu tek iletken kesiti değildir; gerçek etkin bakır kesiti ve eksenel λ için doluluk duyarlılığı gerekir. Önceki 380 W/(m·K) kitap kabulü korunur. Alın ve yan uzunlukları HESAP-167'deki toplamların yarısı:
+
+$
+L_1=0{,}20213055\ \mathrm m,\qquad L_2=0{,}41063055\ \mathrm m
+$
+
+$
+2(L_1+L_2)=1{,}2255222\ \mathrm m
+$
+
+![Rotor sargısında alın ve yan yüzeyleri, ortalama yol.](Figures/rotor-sargi-termik-geometri.svg){width=100%}
+
+##### Hacimsel kayıp (HESAP-186)
+
+HESAP-121 pay hariç nominal 75 °C rotor DC kaybı 31,049 kW. Kitap s. 218'deki yönteme göre:
+
+$
+P_{cu,m,20}=31049\frac{255}{310}=25540{,}30645\ \mathrm W
+$
+
+$
+V_{bobin}=24a_0\,2(L_1+L_2)=0{,}130003395\ \mathrm{m^3}
+$
+
+$
+w_0=P_{cu,m,20}/V_{bobin}=196458{,}76522\ \mathrm{W/m^3}
+$
+
+20 °C referansında θ=T−20 °C; sabit akım, α=0,004 K⁻¹, (329) $w=w_0(1+\alpha\theta)$. H'deki 235 sabitinden tam 1/255 K⁻¹ alternatif; ana kitap katsayısı yuvarlatılmış olduğundan 75 °C noktasında çok küçük fark vardır. Sargı kaybı dış uyartıcı ve bağlantı kaybını içermez.
+
+##### İki bölgenin diferansiyel denklemleri (HESAP-187)
+
+J.c'den h_1=150, h_2=55 W/(m²·K). S. 219 örneğinde açık sargı yüzeyi için indirgenmiş yalıtım katsayısı yerine doğrudan h kullanılır. Gerçek kenar yalıtımı ve kaplama etkileri henüz doğrulanmadı. İki yerel hava başlangıç senaryosu 40 °C (θ_h1=θ_h2=20 K).
+
+$
+\theta_i''-a_i^2\theta_i+b_i=0,\quad
+a_i^2=\frac{u h_i/a_0-\alpha w_0}{\lambda},\quad
+b_i=\frac{w_0+(u h_i/a_0)\theta_{hi}}{\lambda}
+$
+
+(335)–(336)'nın rotor için uygulaması. Kitap s. 219 b_1=b_2=w_0/λ alır çünkü ortam referansı sıfırdır. Bizim ortak 20 °C referansımız nedeniyle hava terimi korunmuştur.
+
+| Katsayı | Alın (1) | Yan (2) |
+|---|---:|---:|
+| u h_i/a_0 W/(m³·K) | 4411,764706 | 1617,647059 |
+| a_i m⁻¹ | 3,089000 | 1,479520 |
+| b_i K/m² | 749,194893 | 602,136069 |
+| E_i=b_i/a_i² K | 78,516156 | 275,076228 |
+
+S. 219 örneğindeki farklı makinede a_1≈3,62, a_2≈1,233 ve b_1=b_2≈365. Bizim kayıp, geometri ve hava referansı farklıdır. E_i yalnız yerel gradyansız denge; doğrudan gerçek sıcaklık değildir.
+
+##### Birleşim ve sıcaklık profili (HESAP-188)
+
+(338), (360) biçiminde $\theta_i=C_i\cosh(a_i z_i)+E_i$ ve $C_i=2A_i$. z_i ilgili yüzeyin ortasından köşe birleşimine, x_i=a_i L_i/2. Aynı kesit/λ için (364)–(365):
+
+$
+e=a_1\sinh x_1\cosh x_2+a_2\sinh x_2\cosh x_1
+$
+
+$
+C_1=(E_2-E_1)a_2\sinh x_2/e,\qquad C_2=(E_1-E_2)a_1\sinh x_1/e
+$
+
+e=1,504461896 m⁻¹, C_1=59,62599184 K, C_2=−128,05120635 K. Mutlak sıcaklık fonksiyonları:
+
+$
+T_1=98{,}516156+59{,}625992\cosh(3{,}089000z_1)
+$
+
+$
+T_2=295{,}076228-128{,}051206\cosh(1{,}479520z_2)
+$
+
+Birleşimde iki tarafta 161,071488 °C, Fourier akıları kendi eksenlerine göre −98,15469 ve +98,15469 W (bir bobin köşe birleşimi). Alın merkez 158,142148 °C; yan merkez 167,025021 °C. Bu senaryoda yan merkez maksimum. (367) ortalama:
+
+$
+\bar\theta_i=E_i+C_i\frac{\sinh x_i}{x_i},\qquad
+T_{ort}=20+\frac{L_1\bar\theta_1+L_2\bar\theta_2}{L_1+L_2}
+$
+
+Alın ortalama 159,115434 °C, yan ortalama 165,046594 °C, tüm sargı ortalama **163,090091 °C**. H'deki tarihsel 130 °C sınırı, bu koşullu hesapta aşılır; bu bir üretim/deney sonucu değildir. Şekil 85 alternatif h_1=160 ile maksimum 161,064 °C, ortalama 156,947 °C. Tam α=1/255 ile 165,714 / 161,822 °C. Sonuç yönü değişmez.
+
+![Birleşik rotor profili ve hava ön ısınması karşılaştırması.](Figures/rotor-birlesik-sicaklik-profili.svg){width=100%}
+
+##### Sıcaklığa bağlı kayıp ve enerji dengesi (HESAP-189)
+
+$
+P_{cu,m}=P_{cu,m,20}(1+\alpha(T_{ort}-20))=40158{,}56560\ \mathrm W
+$
+
+$
+Q_1=24(2L_1)u h_1(\bar T_1-T_{h1})=22535{,}94856\ \mathrm W
+$
+
+$
+Q_2=24(2L_2)u h_2(\bar T_2-T_{h2})=17622{,}61703\ \mathrm W
+$
+
+P−Q_1−Q_2 sayısal artık 10⁻¹⁰ W altında. Sabit 75 °C kayıp ile elde edilen HESAP-167 sıcaklık farkı gerçek denge değildir; pozitif termik geri besleme nedeniyle nominal kayıp 40,159 kW'a yükseldi.
+
+| Durum | 75 °C kaybı (kW) | Ortalama °C | Maksimum °C | Yeni kayıp (kW) |
+|---|---:|---:|---:|---:|
+| Boşta, paylı | 6,842 | 60,01 | 60,64 | 6,529 |
+| Nominal, pay hariç | 31,049 | 163,09 | 167,03 | 40,159 |
+| Nominal, paylı | 34,231 | 182,36 | 186,92 | 46,445 |
+| +%5 gerilim, paylı | 44,010 | 255,51 | 262,46 | 70,306 |
+
+![Çalışma noktalarının karşılaştırılması.](Figures/rotor-calisma-noktasi-sicaklik.svg){width=100%}
+
++%5 gerilim paylı çok yüksek sıcaklık sayısı modelin yüksek sıcaklığa ekstrapolasyonudur; bu çalışma noktasında gerçek denge/izolasyonun hayatta kalacağını göstermez. Akım payının sürekli görev olarak kullanılması ayrıca gereksinim meselesidir.
+
+##### Rotor havasının ön ısınması (HESAP-190, türetilen ön kontrol)
+
+J.b.3 ve J.c: toplam 3,27597 m³/s, radyal kanal dalı 1,4039865 m³/s; diğer dal 1,8719821 m³/s. Yalnız örnek iki paralel dal için alın ısısını ikinci dala, yan ısısını radyal kanal dalına atadık. Gerçek fan, rotor, stator akış topolojisi henüz bilinmiyor. c_h=1171 J/(m³·K) tarihsel Cetvel 20 değeri. Her dal için $T_{çık}=40+Q_i/(c_h\dot V_i)$; sabit 40 °C yerine ortalama yerel hava için $T_{hi}=(40+T_{çık,i})/2$ yaklaşımı. Rotor sıcaklık denklemleri tekrar çözülüp iterasyon yapılır.
+
+| İterasyon | Alın hava °C | Yan hava °C | Rotor ort. °C | Rotor maks. °C |
+|---:|---:|---:|---:|---:|
+| 0 | 40,0000 | 40,0000 | 163,0901 | 167,0250 |
+| 1 | 45,1403 | 45,3595 | 170,7138 | 174,7322 |
+| 2 | 45,2438 | 45,4583 | 170,8615 | 174,8812 |
+| 3 | 45,2457 | 45,4604 | 170,8644 | 174,8841 |
+| 14 | 45,2457 | 45,4604 | 170,8644 | 174,8842 |
+
+Yakınsayan alın/yan ortalama hava 45,24571/45,46044 °C, çıkış 50,49142/50,92087 °C; rotor ortalama 170,86445 °C, maksimum 174,88419 °C, rotor kaybı 40,95280 kW, Q_1=22,99815 kW, Q_2=17,95466 kW. Sadece rotor bakırı ve aynı h değerleri için geçerlidir; rotor demir kaybı, sürtünme, stator hava ısınması ve basınç kayıpları dahil değil. Önceki stator 50 °C yerel hava senaryosunun mertebesine yakın, fakat gerçek akış topolojisi doğrulanmadan stator giriş sıcaklığı ilan edilmez.
+
+![Koşullu iki dal hava ön ısınması.](Figures/rotor-hava-on-isinma.svg){width=100%}
+
+##### Gerekli soğutma kapasitesi (HESAP-191, türetilen)
+
+Sabit 40 °C yerel hava, h_1=150, nominal 127,013 A ve geometri sabitken h_2 değiştirildi. Sayısal kök ile maksimum 130 °C koşulu h_2=88,699878 W/(m²·K), ortalama 128,2060 °C, kayıp 36,59477 kW. Mevcut 55'ten yaklaşık %61,27 artış. Bu yalnız iyimser sabit hava ve ideal etkin alan modeli için alt hedef niteliğindedir; hava ön ısınması, yalıtım, fan, akım payı ve gerçek sıcak nokta için emniyet payı değildir. Şekil 90'ın önceki yaklaşık okuma noktaları 10 m/s→73 ve 20 m/s→115 ile interpolasyon yaklaşık 13,74 m/s yan hız; aynı 0,2078685 m² kesit için 2,856 m³/s yan dal debisi. Bu, fan çalışma noktası değildir; stator kanal hızını ve basınç kaybını değiştireceğinden bütün model tekrar kurulmalı.
+
+![Yan yüzey h_2 duyarlılığı ve tarihsel sıcaklık sınırı.](Figures/rotor-yan-sogutma-duyarlilik.svg){width=100%}
+
+#### 3. Değişik parametrelerin ısı transferi ve ısınma üzerine olan etkileri
+
+**Kaynak:** s. 173, Şekil 94. Kitap bobin kılıfı-oluk cidarı oynaklığı, saç paketi uzunluğu, demir ve soğutucu ısı iletkenliğini kritik parametreler olarak verir; oynaklık artışı iletim için olumsuzdur. Şekil 94, çeşitli akım yoğunlukları için stator demir boyu/bobin başı boyu oranına bağlı izin verilebilir paket uzunluğu eğrileridir. Bizde kitabın L/L_1 tanımıyla 0,390/0,6312=0,61787; l'=47,14 mm. Grafik taramasından hassas sınır okunup PASS verilmedi. Stator için temas, paket, λ ve h duyarlılıkları HESAP-173–184'te; rotor için HESAP-191'de ele alındı. Gerçek fan ve termik doğrulama olmadan A–J tasarımı kabul edilmez.
+
+**Tasarım durumu:** J.d.2–3 kitap yöntemlerinin ön hesabı tamamlandı. Rotor nominal senaryosu 130 °C kriterine göre **FAIL (koşullu analitik model)**. Önceki H akım yoğunluğu kontrolünün geçmesi termik kabul değildir. Rotor demirinin ısınması, gerçek hava ağı ve ortak kayıp/verim iterasyonu açık. Sonraki adım J genel termik kapanış: ısı yükü sistem sınırları, soğutma alternatifleri, gerekli debi/basınç, kayıp bütçesi ve H geri kontrolü; daha sonra parametrik CAD/FEM. Geometri henüz değiştirilmedi.
+
+
 # Kaynaklar
 
-[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–171, 175–176, 179–181, 185–191, 193–195, 197–213, 218–219. PDF sayfaları: 6–35, 38–90, 92–95, 98–111, 114.
+[1] Turgut Boduroğlu, *Elektrik Makinaları Dersleri (Teori, Hesap ve Konstrüksiyon)*, Cilt III, Kısım 2: Senkron Makinaların Hesap ve Konstrüksiyonu, ikinci baskı, Beta. Basılı s. 1–58, 64–83, 86–173, 175–176, 179–181, 185–191, 193–195, 197–213, 218–220. PDF sayfaları: 6–35, 38–91, 92–95, 98–111, 114–115.

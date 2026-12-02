@@ -73,7 +73,8 @@
     - [x] J.d giriş ve J.d.1.α (HESAP-168–172): (328)–(338), sıcaklığa bağlı Joule kaybı, bobin başı parametrik çözümü; birleşim sıcaklığı açık
     - [x] J.d.1.β (HESAP-173–178): bir saç paketi 3199,14 W demir kaybı, (339)–(354) ısıl ağ; koşullu demir profili, enerji dengesi doğrulandı
     - [x] J.d.1.γ–δ (HESAP-179–184): kanal bobini, gerçek uzunluk ağırlıklı (359)–(369), birleşim ve enerji dengesi; Model 1 stator 99,165 °C, ortalama 90,760 °C; Model 2 92,226 / 80,933 °C; koşullu hava/temas
-    - [ ] Rotor ayrıntılı ısınma ve sıcaklık iterasyonu
+    - [x] J.d.2–3 (HESAP-185–191): rotor nominal 163,09 °C ort., 167,03 °C maks.; koşullu hava iterasyonu 170,86 / 174,88 °C; 130 °C sınırı FAIL; gerekli h2≈88,70 sabit 40 °C hava için
+    - [ ] J termik kapanış: rotor demiri, gerçek hava ağı, fan/soğutma seçenekleri, kayıp/verim iterasyonu ve H geri kontrolü
 - [ ] Python parametrik hesapları ve CAD
 - [ ] RMxprt, FEMM, Maxwell doğrulamaları
 - [ ] Pyleecan ve Motor-CAD (erişim ve model uygunluğuna göre)

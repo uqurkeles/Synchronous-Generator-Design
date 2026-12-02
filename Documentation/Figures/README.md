@@ -91,3 +91,6 @@ v0.44: stator-paket-isi-kaynaklari.svg, stator-yedi-paket.svg, stator-bobin-demi
 
 
 v0.45: kanal-bobin-isi-yolu.svg, kanal-bobin-indirgenmis-h.svg, stator-esdeger-uzunluk-agirliklari.svg, stator-bobin-sinir-kosullari.svg, stator-birlesik-sicaklik-profili.svg, stator-sargi-enerji-dengesi.svg — kanal bobini, uzunluk ağırlıkları, sınır koşulları, birleşik sargı profili ve enerji dengesi.
+
+
+v0.46: rotor-sargi-termik-geometri.svg, rotor-birlesik-sicaklik-profili.svg, rotor-yan-sogutma-duyarlilik.svg, rotor-calisma-noktasi-sicaklik.svg, rotor-hava-on-isinma.svg — rotor sargısı, sıcaklık profili, çalışma noktaları, yan soğutma duyarlılığı ve koşullu hava ön ısınması.
