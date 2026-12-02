@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.59"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.60"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7630,6 +7630,37 @@ Rotor_Section.dxf ham geometri olarak korunuyor. Yeni Rotor_Technical_Drawing.dx
 ![CAD-002 rotor teknik resmi. DXF ile aynı geometriden üretilen ön izleme, AutoCAD baskısı değildir.](Figures/cad002-rotor.svg){width=100%}
 
 CAD-001 ile aynı A3 yatay baskı ayarlarını kullanacağız. Ölçüler R12 çizgi ve metin gösterimidir. CAD-002 gerçek AutoCAD görsel ve PDF baskı kontrolü bekliyor.
+
+
+## CAD-003. Stator oluk ve sargı teknik resmi
+
+CAD-002 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-002_Rotor.pdf) incelendi. Rotor kesiti, B detayı, ölçüler ve antet okunabilir. Baskı oranı yaklaşık 1:12,93. Doğrulama kaydı Validation/CAD-002_plot.md dosyasındadır. Orijinal PDF kullanıcıda saklanır.
+
+Stator_Slot_Detail.dxf ham geometrisi korunuyor. CAD-003 sunum çizimi aynı 144 çizgiyi kullanır. Bir olukta iki bobin yanı bulunur. Her bobin yanında iki sütun ve sekiz radyal sıra vardır. Böylece 32 çıplak bakır kısmi iletken yerleşir. HESAP-035–040 ve s. 43 (65), (66) esas alındı.
+
+| Parametre | Değer (mm) |
+|---|---:|
+| Çıplak kısmi iletken | 5 × 3 |
+| Fiziksel yalıtımlı iletken | 5,6 × 3,6 |
+| Yüzde 5 ilaveli tasarım zarfı | 5,88 × 3,78 |
+| Bobin yanı zarfı | 11,76 × 30,24 |
+| Ana kılıf, her yüz | 2,4 |
+| Ara şerit | 4 |
+| Kama altı şerit | 0,5 |
+| Kama yüksekliği | 5, kabul |
+| Oluk genişliği / yüksekliği | 18 / 105 |
+
+İki bobin yanının yalıtımlı dış sınırları arasındaki 4 mm ara şerit açıklığı korunuyor. Çıplak bobin paket zarfları arasındaki 8,8 mm mesafe iki adet 2,4 mm ana kılıfı da içerir. 8,8 mm ayrı ara şerit kalınlığı değildir. Genişlikte 17,76 mm, derinlikte 80,58 mm minimum ihtiyaç bulunmuştu. 105 mm derinlikte 24,42 mm ilave alan kalıyor. Kama altı şerit ve işleme payları hesap bütçesine dahil, ancak ham detayda ayrı katman olarak kesin konumlandırılmadı. Dolgu ve kama konstrüksiyonu belirlenmedi. D detayı tek iletkenin fiziksel yalıtımını ve boyut hesabındaki yüzde 5 ilaveyi ayrı gösterir. Bu zarf gerçek malzeme kalınlığı değildir.
+
+$$
+k_{cu}=\frac{32\cdot5\cdot3}{18\cdot105}=0{,}253968
+$$
+
+Brüt oluk bakır doluluk oranı yüzde 25,397. Bu oran yüksek gerilim ana yalıtımı ve ilave oluk derinliği dahil brüt geometrik orandır. Mekanik ve dielektrik doğrulama değildir.
+
+![CAD-003 stator oluk ve kısmi iletken teknik resmi. Ortak DXF çizgilerinden üretilen ön izleme.](Figures/cad003-slot.svg){width=100%}
+
+Stator_Slot_Technical_Drawing.dxf dosyasında ana görünüş 1:1, D detayı sekiz kat büyütülmüştür. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel ve A3 baskı kontrolü bekliyor.
 
 # Kaynaklar
 

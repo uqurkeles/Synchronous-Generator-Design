@@ -24,3 +24,7 @@ CAD-001 A3 plot kontrolü tamamlandı, özgün PDF kullanıcının bilgisayarın
 ## CAD-002
 
 Rotor_Technical_Drawing.dxf sunum dosyasıdır. Rotor_Section.dxf ham geometri olarak korunur. B detayı 4x büyütülmüştür. `node AutoCAD/generate_rotor_sheet.cjs` ile yeniden üretilebilir. CAD-001 A3 yatay baskı ayarlarını kullan. Gerçek AutoCAD kontrolü bekliyor.
+
+## CAD-003
+
+Stator_Slot_Technical_Drawing.dxf, 32 kısmi iletken ve iki bobin yanının ölçülendirilmiş ön tasarım çizimi. `node AutoCAD/generate_slot_sheet.cjs` ile yeniden üret. Ana görünüş 1:1, D detayı 8x. A3 yatay plot. CAD-002 gerçek PDF doğrulaması ../Validation/CAD-002_plot.md.
