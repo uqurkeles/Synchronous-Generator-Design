@@ -36,3 +36,7 @@ Rotor_Coil_Technical_Drawing.dxf, 103 aktif ve bir ölü sarımlı bobinin iki k
 ## CAD-005
 
 Axial_Technical_Drawing.dxf, yedi stator paketi ve altı kanal ile rotorun eksenel ön tasarım kesiti. Ana görünüş 1:1, G detayı 4x. `node AutoCAD/generate_axial_sheet.cjs` ile yeniden üret. Fiktif boy yalnız bilgi. Gerçek bobin başı, mil, yatak ve destekler açık. CAD-004 PDF kaydı ../Validation/CAD-004_plot.md.
+
+## CAD-006
+
+Generator_Technical_Drawing.dxf birleşik sunum resmidir. Generator_Assembly.dxf temiz geometri olarak korunur. Parça işaretleri ve CAD-001–005 referansları ayrı sunum katmanlarında. `node AutoCAD/generate_assembly_sheet.cjs` ile yeniden üret. CAD-005 PDF kaydı ../Validation/CAD-005_plot.md.

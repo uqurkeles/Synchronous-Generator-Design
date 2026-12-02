@@ -114,4 +114,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] CAD-002: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-002_plot.md.
 - [x] CAD-003: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-003_plot.md.
 - [x] CAD-004: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-004_plot.md.
-- [ ] CAD-005: eksenel teknik resim hazır (v0.62), AutoCAD kontrolü bekliyor.
+- [x] CAD-005: gerçek AutoCAD A3 PDF kontrolü tamamlandı. Validation/CAD-005_plot.md.
+- [ ] CAD-006: birleşik teknik resim hazır (v0.63), AutoCAD kontrolü bekliyor.

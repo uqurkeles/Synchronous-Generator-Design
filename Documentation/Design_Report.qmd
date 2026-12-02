@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.62"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.63"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7739,6 +7739,39 @@ Rotor alın bobinlerinin yeri mevcut 34 mm şerit ve 2,5 mm çekirdek yalıtım�
 ![CAD-005 eksenel kesit. Aynı DXF çizgilerinden üretilen ön izleme.](Figures/cad005-axial.svg){width=100%}
 
 Axial_Technical_Drawing.dxf dosyasının ana görünüşü 1:1, G detayı dört kat büyütülmüş. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel kontrolü ve A3 baskı bekliyor.
+
+
+## CAD-006. Birleşik generatör teknik resmi
+
+CAD-005 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-005_Axial.pdf) incelendi. G detayında yedi stator paketi, altı kanal, 390 ve 380 mm eksenel boylar, kutup ortasındaki 5 mm radyal hava aralığı ve antet okunabilir. Fiktif boy ayrı açıklama olarak korunuyor. Doğrulama kaydı Validation/CAD-005_plot.md dosyasındadır.
+
+Generator_Assembly.dxf temiz enine geometri dosyası olarak saklanıyor. Generator_Technical_Drawing.dxf aynı geometriye ölçü, merkez çizgileri, beş parça işareti ve önceki teknik resimlere referans tablosu ekler. Ana görünüş model uzayında 1:1, koordinatlar mm. Bu resim ayrı parça resimlerinin yerini almaz.
+
+| İşaret | Bileşen | Ayrıntı |
+|---:|---|---|
+| 1 | Stator demiri ve boyunduruk | CAD-001 |
+| 2 | Stator bobin yanları | CAD-003 |
+| 3 | Rotor kutbu ve pabuç | CAD-002 |
+| 4 | Rotor uyarma sargısı | CAD-004 |
+| 5 | Rotor boyunduruğu | CAD-002 |
+
+Eksenel görünüş ve havalandırma kanalları CAD-005'te gösteriliyor.
+
+| Ana ölçü | Değer |
+|---|---:|
+| Stator dış / iç çap | 2951 / 2521 mm |
+| Rotor tepe çapı | 2511 mm |
+| Merkez / nominal uç hava aralığı | 5 / 13,06563 mm |
+| Oluk sayısı / kutup sayısı | 180 / 24 |
+| Oluk / kutup açısal adımı | 2 / 15 derece |
+| Stator toplam / net paket boyu | 390 / 330 mm |
+| Rotor kutup boyu | 380 mm |
+
+Kutup merkezindeki nominal hava aralığı stator iç dairesine göre hesaplanır. Bir oluk ağzı bu doğrultuya gelirse gerçek yerel hava bölgesi oluk derinliğini de kapsar. Birleşik resimde bobin bölgeleri zarflar halinde gösterildi. Mil, yataklar, amortisör ve kesin destek konstrüksiyonu henüz belirlenmedi. Resim üretim onayı değildir.
+
+![CAD-006 birleşik generatör teknik resmi. Aynı DXF geometrisinden üretilen ön izleme, gerçek AutoCAD baskısı değildir.](Figures/cad006-assembly.svg){width=100%}
+
+CAD-006 gerçek AutoCAD görsel ve A3 PDF kontrolü tamamlandıktan sonra CAD teslim listesi kapatılacak. FEMM analizi yalnızca temiz geometriye dayanacak. Sunum katmanları FEM'e aktarılmayacak.
 
 # Kaynaklar
 

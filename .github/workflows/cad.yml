@@ -27,6 +27,7 @@ jobs:
           python Validation/check_slot_sheet.py
           python Validation/check_rotor_coil_sheet.py
           python Validation/check_axial_sheet.py
+          python Validation/check_assembly_sheet.py
       - name: Reproduce generated geometry
         run: |
           node AutoCAD/generate_geometry.cjs
@@ -35,6 +36,7 @@ jobs:
           node AutoCAD/generate_slot_sheet.cjs
           node AutoCAD/generate_rotor_coil_sheet.cjs
           node AutoCAD/generate_axial_sheet.cjs
+          node AutoCAD/generate_assembly_sheet.cjs
           python Validation/check_cad.py
           python Validation/check_geometry.py
           python Validation/check_stator_sheet.py
@@ -42,3 +44,4 @@ jobs:
           python Validation/check_slot_sheet.py
           python Validation/check_rotor_coil_sheet.py
           python Validation/check_axial_sheet.py
+          python Validation/check_assembly_sheet.py
