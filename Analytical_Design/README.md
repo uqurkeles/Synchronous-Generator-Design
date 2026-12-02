@@ -20,3 +20,7 @@ Kapsam: HESAP-001–003, 006, 011, 014–016, 018–020, 031–035, 048–052, 0
 ## E: boşta manyetik devre
 
 `python Analytical_Design/magnetic_model.py` ile 6300 V boşta nokta hesaplanır. `--B-gap 0.88`, `--gap-mm 6` ve `--occ --output occ.json` seçenekleri vardır. Yaklaşık B–H düğümleri `bh_approximate.json` içindedir. HESAP-060–074 yeniden hesaplanır. Alan ve sargı faktörleri mevcut düzen için sabit kabul edilir. Yükte uyarma ve F–I henüz yeniden hesaplanmadığından termik koruma sürer.
+
+## F: direnç ve reaktans
+
+`python Analytical_Design/electrical_model.py` mevcut H adayına göre DC direnç, iki oluk modeli, doymamış dq, koşullu geçici ve ampirik amortisör sonuçlarını hesaplar. `--slot-model layers`, `--temperature 130`, `--gap-mm 6 --steady-only` seçenekleri vardır. Gerçek damper direnci olmadan alt geçici zaman sabitleri null olarak kalır. F–I termik koruması devam eder.

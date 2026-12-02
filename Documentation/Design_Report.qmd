@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.50"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.51"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7153,6 +7153,106 @@ python Analytical_Design/magnetic_model.py --occ --output occ.json
 
 Son komut boşta çalışma eğrisi için 21 nokta hesaplıyor. Program mevcut 6300 V sınırının ve B–H veri aralığının dışına çıkmaz. Geometri değiştiğinde eski F–I kayıplarıyla termik hesap yapılmasını engelleyen koruma devam ediyor. Yeni manyetik modelin hesap testleri GitHub Actions ile çalıştırılacak. Yükte uyarma, reaktans ve kayıp hesapları sonraki aşamada tamamlanacak.
 
+
+
+## Parametrik direnç ve reaktans modeli (Aşama 3)
+
+E bölümündeki manyetik devre hesabını F bölümüne bağlıyoruz. HESAP-075–105 ve H sonrası HESAP-122–124 geri kontrolleri bu modelin temelini oluşturuyor. F.c'deki eksik s. 84–85 ve diğer ciltteki alan faktörü grafiği hâlâ açık. Bu nedenle doymamış modelde önceki koşullu $k_d=0{,}84$, $k_q=0{,}39$ seçimlerini koruyorum. Bunlar geometriyle birlikte yeniden hesaplanan doğrulanmış katsayılar değildir.
+
+### Stator direnci ve dağılma reaktansı
+
+(127)–(130) ile bir kolun iletken boyunu, paralel kolların faz direncini ve sıcaklığa bağlı DC kaybını hesaplıyoruz:
+
+$$
+R_{a,20}=\frac{0{,}0175 w_a l_{ort}}{a q_{cu\,a}}=0{,}142968\ \Omega
+$$
+
+$$
+R_{a,75}=R_{a,20}\frac{310}{255}=0{,}173804235\ \Omega
+$$
+
+Üç fazın DC bakır kaybı 30,751832 kW. AC direnç artışı I bölümünün hesabı olduğu için şimdilik ayrı tutuluyor.
+
+Olukta (137)–(139) için iki modelimiz bulunuyor. Eski eşdeğer model ara yalıtımı eşdeğer iletken yüksekliğine katıyor. Ayrı tabakalı model ise bu bölgenin alan enerjisini ayrı hesaplıyor. C.b.5'teki 30,24 mm iletken paketi, 8,8 mm ara bölge, 32,82 mm üst bölge ve 2,9 mm alt bölge geometriden tekrar bulunuyor. (136) ile $l_o\approx L_i$ kabulünü koruyoruz. İletkenlerin düzgün akım dağılımı henüz doğrulanmadı.
+
+$$
+X_{\sigma a}=X_{\sigma o}+X_{\sigma db}+X_{\sigma bb}\qquad (154)
+$$
+
+| Dağılma reaktansı | Eski eşdeğer (Ω) | Ayrı tabakalı (Ω) |
+|---|---:|---:|
+| Oluk | 1,677080 | 1,657506 |
+| Diş başı | 0,096348 | 0,096348 |
+| Bobin başı | 1,017408 | 1,017408 |
+| Toplam | 2,790835 | 2,771261 |
+
+Önceki 2,771240 Ω değeri yuvarlatılmış ara iletkenliklerle elde edilmişti. Python hesabında ara değerleri yuvarlamadığımız için yaklaşık 0,000021 Ω fark oluşuyor. Ana hesabımızda önceki eşdeğer oluk modelini koruyorum. Ayrı tabakalı modeli de karşılaştırma seçeneği olarak tutuyorum.
+
+![Dağılma reaktansı bileşenleri.](Figures/parametrik-reaktans-dagilimi.svg){width=100%}
+
+### Boyuna ve enine eksen reaktansları
+
+E modelinden boşta gerilim ve iki hava aralığının MMK'sını alarak hava aralığı doğrusunun faz gerilimi eğimini buluyoruz:
+
+$$
+s_\delta=\frac{U_{0,hat}/\sqrt3}{2V_\delta}
+=0{,}42407603\ \mathrm{V/At}
+$$
+
+HESAP-086–089'da kullandığımız yöntemle:
+
+$$
+\Theta_a=m\frac{2\sqrt2}{\pi}\frac{w_a\xi_a}{p}I_n
+$$
+
+$$
+X_{ad}=s_\delta k_d\frac{\Theta_a}{I_n},\qquad
+X_{aq}=s_\delta k_q\frac{\Theta_a}{I_n}
+$$
+
+$$
+X_d=X_{ad}+X_{\sigma a}=21{,}099184\ \Omega
+$$
+
+$$
+X_q=X_{aq}+X_{\sigma a}=11{,}291140\ \Omega
+$$
+
+Doymamış esas reaktans (155) ile 21,26784 Ω. $X_{ah}$ ile $X_{ad}$ aynı değildir. Hava aralığı değiştiğinde Carter katsayısı, fiktif uzunluk ve hava aralığı doğrusunun eğimi de değişir. Ancak alan faktörlerinin gerçek geometriyle değişimi henüz modellenmediği için bu değişimi yalnız duyarlılık hesabı olarak kullanacağız.
+
+### Geçici reaktanslar ve zaman sabiteleri
+
+H bölümünde seçtiğimiz 34 mm rotor bakır şeridi ve $\gamma=0{,}7275$ değerleriyle HESAP-122–124'ü yeniden hesaplıyoruz. 30 mm örnek bobin hesabını güncel sonuç yerine kullanmıyoruz. (174) ve (188) için rapordaki koşullu p.u. birim yorumunu ve 0,88 T normalizasyonunu koruyorum. (176)–(178) ile rotor kaçak iletkenliği bulunur. (172) ile geçici reaktans:
+
+$$
+X'_d=X_{\sigma a}+\frac{X_{ad}X'_{\sigma m}}{X_{ad}+X'_{\sigma m}}
+$$
+
+(184) ile ampirik alt geçici reaktans ve (181)–(182) ile buna karşılık gelen eşdeğer amortisör reaktansı hesaplanır. Bu, çubuk geometrisinin hesabı değildir. Gerçek amortisör çubuğu sayısı, kesiti, direnci ve uç bağlantıları belirlenmedi. Bu nedenle amortisör zaman sabitleri direnç girilmedikçe sayısal sonuç olarak verilmez. (190)–(194) katsayıları ayrı saklanır. (196)–(199) arıza türleri arasındaki zaman sabiti oranları da hesaplanır.
+
+| Büyüklük | H sonrası güncel referans |
+|---|---:|
+| $X'_d$ | 5,01387 Ω |
+| $X''_d$ | 3,36737 Ω |
+| $X''_q$ | 3,50395 Ω |
+| $X_2$ | 3,43566 Ω |
+| $X_0$ | 2,23267 Ω |
+| $T'_{d0}$ | 2,19222 s |
+| $T'_d$ | 0,520944 s |
+| $T_a$ | 62,922 ms |
+
+HESAP-104'teki 62,485 ms eski 30 mm senaryosuna aittir. Güncel H geri kontrolü ile 62,922 ms elde ediyoruz. (187)'deki işaret düzeltmesi daha önce açıkladığımız seri reaktans ve (189) tutarlılığına dayanıyor. Rotor ve stator için burada aynı sıcaklık referansı kullanıldı. Gerçek çalışma sıcaklıklarının farklı olması J modelinde ele alınacak.
+
+### Python modelinin kullanımı
+
+~~~powershell
+python Analytical_Design/electrical_model.py
+python Analytical_Design/electrical_model.py --slot-model layers
+python Analytical_Design/electrical_model.py --temperature 130
+python Analytical_Design/electrical_model.py --gap-mm 6 --steady-only
+~~~
+
+Geometrisi değiştirilen makine için yalnız sürekli rejim duyarlılığına izin veriyorum. Geçici model mevcut geometri ve anma değerleriyle sınırlandırıldı. Amortisör tasarımı, doyum, alan faktörü ve gerçek üç boyutlu bobin başı geometrisi açık. G–I yükte uyarma ve kayıp hesapları henüz yeniden hesaplanmıyor. Termik modelin geometri değişikliği koruması devam ediyor.
 
 # Kaynaklar
 
