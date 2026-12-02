@@ -1,0 +1,21 @@
+{
+  "status": "actual fine solve; regional mesh sensitivity criterion passed, arc and boundary sensitivity pending",
+  "mesh_factor": 0.8,
+  "nodes": 419778,
+  "elements": 839194,
+  "field_current_A": 56.78146,
+  "depth_mm": 372.857142857,
+  "samples_including_endpoint": 361,
+  "B1_peak_T": 1.0358697049616257,
+  "fundamental_flux_Wb": 0.08114124406327339,
+  "estimated_open_circuit_line_V": 7124.367088597829,
+  "voltage_error_pct": 13.085191882505232,
+  "B1_difference_vs_baseline_pct": 0.024920204799339096,
+  "spatial_THD_pct": 24.905223393701245,
+  "Br_0deg_T": 0.5486521974652265,
+  "Br_15deg_T": -1.192283619924544,
+  "Br_30deg_T": 0.5500452052758793,
+  "Br_rms_difference_vs_baseline_T": 0.0011214492337897413,
+  "Br_max_difference_vs_baseline_T": 0.006895493529965796,
+  "source_csv_sha256": "901aea845dd68c3ad3b39322f63c15c14a8fb25520c7bdad00e4401728f7d564"
+}

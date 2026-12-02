@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.66"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.67"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7890,10 +7890,52 @@ $
 
 Eleman sayısı yüzde 15,1243 azaldığı halde temel endüksiyon yüzde 0,023565 azaldı. İki örneklenmiş radyal alan arasındaki RMS fark 0,9555 mT, en büyük mutlak noktasal fark 5,7086 mT. Bu iki çözüm bölge mesh boyutu değişimine karşı düşük duyarlılık gösteriyor. Gerilim farkının 1,6784 V olması, analitik ile sayısal model arasındaki yaklaşık yüzde 13 farkın bu mesh değişimi ile açıklanamadığını gösteriyor.
 
-![İlk iki gerçek FEMM çözümünde temel endüksiyon ve eleman sayısı. Endüksiyon ekseni küçük değişimi görünür kılmak için daraltıldı.](Figures/fem001-mesh-study.svg){width=100%}
+![Üç gerçek FEMM çözümünde temel endüksiyon ve eleman sayısı. Endüksiyon ekseni küçük değişimi görünür kılmak için daraltıldı.](Figures/fem001-mesh-study.svg){width=100%}
 
-İnce mesh 0,8 katsayısı ile aynı modelde çözülecek. Yay segmentasyonu ve dış sınır duyarlılığı bu iki çözümle sınanmış değildir. Yakınsama henüz onaylanmadı. B–H, etkin eksenel boy, demir doluluk modeli ve analitik alan faktörleri sonraki fiziksel kontrollerdir. Orijinal dört dosya kullanıcıda korunuyor. Özet ve dosya kimlikleri depoda, ham dosyalar aktarılmadı.
+İnce mesh 0,8 katsayısı ile aynı modelde çözüldü; sonraki alt bölümde sonuçlar bulunuyor. Yay segmentasyonu ve dış sınır duyarlılığı bu iki çözümle sınanmış değildir. Kaba çözüm aşamasında yakınsama henüz onaylanmamıştı. B–H, etkin eksenel boy, demir doluluk modeli ve analitik alan faktörleri sonraki fiziksel kontrollerdir. Orijinal dört dosya kullanıcıda korunuyor. Özet ve dosya kimlikleri depoda, ham dosyalar aktarılmadı.
 
+
+
+### FEM-001.5. İnce mesh ve bölgesel yakınsama kontrolü
+
+Üçüncü gerçek çözümde 419778 düğüm ve 839194 eleman bulunuyor. Başlangıç ve ince FEM dosyalarının 77 blok etiketinden önceki bölümleri birebir aynı; etiketlerde yalnız mesh boyutu değişiyor ve her boyut 0,8 ile çarpılmış. Uyarma, malzeme ve sınır koşulları korunuyor.
+
+| Büyüklük | Kaba | Başlangıç | İnce |
+|---|---:|---:|---:|
+| Eleman | 596464 | 702750 | 839194 |
+| Temel endüksiyon (T) | 1,035367588 | 1,035611628 | 1,035869705 |
+| Temel akı (mWb) | 81,101912 | 81,121029 | 81,141244 |
+| Tahmini temel hat gerilimi (V) | 7120,9137 | 7122,5921 | 7124,3671 |
+| Uzaysal alan THD (%) | 25,0302 | 24,9687 | 24,9052 |
+
+$
+\varepsilon_{\mathrm{mesh}}=100\frac{|1{,}035869705-1{,}035611628|}{1{,}035611628}=0{,}0249202\%
+$
+
+Başlangıçtan ince çözüme eleman sayısı yaklaşık yüzde 19,42 artarken temel endüksiyon yüzde 0,02492 arttı. RMS noktasal fark 1,12145 mT; maksimum fark 6,89549 mT. Bölge mesh boyutu duyarlılığı için belirlenen yüzde 1 kriteri sağlandı. Bu, kesin hata sınırı veya tüm mesh parametrelerinin yakınsaması değildir. Yay bölümlenmesi ve dış sınır mesafesi sabit kaldı; ayrı kontrol gerekli. Analitik hedefe göre ince mesh temel gerilim tahmini yüzde 13,0852 yüksek. Fiziksel model farkı incelenmeden geometri veya uyarma değiştirilmedi. Başlangıç çözümü referans olarak korunuyor; ince çözüm ayrıca kaydedildi.
+
+Doğrulama: Validation/FEM-001_fine_evidence.md; FEMM/Results/mesh_comparison.csv. Ham dosyalar kullanıcıda korunur.
+
+# RMxprt ile bağımsız analitik karşılaştırma
+
+## ANS-001.1–2. Makine ve stator malzemesi girdileri
+
+Ansys Electronics Desktop Student 2025 R2.4 ortamında RMxprt, Rotating-Field Synchronous Machine, Generate RMxprt Solutions yolu ile tasarım açıldı. Ekran kontrollerinde 24 kutup, 180 oluk, Y3 ve Slot Type 5 seçili. Type 5 açık dikdörtgen oluğa dönüştürülmek üzere seçildi; henüz oluk boyutları veya geometri doğrulanmadı.
+
+Stator Core penceresinde dış/iç çap 2951/2521 mm, Length 390 mm ve Stacking Factor 0,91. Havalandırma kanalları henüz tanımlanmadı. Altı adet 10 mm kanalın hesaba katılması veya eşdeğer temsilin gerekmesi açık; net demir boyu hedefi 300,3 mm. Bu girdi seti henüz son model değil.
+
+ELK516_Stator_Steel malzemesine FEMM'deki yaklaşık 28 B–H noktası içe aktarıldı. Ekranda ilk noktalar eşleşiyor, bütün veri tablosu henüz dışa aktarılıp kontrol edilmedi. Electrical Steel kayıp modeli, yoğunluk 7650 kg/m³ ve katsayılar Kh=290,7, Kc=1,224, Ke=0 olarak girildi. Boduroğlu s. 110 (223), HESAP-126 ile aynı yaklaşık malzeme senaryosunu SI hacimsel kayıp katsayılarına çeviriyoruz.
+
+$
+K_h=\rho_{Fe}\sigma_H/100=7650\cdot3{,}8/100=290{,}7
+$
+
+$
+K_c=\rho_{Fe}\sigma_W\Delta^2/100^2
+=7650\cdot6{,}4\cdot0{,}5^2/10000=1{,}224
+$
+
+Ke sıfır: kitap modelinde ayrı excess terimi yok. Bulk Conductivity ve termik özellikler sıfır geçici girdilerdir, gerçek fiziksel özellikler değildir. Validate Material yeşil işareti ve Steel Type ataması ekran görüntüsünde görüldü. Bu yalnız yazılım giriş kontrolü; malzeme ölçümü, gerçek üretici sınıfı veya RMxprt performans çözümü değildir. Sıradaki adım stator oluk geometrisi ve kanal temsilinin kontrolüdür.
 
 # Kaynaklar
 

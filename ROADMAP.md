@@ -125,4 +125,7 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [ ] FEM-003 OCC, FEM-004 dq, FEM-005 nominal yük, FEM-006 parametrik optimizasyon, VAL-001 karşılaştırma.
 
 - [x] FEM-001.5 kaba mesh (1,5): 596464 eleman, B1=1,035368 T, başlangıçtan %0,023565 fark (v0.66).
-- [ ] FEM-001.5 ince mesh (0,8), yay ve sınır duyarlılığı.
+- [x] FEM-001.5 ince mesh (0,8): 839194 eleman, B1=1,035870 T; başlangıç–ince farkı %0,02492, bölge mesh kriteri sağlandı (v0.67).
+- [ ] Yay ve sınır duyarlılığı, fiziksel model farkı.
+- [x] ANS-001.1: RMxprt makine seçimi ve temel parametreler.
+- [ ] ANS-001.2: stator core ve malzeme girildi; oluk ve kanal temsili açık.

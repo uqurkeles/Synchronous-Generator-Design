@@ -20,4 +20,4 @@ quarto preview Design_Report.qmd --to typst
 
 [Çalışma kuralları](PROJECT_GUIDELINES.md) · [Çalışma planı](ROADMAP.md) · [Kaynaklar ve yerel kitap görselleri](References/README.md)
 
-Önceki hesap kaydı Analytical_Design altında referans olarak korunur. CAD-000–006 ön tasarım teknik resimleri ve altı AutoCAD A3 PDF görsel kontrolü tamamlandı (v0.64). FEM-001 ilk gerçek çözüm ve FEM-002 ön Fourier analizi tamamlandı (v0.65). Mesh yakınsaması ve +%13,06 gerilim farkının araştırılması açık. Mekanik konstrüksiyon ve üretim doğrulaması açık.
+Önceki hesap kaydı Analytical_Design altında referans olarak korunur. CAD-000–006 ön tasarım teknik resimleri ve altı AutoCAD A3 PDF görsel kontrolü tamamlandı (v0.64). FEM-001 ilk gerçek çözüm ve FEM-002 ön Fourier analizi tamamlandı (v0.65). Bölge mesh boyutu kriteri sağlandı (v0.67); yay, dış sınır ve yaklaşık +%13,09 gerilim farkı açık. RMxprt temel girişleri başlatıldı. Mekanik konstrüksiyon ve üretim doğrulaması açık.
