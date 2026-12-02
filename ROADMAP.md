@@ -92,3 +92,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] F parametrik direnç, sürekli rejim reaktansları ve H sonrası koşullu geçici model (v0.51). Amortisör geometrisi/direnci, gerçek dq faktörleri ve G–I yükte model açık.
 
 - [x] G–H yükte MMK, kaçak akı, ±%5 gerilim ve rotor sargısı parametrik modeli (v0.52). I kayıpları ve J ortak bağlantısı açık.
+
+- [x] I kayıp ve verim modeli (v0.53), HESAP-125–147 bilinen kayıplar. J ortak çözümü, gerçek malzeme, amortisör, fan ve açık kayıplar bekliyor.

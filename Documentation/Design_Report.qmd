@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.52"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.53"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7336,6 +7336,109 @@ python Analytical_Design/excitation_model.py --sweep load
 ~~~
 
 G ve H modeli mevcut geometri için çalışıyor. I bölümünün kayıpları yeniden hesaplanmadan J'deki dondurulmuş kayıpları değiştirmiyorum. Sonraki adım stator AC direnci, demir, mekanik ve ilave kayıpların parametrik hesabı. Sonrasında uyarma akımı ve sıcaklık değiştikçe kayıpları güncelleyen ortak model kurulacak.
+
+
+## Parametrik kayıp ve verim modeli (Aşama 5)
+
+I bölümünde HESAP-125–147 ile hesapladığımız kayıpları E, F ve G–H modellerine bağlıyoruz. Önceki 75 °C referansını koruyarak Python sonuçlarını karşılaştıracağım. Daha sonra stator ve rotor sıcaklıklarını ayrı ayrı değiştirebileceğiz. Bu aşamada gerçek sıcaklıkları çözmüyoruz. J modeliyle bağlantıyı sonraki adımda kuracağız.
+
+### Temel demir kayıpları
+
+S. 110, (223) ile histerezis ve girdap akımı özgül kayıpları hesaplanıyor. III tipi 0,5 mm sac için $\sigma_H=3{,}8$, $\sigma_W=6{,}4$ ve yoğunluk 7650 kg/m³. Bunlar önceki malzeme senaryomuz, üretici seçimi değil.
+
+$$
+p_{Fe}=3{,}8\frac f{100}B^2+6{,}4\Delta^2\left(\frac f{100}\right)^2B^2
+$$
+
+50 Hz ve 0,5 mm için $p_{Fe}=2{,}3B^2$ W/kg. Diş ve boyunduruk kütleleri s. 203 örneğindeki gibi fiktif boy yerine gerçek 330 mm demir boyuyla hesaplanıyor. (228a), (228b) ve (229) ile dişlerde 1,3 işçilik faktörünü, boyundurukta 1,9 birleşik faktörü kullanıyoruz. Boyunduruğa bir daha 1,3 uygulamıyoruz.
+
+| Bölge | Kütle (kg) | Endüksiyon (T) | Kayıp (W) |
+|---|---:|---:|---:|
+| Diş | 1208,449 | 1,744043 | 10990,405 |
+| Boyunduruk | 2255,436 | 1,075630 | 11403,489 |
+| Toplam | 3463,885 | | 22393,894 |
+
+6300 V'da E modelinin boşta endüksiyonlarını kullanıyoruz. Önceki hesapta yuvarlatılmış 1,744049 T ile 22393,98 W elde etmiştik. Fark 0,1 W altında. Yük değişirken bu temel kaybı aynı gerilimde sabit tutuyorum. Uç gerilimi değiştiğinde boşta eşdeğer endüksiyonunu yeniden hesaplıyorum. Bu son yaklaşım bir gerilim duyarlılığıdır, yük altındaki yerel alan dağılımının çözümü değildir.
+
+### Kutup yüzeyi, cephe metal ve sürtünme kayıpları
+
+Rotorla stator arasında 750 Hz oluk geçişi bulunuyor. (235)–(237), Cetvel 18 ve Şekil 60–61 ile $\beta=0{,}25$, $k_0=4{,}6$ ve ortalama oranı 0,485 kullanıyoruz. Geometrimiz değişmediği için önceki grafik okumalarını koruyorum.
+
+$$
+B_c=\beta k_cB_\delta,\quad
+p_y=k_0\left(\frac{Nn}{10000}\right)^{1{,}5}
+\left(\frac{B_c\tau_o}{0{,}10}\right)^2
+$$
+
+$$
+P_{Ky}=0{,}485p_y\,2p b_p L_p=6685{,}921\ \mathrm W
+$$
+
+(241) ve (243) ile önceki 19,786 kW birleşik yüzey ve pulsasyon yöntemi de hesaplanıyor. Bu seçenek doğrudan yüzey kaybının yerine geçer, üzerine eklenmez. Gerçek rotor olukları ve amortisör çubukları belirlenmediği için (239)–(240) ayrı pulsasyon sonucu bütçede hâlâ açık.
+
+S. 124 Şekil 68 ve s. 202 örneği ile cephe metal kaybı anma akımında $11{,}5\pi D=9107{,}948$ W. Farklı yük akımında bu değeri akımın karesiyle ölçekliyoruz. Şekil 69'daki yaklaşık yüzde 0,34 ile sürtünme kaybı 9010 W. Bu değer sabit 250 rpm için kullanılıyor. Harici fanın gerçek güç tüketimini ayrıca belirlemeliyiz.
+
+### Stator AC bakır kaybı
+
+F modelinden gelen DC direnç ile (271), (276), (277) numaralı bağıntıları birleştiriyoruz. İletkenin çıplak yüksekliği 0,3 cm, yalıtımlı yüksekliği 0,36 cm. 3,78 mm montaj paylı yüksekliği gerçek yalıtımlı değer yerine kullanmıyorum. Normal, iki tabakalı sargı ve 15 olukluk faz dağılımından $\psi'=0{,}9625$ korunuyor.
+
+$$
+r=\frac{b_{cu}}{b_o}\frac{h'_{kcu}}{h_{kcu}}=0{,}666667,\qquad
+\lambda=\frac{L}{l_{ort}/2}=0{,}32314924
+$$
+
+$$
+k=0{,}00467\left(\frac f{50}\right)^2
+\left(\frac{r\lambda n^2 h_{kcu}^2}{m}\right)^2=0{,}001797735
+$$
+
+$$
+k_s=0{,}1\lambda\psi'\left(\frac f{50}\right)^2(rnh_{kcu}^2)^2
+=0{,}028664630
+$$
+
+$$
+K_R=1+k+k_s=1{,}030462365,\qquad R_{AC}=K_R R_{DC}
+$$
+
+75 °C'de DC kayıp 30751,833 W, sirkülasyon yaklaşık 55,28 W ve akım yığılması yaklaşık 881,49 W. Toplam 31688,606 W. Sıcaklık duyarlılığında şimdilik $K_R$ sabit tutuluyor. Gerçekte özdirenç değişince akım dağılımı da değişebilir. G fazör hesabı önceki DC direnç yaklaşımıyla devam ediyor, AC direnç bu aşamada yalnız kayıp hesabına bağlandı.
+
+![DC kayba eklenen AC kayıp bileşenleri.](Figures/parametrik-ac-bakir.svg){width=100%}
+
+### Toplam kayıp ve verim
+
+G–H modelindeki güncel 127,01255 A nominal uyarma akımı ve 75 °C direnciyle rotor bakır kaybı 31048,295 W. (289) ile yüzde 5 bağlantı kaybı ve yüzde 95 uyartıcı verimi kabulünde toplam uyartım grubu yaklaşık 34316,537 W. Rotor bakırı bu grubun içinde olduğu için tekrar eklenmez.
+
+| Kayıp grubu | Güç (kW) |
+|---|---:|
+| Temel stator demir | 22,393894 |
+| Kutup yüzeyi | 6,685921 |
+| Sürtünme | 9,010000 |
+| Stator AC bakır | 31,688606 |
+| Cephe metal | 9,107948 |
+| Uyarma sistemi | 34,316537 |
+| Toplam | 113,202906 |
+
+$$
+\eta=\frac{2120}{2120+113{,}202906}=0{,}94930917
+$$
+
+Bilinen kayıplarla yaklaşık yüzde 94,931 sistem verimi elde ediyoruz. Önceki 113,203282 kW sonucuyla 0,376 W fark var. Hesapta dış fan yok. Dışarıdan beslenen uyartıcı kabulüyle toplam giriş şaft ve uyartıcı girişlerinin toplamıdır. Fan eklenirse ayrıca elektrik girişi olarak eklenir. Gerçek fan, amortisör ve diş pulsasyonu, bobin başı ilave bakır kaybı, yatak ve malzeme verileri açık.
+
+![75 °C referansında güncel kayıp dağılımı.](Figures/parametrik-kayip-butcesi.svg){width=100%}
+
+### Modelin kullanımı
+
+~~~powershell
+python Analytical_Design/loss_model.py
+python Analytical_Design/loss_model.py --load 0.5
+python Analytical_Design/loss_model.py --leading
+python Analytical_Design/loss_model.py --iron-method combined
+python Analytical_Design/loss_model.py --stator-temperature 80 --rotor-temperature 115
+python Analytical_Design/loss_model.py --sweep --output loss_curve.json
+~~~
+
+Bu model mevcut makine geometrisi ve anma değerleriyle sınırlı. Önceki J modelinin 75 °C dondurulmuş kayıp referanslarını değiştirmiyorum. Sonraki aşamada G–H uyarma akımını ve I kayıp modelini J sıcaklık hesabıyla birlikte çözeceğiz. Böylece sıcaklık, direnç, uyarma ve kayıp döngüsünü birleştirebileceğiz.
 
 # Kaynaklar
 

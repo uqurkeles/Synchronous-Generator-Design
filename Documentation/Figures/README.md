@@ -109,3 +109,6 @@ v0.51: parametrik-reaktans-dagilimi.svg, kaçak reaktans bileşenleri.
 
 
 v0.52: parametrik-yuk-uyarma.svg, yük/uyarma duyarlılığı.
+
+
+v0.53: parametrik-ac-bakir.svg, parametrik-kayip-butcesi.svg, AC kayıp bileşenleri ve bilinen toplam kayıplar.
