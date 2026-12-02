@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASE = json.loads((ROOT / "parameters.json").read_text())
+BASE = json.loads((ROOT / "baseline_v047.json").read_text(encoding="utf-8"))
 
 def geometry(cfg):
     r, g = cfg["rated"], cfg["geometry"]
@@ -184,7 +184,7 @@ def main():
     parser.add_argument("--fan-pressure",type=float,default=500)
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
-    cfg=json.loads(args.parameters.read_text())
+    cfg=json.loads(args.parameters.read_text(encoding="utf-8"))
     out={"geometry":geometry(cfg),"em_reference_not_recomputed":cfg["reference"]}
     if not args.geometry_only:
         out["thermal"]=thermal(cfg,args.channel_speed,args.case,args.model,args.fan_pressure)

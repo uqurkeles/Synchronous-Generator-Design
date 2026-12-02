@@ -26,6 +26,9 @@ class ReportRegression(unittest.TestCase):
         self.assertFalse(thermal(BASE,5)["rotor_criterion_met"])
         self.assertTrue(thermal(BASE,15,"margin")["rotor_criterion_met"])
         self.assertFalse(thermal(BASE,15,"maximum")["rotor_criterion_met"])
+    def test_baseline_snapshot(self):
+        self.assertEqual(BASE["geometry"]["air_gap_mm"],5)
+        self.assertEqual(BASE["rated"]["S_kVA"],2650)
     def test_geometry_change_guard(self):
         c=copy.deepcopy(BASE)
         c["geometry"]["air_gap_mm"]=6

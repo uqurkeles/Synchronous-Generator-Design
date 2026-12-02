@@ -14,3 +14,5 @@ python -m unittest discover -s Analytical_Design -v
 parameters.json: anma, seçilmiş geometri, termik varsayımlar ve henüz yeniden hesaplanmayan EM/kayıp referansları ayrı. Geometri mm, termik denklemler SI. Geometri değişirse E–I çözümü tamamlanmadığı için termik hesap bilerek engellenir. --parameters ile alternatif JSON okunabilir. Model sadece mevcut 24 kutup/180 oluk tasarımının termik dalı için geçerlidir. Geometri çıktısı CAD girdisi olacak; detaylı oluk ve pabuç profili henüz çizilmedi.
 
 Kapsam: HESAP-001–003, 006, 011, 014–016, 018–020, 031–035, 048–052, 053–059'un ilgili geometrik türetimleri, 119, 162, 165, 187–189 ve 192–197'nin birleşik termik kısmı. 197 hesap indekslendi; tümü kodlanmış değildir. E–I manyetik devre, reaktans, yükte MMK, kayıp ve AC düzeltmeleri gelecek aşama. 130 °C kriteri yalnız koşullu model kontrolüdür. Testler gerçek FEM/CFD veya deney değildir.
+
+`baseline_v047.json` dondurulmuş referanstır; tasarım denemeleri için `parameters.json` veya ayrı JSON düzenlenir. Varsayılan parametre dosyası değiştirilse bile eski EM/kayıp değerleriyle termik hesap engellenir.
