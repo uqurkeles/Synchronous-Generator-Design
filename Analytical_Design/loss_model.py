@@ -16,14 +16,15 @@ def specific_iron(B,f,thickness,sigma_H,sigma_W,eddy_factor=1):
     return sigma_H*f/100*B**2,eddy_factor*sigma_W*thickness**2*(f/100)**2*B**2
 
 def losses(cfg,load=1.,pf=None,leading=False,voltage=None,stator_C=75.,rotor_C=75.,
-           iron_method="surface",fan_W=0.,exciter_efficiency=.95,margin=0.):
+           iron_method="surface",fan_W=0.,exciter_efficiency=.95,margin=0.,stator_ac_C=None):
     if any(cfg[k]!=BASE[k] for k in ("rated","geometry")):
         raise ValueError("I model restricted to baseline geometry and rating")
     if iron_method not in ("surface","combined"):
         raise ValueError("Select surface or combined method, never both")
     if not all(math.isfinite(x) for x in (fan_W,exciter_efficiency,margin)) or fan_W<0 or not 0<exciter_efficiency<=1 or margin<0:
         raise ValueError("Invalid system inputs")
-    if not 20<=stator_C<=180 or not 20<=rotor_C<=180:
+    stator_ac_C=stator_C if stator_ac_C is None else stator_ac_C
+    if not all(20<=v<=180 for v in (stator_C,rotor_C,stator_ac_C)):
         raise ValueError("Temperature scenario restricted to 20–180 C, not safe operating limits")
     g=geometry(cfg); d=cfg["geometry"]; r=cfg["rated"]; a=ASSUMPTIONS
     s=a["steel"]; ps=a["pole_surface"]; ac=a["ac_copper"]
@@ -70,9 +71,12 @@ def losses(cfg,load=1.,pf=None,leading=False,voltage=None,stator_C=75.,rotor_C=7
     ks=.1*lam*ac["phase_factor"]*(f/50)**2*(r_slot*n*hc**2)**2
     KR=1+k+ks
     dc=3*I**2*e["Rdc_ohm"]
-    circulating=dc*k; skin=dc*ks
+    # Extra AC heat is generated in active region. Preserve the historical
+    # coefficient at equal temperature, but scale its resistive part locally.
+    ac_ratio=(235+stator_ac_C)/(235+stator_C)
+    circulating=dc*k*ac_ratio; skin=dc*ks*ac_ratio
     stator=dc+circulating+skin
-    # Keep KR constant with temperature as an explicit approximation.
+    # Keep the historical AC factors constant apart from local resistive scaling.
     # G phasor still uses DC resistance, in line with HESAP-107.
     rotor=x["field_winding"]["copper_loss_margin_W"]
     excitation=1.05*rotor/exciter_efficiency
@@ -82,14 +86,14 @@ def losses(cfg,load=1.,pf=None,leading=False,voltage=None,stator_C=75.,rotor_C=7
     output=load*r["S_kVA"]*1000*x["pf"]
     return {"status":"conditional_known_loss_budget_not_validated","iron_method":iron_method,
         "operating_point":{"load_pu":load,"pf":x["pf"],"leading":leading,"U_LL_V":U,"I_A":I,
-            "stator_C":stator_C,"rotor_C":rotor_C,"field_A":x["field_margin_A"],"field_margin":margin},
+            "stator_C":stator_C,"stator_ac_C":stator_ac_C,"rotor_C":rotor_C,"field_A":x["field_margin_A"],"field_margin":margin},
         "iron":{"tooth_mass_kg":Gd,"yoke_mass_kg":Gb,"tooth_B_apparent_T":mag["B_tooth_apparent_T"],
             "yoke_B_T":mag["B_stator_yoke_T"],"tooth":tooth,"tooth_actual_B_alternative_W":tooth_actual["total_W"],
             "yoke":yoke,"total_W":iron,"pole_pulsation_T":Bc,"slot_passing_Hz":N*r["n_rpm"]/60,
             "pole_surface_area_m2":area,"peak_surface_W_m2":py,"surface_W":surface,
             "combined_W":combined,"selected_extra_W":extra_iron},
         "stator":{"r_slot":r_slot,"active_length_ratio":lam,"circulating_factor":k,"skin_factor":ks,
-            "KR":KR,"Rdc_ohm":e["Rdc_ohm"],"Rac_ohm":KR*e["Rdc_ohm"],
+            "KR":KR,"KR_effective":1+(k+ks)*ac_ratio,"Rdc_ohm":e["Rdc_ohm"],"Rac_ohm":(1+(k+ks)*ac_ratio)*e["Rdc_ohm"],
             "dc_W":dc,"circulating_W":circulating,"skin_W":skin,"total_W":stator},
         "rotor_copper_W":rotor,"excitation_overhead_W":excitation-rotor,
         "front_metal_W":front,"friction_W":friction,"fan_W":fan_W,

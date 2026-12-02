@@ -32,3 +32,7 @@ Kapsam: HESAP-001–003, 006, 011, 014–016, 018–020, 031–035, 048–052, 0
 ## I: kayıplar ve verim
 
 `python Analytical_Design/loss_model.py` nominal 75 °C bütçesini hesaplar. `--load 0.5`, `--leading`, `--iron-method combined`, `--stator-temperature 80 --rotor-temperature 115`, `--fan-W 5000`, `--sweep --output loss_curve.json` seçenekleri var. Doğrudan ve birleşik demir kayıpları alternatif. KR sıcaklıktan bağımsız kabul edilir ve G DC fazör modeli korunur. J henüz dondurulmuş referansla çalışır.
+
+## Ortak E–J çözümü
+
+`python Analytical_Design/coupled_model.py` nominal ortak çözüm. `--margin 0.05`, `--voltage 6615 --margin 0.05`, `--include-metal-air`, `--load 0.5`, `--sweep --output coupled_sweep.json` seçenekleri var. Üç ayrı sıcaklık, 1/255 katsayısı ve I–J enerji kapanışı kullanılır. Eski `design_model.thermal` korunur. Gerçek fan ve malzeme, FEM/CFD, sıcak nokta ve mekanik doğrulama açık.

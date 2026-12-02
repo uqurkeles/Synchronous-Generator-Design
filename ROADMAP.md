@@ -94,3 +94,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] G–H yükte MMK, kaçak akı, ±%5 gerilim ve rotor sargısı parametrik modeli (v0.52). I kayıpları ve J ortak bağlantısı açık.
 
 - [x] I kayıp ve verim modeli (v0.53), HESAP-125–147 bilinen kayıplar. J ortak çözümü, gerçek malzeme, amortisör, fan ve açık kayıplar bekliyor.
+
+- [x] Ortak E–J elektriksel-termik çözüm (v0.54), mevcut geometri ve yaklaşık katsayılarla. CAD, gerçek akış ağı ve FEM doğrulaması bekliyor.

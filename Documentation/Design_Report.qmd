@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.53"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.54"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7439,6 +7439,94 @@ python Analytical_Design/loss_model.py --sweep --output loss_curve.json
 ~~~
 
 Bu model mevcut makine geometrisi ve anma değerleriyle sınırlı. Önceki J modelinin 75 °C dondurulmuş kayıp referanslarını değiştirmiyorum. Sonraki aşamada G–H uyarma akımını ve I kayıp modelini J sıcaklık hesabıyla birlikte çözeceğiz. Böylece sıcaklık, direnç, uyarma ve kayıp döngüsünü birleştirebileceğiz.
+
+
+## Ortak elektromanyetik ve termik model (Aşama 6)
+
+A–J hesaplarının ilk çalıştırılabilir zincirini birleştiriyoruz. J bölümünde HESAP-148–197 ile oluşturduğumuz iki bölgeli ısı modeli ve iki hava kolu korunuyor. Önceki design_model.py hesabını değiştirmiyorum. Yeni coupled_model.py dosyası E–I sonuçlarını kullanarak çalışma sıcaklıklarını tekrar hesaplıyor. Bu bir FEM veya CFD doğrulaması değil.
+
+![Elektromanyetik ve termik hesapların birlikte çözülmesi.](Figures/ortak-model-akis.svg){width=100%}
+
+### Ortak sıcaklık katsayısı ve yerel AC kayıp
+
+F ve H bölümlerinde bakırın direncini $R(T)=R_{20}(235+T)/255$ ile hesaplamıştık. J bölümündeki (329) ile aynı referansı kullanmak için yeni modelde:
+
+$$
+\alpha=\frac{1}{255}=0{,}003921569\ \mathrm{K^{-1}}
+$$
+
+alıyorum. Önceki 0,004 katsayısıyla çalışan v0.47 modelini tarihsel karşılaştırma olarak koruyoruz. I bölümündeki ilave AC kayıp aktif bölgede meydana geldiğinden üç ayrı ortalama sıcaklık kullanıyoruz. Statorun DC direnci tüm sarım ortalamasına, ilave AC kaybı aktif bölge ortalamasına, rotor kaybı rotor ortalamasına bağlı.
+
+$$
+P_{cu,a}=P_{DC,20}\frac{235+T_{a,ort}}{255}
++P_{AC,ilave,20}\frac{235+T_{aktif,ort}}{255}
+$$
+
+İlave direnç artış katsayılarının özdirence bağlı elektromanyetik değişimini henüz çözmüyoruz. (271) ve (277) katsayıları sabit, kaybın dirençle değişen kısmı yerel sıcaklığa bağlı. G fazör hesabında eski DC direnç kullanımı korunuyor. İki kaybı tek sıcaklıkla hesapladığımızda 15 m/s örneğinde yaklaşık 14 W fark meydana geliyordu. Yerel AC sıcaklığını ayrı tutunca I ve J enerji dengelerini aynı kaynaklarla kurabiliyoruz.
+
+### Çözümün nasıl yapıldığı
+
+Başlangıçta üç sıcaklığı 75 °C alıyoruz. G–H modelinden uyarma akımını, I modelinden kayıp bütçesini buluyoruz. Bu kayıpları 20 °C referansına dönüştürüp (334)–(367) ile iki bölgeli termik denklemleri çözüyoruz. Rotor çıkış havası ilgili stator bölgesine gidiyor. Hava sıcaklıklarını her bölgede enerji dengesiyle güncelliyoruz.
+
+$$
+T_{h,ort}=\frac{T_{in}+T_{out}}{2},\qquad
+T_{out}=T_{in}+\frac{Q}{c_h\dot V}
+$$
+
+Yeni hesaplanan üç ortalama sıcaklık ile önceki değerler arasındaki farkı buluyoruz. İterasyonda bir sonraki giriş sıcaklığı olarak ikisinin ortalamasını kullanıyorum. En büyük fark $10^{-8}$ K altında olduğunda çözüm duruyor. Bu sayısal yakınsama hassasiyetidir, gerçek sıcaklığın doğruluk derecesi değildir.
+
+Rotor, stator ve hava enerji dengelerini ayrı kontrol ediyoruz. Ayrıca I bölümündeki bakır kaybıyla J'de bütün hacim boyunca hesaplanan ısı üretimini karşılaştırıyoruz. Her farkın mutlak değeri 0,001 W altında olmalıdır. Hesaplanan ortalama sıcaklıklar I modelinin 20–180 °C aralığının dışına çıkarsa sonucu geçerli kabul etmiyoruz. Bu aralık yalıtımın güvenli çalışma aralığı değildir.
+
+### 15 m/s nominal çalışma noktası
+
+40 °C giriş havası, birinci konveksiyon modeli, 6300 V, 2650 kVA ve 0,8 gecikmeli güç faktöründe önceki geometriyi koruyoruz. Aşağıdaki sayılar karşılaştırma için yuvarlatılmıştır.
+
+| Büyüklük | Önceki J modeli | Ortak E–J modeli |
+|---|---:|---:|
+| Stator boyuna maksimum (°C) | 80,42 | 80,0 |
+| Rotor ortalama (°C) | Önceki model çıktısı | 113,6 |
+| Rotor boyuna maksimum (°C) | 115,00 | 114,5 |
+| Toplam hava debisi (m³/s) | 9,828 | 9,828 |
+| Nominal uyarma akımı (A) | 127,013 sabit | 127,005 |
+| Fan hariç bilinen kayıp (kW) | 118,015 | 117,4 |
+| Fan hariç verim (%) | 94,727 | 94,75 |
+| 500 Pa, yüzde 60 fan verimi dahil (%) | 94,381 | 94,41 |
+
+Stator ortalaması yaklaşık 74,1 °C, rotor ortalaması 113,6 °C. Yeni çözümde rotor bakır kaybı yaklaşık 34,91 kW. Stator bakır kaybı yaklaşık 31,61 kW. Nominal rotor kriteri sağlanıyor ancak bu yalnızca boyuna sargı modelinin sonucudur. Statorun enine sıcak noktasını ve rotor demirinden sargıya geçen ısıyı henüz çözmedik.
+
+### Soğutma hızı ve çalışma noktaları
+
+| Kanal hızı (m/s) | Stator maksimum (°C) | Rotor maksimum (°C) |
+|---:|---:|---:|
+| 5 | 112,7 | 174,2 |
+| 10 | 88,6 | 133,6 |
+| 12 | 84,4 | 124,8 |
+| 15 | 80,0 | 114,5 |
+| 20 | 75,5 | 104,0 |
+| 25 | 72,6 | 97,1 |
+
+![Nominal yükte soğutma hızı ve boyuna sıcaklıklar.](Figures/ortak-model-sogutma.svg){width=100%}
+
+15 m/s hızda nominal yüzde 5 uyarma akımı payıyla rotor maksimumu yaklaşık 124,4 °C. +%5 uç gerilimi ve yüzde 5 akım payıyla yaklaşık 158,9 °C. Dolayısıyla maksimum uyarma sürekli çalışma için henüz uygun değil. 15 m/s adayını koruyorum. Gerçek fan basınç eğrisi bilinmediği için sabit 500 Pa ile hesaplanan verimlerden fan optimumu seçmiyoruz.
+
+### Hava enerji dengesi ve kayıp sınırı
+
+Ana modelde stator ve rotor bakır kayıpları ile temel stator demir kaybı iki hava koluna aktarılıyor. Kutup yüzeyi, cephe metal, sürtünme ve uyartıcı ilaveleri toplam sistem kaybında bulunuyor fakat yerel sıcaklık dağılımına henüz bağlanmadı. Bu kayıplar sıfır değil. Harici fan elektrik tüketimi de ayrı sistem girişidir.
+
+Karşılaştırma için kutup yüzeyi kaybını radyal kanal koluna, cephe metal kaybını bobin başı koluna rotor çıkışından sonra ekleyebiliyoruz. Bu durumda 15 m/s nominal stator maksimumu yaklaşık 81,5 °C, rotor maksimumu yaklaşık 114,5 °C. Rotor demir sıcaklığını çözmüş olmuyoruz.
+
+### Kullanım
+
+~~~powershell
+python Analytical_Design/coupled_model.py
+python Analytical_Design/coupled_model.py --margin 0.05
+python Analytical_Design/coupled_model.py --voltage 6615 --margin 0.05
+python Analytical_Design/coupled_model.py --include-metal-air
+python Analytical_Design/coupled_model.py --load 0.5
+python Analytical_Design/coupled_model.py --sweep --output coupled_sweep.json
+~~~
+
+Çıktıda üç sıcaklık, kayıp bütçesi, uyarma akımı, hava çıkış sıcaklıkları, enerji dengesi farkları ve iterasyon geçmişi bulunur. Geometri ve anma değerleri önceki modelin doğrulanan girişleriyle sınırlandırıldı. Akış ağı, gerçek fan, malzeme, amortisör, enine sıcak nokta ve mekanik dayanım açık. Bundan sonra CAD geometrisini oluşturup akış açıklıkları ve elektromanyetik alanları geri kontrol edeceğiz.
 
 # Kaynaklar
 

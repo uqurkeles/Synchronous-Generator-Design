@@ -112,3 +112,6 @@ v0.52: parametrik-yuk-uyarma.svg, yük/uyarma duyarlılığı.
 
 
 v0.53: parametrik-ac-bakir.svg, parametrik-kayip-butcesi.svg, AC kayıp bileşenleri ve bilinen toplam kayıplar.
+
+
+v0.54: ortak-model-akis.svg ve ortak-model-sogutma.svg, ortak çözüm akışı ve sıcaklık duyarlılığı.
