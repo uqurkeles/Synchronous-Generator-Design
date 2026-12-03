@@ -17,3 +17,7 @@ Mesh_Study.lua dosyasını File > Open Lua Script ile çalıştır. Önce 1.5 (c
 Kaba mesh (1.5) kullanıcı ortamında çözüldü: 298413 düğüm, 596464 eleman, B1=1.035367588 T. Başlangıç çözümü ile fark %0.023565. Şimdi aynı betiği 0.8 ve ayrı Fine klasörüyle çalıştır. Bkz. Results/mesh_comparison.csv.
 
 İnce mesh (0.8) çözüldü: 419778 düğüm, 839194 eleman. B1=1.035869705 T; başlangıçtan %0.02492 fark. Bölge mesh kriteri sağlandı. Yay ve sınır duyarlılığı açık.
+
+## Yay ve dış sınır duyarlılığı (iki ardışık çözüm)
+
+FEMM/No_Load_Sensitivity.lua dosyasını FEMM File > Open Lua Script ile aç. Önceden boş bir çıktı klasörü oluştur, örn. C:/ELK516/FEMM/Sensitivity. Betik klasörü bir kez sorar, ardından iki modeli sırayla çözer; solver penceresi minimize edilir. ArcFine: dış sınır hariç yayların maksimum segment açısı yarıya iner, 200 mm dış hava korunur. BoundaryFar: başlangıç yay ayarları korunur, dış hava 200 yerine 600 mm olur (sınır r=2075.5 mm). Her ikisinde baseline bölge mesh boyutları, B–H, uyartım ve iç geometri korunur. Her test için ayrı isimli FEM, ANS, CSV ve BMP dosyası yazılır. İlk testten sonra model ve çözüm pencereleri kapatılır; ikinci çözüm açık kalır. Mevcut dosyaları korumak için boş klasör kullan. Betik statik olarak kontrol edildi, henüz FEMM'de çalıştırılmadı. Testler bağımsız olarak baseline (1.035611628 T) ile karşılaştırılacak. Bu çalışma OCC değildir.

@@ -129,3 +129,5 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [ ] Yay ve sınır duyarlılığı, fiziksel model farkı.
 - [x] ANS-001.1: RMxprt makine seçimi ve temel parametreler.
 - [ ] ANS-001.2: stator core ve malzeme girildi; oluk ve kanal temsili açık.
+
+- [ ] FEM-001.6: No_Load_Sensitivity.lua ile bağımsız ArcFine (yay açısı ×0,5) ve BoundaryFar (dış hava 600 mm) testleri hazır; gerçek sonuçlar bekleniyor.
