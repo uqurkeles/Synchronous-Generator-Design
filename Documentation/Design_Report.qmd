@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.67"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.68"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7936,6 +7936,29 @@ K_c=\rho_{Fe}\sigma_W\Delta^2/100^2
 $
 
 Ke sıfır: kitap modelinde ayrı excess terimi yok. Bulk Conductivity ve termik özellikler sıfır geçici girdilerdir, gerçek fiziksel özellikler değildir. Validate Material yeşil işareti ve Steel Type ataması ekran görüntüsünde görüldü. Bu yalnız yazılım giriş kontrolü; malzeme ölçümü, gerçek üretici sınıfı veya RMxprt performans çözümü değildir. Sıradaki adım stator oluk geometrisi ve kanal temsilinin kontrolüdür.
+
+
+### FEM-001.6. Yay çözünürlüğü duyarlılığı (ArcFine)
+
+Başlangıç ve ArcFine FEM dosyalarının 4033 satırı karşılaştırıldı. Yalnız 236 yay segmentinin maksimum segment açısı yarıya indirilmiş. Dış sınırın dört yayı dahil diğer satırlar korunuyor. 361 örnekli CSV'de 360 ayrı periyot örneğiyle temel harmonik hesaplandı.
+
+| Büyüklük | Baseline | ArcFine |
+|---|---:|---:|
+| Temel endüksiyon (T) | 1,035611628 | 1,035391940 |
+| Tahmini boşta hat gerilimi (V) | 7122,592 | 7121,081 |
+| Uzaysal alan THD (%) | 24,968712 | 24,975301 |
+
+Temel endüksiyon farkı -%0,021213. Noktasal radyal endüksiyon RMS farkı 3,8554 mT, maksimum farkı 17,2194 mT. Temel bileşen için seçilen yüzde 1 duyarlılık kriteri sağlanıyor; bu kesin hata sınırı değildir. Analitik gerilime göre ArcFine temel gerilim tahmini yaklaşık yüzde 13,033 yüksek. Sınır mesafesi duyarlılığı bekleniyor. ANS dosyası verilmedi ve BMP 1 × 1 piksel; eleman sayısı ve alan görseli henüz doğrulanmadı. Ham dosyalar kullanıcıda korunuyor.
+
+### ANS-001.3–13. RMxprt geometri ve sargı girişleri
+
+Slot Type 5, Hs0/Hs1/Hs2 = 0,1/0,1/104,8 mm, Bs0/Bs1/Bs2 = 18 mm. Sıfır Hs0 kabul edilmediği için toplam 105 mm korunarak küçük pozitif değerler seçildi. Stator Winding: 2 tabaka, Whole-Coiled, 2 paralel kol, 16 aktif iletken/oluk, 7 oluk adımı, 2 strand, 5 × 3 mm bakır, 0,6 mm çift taraflı Wire Wrap. End/Insulation: Half Turn Length 1021,2 mm, End Clearance 5 mm, Slot Liner 2,4 mm, Wedge Thickness 5,5 mm, Layer Insulation 8,8 mm; son üçü eşdeğer yalıtım temsili. Winding Editor ilk bobinlerde 8 sarım ve 7 oluk adımı görüldü. Bütün faz ve paralel kol düzeni doğrulanmadı.
+
+Rotor Core: 2511/1907 mm çap, 380 mm boy, Stacking Factor 1, ELK516_Rotor_Steel. Pole Type 1; Second Air Gap 0, Pole Body Width/Height 171,5/157,6 mm, Pole Shoe Width/Height 244,54/39,4 mm, Pole Arc Offset 717,28 mm, Second Pole Arc kapalı, Stacking Factor 0,96, ELK516_Stator_Steel. Dairesel pabuç yaklaşımının gerçek CAD profiline uygunluğu açık. Rotor B–H eğrisi FEMM RotorSteel ile eşleştirilmek üzere aktarıldı. Rotor yoğunluğu 7850 kg/m³ tipik çelik kabulü. Stator ve rotor Bulk Conductivity sırasıyla 2e6 ve 7e6 S/m yaklaşık değerleriyle güncellendi; malzeme listesinde ikisi Steel sınıfında görüldü. Üretici verisi değildir; kayıp ve Maxwell çözümünde kontrol gerekli.
+
+Rotor Field: Shoe Insulation 4,5 mm, Pole Insulation 2,5 mm, Winding Clearance 33,9 mm, Exciter Efficiency 0,95 (ölçek kontrolü açık), Exciting Current 127,013 A nominal. Rotor Winding: EdgewiseCoil, Parallel Branches 1, Conductors per Pole 206 (103 aktif tur/kutup hedefi, çıktı kontrolü açık), Wire Wrap 0, Inter-Turn Insulation 0,2 mm, Wire Size 34 × 1 mm, copper, Axial Clearance 2,5 mm, Winding Fillet 0, Limited Cross Width/Height 34/130 mm. Sargı yerleşimi ve direnç doğrulanmadı.
+
+Shaft için önerilen girişler: Magnetic Shaft kapalı (mil geometrisi belirsiz), Frictional Loss 9010 W, Windage Loss or Power 0 W ve Reference Speed 250 rpm. HESAP-140–141 toplam kaybı anma noktasında tek alanda temsil eden geçici kabul; ayrı hız bağımlılıkları doğrulanmadı. Shaft girişlerinin uygulanması henüz doğrulanmadı. Stator havalandırma kanalları ve net demir boyu temsili, makine doğrulaması ve analiz kurulumu açık. Bu girişler bir çözücü sonucu değildir.
 
 # Kaynaklar
 

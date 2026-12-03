@@ -1,0 +1,19 @@
+{
+  "case": "ArcFine",
+  "status": "CSV and FEM model inspected; ANS not supplied; BMP is 1x1",
+  "arc_factor_internal": 0.5,
+  "changed_arc_segments": 236,
+  "unchanged_outer_arc_segments": 4,
+  "regional_mesh_factor": 1,
+  "field_current_A": 56.78146,
+  "samples_including_endpoint": 361,
+  "B1_peak_T": 1.0353919397008913,
+  "estimated_open_circuit_line_V": 7121.081178136941,
+  "B1_change_vs_baseline_pct": -0.021213427502753124,
+  "voltage_error_pct": 13.033034573602231,
+  "spatial_THD_pct": 24.97530064598394,
+  "Br_rms_difference_vs_baseline_T": 0.003855395474051127,
+  "Br_max_difference_vs_baseline_T": 0.01721935318782608,
+  "source_csv_sha256": "df562d06eff7cc14c7eedc82f1a55800be4d48b5b88ba744931ae34bdae024ba",
+  "source_fem_sha256": "235f84f116af17d605d07c6231ff416080697b33e0d94739f7b8642f0cc6ef7c"
+}
