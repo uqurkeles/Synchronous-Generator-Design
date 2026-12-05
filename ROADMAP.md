@@ -146,3 +146,6 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] Standard ilk karşılaştırma: 103/103 sarım yerleşimi, If yük +%1,26, If boşta +%24,43, Xd -%13,15, Xq -%10,47, verim -0,2895 yüzde puan.
 - [ ] Standard native AEDT/RES ve otomasyon betiklerini arşivle; Limited Fill Factor ve fiziksel sargı toleransları açık.
 - [ ] FEMM BoundaryFar ve OCC, aynı çalışma koşullarında B/THD, MMK, reaktans, kayıp ve derinlik tanımlarını karşılaştır.
+
+- [x] ANS-002.7–8: 19 CSV, 4754 geçerli çift, OCC/ZPF, V eğrisi, FFT ve yük açısı denetimi; grafikler rapora eklendi (v0.71).
+- [ ] Tam SCC ve FEMM OCC/akı halkalanması; BoundaryFar, MMK ayrılığı ve fiziksel doğrulama. Ham ZIP/AEDT ve betikler arşivlenecek.

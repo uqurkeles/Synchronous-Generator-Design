@@ -1,0 +1,41 @@
+{
+  "source": "Curves_20261205_164638.zip (user upload), 2026-12-05",
+  "valid_pairs": 4754,
+  "csv_success": 19,
+  "csv_failure": 1,
+  "occ_if_at_1pu_A": 70.653375,
+  "occ_line_at_56_78146_A_V": 5732.942007,
+  "zpf_if_at_1pu_A": 169.681753,
+  "zpf_if_at_zero_A": 58.799911,
+  "full_scc_available": false,
+  "no_load": {
+    "B_peak_T": 0.972568,
+    "B1_peak_T": 0.9145248774,
+    "B_THD_percent": 5.53155584,
+    "phase_V_rms_kV": 3.638655149,
+    "line_V_rms_kV": 6.300324573,
+    "phase_THD_percent": 2.55622338,
+    "line_THD_percent": 0.38640816
+  },
+  "full_load": {
+    "B_peak_T": 1.060964,
+    "B1_peak_T": 0.9946538336,
+    "B_THD_percent": 20.21204905,
+    "phase_V_rms_kV": 3.986642259,
+    "line_V_rms_kV": 6.852493155,
+    "phase_THD_percent": 12.43450522,
+    "line_THD_percent": 0.75839742
+  },
+  "angle": {
+    "Pmax_sample_MW": 6.003885803,
+    "Pmax_angle_deg": 75,
+    "current_at_Pmax_A": 593.013335,
+    "eta_max_sample_percent": 96.284701,
+    "eta_max_angle_deg": 51
+  },
+  "v_curve_min": {
+    "If_A": 85.833171,
+    "Ia_A": 239.972921
+  },
+  "cogging_peak_Nm": 128.821767
+}

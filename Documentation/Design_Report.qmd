@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.70"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.71"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -8024,6 +8024,40 @@ Hava aralığı minimum 5 mm, oran 2,61311 ve maksimum 13,06555 mm. Boşta MMK 7
 Ek kayıp tanımları eşdeğer kabul edilmez; RMxprt 13,25 kW = 2650 kVA sayısal değerinin %0,5'i, bu ilişki tek başına yazılım yöntemini kanıtlamaz. Toplam kayıp farkı 6,738 kW; verim farkı 0,2895 yüzde puan. 75 °C, fan hariç analitik ön bütçe ve RMxprt kendi güç muhasebesi kullanır; termik doğrulama değil. RMxprt nominal tork 85499 Nm, SCR 1,20159, Xd transient 4,72793 Ω. Damper girilmedi; subtransient değerler raporlanmadı. Equivalent Model Depth 363,238 mm, stator factor 0,82673, rotor factor 1,04615; eşdeğer rotor faktörü fiziksel doluluk olarak yorumlanmayacak. FEMM 372,857 mm ile derinlik modeli farklıdır. General Data'da tekrarlanan Windage Loss etiketi 250 değeri ile birlikte bulunuyor; Full Load windage 0 W ve mekanik kayıp 9010 W. Etiket sorunu açık.
 
 Sonuç: Standard analitik baseline çalışıyor, fakat fiziksel doğrulama tamamlanmadı. Ham AEDT/RES dosyaları ve otomasyon betikleri bu committe bulunmuyor; kullanıcı metninden seçili sonuçlar JSON olarak kayıtlı. Öncelik BoundaryFar, FEMM OCC (eşit 6300 V referansı), akı ve B tanımlarının eşleştirilmesi, kaçak reaktans bileşenleri ve kayıp bütçesi. Geometriyi sırf sonuçları eşleştirmek için değiştirmiyoruz.
+
+
+
+### ANS-002.7–8. RMxprt karakteristiklerinin otomatik aktarımı ve sayısal değerlendirmesi
+
+5 Aralık 2026: RMxprt ReportSetup üzerinden `Rated_Load : Performance` için kaydedilen gerçek CreateReport komutu, ExcitingCurrent domain, _I2 sweep, PhaseVoltage quantity. Kullanıcı RMxprt_Export_Curves.py çalıştırdı; Curves_20261205_164638.zip içindeki log ve 19 CSV incelendi. 20 nicelikten 19'u başarılı, 4754 sonlu sayısal çift. Speed/Torque sayısal veri üretmedi. OCC ve ZPF CSV'leri ortak x satırları içeriyor; boş y satırları çıkarıldı. 41 OCC, 36 ZPF; 4 Angle × 61, 12 ElectricDegree × 361, 1 V-eğrisi × 101. Ham ZIP bu committe bulunmuyor; aşağıdaki grafikler gerçek CSV verilerinden oluşturuldu. Kaynak CSV başlığında PhaseVoltage [V] yazmasına rağmen 0–1,6 değerleri GUI per-unit ölçeği ve 1 pu noktasının Design Sheet ile eşleşmesiyle pu olarak tanındı. Hat gerilimi = 6300 × pu.
+
+![RMxprt boşta ve sıfır güç faktörü karakteristikleri.](Figures/rmxprt-occ-zpf.svg){width=100%}
+
+OCC 0,8 pu: 42,759723 A; 1 pu: 70,653375 A; 1,2 pu: 178,642212 A. 56,78146 A için doğrusal interpolasyonla 5732,942 V hat gerilimi; Boduroğlu 6300 V, FEMM temel harmonik tahmini 7122,592 V. ZPF 1 pu: 169,681753 A, sıfır gerilim: 58,799911 A. SCR = 70,653375 / 58,799911 = 1,20159. Tam SCC eğrisi henüz elde edilmedi. ArmatureCurrent CSV V biçimlidir, SCC değildir; minimum 85,833171 A uyartımda 239,972921 A stator akımı. Sabit güç koşulu rapor bağlamından doğrulanacak.
+
+![Endüvi akımının uyartım akımıyla değişimi; gerçek CSV'den her beşinci örnek.](Figures/rmxprt-v-curve.svg){width=100%}
+
+![Boşta ve yükte hava aralığı endüksiyonu; gerçek CSV'den 5 elektriksel derece adım.](Figures/rmxprt-gap-waveforms.svg){width=100%}
+
+FFT: 0–360 derece dosyasında son tekrar örneği çıkarıldı; 360 örnek, 1 derece adım. Tek taraflı genlik spektrumu, THD = yüksek harmoniklerin kareleri toplamının karekökü / temel genlik. Boşta B mT'den T'ye çevrildi.
+
+| Büyüklük | Boşta | Tam yük |
+|---|---:|---:|
+| B tepe (T) | 0,972568 | 1,060964 |
+| B temel tepe (T) | 0,914525 | 0,994654 |
+| B THD (%) | 5,53156 | 20,21205 |
+| Endüklenen faz gerilimi RMS (kV) | 3,638655 | 3,986642 |
+| Endüklenen faz THD (%) | 2,55622 | 12,43451 |
+| Endüklenen hat gerilimi RMS (kV) | 6,300325 | 6,852493 |
+| Endüklenen hat THD (%) | 0,38641 | 0,75840 |
+
+Design Sheet 0,972568 T artık tepe değeri olarak tanımlandı. Analitik 0,9160083 T temel B'ye karşı RMxprt 0,914525 T temel B farkı -%0,162; aynı nominal boşta gerilim ancak farklı uyartım. Bu güçlü bir EMK kapanışı tutarlılığıdır, bağımsız ölçüm değildir. Diş doyumu ve MMK ayrılığı açık. Tam yükte endüklenen 6,852493 kV, terminal 6,3 kV değildir. Üçüncü harmonik faz geriliminde boşta %2,5017 ve yükte %12,4001; dengeli üç faz hat farkında yok olur. THD'nin Design Sheet'ten küçük farkı harmonik bant/sayısal yöntem kaynaklı olabilir, kesin sebep doğrulanmadı. FEMM alan THD ile karşılaştırmada aynı harmonik bant, uzay koordinatı, örnek yarıçapı ve uyartım gerekli.
+
+![Yük açısı–aktif güç; CSV'nin 61 örneği.](Figures/rmxprt-power-angle.svg){width=100%}
+
+Anma yük açısı 20,6117 derece: interpolasyon P=2,117920 MW, I=242,800 A, PF=0,798879, verim %94,6319; Design Sheet ile uyumlu. Taranan güç eğrisi en büyük örnek 75 derecede 6,003886 MW; akım 593,013 A, anma 242,854 A'nın 2,44 katı. Bu sürekli güç kapasitesi veya onaylanmış aşırı yük değildir. En yüksek örnek verim 51 derecede %96,2847, ancak 474,211 A akım nedeniyle anma noktası olarak kullanılmaz. Cogging torque mutlak tepe 128,821767 Nm; nominal şaft momentine oran %0,151, yük moment ripple değeri değildir. Damper sargısı yok; termik/mekanik doğrulama açık.
+
+Sıradaki: FEMM BoundaryFar tamamla, OCC için boşta sabit rotor konumlarında uyartım taraması ve sargı akı halkalanmasıyla temel gerilim hesabı. RMxprt ham ZIP ve AEDT dosyası kullanıcı arşivinde korunacak; geometri ve analitik referanslar değiştirilmedi.
 
 
 # Kaynaklar
