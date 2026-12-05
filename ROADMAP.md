@@ -136,3 +136,8 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [ ] BoundaryFar çözümü ve fiziksel model farkı.
 - [x] ANS-001.3–12: stator/rotor girişleri ekran görüntülerinden kaydedildi; sargı, malzeme ve geometri doğrulaması açık.
 - [ ] ANS-001.13–: Shaft, kanal temsili, Analysis Setup, Validation ve Results.
+
+- [x] ANS-001.14–17: Vent, Rated_Load ve Validation; yeniden başlatma sonrası GRM baseline Solved.
+- [x] ANS-001.19: İlk Design Sheet incelendi (v0.69); performans sonucu yok, rotor yerleşimi başarısız, bazı girişler uyuşmuyor.
+- [ ] Standard Three-Phase Synchronous Machine performans şablonu testi; GRM baseline korunacak.
+- [ ] Rotor sargı yerleşimi, pole malzemesi/stacking, half-turn, inter-turn ve güç etiketi kontrolü.

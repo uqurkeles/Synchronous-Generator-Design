@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.68"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.69"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7959,6 +7959,33 @@ Rotor Core: 2511/1907 mm çap, 380 mm boy, Stacking Factor 1, ELK516_Rotor_Steel
 Rotor Field: Shoe Insulation 4,5 mm, Pole Insulation 2,5 mm, Winding Clearance 33,9 mm, Exciter Efficiency 0,95 (ölçek kontrolü açık), Exciting Current 127,013 A nominal. Rotor Winding: EdgewiseCoil, Parallel Branches 1, Conductors per Pole 206 (103 aktif tur/kutup hedefi, çıktı kontrolü açık), Wire Wrap 0, Inter-Turn Insulation 0,2 mm, Wire Size 34 × 1 mm, copper, Axial Clearance 2,5 mm, Winding Fillet 0, Limited Cross Width/Height 34/130 mm. Sargı yerleşimi ve direnç doğrulanmadı.
 
 Shaft için önerilen girişler: Magnetic Shaft kapalı (mil geometrisi belirsiz), Frictional Loss 9010 W, Windage Loss or Power 0 W ve Reference Speed 250 rpm. HESAP-140–141 toplam kaybı anma noktasında tek alanda temsil eden geçici kabul; ayrı hız bağımlılıkları doğrulanmadı. Shaft girişlerinin uygulanması henüz doğrulanmadı. Stator havalandırma kanalları ve net demir boyu temsili, makine doğrulaması ve analiz kurulumu açık. Bu girişler bir çözücü sonucu değildir.
+
+
+### ANS-001.14–19. İlk RMxprt çözümü ve Design Sheet denetimi (5 Aralık 2026)
+
+Shaft ekranında 9010 W, 0 W, 250 rpm ve Magnetic Shaft kapalı girildi. Vent: 6 adet 10 mm radyal kanal, 57,142857 mm adım, manyetik spacer ve eksenel delik yok. Rated_Load: Generator, Infinite Bus, 2650 kVA, 6300 V, 250 rpm, 75 °C, 0,8 endüktif güç faktörü, 50 Hz. Validation Check dört kategoride başarılı. İlk Analyze sırasında COM Engine yanıt vermedi ve kapandı. Yeniden başlatma sonrası bjs7-6-1, SalientPoleStator, SalientPoleRotor ve SG_RMxprt_Baseline modelleri başarıyla çözüldü. Başarılı baseline mesajı 15:32:29 yerel saat. Hatanın kesin sebebi belirlenmedi.
+
+Kullanıcının paylaştığı Rated_Load.res Design Sheet metni, geometri ve sargı girişlerinin önemli kısmını doğruluyor. Ancak raporda bu makine yapısı için performans sonuçlarının sunulmadığı belirtiliyor. Bu nedenle Solved durumu elektromanyetik performans doğrulaması değildir.
+
+| Parametre | Analitik / hedef | GRM raporu |
+|---|---:|---:|
+| Oluk alanı (mm²) | 1890 | 1890 |
+| Sargı faktörü | 0,951436 | 0,951436 |
+| Sarım/kutup | 103 | 103 |
+| Half Turn Length (mm) | 1021,2 | 0 |
+| Pole Stacking Factor | 0,96 | 1 |
+| Pole Steel | ELK516_Stator_Steel | ELK516_Rotor_Steel |
+| Inter-Turn Insulation (mm) | 0,2 | 0 |
+| Maksimum rotor sargı genişliği (mm) | en az 34 hedef | -3,82161 |
+| Maksimum rotor sargı yüksekliği (mm) | ideal paket 123,4 | 55,7112 |
+| Yerleştirilebilir sarım/kutup | en az 103 | 0 |
+
+İdeal paket yüksekliği 103 × 1 + 102 × 0,2 = 123,4 mm; ilave mekanik ve yalıtım payları hariçtir. Raporda winding control dimension yetersizliği uyarısı bulunur. Gerçek CAD geometrisinde sargının sığmadığı henüz kanıtlanmış değildir. Yazılımın kutup/sargı geometrisi ve girişlerin kaydedilmesi ayrı ayrı kontrol edilecek.
+
+Rapordaki Rated Output Power (kW) = 2650 etiketi, çözüm ayarlarında girilmiş 2650 kVA ile çelişir; 2,65 MVA ve 0,8 güç faktörü için aktif güç hedefi 2120 kW'dır. Bu bir hesaplanmış performans sonucu olarak kullanılmayacak. Slot Fill Factor %58,6004 rapor değeri ile nominal keskin köşeli çıplak bakır/brüt oluk oranı 16 × 2 × 5 × 3 / 1890 = %25,3968 farklı tanımlardır; RMxprt paydası ve yuvarlatılmış kesit etkisi doğrulanmadan eşitlenmeyecek.
+
+Karar: GRM baseline korunacak. Ayrı bir Standard Three-Phase Synchronous Machine modeli ile analitik performans çıktılarının kullanılabilirliği kontrol edilecek; önce hazır bjs7-6-1 örneğinin Performance/Design Sheet çıktısı incelenecek. GRM giriş uyuşmazlıkları ve rotor winding arrangement açık. Maxwell 2D öğrenci sürümünün mesh sınırları nedeniyle tam makine çözümü garanti değildir; FEMM bağımsız alan doğrulaması ana yol olarak korunacak. BoundaryFar, OCC, d-q ve yük analizi açık.
+
 
 # Kaynaklar
 
