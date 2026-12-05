@@ -141,3 +141,8 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] ANS-001.19: İlk Design Sheet incelendi (v0.69); performans sonucu yok, rotor yerleşimi başarısız, bazı girişler uyuşmuyor.
 - [ ] Standard Three-Phase Synchronous Machine performans şablonu testi; GRM baseline korunacak.
 - [ ] Rotor sargı yerleşimi, pole malzemesi/stacking, half-turn, inter-turn ve güç etiketi kontrolü.
+
+- [x] ANS-002.1–6: Standard model, 68/70 readback, GUI düzeltmeleri, Vent, Rated_Load; Bs0=17,9 mm ile performans raporu alındı (v0.70).
+- [x] Standard ilk karşılaştırma: 103/103 sarım yerleşimi, If yük +%1,26, If boşta +%24,43, Xd -%13,15, Xq -%10,47, verim -0,2895 yüzde puan.
+- [ ] Standard native AEDT/RES ve otomasyon betiklerini arşivle; Limited Fill Factor ve fiziksel sargı toleransları açık.
+- [ ] FEMM BoundaryFar ve OCC, aynı çalışma koşullarında B/THD, MMK, reaktans, kayıp ve derinlik tanımlarını karşılaştır.

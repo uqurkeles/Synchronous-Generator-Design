@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.69"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.70"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7985,6 +7985,45 @@ Kullanıcının paylaştığı Rated_Load.res Design Sheet metni, geometri ve sa
 Rapordaki Rated Output Power (kW) = 2650 etiketi, çözüm ayarlarında girilmiş 2650 kVA ile çelişir; 2,65 MVA ve 0,8 güç faktörü için aktif güç hedefi 2120 kW'dır. Bu bir hesaplanmış performans sonucu olarak kullanılmayacak. Slot Fill Factor %58,6004 rapor değeri ile nominal keskin köşeli çıplak bakır/brüt oluk oranı 16 × 2 × 5 × 3 / 1890 = %25,3968 farklı tanımlardır; RMxprt paydası ve yuvarlatılmış kesit etkisi doğrulanmadan eşitlenmeyecek.
 
 Karar: GRM baseline korunacak. Ayrı bir Standard Three-Phase Synchronous Machine modeli ile analitik performans çıktılarının kullanılabilirliği kontrol edilecek; önce hazır bjs7-6-1 örneğinin Performance/Design Sheet çıktısı incelenecek. GRM giriş uyuşmazlıkları ve rotor winding arrangement açık. Maxwell 2D öğrenci sürümünün mesh sınırları nedeniyle tam makine çözümü garanti değildir; FEMM bağımsız alan doğrulaması ana yol olarak korunacak. BoundaryFar, OCC, d-q ve yük analizi açık.
+
+
+
+### ANS-002.1–6. Standard RMxprt modeli, otomasyon ve ilk performans karşılaştırması (5 Aralık 2026)
+
+Hazır bjs7-6-1 Standard örneği performans verileri üretti; kendi örneğinde bile doluluk ve rotor sarım kapasitesi uyarıları vardı. Standard model SG_RMxprt_Standard / RMxprtDesign2 olarak ayrı kopyada oluşturuldu. RMxprt_Export_Parameters.py ve RMxprt_Standard_Import.py kullanıldı. Kullanıcının aktarım günlüğünde 70 girişin 68'i final readback ile eşleşti. Limited Fill Factor okunamadı; Interturn Insulation 0,2 mm daha sonra GUI'den doğrulandı. Half Turn Length 1021,2 mm GUI'de doğrulandı. Vent 6 × 10 mm, pitch 57,142857 mm ve 0 manyetik spacer. Rated_Load: 2650 kVA, 6300 V, 250 rpm, 75 °C, 0,8, Wye, Infinite Bus, uyartıcı %95, Input Exciting Current kapalı. 24 kutuptan 50 Hz. Validation başarılı; ilk çözüm syng3.exe Bs1 > Bs0 şartında durdu. Standard modelde Bs0 17,9 mm, Bs1/Bs2 18 mm olarak değiştirildi. Orijinal CAD/FEMM/analitik 18 mm korundu. Bu yazılıma özgü yaklaşımın fiziksel etkisi ölçülmedi. Sonraki Design Sheet performans verisi üretti.
+
+| Büyüklük | Güncel analitik referans (75 °C) | RMxprt | Bağıl fark (%) |
+|---|---:|---:|---:|
+| Aktif çıkış (kW) | 2120 | 2118,42 | -0,075 |
+| Sargı faktörü | 0,951436 | 0,951436 | 0 |
+| Stator DC faz direnci (Ω) | 0,173804 | 0,181955 | +4,69 |
+| Rotor direnci (Ω) | 1,924618 | 1,9695 | +2,33 |
+| Boşta uyartım (A) | 56,78146 | 70,6534 | +24,43 |
+| Yükte uyartım (A) | 127,013 | 128,61 | +1,26 |
+| Kaçak reaktans (Ω) | 2,790835 | 1,88938 | -32,30 |
+| Xd (Ω) | 21,099183 | 18,3254 | -13,15 |
+| Xq (Ω) | 11,291140 | 10,1094 | -10,47 |
+| Toplam kayıp (kW) | 113,203282 | 119,941 | +5,95 |
+| Verim (%) | 94,931 | 94,6415 | -0,2895 yüzde puan (mutlak) |
+
+Reaktans referansı HESAP-089 güncel ön hesap, eski 21,286/11,378 Ω değil. Stator DC direnç kıyası; analitik AC bakır kaybı 31,688606 kW ile RMxprt 32,1939 kW arasındaki fark ayrıca +%1,59. RMxprt 75 °C tel özdirenci 0,0217 Ω·mm²/m, GRM 0,020797 idi. İletken köşe yuvarlatması, bobin başı ve sıcaklık düzeltmesi aynı tanımlarda karşılaştırılacak.
+
+Rotor sarımı 103/kutup ve maksimum 103; 34 × 1 mm, 0,2 mm sarımlar arası yalıtım, control width 34,2 mm ve height 130 mm. Yerleşim algoritması başarılı ancak ek sarım rezervi yok; tolerans ve mekanik üretilebilirlik açık. Pole Steel Stator Steel ve stacking 0,96; yoke Rotor Steel ve stacking 1. Stator 480 toplam tur/faz ve iki paralel kol ile 240 seri tur. Slot Fill Factor %58,6004; limit ve payda tanımı açık.
+
+Hava aralığı minimum 5 mm, oran 2,61311 ve maksimum 13,06555 mm. Boşta MMK 7277,3 At/kutup, hava aralığı 4872,41 At (%66,95), diş 1975,14 At (%27,14). Stator diş endüksiyonu 1,88658 T. RMxprt gap B=0,972568 T değerinin analitik temel harmonik veya yerel tepe değeri ile tanımı eşleştirilmedi. FEMM 56,78146 A girişinde B1=1,035611628 T ve 7122,592 V tahmin etmişti; RMxprt 6300 V için 70,6534 A istiyor. Aynı işletme noktası ve alan tanımıyla OCC/akı halkalanması üzerinden karşılaştırılmalı. Boşta alan THD RMxprt %5,52566, FEMM yaklaşık %24,97; uzaysal örnekleme, harmonik bandı, alan bileşeni ve uyartım farklılığı kontrol edilmeden doğrudan fark oranı hesaplanmayacak.
+
+| Kayıp grubu (kW) | Analitik ana senaryo | RMxprt |
+|---|---:|---:|
+| Temel demir + kutup yüzeyi | 29,07990 | 31,1964 |
+| Mekanik | 9,010 | 9,010 |
+| Stator bakır | 31,688606 | 32,1939 |
+| Rotor bakır + uyartıcı / bağlantı | 34,316826 | 34,29116 |
+| Cephe metal / ek kayıp | 9,10795 | 13,250 |
+| Toplam | 113,203282 | 119,941 |
+
+Ek kayıp tanımları eşdeğer kabul edilmez; RMxprt 13,25 kW = 2650 kVA sayısal değerinin %0,5'i, bu ilişki tek başına yazılım yöntemini kanıtlamaz. Toplam kayıp farkı 6,738 kW; verim farkı 0,2895 yüzde puan. 75 °C, fan hariç analitik ön bütçe ve RMxprt kendi güç muhasebesi kullanır; termik doğrulama değil. RMxprt nominal tork 85499 Nm, SCR 1,20159, Xd transient 4,72793 Ω. Damper girilmedi; subtransient değerler raporlanmadı. Equivalent Model Depth 363,238 mm, stator factor 0,82673, rotor factor 1,04615; eşdeğer rotor faktörü fiziksel doluluk olarak yorumlanmayacak. FEMM 372,857 mm ile derinlik modeli farklıdır. General Data'da tekrarlanan Windage Loss etiketi 250 değeri ile birlikte bulunuyor; Full Load windage 0 W ve mekanik kayıp 9010 W. Etiket sorunu açık.
+
+Sonuç: Standard analitik baseline çalışıyor, fakat fiziksel doğrulama tamamlanmadı. Ham AEDT/RES dosyaları ve otomasyon betikleri bu committe bulunmuyor; kullanıcı metninden seçili sonuçlar JSON olarak kayıtlı. Öncelik BoundaryFar, FEMM OCC (eşit 6300 V referansı), akı ve B tanımlarının eşleştirilmesi, kaçak reaktans bileşenleri ve kayıp bütçesi. Geometriyi sırf sonuçları eşleştirmek için değiştirmiyoruz.
 
 
 # Kaynaklar
