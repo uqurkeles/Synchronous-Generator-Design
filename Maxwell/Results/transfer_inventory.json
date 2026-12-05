@@ -1,0 +1,891 @@
+{
+  "file_name": "SG_RMxprt_Standard.aedt",
+  "sha256": "983d849c29393086ef8da24d46ebea17992b30268c25a22f556379bd3336c8e7",
+  "model": "Maxwell2DDesign1",
+  "solution_type": "Transient",
+  "geometry_mode": "XY",
+  "model_depth": "363.238mm",
+  "variables": {
+    "fractions": "12",
+    "delta": "-20.6116940782006deg",
+    "conds": "8",
+    "R1": "0.181954600966633ohm",
+    "Le1": "0.00241015670855813H"
+  },
+  "multiplier": "fractions",
+  "sector_angle_deg_from_fractions": 30.0,
+  "material_parts": [
+    {
+      "name": "Band",
+      "material": "vacuum",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Shaft",
+      "material": "vacuum",
+      "solve_inside": "true"
+    },
+    {
+      "name": "OuterRegion",
+      "material": "vacuum",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Stator",
+      "material": "ELK516_Stator_Steel_2DSF0.827",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_0",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_1",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_2",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_3",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_4",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_5",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_6",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_7",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_8",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_9",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_10",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_11",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_12",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_13",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Coil_14",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_0",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_1",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_2",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_3",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_4",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_5",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_6",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_7",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_8",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_9",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_10",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_11",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_12",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_13",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "CoilRe_14",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Rotor",
+      "material": "ELK516_Rotor_Steel_2DSF1.046",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Pole",
+      "material": "ELK516_Rotor_Steel_2DSF1.004",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Field_0",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "Field_1",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "FieldRe_0",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "FieldRe_1",
+      "material": "copper",
+      "solve_inside": "true"
+    },
+    {
+      "name": "InnerRegion",
+      "material": "vacuum",
+      "solve_inside": "true"
+    }
+  ],
+  "coil_count": 34,
+  "coil_count_by_winding_id": {
+    "3": 10,
+    "5": 10,
+    "4": 10,
+    "36": 4
+  },
+  "coil_polarities_by_winding_id": {
+    "3": {
+      "'Positive'": 5,
+      "'Negative'": 5
+    },
+    "36": {
+      "'Positive'": 2,
+      "'Negative'": 2
+    },
+    "4": {
+      "'Positive'": 5,
+      "'Negative'": 5
+    },
+    "5": {
+      "'Negative'": 5,
+      "'Positive'": 5
+    }
+  },
+  "coils": [
+    {
+      "name": "PhA_0",
+      "ID": "6",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2206
+      ]
+    },
+    {
+      "name": "PhARe_0",
+      "ID": "7",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4281
+      ]
+    },
+    {
+      "name": "PhA_1",
+      "ID": "8",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2218
+      ]
+    },
+    {
+      "name": "PhARe_1",
+      "ID": "9",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4292
+      ]
+    },
+    {
+      "name": "PhA_2",
+      "ID": "10",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2229
+      ]
+    },
+    {
+      "name": "PhARe_2",
+      "ID": "11",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4303
+      ]
+    },
+    {
+      "name": "PhCRe_3",
+      "ID": "12",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2240
+      ]
+    },
+    {
+      "name": "PhC_3",
+      "ID": "13",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4314
+      ]
+    },
+    {
+      "name": "PhCRe_4",
+      "ID": "14",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2251
+      ]
+    },
+    {
+      "name": "PhC_4",
+      "ID": "15",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4325
+      ]
+    },
+    {
+      "name": "PhB_5",
+      "ID": "16",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2262
+      ]
+    },
+    {
+      "name": "PhBRe_5",
+      "ID": "17",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4336
+      ]
+    },
+    {
+      "name": "PhB_6",
+      "ID": "18",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2273
+      ]
+    },
+    {
+      "name": "PhBRe_6",
+      "ID": "19",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4347
+      ]
+    },
+    {
+      "name": "PhB_7",
+      "ID": "20",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2284
+      ]
+    },
+    {
+      "name": "PhBRe_7",
+      "ID": "21",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4358
+      ]
+    },
+    {
+      "name": "PhARe_8",
+      "ID": "22",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2295
+      ]
+    },
+    {
+      "name": "PhARe_9",
+      "ID": "23",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2306
+      ]
+    },
+    {
+      "name": "PhC_10",
+      "ID": "24",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2317
+      ]
+    },
+    {
+      "name": "PhC_11",
+      "ID": "25",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2328
+      ]
+    },
+    {
+      "name": "PhC_12",
+      "ID": "26",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        2339
+      ]
+    },
+    {
+      "name": "PhBRe_13",
+      "ID": "27",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2350
+      ]
+    },
+    {
+      "name": "PhBRe_14",
+      "ID": "28",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        2361
+      ]
+    },
+    {
+      "name": "PhA_173",
+      "ID": "29",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4202
+      ]
+    },
+    {
+      "name": "PhA_174",
+      "ID": "30",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "3",
+      "'Conductor number'": "'conds'",
+      "Winding": "3",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4215
+      ]
+    },
+    {
+      "name": "PhCRe_175",
+      "ID": "31",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4226
+      ]
+    },
+    {
+      "name": "PhCRe_176",
+      "ID": "32",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4237
+      ]
+    },
+    {
+      "name": "PhCRe_177",
+      "ID": "33",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "5",
+      "'Conductor number'": "'conds'",
+      "Winding": "5",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        4248
+      ]
+    },
+    {
+      "name": "PhB_178",
+      "ID": "34",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4259
+      ]
+    },
+    {
+      "name": "PhB_179",
+      "ID": "35",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "4",
+      "'Conductor number'": "'conds'",
+      "Winding": "4",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        4270
+      ]
+    },
+    {
+      "name": "Field_0",
+      "ID": "37",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "36",
+      "'Conductor number'": "'103'",
+      "Winding": "36",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        6709
+      ]
+    },
+    {
+      "name": "FieldRe_0",
+      "ID": "38",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "36",
+      "'Conductor number'": "'103'",
+      "Winding": "36",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        7024
+      ]
+    },
+    {
+      "name": "FieldRe_1",
+      "ID": "39",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "36",
+      "'Conductor number'": "'103'",
+      "Winding": "36",
+      "PolarityType": "'Negative'",
+      "Objects": [
+        6723
+      ]
+    },
+    {
+      "name": "Field_1",
+      "ID": "40",
+      "BoundType": "'Coil'",
+      "IsComponent": "false",
+      "ParentBndID": "36",
+      "'Conductor number'": "'103'",
+      "Winding": "36",
+      "PolarityType": "'Positive'",
+      "Objects": [
+        7038
+      ]
+    }
+  ],
+  "windings": [
+    {
+      "name": "PhaseA",
+      "ID": "3",
+      "BoundType": "'Winding Group'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "Type": "'Voltage'",
+      "IsSolid": "false",
+      "Current": "'0A'",
+      "Resistance": "'R1'",
+      "Inductance": "'Le1'",
+      "Voltage": "'5143.93*sin(2*pi*50*time+delta)'",
+      "ParallelBranchesNum": "'2'"
+    },
+    {
+      "name": "PhaseB",
+      "ID": "4",
+      "BoundType": "'Winding Group'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "Type": "'Voltage'",
+      "IsSolid": "false",
+      "Current": "'0A'",
+      "Resistance": "'R1'",
+      "Inductance": "'Le1'",
+      "Voltage": "'5143.93*sin(2*pi*50*time+delta-2*pi/3)'",
+      "ParallelBranchesNum": "'2'"
+    },
+    {
+      "name": "PhaseC",
+      "ID": "5",
+      "BoundType": "'Winding Group'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "Type": "'Voltage'",
+      "IsSolid": "false",
+      "Current": "'0A'",
+      "Resistance": "'R1'",
+      "Inductance": "'Le1'",
+      "Voltage": "'5143.93*sin(2*pi*50*time+delta-4*pi/3)'",
+      "ParallelBranchesNum": "'2'"
+    },
+    {
+      "name": "Field",
+      "ID": "36",
+      "BoundType": "'Winding Group'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "Type": "'Current'",
+      "IsSolid": "false",
+      "Current": "'128.61A'",
+      "Resistance": "'0ohm'",
+      "Inductance": "'0H'",
+      "Voltage": "'0mV'",
+      "ParallelBranchesNum": "'1'"
+    }
+  ],
+  "boundary_conditions": {
+    "VectorPotential1": {
+      "ID": "0",
+      "BoundType": "'Vector Potential'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "Value": "'0'",
+      "CoordinateSystem": "-1",
+      "Edges": [
+        18
+      ]
+    },
+    "Independent1": {
+      "ID": "1",
+      "BoundType": "'Independent'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "ReverseV": "false",
+      "Edges": [
+        19
+      ]
+    },
+    "Dependent1": {
+      "ID": "2",
+      "BoundType": "'Dependent'",
+      "IsComponent": "false",
+      "ParentBndID": "-1",
+      "ReverseU": "true",
+      "Independent": "1",
+      "SameAsMaster": "true",
+      "Edges": [
+        20
+      ]
+    }
+  },
+  "motion": {
+    "MotionSetup1": [
+      "\t\t\t\t\tID=0",
+      "\t\t\t\t\tMotionType='Band'",
+      "\t\t\t\t\t'Move Type'='Rotate'",
+      "\t\t\t\t\t'Coordinate System'=1",
+      "\t\t\t\t\tAxis='Z'",
+      "\t\t\t\t\t'Is Positive'=true",
+      "\t\t\t\t\tInitPos='17.5deg'",
+      "\t\t\t\t\tHasRotateLimit=false",
+      "\t\t\t\t\tNonCylindrical=false",
+      "\t\t\t\t\t'Consider Mechanical Transient'=false",
+      "\t\t\t\t\t'Angular Velocity'='250rpm'",
+      "\t\t\t\t\tObjects(6)"
+    ],
+    "Moving1": [
+      "\t\t\t\t\tID=1",
+      "\t\t\t\t\tMotionType='Moving'",
+      "\t\t\t\t\tBandName=0",
+      "\t\t\t\t\tObjects(11, 6199, 6299, 6709, 6723, 7024, 7038, 7339)"
+    ]
+  },
+  "analysis_setup": {
+    "ID": "0",
+    "SetupType": "'Transient'",
+    "Enabled": "true",
+    "NonlinearSolverResidual": "'0.0001'",
+    "TimeIntegrationMethod": "0",
+    "SmoothBHCurve": "false",
+    "StopTime": "'0.2s'",
+    "TimeStep": "'0.0002s'",
+    "OutputError": "false",
+    "OutputPerObjectCoreLoss": "true",
+    "OutputPerObjectSolidLoss": "false",
+    "UseControlProgram": "false",
+    "ControlProgramName": "' '",
+    "ControlProgramArg": "' '",
+    "CallCtrlProgAfterLastStep": "false",
+    "FastReachSteadyState": "true",
+    "AutoDetectSteadyState": "true",
+    "FrequencyOfAddedVoltageSource": "'50Hz'",
+    "StopCriterion": "0.005",
+    "IsGeneralTransient": "true",
+    "IsHalfPeriodicTransient": "false",
+    "SaveFieldsType": "'None'",
+    "UseNonLinearIterNum": "false",
+    "CacheSaveKind": "'Count'",
+    "NumberSolveSteps": "1",
+    "RangeStart": "'0s'",
+    "RangeEnd": "'0.1s'",
+    "UseAdaptiveTimeStep": "false",
+    "InitialTimeStep": "'0.002s'",
+    "MinTimeStep": "'0.001s'",
+    "MaxTimeStep": "'0.003s'",
+    "TimeStepErrTolerance": "0.0001",
+    "RelaxationFactor": "1"
+  },
+  "mesh_operations": {
+    "SurfApprox_Main": {
+      "ID": "0",
+      "Type": "'SurfApproxBased'",
+      "IsComponent": "false",
+      "CurvedSurfaceApproxChoice": "'ManualSettings'",
+      "SurfDevChoice": "2",
+      "SurfDev": "'1.4755mm'",
+      "NormalDevChoice": "2",
+      "NormalDev": "'15deg'",
+      "AspectRatioChoice": "1",
+      "Objects": [
+        42,
+        6199,
+        6,
+        16,
+        7339,
+        11
+      ]
+    },
+    "CylindricalGap1": {
+      "ID": "1",
+      "Type": "'CylindricalGap'",
+      "IsComponent": "false",
+      "UseBandMappingAngle": "false",
+      "BandMappingAngle": "'1deg'",
+      "Objects": [
+        6
+      ]
+    }
+  },
+  "core_loss_object_ids_archive_line": "CoreLossObjectIDs[0:]",
+  "output_Pcu_expression": "Pcu(ID=20, '3*Irms^2*0', 1, '', 2, '', 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)",
+  "scope": "Archive inspection only. Does not establish GUI validation, mesh quality, license eligibility or a solved field.",
+  "rmxprt_preservation": [
+    {
+      "name": "RMxprtDesign1",
+      "identical_text": true,
+      "before_sha256_normalized_text": "dc3026c8827391e3dc49ec5c41eb8478e2c2bdd64d8ce5664c9fb5fb163e13be",
+      "after_sha256_normalized_text": "dc3026c8827391e3dc49ec5c41eb8478e2c2bdd64d8ce5664c9fb5fb163e13be"
+    },
+    {
+      "name": "RMxprtDesign2",
+      "identical_text": true,
+      "before_sha256_normalized_text": "fbf68c0f388667310dfefa8c7205d4f6c7051634eb9dcdc9a2d6cc94960a6bac",
+      "after_sha256_normalized_text": "fbf68c0f388667310dfefa8c7205d4f6c7051634eb9dcdc9a2d6cc94960a6bac"
+    }
+  ]
+}

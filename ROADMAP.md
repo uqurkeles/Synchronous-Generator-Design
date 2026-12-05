@@ -149,3 +149,11 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 
 - [x] ANS-002.7–8: 19 CSV, 4754 geçerli çift, OCC/ZPF, V eğrisi, FFT ve yük açısı denetimi; grafikler rapora eklendi (v0.71).
 - [ ] Tam SCC ve FEMM OCC/akı halkalanması; BoundaryFar, MMK ayrılığı ve fiziksel doğrulama. Ham ZIP/AEDT ve betikler arşivlenecek.
+
+## 5 Aralık 2026 bilgisayar üzerinden kontrol
+
+- [x] MAX-001 aktarım kaydı: açık Maxwell2DDesign1 kaydedildi. 30° sektör, malzemeler, 34 bobin kesiti, periyodik sınırlar, 250 rpm hareket ve Setup1 dosyadan incelendi. İki RMxprt tasarımı yedekle birebir aynı.
+- [x] Native AEDT, özgün RMxprt kopyası, 105 native sonuç dosyası ve mevcut eğri ZIP dosyası arşivlendi. Ayrıntılar: [Validation/MAX-001_transfer_review.md](Validation/MAX-001_transfer_review.md).
+- [ ] Maxwell GUI validation, mesh ve ilk çözüm. ANSYS model incelemesinde çöktü, ayrı kopyada Maxwell etkinleştirilince hata tekrarlandı. SaveFieldsType=None, boş core-loss ataması ve sıfır katsayılı Pcu ifadesi ayrıca açık. Parametreler değiştirilmedi.
+- [ ] BoundaryFar hâlâ çözümde. 354088 düğüm, 707814 eleman. Çalışan süreç korundu, eşzamanlı Maxwell analizi başlatılmadı. ANS/CSV/BMP tamamlanınca arşiv ve Fourier karşılaştırması yapılacak.
+- 10 Aralık teslim önceliği çalışan FEMM ve CAD sonuçları. Maxwell ek doğrulama, teslimi bloke eden şart değil. Bu kontrolde ana rapor denklemleri ve PDF'si değiştirilmedi.
