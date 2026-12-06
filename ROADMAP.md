@@ -162,3 +162,6 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] BoundaryFar gerçek ANS/FEM/CSV/BMP incelendi; 354088 düğüm, 707814 eleman, B1=1,035496671 T, mutlak fark %0,0111004; sayısal kriter PASS (v0.72).
 - [ ] FEM-003: OCC_Sweep.lua ile 50, 40, 70,653375 A; 56,78146 A mevcut. İlk eğri B1 tabanlı, doğrudan sargı akı halkalanması açık.
 - [ ] BoundaryFar ham ANS/CSV/BMP arşivleme; Maxwell ayrı kopyada validation ve lisans kontrolü; teslim raporu paralel hazırlığı.
+
+- [x] MAX-001.4 GUI Validation: 6 bölüm PASS, Design Settings FAIL, 1 hata / 0 uyarı. Student Maxwell Transient desteklemiyor.
+- [ ] İsteğe bağlı bağımsız Magnetostatic kopyası; 2000 üçgen sınırı nedeniyle sonuç garanti değil. Transient modeli akademik lisans için koru.
