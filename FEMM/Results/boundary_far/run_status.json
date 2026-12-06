@@ -1,19 +1,18 @@
 {
-  "observed_on": "2026-12-05",
+  "status": "completed",
+  "completed_on": "2026-12-05",
+  "verified_on": "2026-12-06",
   "timezone": "Europe/Istanbul",
-  "model": "BoundaryFar.fem",
-  "status": "solving",
-  "source": "FEMM fkern window accessibility observation",
+  "source": "BoundaryFar.ans solution and validated raw outputs",
   "nodes": 354088,
   "elements": 707814,
-  "precision": 1e-8,
-  "newton_iteration": 5,
-  "relaxation": 1,
-  "cg_progress_bar_percent": 60,
-  "newton_progress_bar_percent": 50,
-  "progress_bars_are_not_total_completion": true,
-  "ans_csv_bmp_present_at_observation": false,
-  "solver_interrupted": false,
-  "second_heavy_analysis_started": false,
-  "note": "Point-in-time observation. No completed BoundaryFar field result is claimed."
+  "precision": 1e-08,
+  "native_output_files": [
+    "BoundaryFar.fem",
+    "BoundaryFar.ans",
+    "BoundaryFar_airgap_B.csv",
+    "BoundaryFar_B.bmp"
+  ],
+  "analysis": "airgap_analysis.json",
+  "local_archive": "C:/ELK516/FEMM/BoundaryFar_20261205.zip"
 }
