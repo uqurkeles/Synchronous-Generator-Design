@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.71"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.72"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -8059,6 +8059,27 @@ Anma yük açısı 20,6117 derece: interpolasyon P=2,117920 MW, I=242,800 A, PF=
 
 Sıradaki: FEMM BoundaryFar tamamla, OCC için boşta sabit rotor konumlarında uyartım taraması ve sargı akı halkalanmasıyla temel gerilim hesabı. RMxprt ham ZIP ve AEDT dosyası kullanıcı arşivinde korunacak; geometri ve analitik referanslar değiştirilmedi.
 
+
+
+### FEM-001.6 son kontrol ve FEM-003 hazırlığı (6 Aralık 2026)
+
+BoundaryFar gerçek FEM, ANS, CSV, BMP dosyaları incelendi. ANS'nin [Solution] öncesi model tanımı, sondaki boşluklar hariç FEM ile byte düzeyinde aynı; 354088 düğüm, 707814 eleman. CSV 0–30 mekanik derece arası 361 örnek (360 benzersiz). Görsel 976×385 piksel ve geçerli alan haritası. Dış sınır 2075,5 mm, uyartım 56,78146 A, derinlik 372,857142857 mm.
+
+| Durum | B1 (T) | Baseline'a göre fark (%) |
+|---|---:|---:|
+| Baseline | 1,035611628 | 0 |
+| Coarse | 1,035367588 | -0,023565 |
+| Fine | 1,035869705 | +0,02492 |
+| ArcFine | 1,035391940 | -0,021213 |
+| BoundaryFar | 1,035496671 | -0,0111004 |
+
+![Bağımsız ağ/yay/dış sınır duyarlılığı denetimleri.](Figures/femm-sensitivity-summary.svg){width=100%}
+
+Önerilen sayısal kabul sınırı |ΔB1|/B1 < %0,1; dört test de geçiyor. BoundaryFar temel akı 0,08111202 Wb, temel EMK tahmini 7121,8015 V (6300 V'a göre +%13,0445), uzaysal THD %25,01014. Bu sonuçlar test edilen sayısal ayarların ~%13 farkı açıklamadığını gösterir; fiziksel modelin doğruluğunu kanıtlamaz. ArcFine'ın ham ANS dosyası hâlâ eksik. BoundaryFar ham ANS/CSV/BMP kullanıcı arşivinde saklanmalı; hash ve hesap özeti Results/boundary_far/airgap_analysis.json içinde.
+
+FEM-003 için `FEMM/OCC_Sweep.lua` mevcut BoundaryFar modelini yeniden kullanır. 56,78146 A noktası hazır; 50, 40 ve 70,653375 A noktaları ayrı model kopyalarında çözülür. 40/50 A anma gerilimi kesişimini çevrelemek için seçilmiş adaylar; kesişimin bu aralıkta bulunduğu henüz doğrulanmamıştır. 70,653375 A RMxprt'nin anma boşta gerilim uyartımıdır. Modelde stator sargı devreleri bulunmadığı için ilk seyrek OCC yalnızca B1 ve temel EMK tahmini verecek; doğrudan sargı akı halkalanması değil. Betik henüz FEMM ortamında çalıştırılmadı.
+
+Maxwell model aktarımı mevcut (30° sektör); 5 Aralık kayıtlarına göre GUI iki kez çöktüğünden validation/mesh/çözüm tamamlanmamıştır. Sebep bilinmiyor, Student lisansına kesin olarak atfedilmez. MAX-001 transfer incelemesine bakınız. 10 Aralık teslimi için FEMM ve CAD öncelikli, Maxwell ek doğrulamadır.
 
 # Kaynaklar
 

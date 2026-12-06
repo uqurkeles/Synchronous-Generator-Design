@@ -1,0 +1,30 @@
+{
+  "case": "BoundaryFar",
+  "date_inspected": "2026-12-06",
+  "status": "actual FEMM solution; FEM and ANS model header byte-identical after trailing whitespace; CSV and valid 976x385 bitmap inspected",
+  "source_sha256": {
+    "fem": "e1a6137cc2c452f343e217a9ef66ed789a06aed4512e35681bb654d2b637a013",
+    "ans": "c72e6acbcca79c0aac6e49831fa9eafad4a2ee04b615f9ce51d28e71ea052dc6",
+    "csv": "b35b9928ec1ace9d44bbf52d70b5a3fce7039e166e65d1bf5924e6af14112974",
+    "bmp": "f39177ec8341248cdd6bdd20cbea5c852d6808f00d5b56974f9703523b4cfa9d"
+  },
+  "nodes": 354088,
+  "elements": 707814,
+  "field_current_A": 56.78146,
+  "outer_air_mm": 600,
+  "outer_radius_mm": 2075.5,
+  "depth_mm": 372.857142857,
+  "samples_including_endpoint": 361,
+  "unique_samples": 360,
+  "B1_peak_T": 1.0354966713079858,
+  "B1_change_vs_baseline_pct": -0.011100407889985675,
+  "fundamental_flux_Wb": 0.08111202377177455,
+  "estimated_open_circuit_line_V": 7121.801487275384,
+  "voltage_error_pct": 13.044468051990222,
+  "spatial_THD_pct": 25.010139359001027,
+  "max_abs_Bt_T": 0.2676373262662483,
+  "max_abs_Br_T": 1.192353381173437,
+  "threshold_abs_B1_pct": 0.1,
+  "threshold_result": "PASS",
+  "limitations": "No direct winding flux linkage; current test only. Raw user ANS/CSV/BMP not uploaded in this commit; preserve local originals."
+}

@@ -23,3 +23,10 @@ Kaba mesh (1.5) kullanıcı ortamında çözüldü: 298413 düğüm, 596464 elem
 FEMM/No_Load_Sensitivity.lua dosyasını FEMM File > Open Lua Script ile aç. Önceden boş bir çıktı klasörü oluştur, örn. C:/ELK516/FEMM/Sensitivity. Betik klasörü bir kez sorar, ardından iki modeli sırayla çözer; solver penceresi minimize edilir. ArcFine: dış sınır hariç yayların maksimum segment açısı yarıya iner, 200 mm dış hava korunur. BoundaryFar: başlangıç yay ayarları korunur, dış hava 200 yerine 600 mm olur (sınır r=2075.5 mm). Her ikisinde baseline bölge mesh boyutları, B–H, uyartım ve iç geometri korunur. Her test için ayrı isimli FEM, ANS, CSV ve BMP dosyası yazılır. İlk testten sonra model ve çözüm pencereleri kapatılır; ikinci çözüm açık kalır. Mevcut dosyaları korumak için boş klasör kullan. Betik statik olarak kontrol edildi, henüz FEMM'de çalıştırılmadı. Testler bağımsız olarak baseline (1.035611628 T) ile karşılaştırılacak. Bu çalışma OCC değildir.
 
 ArcFine CSV ve FEM dosyası incelendi: B1=1.035391940 T; baseline farkı -%0.021213. ANS bekleniyor, BMP 1x1 olduğundan postprocessor görünürken yeniden kaydedilmeli. BoundaryFar bekleniyor.
+
+
+BoundaryFar gerçek çözümü 6 Aralık'ta incelendi: 354088 düğüm, 707814 eleman, B1=1.035496671 T, başlangıçtan -%0.0111004. %0.1 B1 kriteri PASS. ANS/FEM uyumu ve geçerli bitmap doğrulandı; ham ANS/CSV/BMP kullanıcıda korunur. 
+
+## İlk OCC taraması (FEM-003)
+
+FEMM'de mevcut model pencerelerini kapat. Boş C:/ELK516/FEMM/OCC klasörü oluştur. File > Open Lua Script ile OCC_Sweep.lua çalıştır; ilk prompt'a gerçek BoundaryFar.fem tam yolunu, ikincisine boş çıktı klasörünü gir. 50, 40, 70.653375 A sırayla çözülür. Her tamamlanan nokta için ayrı FEM, ANS, airgap_B.csv, status.txt, BMP yazılır. 56.78146 A hazır. Kaynak model değiştirilmez. Bu ilk OCC B1 tabanlı temel gerilim tahmini içindir; doğrudan sargı akı halkalanması değildir. Betik henüz FEMM içinde test edilmedi. Mevcut dosyaları yeniden çalıştırmamak için yeni boş klasör kullan.

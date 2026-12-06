@@ -157,3 +157,8 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [ ] Maxwell GUI validation, mesh ve ilk çözüm. ANSYS model incelemesinde çöktü, ayrı kopyada Maxwell etkinleştirilince hata tekrarlandı. SaveFieldsType=None, boş core-loss ataması ve sıfır katsayılı Pcu ifadesi ayrıca açık. Parametreler değiştirilmedi.
 - [ ] BoundaryFar hâlâ çözümde. 354088 düğüm, 707814 eleman. Çalışan süreç korundu, eşzamanlı Maxwell analizi başlatılmadı. ANS/CSV/BMP tamamlanınca arşiv ve Fourier karşılaştırması yapılacak.
 - 10 Aralık teslim önceliği çalışan FEMM ve CAD sonuçları. Maxwell ek doğrulama, teslimi bloke eden şart değil. Bu kontrolde ana rapor denklemleri ve PDF'si değiştirilmedi.
+
+## 6 Aralık 2026 — BoundaryFar ve ilk OCC
+- [x] BoundaryFar gerçek ANS/FEM/CSV/BMP incelendi; 354088 düğüm, 707814 eleman, B1=1,035496671 T, mutlak fark %0,0111004; sayısal kriter PASS (v0.72).
+- [ ] FEM-003: OCC_Sweep.lua ile 50, 40, 70,653375 A; 56,78146 A mevcut. İlk eğri B1 tabanlı, doğrudan sargı akı halkalanması açık.
+- [ ] BoundaryFar ham ANS/CSV/BMP arşivleme; Maxwell ayrı kopyada validation ve lisans kontrolü; teslim raporu paralel hazırlığı.
