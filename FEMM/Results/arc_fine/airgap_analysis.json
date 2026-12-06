@@ -1,6 +1,6 @@
 {
   "case": "ArcFine",
-  "status": "CSV and FEM model inspected; ANS not supplied; BMP is 1x1",
+  "status": "Actual FEM and ANS model headers matched; actual CSV checked; BMP remains 1x1.",
   "arc_factor_internal": 0.5,
   "changed_arc_segments": 236,
   "unchanged_outer_arc_segments": 4,
@@ -15,5 +15,9 @@
   "Br_rms_difference_vs_baseline_T": 0.003855395474051127,
   "Br_max_difference_vs_baseline_T": 0.01721935318782608,
   "source_csv_sha256": "df562d06eff7cc14c7eedc82f1a55800be4d48b5b88ba744931ae34bdae024ba",
-  "source_fem_sha256": "235f84f116af17d605d07c6231ff416080697b33e0d94739f7b8642f0cc6ef7c"
+  "source_fem_sha256": "235f84f116af17d605d07c6231ff416080697b33e0d94739f7b8642f0cc6ef7c",
+  "nodes": 353501,
+  "source_ans_sha256": "087bf67c09b965e356fbe5c3df0686fd6a3cc6b3bbde4f8aded349f294d488f5",
+  "source_bmp_sha256": "8721360559fedb06b47a0d9305b1164e5900e98a929692d89dd4850f7d6b390d",
+  "notes": "ANS header matches FEM after trimming trailing whitespace; CSV FFT independently repeated on 6 December 2026. Native ANS not stored in this repository; retain user original."
 }
