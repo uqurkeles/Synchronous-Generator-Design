@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.72"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.73"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -8080,6 +8080,30 @@ BoundaryFar gerçek FEM, ANS, CSV, BMP dosyaları incelendi. ANS'nin [Solution] 
 FEM-003 için `FEMM/OCC_Sweep.lua` mevcut BoundaryFar modelini yeniden kullanır. 56,78146 A noktası hazır; 50, 40 ve 70,653375 A noktaları ayrı model kopyalarında çözülür. 40/50 A anma gerilimi kesişimini çevrelemek için seçilmiş adaylar; kesişimin bu aralıkta bulunduğu henüz doğrulanmamıştır. 70,653375 A RMxprt'nin anma boşta gerilim uyartımıdır. Modelde stator sargı devreleri bulunmadığı için ilk seyrek OCC yalnızca B1 ve temel EMK tahmini verecek; doğrudan sargı akı halkalanması değil. Betik henüz FEMM ortamında çalıştırılmadı.
 
 Maxwell model aktarımı mevcut (30° sektör); 5 Aralık kayıtlarına göre GUI iki kez çöktüğünden validation/mesh/çözüm tamamlanmamıştır. Sebep bilinmiyor, Student lisansına kesin olarak atfedilmez. MAX-001 transfer incelemesine bakınız. 10 Aralık teslimi için FEMM ve CAD öncelikli, Maxwell ek doğrulamadır.
+
+
+### FEM-003.1 — İlk seyrek OCC taraması (7 Aralık 2026)
+
+Kullanıcının If040, If050 ve If070p653375 FEM/ANS/CSV ve durum dosyaları incelendi. Üç FEM modeli yalnızca Field akımı bakımından farklıdır. ANS dosyalarının [Solution] öncesi tanımı ilgili FEM ile sondaki boşluklar dışında aynıdır. Her modelde 354088 düğüm, 707814 eleman, 0 Hz magnetostatik çözüm, 372,857142857 mm derinlik; 0–30 mekanik derece arası 361 CSV satırı, son tekrar çıkarılınca 360 örnek. Radyal B'nin tek taraflı FFT temel genliği ve Nyquist genliği düzeltilmiş THD kullanıldı. Gerilim önceki BoundaryFar ölçeğinden (7121,8015 V / 1,035496671 T = 6877,66721 V/T) türetilen temel hat EMK tahminidir; doğrudan sargı akı halkalanması değildir.
+
+| If (A) | B1 tepe (T) | Temel hat EMK tahmini (V) | Uzaysal Br THD (%) |
+|---:|---:|---:|---:|
+| 40 | 0.800353073 | 5504.56 | 24.58978 |
+| 50 | 0.960168573 | 6603.72 | 24.79533 |
+| 56.78146 | 1.035496671 | 7121.80 | 25.01014 |
+| 70.653375 | 1.137580693 | 7823.90 | 25.55331 |
+
+56,78146 A noktası önceki BoundaryFar analizinden. Diğerleri yeni CSV'lerden. 40–50 A aralığında doğrusal enterpolasyonla 6300 V için If=47,236794 A; bu akım henüz çözülmedi. Boduroğlu 56,78146 A, RMxprt 70,653375 A; FEMM tahmini sırasıyla yaklaşık %16,8 ve %33,1 düşük. Farkın nedeni kesinleşmedi. Aynı fiziksel B–H, hava aralığı örnekleme tanımı, geometri, paket katsayıları, sargı halkalanması ve derinlik kontrol edilecek. Alan THD, gerilim THD değildir. Sıradaki tek doğrulama noktası yaklaşık 47,24 A; doğrudan akı halkalanması ve genişletilmiş OCC açık.
+
+![FEMM temel EMK tahmininin dört gerçek çözüm noktası ve doğrusal enterpolasyon.](Figures/femm-occ-initial.svg){width=100%}
+
+### MAX-003/004 — Akademik lisans ve ilk Maxwell Transient çözümü (7 Aralık 2026)
+
+Electronics Desktop 2026 R1 ve Motor-CAD kuruldu. İTÜ VPN ve lisans sunucusu bağlantısı, isim çözümleme düzeltmesi, lisans listesi ve AEDT açılışı başarılı. 2025 R2 Student projesinin ayrı 2026 R1 kopyası açıldı. Validation 7/7 PASS; örnek Field_0 103 iletken, PhA_0 8 iletken, Field 128,61 A, üç faz gerilim tipinde 5143,93 V tepe, 50 Hz, 2 paralel kol. Motion 250 rpm sabit hız, Global Z pozitif, başlangıç 17,5 derece. Independent/Dependent eşlemesi iki radyal kenarda, Bdep=Bind; A=0 dış yayda. 30 derece sektör, 12 simetri çarpanı. Setup1 stop 0,2 s, dt 0,0002 s, Every 20 steps fields (4 ms), Fast Reach ve Auto Detect etkin. Tüm bobin polariteleri, tam faz ifadeleri, kayıp atamaları ve gerçek çözüm son zamanı ayrıca doğrulanacak.
+
+Kullanıcı ekranında SOLVED ve Normal completion of simulation on server: Local Machine (18:39:44) görüldü. Bu ilk akademik lisanslı transient çözümünün tamamlandığını gösterir; henüz sayısal sonuçlar aktarılmadı. Sürüm geçişinde legacy geometry ID uyarısı vardı. Çözücü ELK516_Rotor_Steel_2DSF1.046 malzemesinin B–H son iki nokta eğiminin 49,903 × mu0 olduğunu ve fiziksel olmayan sonuca yol açabileceğini bildirdi. Bu uyarı kapanmadan sonuç nihai kabul edilmez. Maxwell 2026 R1 yardımına göre eğrinin son iki noktası ekstrapolasyonda kullanılır ve eğimin mu0'a yakın olması gerekir. FEMM RotorSteel ham eğrisi de 1,50 T/4000 A/m ve 1,56 T/5000 A/m'de biter; son sekant yaklaşık 47,75 × mu0. Maxwell'deki türetilmiş eğrinin birebir aynı olduğu doğrulanmadı. Kaynak malzeme verisi ve kullanılan H aralığı kontrol edilecek; gerekirse doygunluk uzantısı ayrı malzeme kopyasında varsayım olarak sınanacak, eski sonuç korunacak.
+
+Sıradaki: ilk çözümü kaydet, mesh/gerçek zaman aralığını çıkar, Currents, Induced Voltages, Voltages, Torque, Powers, Flux Linkages ve kayıpları CSV olarak dışa aktar. Son periyotta RMS, güç, tork ve THD kontrolü; sonra malzeme ve mesh/zaman adımı duyarlılığı. İlk çözüm için yeni AEDT/RES veya ham OCC dosyaları bu committe arşivlenmedi. PDF render doğrulanmadı.
 
 # Kaynaklar
 

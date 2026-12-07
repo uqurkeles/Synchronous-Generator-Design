@@ -166,3 +166,10 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 
 - [x] MAX-001.4 GUI Validation: 6 bölüm PASS, Design Settings FAIL, 1 hata / 0 uyarı. Student Maxwell Transient desteklemiyor.
 - [ ] İsteğe bağlı bağımsız Magnetostatic kopyası; 2000 üçgen sınırı nedeniyle sonuç garanti değil. Transient modeli akademik lisans için koru.
+
+## 7 Aralık 2026 — FEMM OCC ve Maxwell ilk transient
+- [x] FEM-003.1: 40/50/70,653375 A çözümleri; model ve ANS eşleşmesi, FFT, 4 noktalı temel EMK OCC; 47,236794 A enterpolasyon (v0.73).
+- [ ] FEMM 47,24 A doğrulama, doğrudan akı halkalanması, fiziksel model farkı ve genişletilmiş OCC.
+- [x] MAX-003/004: İTÜ lisansı, 2026 R1 aktarım, Validation 7/7 PASS, ilk transient normal tamamlandı.
+- [ ] Maxwell sonuçları/mesh, rotor B–H son eğim uyarısı ve kayıp ataması doğrulaması; ardından boşta/yükte, SCC ve optimizasyon.
+- [ ] Motor-CAD kuruldu; gerçek lisans alımı ve termik model açık. Ham dosya arşivi ve PDF render açık.
