@@ -1,0 +1,64 @@
+# Maxwell Manual — Kol B
+
+Güncelleme: 7 Aralık 2026. Durum: B.1 başlangıç; yeni AEDT dosyası henüz doğrulanmadı.
+
+## Amaç
+
+Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başlayarak kendimiz oluşturuyoruz. RMxprt aktarımı ve FEMM geometrisi bu modelin başlangıç noktası değildir. Öğrenme önceliklidir; bu kolun bitmesi 10 Aralık tesliminin ön koşulu değildir.
+
+## Ortak referanslar
+
+- [Ana plan](../../ROADMAP.md), [proje kuralları](../../PROJECT_GUIDELINES.md)
+- [Analitik parametreler](../../Analytical_Design/parameters.json), [ana rapor](../../Documentation/Design_Report.qmd)
+- [AutoCAD](../../AutoCAD/README.md), [RMxprt](../../RMxprt/README.md)
+- [Kol A — Imported](../Imported/README.md)
+
+## Çalışma planı
+
+| Kod | Aşama | Beklenen çıktı | Durum |
+|---|---|---|---|
+| B.1 | Program parametrelerinin girilmesi (5. hafta) | Çözüm türü, ölçü birimleri, tasarım değişkenleri | Başlangıç |
+| B.2 | FEM geometrisi (7. hafta) | Stator, oluklar, rotor, kutuplar, sargı bölgeleri | Bekliyor |
+| B.3 | Malzeme ve sınır koşulları (8. hafta) | B–H, sargı akımları, sınırlar, mesh | Bekliyor |
+| B.4.1 | Magnetostatic (9. hafta) | Boşta alan, akı çizgileri, hava aralığı B, doyum | Bekliyor |
+| B.4.2 | Transient (9. hafta) | Rotor hareketi, boşta EMK ve nominal yük sonuçları | Bekliyor |
+| B.5 | Sonuç değerlendirme (10. hafta) | Grafikler ve fiziksel yorum | Bekliyor |
+| B.6 | Karşılaştırma (11. hafta) | Boduroğlu, RMxprt, Imported ve Manual | Bekliyor |
+
+### Şimdi yapılacak
+
+- [x] B.1.1 başlangıç çözüm türü seçimi: Maxwell 2D Magnetostatic, Cartesian XY.
+- [ ] Boş proje oluştur, mm birimini seç, SG_Maxwell_Manual.aedt olarak kaydet ve ekran görüntüsüyle doğrula.
+- [ ] B.1 tasarım değişkenlerini gir ve kontrol et.
+- [ ] B.2 geometriye başla.
+
+Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
+
+## İlk tasarım girdileri
+
+| Değişken | Değer / ifade | Anlamı |
+|---|---|---|
+| Dsi | 2521mm | Stator iç çapı |
+| Dso | 2951mm | Stator dış çapı |
+| gap | 5mm | Minimum hava aralığı |
+| Dro | Dsi-2*gap | Kutup tepe çapı |
+| Qs | 180 | Oluk sayısı |
+| Np | 24 | Toplam kutup sayısı |
+| Rs_i | Dsi/2 | Stator iç yarıçapı |
+| Rs_o | Dso/2 | Stator dış yarıçapı |
+| Rr_o | Dro/2 | Kutup tepe yarıçapı |
+| slot_w | 18mm | Oluk genişliği |
+| slot_h | 105mm | Oluk derinliği |
+| pole_core_w | 171.5mm | Kutup gövde genişliği |
+| pole_shoe_h | 39.4mm | Kutup pabucu yüksekliği |
+| field_turns | 103 | Kutup başına rotor sarımı |
+
+Ek girişler: 7 oluk bobin adımı, 8 tur/bobin, faz başına 2 paralel kol. Bunlar başlangıç referanslarıdır; programda girilmiş değerler değildir. Eksenel fiziksel boy 390 mm, kanalsız paket 330 mm, fiktif boy yaklaşık 372,86 mm; 2D model derinliği ve istifleme temsili ayrıca gerekçelendirilecek.
+
+## İlerleme kaydı
+
+| Tarih | İş | Kanıt / sonuç | Sıradaki adım |
+|---|---|---|---|
+| 2026-12-07 | Kol B kapsamı ve başlangıç planı belirlendi | Bu kayıt; yeni çözücü sonucu yok | Boş Maxwell 2D tasarımı oluştur |
+
+Her adımda neyi, neden ve nasıl yaptığımız, elde edilen gerçek çıktı ve rapora aktarılacak içerik açıklanır. Yeni çalışma dosyaları ve sonuçlar bu kol altında tutulur. [Sonuç kayıtları](Results/README.md).

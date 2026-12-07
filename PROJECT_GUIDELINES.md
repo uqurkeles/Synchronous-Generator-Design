@@ -16,3 +16,7 @@ Kullanıcının 1 Aralık 2026 güncellemesi: rapor bizzat ders defteri olarak k
 
 
 2 Aralık 2026 güncellemesi: Rapor bir ders defteridir. Doğal Türkçe ve birinci tekil/çoğul kişiyle, önce neyi niçin hesapladığımızı açıklayarak ilerle. Cümlelerde noktalı virgül ve uzun çizgi kullanma. Sembolleri tanımla, kitap formüllerini ve sonuçları koru. Blok denklemleri mutlaka çift dolar işaretli ayrı satırlarla yaz. Her commit öncesi denklem ve görsel yolu kontrolü yap, PDF render sonucunu doğrulamadan tamamlandı deme.
+
+## 7 Aralık 2026 — Maxwell çalışma kollarının senkronizasyonu
+
+İki çalışma oturumunun ortak proje kaydı GitHub main dalıdır. Her oturum başında ROADMAP.md ve ilgili Maxwell/Manual/README.md veya Maxwell/Imported/README.md okunur. Oturum sonunda ilgili kolun ilerleme kaydı, sonraki somut adımı ve doğrulanmış kanıt bağlantıları güncellenir. Ortak tasarım değişiklikleri gerekçesiyle ana rapor ve ROADMAP dosyasına işlenir. Güncel kayıt okunmadan eski metinle dosya üzerine yazılmaz. Manual model bağımsız çizilir; Imported mevcut aktarımı kullanır. Diğer kolun dosyaları gereksiz yere değiştirilmez. Önceki dosyalar yerinde korunur. Gerçek analiz veya PDF render yapılmadıysa yapılmış gibi kaydedilmez.

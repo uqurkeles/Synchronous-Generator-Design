@@ -1,4 +1,11 @@
-# Maxwell 2D aktarımı
+# Maxwell 2D — Çalışma kolları
+
+- [Imported — mevcut RMxprt aktarımı](Imported/README.md)
+- [Manual — bağımsız Maxwell modeli](Manual/README.md)
+
+Aşağıdaki 5 Aralık aktarım kaydı tarihsel referanstır. 7 Aralık ilk transient sonuçları ve açık işler Imported kaydında günceldir. Mevcut dosya yolları korunmuştur.
+
+## 5 Aralık 2026 aktarım kaydı
 
 5 Aralık 2026 tarihinde açık ANSYS Electronics Desktop Student 2025 R2.4 oturumunda `Maxwell2DDesign1` bulundu ve kaydedildi. Yeni bir tasarım daha oluşturulmadı. Kaynak proje `SG_RMxprt_Standard`, kaynak tasarım `RMxprtDesign2`, çalışma noktası `Rated_Load`.
 

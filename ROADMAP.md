@@ -176,3 +176,15 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 
 - [x] MAX-004.1–2: 9 CSV/1001 örnek, 200 ms, son periyot RMS/FFT/güç kontrolü. İlk çalışma noktası 2,898 MW / 306,18 A; anma üstü, fiziksel doğrulama açık (v0.74).
 - [ ] Baseline sakla; rotor BH ve alan H aralığı, kayıp atamaları, mesh/zaman adımı yakınsaması. Sonrasında yük açısı/uyartım ile anma P/Q çalışma noktası; ham dosya arşivi ve PDF render açık.
+
+## 7 Aralık 2026 — Güncel iki kollu Maxwell çalışma düzeni
+
+Bu bölüm önceki Maxwell/FEMM çalışma sırasına göre güncel kapsamı tanımlar. Önceki sonuçlar ve açık maddeler tarihsel kayıt olarak korunur; sayısal tasarım değiştirilmedi.
+
+- **Kol A — [Maxwell Imported](Maxwell/Imported/README.md):** teslim odaklı mevcut RMxprt aktarımını tamamla. Son doğrulanmış çıktı: ilk transient, anma üstü. Sıradaki iş A.2 model/malzeme kontrolü.
+- **Kol B — [Maxwell Manual](Maxwell/Manual/README.md):** öğrenme odaklı bağımsız model. Sıradaki iş B.1 boş Magnetostatic XY projesi ve tasarım parametreleri. Henüz yeni model veya sonuç yok.
+- Ortak temel: Boduroğlu A–J ön tasarımı, Python, AutoCAD ve RMxprt. Sonuçları aynı fiziksel koşullarda karşılaştır; ardından parametrik optimizasyon ve nihai tasarım seçimi.
+- FEMM mevcut sonuçları arşivde; yeni analiz planlanmıyor. Motor-CAD şimdilik ana kapsam dışında. Manual kolunun tamamlanması 10 Aralık tesliminin ön koşulu değil.
+- Her oturumda ilgili kolun README ilerleme tablosunu güncelle, gerçek kanıtlara bağlantı ver. Ortak karar değiştiğinde bu ROADMAP ve ana raporu güncelle. İki kolun model ve sonuç dosyalarını karıştırma. Eski dosyaları taşımadan yeni dosyaları ilgili kol altında sakla.
+
+Planlanan öncelik: 7–8 Aralık Imported kontrol ve çalışma noktaları, 9 Aralık karşılaştırma/optimizasyon, 10 Aralık rapor/teslim. Manual bağımsız paralel öğrenme akışı; çözücü, lisans ve donanım uygunluğuna göre ilerle. Bu tarihler hedef, tamamlanma kanıtı değildir.
