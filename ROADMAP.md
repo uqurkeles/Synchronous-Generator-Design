@@ -173,3 +173,6 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 - [x] MAX-003/004: İTÜ lisansı, 2026 R1 aktarım, Validation 7/7 PASS, ilk transient normal tamamlandı.
 - [ ] Maxwell sonuçları/mesh, rotor B–H son eğim uyarısı ve kayıp ataması doğrulaması; ardından boşta/yükte, SCC ve optimizasyon.
 - [ ] Motor-CAD kuruldu; gerçek lisans alımı ve termik model açık. Ham dosya arşivi ve PDF render açık.
+
+- [x] MAX-004.1–2: 9 CSV/1001 örnek, 200 ms, son periyot RMS/FFT/güç kontrolü. İlk çalışma noktası 2,898 MW / 306,18 A; anma üstü, fiziksel doğrulama açık (v0.74).
+- [ ] Baseline sakla; rotor BH ve alan H aralığı, kayıp atamaları, mesh/zaman adımı yakınsaması. Sonrasında yük açısı/uyartım ile anma P/Q çalışma noktası; ham dosya arşivi ve PDF render açık.

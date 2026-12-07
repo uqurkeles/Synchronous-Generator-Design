@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.73"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.74"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -8104,6 +8104,32 @@ Electronics Desktop 2026 R1 ve Motor-CAD kuruldu. İTÜ VPN ve lisans sunucusu b
 Kullanıcı ekranında SOLVED ve Normal completion of simulation on server: Local Machine (18:39:44) görüldü. Bu ilk akademik lisanslı transient çözümünün tamamlandığını gösterir; henüz sayısal sonuçlar aktarılmadı. Sürüm geçişinde legacy geometry ID uyarısı vardı. Çözücü ELK516_Rotor_Steel_2DSF1.046 malzemesinin B–H son iki nokta eğiminin 49,903 × mu0 olduğunu ve fiziksel olmayan sonuca yol açabileceğini bildirdi. Bu uyarı kapanmadan sonuç nihai kabul edilmez. Maxwell 2026 R1 yardımına göre eğrinin son iki noktası ekstrapolasyonda kullanılır ve eğimin mu0'a yakın olması gerekir. FEMM RotorSteel ham eğrisi de 1,50 T/4000 A/m ve 1,56 T/5000 A/m'de biter; son sekant yaklaşık 47,75 × mu0. Maxwell'deki türetilmiş eğrinin birebir aynı olduğu doğrulanmadı. Kaynak malzeme verisi ve kullanılan H aralığı kontrol edilecek; gerekirse doygunluk uzantısı ayrı malzeme kopyasında varsayım olarak sınanacak, eski sonuç korunacak.
 
 Sıradaki: ilk çözümü kaydet, mesh/gerçek zaman aralığını çıkar, Currents, Induced Voltages, Voltages, Torque, Powers, Flux Linkages ve kayıpları CSV olarak dışa aktar. Son periyotta RMS, güç, tork ve THD kontrolü; sonra malzeme ve mesh/zaman adımı duyarlılığı. İlk çözüm için yeni AEDT/RES veya ham OCC dosyaları bu committe arşivlenmedi. PDF render doğrulanmadı.
+
+
+### MAX-004.1–2 — İlk transient sonuçlarının değerlendirilmesi (7 Aralık 2026)
+
+Kullanıcı tarafından gönderilen Reports_20261207_192822_000000.rar arşivinden 9 CSV ve export_log.txt çıkarıldı. Her CSV 0–200 ms arası 0,2 ms adımda 1001 satır; tüm grafiklerin son periyodu 180 <= t < 200 ms (100 örnek, tekrar uç nokta hariç) hesaplandı. 140–160, 160–180, 180–200 ms ortalama çıkış güçleri 2897,801 / 2898,012 / 2898,190 kW; moment büyüklükleri 113,285 / 113,298 / 113,308 kNm. Ortalama büyüklükler yakınsamış, küçük DC akım bileşeni kalmış. Önceki .mstat incelemesinde 2194 eleman raporlandı; zaman boyunca değişen mesh ve bölgesel yakınsama henüz doğrulanmadı.
+
+![Son periyottaki üç faz akımı, gerçek CSV'den 1 ms aralıklı gösterim (hesaplar 0,2 ms örneklerle).](Figures/maxwell-baseline-currents.svg){width=100%}
+
+| Büyüklük | Maxwell ilk çözüm | RMxprt anma referansı |
+|---|---:|---:|
+| Terminal hat RMS (V) | 6300,002 (dayatılmış) | 6300 |
+| Faz RMS A/B/C (A) | 307,340 / 305,909 / 305,302 | 242,854 |
+| Ortalama faz RMS (A) | 306,184 | 242,854 |
+| Aktif çıkış (kW) | 2898,190 | 2118,42 |
+| Görünür güç (kVA) | 3341,052 | 2650 |
+| Güç faktörü büyüklüğü | 0,86745 | 0,799403 |
+| Elektromanyetik moment büyüklüğü (kNm) | 113,308 | Şaft 85,499 (farklı tanım) |
+| Endüklenen hat RMS ort. (V) | 6592,081 | 6852,493 |
+
+Çıkış güç ve akım farkları RMxprt'ye göre +%36,81 ve +%26,08. Faz gerilim/akımlarından bağımsız kontrol: P=mean(sum(vk*ik))=-2898190,321 W, CSV ElecPower ile eşleşir. Negatif işaret şebekeye güç aktarımıyla uyumlu. MechPower=-2966405,879 W, T*omega ile aynı; 68,216 kW fark tüm makine kayıp bütçesi değildir. R1=0,1819546 ohm ile stator I²R tahmini 51,174 kW. Rotor DC uyartım gücü, demir/kayıp tanımları, ek ve mekanik kayıplar doğrulanmadan verim hesaplanmayacak. Üç faz akım toplamı yaklaşık 1e-12 A. Moment tepe-tepe 11,265 kNm, ortalamaya oran %9,9423.
+
+Akım THD A/B/C %1,276 / 1,316 / 1,174; DC hariç 2–50. harmonik, Nyquist RMS düzeltmesi, 100 örnek FFT. Endüklenen faz THD %8,222 / 8,277 / 8,290; hat THD %1,277 / 0,926 / 0,910. Terminal gerilimi sinüzoidal giriş olarak tanımlandığından terminal THD bir başarı ölçütü değildir. Faz DC bileşenleri 5,164 / -1,712 / -3,451 A. Faz RMS gerilim 3637,308 V; endüklenen faz RMS ort. 3818,700 V.
+
+L_d=39,09075 mH, L_q=24,32750 mH zaman ortalaması, omega L=12,28072 / 7,64271 ohm. Bunlar çalışan transient modelin rapor nicelikleri; incremental/secant tanımları, end-winding katkısı ve doyum işletme noktası kontrol edilmeden analitik senkron Xd/Xq ile eşdeğer sayılmaz. Flux_d/q ort. 16,29749 / -5,28558 Wb, I_d/q -333,74394 / -275,77734 A; dönüşüm konvansiyonu doğrulanacak.
+
+Sonuç: ilk çalışan şebeke bağlantılı çözüm, anma yükü doğrulaması değil. Yük açısı -20,611694 derece ve If=128,61 A RMxprt'den aktarıldı. Önce özgün baseline saklanarak rotor B–H uç eğimi ve alanın gerçek H aralığı, malzeme/stacking/derinlik ve sargı atamaları kontrol edilecek. Ardından bölgesel mesh ve zaman adımı yakınsaması; fiziksel model sabitken yük açısı ve If ile P=2,12 MW, Q=1,59 MVAr (generatör teslimi, 0,8 gecikmeli) hedefi ayrı çalışma noktası olarak ayarlanacak. İlk çözümün sapması gizlenmeyecek. Ham CSV arşivi kullanıcıda; sayısal özet JSON ve örneklenmiş SVG burada. Yeni AEDT/RES, .mstat ham dosyası ve PDF render bu committe doğrulanmadı.
 
 # Kaynaklar
 

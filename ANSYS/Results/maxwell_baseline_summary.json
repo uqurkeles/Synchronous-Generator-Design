@@ -1,0 +1,71 @@
+{
+  "project": "SG_Generator_2026R1",
+  "design": "Maxwell2DDesign1",
+  "source": "Reports_20261207_192822_000000.rar",
+  "reports": 9,
+  "samples_each": 1001,
+  "dt_s": 0.0002,
+  "analysis_window_ms": "180 <= t < 200",
+  "samples_used": 100,
+  "phase_current_rms_A": [
+    307.33982125,
+    305.90897017,
+    305.30205825
+  ],
+  "phase_current_fundamental_rms_A": [
+    307.27142267,
+    305.87769059,
+    305.26152745
+  ],
+  "phase_current_thd_pct": [
+    1.27613134,
+    1.31604403,
+    1.17361428
+  ],
+  "phase_current_dc_A": [
+    5.16360646,
+    -1.71227886,
+    -3.45132759
+  ],
+  "terminal_line_rms_V": 6300.00189,
+  "induced_phase_rms_V": [
+    3817.77754,
+    3819.4308,
+    3818.89019
+  ],
+  "induced_line_rms_V": [
+    6593.94307,
+    6591.25785,
+    6591.04296
+  ],
+  "induced_phase_thd_pct": [
+    8.22171965,
+    8.27672374,
+    8.28992646
+  ],
+  "induced_line_thd_pct": [
+    1.27669134,
+    0.92594878,
+    0.90990229
+  ],
+  "electrical_power_signed_W": -2898190.32108242,
+  "mechanical_power_signed_W": -2966405.87878237,
+  "torque_signed_mean_Nm": -113308.35812,
+  "torque_min_Nm": -118384.10362,
+  "torque_max_Nm": -107118.64147,
+  "torque_pp_pct": 9.94230464,
+  "apparent_power_VA": 3341052.156397,
+  "power_factor_abs": 0.8674483921,
+  "estimated_stator_copper_W": 51174.260356,
+  "mechanical_electrical_difference_W": 68215.5577,
+  "Ld_mean_mH": 39.09075236,
+  "Lq_mean_mH": 24.32749645,
+  "omega_Ld_ohm": 12.28072204,
+  "omega_Lq_ohm": 7.64270841,
+  "flux_d_mean_Wb": 16.29748941,
+  "flux_q_mean_Wb": -5.28558214,
+  "id_mean_A": -333.7439415,
+  "iq_mean_A": -275.77734364,
+  "mesh_elements_previously_reported": 2194,
+  "qualification": "Baseline, not rated-point validation. Rotor BH extrapolation, mesh/time convergence, actual loss coverage, dq definitions open."
+}
