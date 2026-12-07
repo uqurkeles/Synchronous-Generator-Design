@@ -66,3 +66,7 @@ Her adımda neyi, neden ve nasıl yaptığımız, elde edilen gerçek çıktı v
 ## Eşzamanlı GitHub çalışması
 
 Manual oturumu yalnız bu klasöre rutin yazma yapar; Imported dosyaları salt okunur referanstır. Ortak rapor ve plan yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit öncesi güncel main ve ilgili dosyalar okunur, force push yapılmaz. Çakışmada güncel sürümle birleştir veya kullanıcıya bildir. Ayrıntılı zorunlu protokol: [PROJECT_GUIDELINES.md](../../PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü).
+
+## B.1 eğitim notları
+
+[Program parametreleri ve boş proje kurulumu](B01_Program_Parametreleri.md). Eğitim adımları hazır; kullanıcı ekran görüntüsüyle gerçek uygulama doğrulanmadan B.1 tamamlandı sayılmaz.
