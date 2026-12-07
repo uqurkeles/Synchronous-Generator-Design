@@ -47,3 +47,7 @@ Tam SCC ve diğer ileri analizler ihtiyaç halinde eklenir; ders planında tek t
 | 2026-12-07 | İlk transient çözümü ve sayısal işleme | 9 rapor, 2,898 MW, 306,18 A; anma üstü | A.2 model ve malzeme ayarları |
 
 Yeni bu kola ait sonuçlar [Results](Results/README.md) altında tutulur. Önceki dosyalar ve bağlantılar yerinde korunur.
+
+## Eşzamanlı GitHub çalışması
+
+Imported oturumu yalnız bu klasöre rutin yazma yapar; Manual dosyaları salt okunur referanstır. Ortak rapor ve plan yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit öncesi güncel main ve ilgili dosyalar okunur, force push yapılmaz. Çakışmada güncel sürümle birleştir veya kullanıcıya bildir. Ayrıntılı zorunlu protokol: [PROJECT_GUIDELINES.md](../../PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü).

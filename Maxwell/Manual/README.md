@@ -62,3 +62,7 @@ Ek girişler: 7 oluk bobin adımı, 8 tur/bobin, faz başına 2 paralel kol. Bun
 | 2026-12-07 | Kol B kapsamı ve başlangıç planı belirlendi | Bu kayıt; yeni çözücü sonucu yok | Boş Maxwell 2D tasarımı oluştur |
 
 Her adımda neyi, neden ve nasıl yaptığımız, elde edilen gerçek çıktı ve rapora aktarılacak içerik açıklanır. Yeni çalışma dosyaları ve sonuçlar bu kol altında tutulur. [Sonuç kayıtları](Results/README.md).
+
+## Eşzamanlı GitHub çalışması
+
+Manual oturumu yalnız bu klasöre rutin yazma yapar; Imported dosyaları salt okunur referanstır. Ortak rapor ve plan yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit öncesi güncel main ve ilgili dosyalar okunur, force push yapılmaz. Çakışmada güncel sürümle birleştir veya kullanıcıya bildir. Ayrıntılı zorunlu protokol: [PROJECT_GUIDELINES.md](../../PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü).

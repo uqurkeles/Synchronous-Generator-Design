@@ -188,3 +188,5 @@ Bu bölüm önceki Maxwell/FEMM çalışma sırasına göre güncel kapsamı tan
 - Her oturumda ilgili kolun README ilerleme tablosunu güncelle, gerçek kanıtlara bağlantı ver. Ortak karar değiştiğinde bu ROADMAP ve ana raporu güncelle. İki kolun model ve sonuç dosyalarını karıştırma. Eski dosyaları taşımadan yeni dosyaları ilgili kol altında sakla.
 
 Planlanan öncelik: 7–8 Aralık Imported kontrol ve çalışma noktaları, 9 Aralık karşılaştırma/optimizasyon, 10 Aralık rapor/teslim. Manual bağımsız paralel öğrenme akışı; çözücü, lisans ve donanım uygunluğuna göre ilerle. Bu tarihler hedef, tamamlanma kanıtı değildir.
+
+**Paralel çalışma güvenliği:** İki Maxwell kolu main üzerinde ayrı klasörlerde rutin yazma yapar. Ortak plan ve rapor yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit güncel main üzerinden hazırlanır; yalnız fast-forward, çakışmada güncel sürümle birleştirme ve yayımlama sonrası doğrulama uygulanır. [Dosya sahipliği ve güvenli commit protokolü](PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü) geçerlidir.
