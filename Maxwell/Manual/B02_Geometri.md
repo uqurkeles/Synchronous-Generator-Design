@@ -31,3 +31,7 @@ Bu analitik oluksuz kesit alanıdır, gerçek Maxwell ölçümü değildir. Oluk
 Kaynaklar: [ANSYS Maxwell Circle](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v252/en/Subsystems/Maxwell/Content/Modeler/DrawingaCircle.htm), [ANSYS Maxwell Subtract](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/Subsystems/Maxwell/Content/SubtractingObjects.htm). Menü yolları önceki sürüm yardımından kontrol edildi; kullanıcının 2026 R1 ekranına göre uyarlanacak.
 
 Durum: eğitim hazır, gerçek geometri henüz doğrulanmadı.
+
+### B.2.1 — Dış daire doğrulaması
+
+Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat sistemi, merkez (0,0,0) mm, Z ekseni, Radius=Rs_o ve Evaluated Value=1475.5mm, Number of Segments=0, CreateCircle ve CoverLines işlemleri doğrulandı. Fit All sonrasında ölçek binlerce mm mertebesinde. Dış daire tamamlandı; Stator_Bore ve Subtract henüz doğrulanmadı. Native AEDT arşivlenmedi.

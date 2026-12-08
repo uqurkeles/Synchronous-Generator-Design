@@ -81,3 +81,7 @@ Tasarım adı SG_Magnetostatic doğrulandı. Dokuz değişken tanımlı; ilk be�
 ### B.1.5 üçüncü ekran kontrolü ve B.2.1 geçişi (8 Aralık)
 
 SG_Maxwell_Manual / SG_Magnetostatic ve dokuz değişkenin tamamı ekran görüntüsünden doğrulandı. Bağımlı değişkenlerin Unit sütunları boş; Dro=2511mm, Rs_i=1260.5mm, Rs_o=1475.5mm, Rr_o=1255.5mm. Açıklama sütunları da doldurulmuş. B.1 başlangıç parametre grubu tamamlandı. [B.2.1 stator halkası eğitim notu](B02_Geometri.md) hazır; gerçek çizim henüz doğrulanmadı.
+
+### B.2.1 — Dış daire doğrulaması
+
+Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat sistemi, merkez (0,0,0) mm, Z ekseni, Radius=Rs_o ve Evaluated Value=1475.5mm, Number of Segments=0, CreateCircle ve CoverLines işlemleri doğrulandı. Fit All sonrasında ölçek binlerce mm mertebesinde. Dış daire tamamlandı; Stator_Bore ve Subtract henüz doğrulanmadı. Native AEDT arşivlenmedi.
