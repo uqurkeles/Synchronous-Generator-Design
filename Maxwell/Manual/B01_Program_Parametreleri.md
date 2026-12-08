@@ -1,6 +1,6 @@
 # B.1 — Program parametrelerinin girilmesi
 
-Durum: eğitim notu. Yeni AEDT projesinin ve kullanıcı girişlerinin gerçekleştiği henüz doğrulanmadı.
+Durum: 8 Aralık 2026 itibarıyla boş proje ve ilk beş bağımsız değişken ekran görüntülerinden doğrulandı. Native AEDT ve türetilmiş değişkenler henüz doğrulanmadı.
 
 ## B.1.1–B.1.3 — Fiziksel problem
 
@@ -53,7 +53,7 @@ Maxwell 2D > Design Properties > Local Variables > Add > Add Property. Değişke
 | Rs_o | Dso/2 | 1475,5 mm |
 | Rr_o | Dro/2 | 1255,5 mm |
 
-Bu değişkenler henüz programa girilmiş değildir. Hava aralığı rotor ve stator yarıçap farkıdır. gap 6 mm olursa Dsi sabitken Dro 2509 mm olur. Bu yalnız bağımlılık örneğidir, tasarım değişikliği değildir.
+İlk beş bağımsız değişken 8 Aralık ekran görüntüsünde doğru girilmiş; son dört bağımlı değişken henüz doğrulanmadı. Hava aralığı rotor ve stator yarıçap farkıdır. gap 6 mm olursa Dsi sabitken Dro 2509 mm olur. Bu yalnız bağımlılık örneğidir, tasarım değişikliği değildir.
 
 ## Kaynaklar
 
@@ -62,3 +62,7 @@ Bu değişkenler henüz programa girilmiş değildir. Hava aralığı rotor ve s
 - [ANSYS 2026 R1 Maxwell 2D Technical Notes](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Maxwell/Content/Maxwell/Maxwell2DTechnicalNotes.htm)
 - [ANSYS 2026 R1 Design Variables](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Variables/DefiningLocalVariablesatDesignLevel.htm)
 - [Ortak tasarım kayıtları](README.md)
+
+## 8 Aralık 2026 — Uygulama kontrolü
+
+Kullanıcının ekran görüntülerinde proje adı SG_Maxwell_Manual ve tasarım adı Maxwell2DDesign1. Proje ve tasarım farklı nesnelerdir; Save As proje adını dosya adına göre değiştirir. Tasarım düğümünü SG_Magnetostatic olarak yeniden adlandırmak yalnız düzen içindir. Yerel kayıt kullanıcı tarafından bildirildi. Model extents −10000 ile +10000 mm; mevcut 2951 mm dış çap için yeterli. İlk beş değişkenin Evaluated Value sütunu doğru. Dro=Dsi-2*gap, Rs_i=Dsi/2, Rs_o=Dso/2, Rr_o=Dro/2 girilecek; birimler ifadelerden türetilir, ikinci bir mm çarpanı eklenmez. Beklenen sonuçlar sırasıyla 2511, 1260.5, 1475.5, 1255.5 mm. Henüz geometri veya analiz yok. Ekran görüntülerinin kendisi ve yerel kullanıcı yolu depoya eklenmedi.

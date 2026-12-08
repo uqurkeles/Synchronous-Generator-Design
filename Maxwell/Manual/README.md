@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 7 Aralık 2026. Durum: B.1 başlangıç; yeni AEDT dosyası henüz doğrulanmadı.
+Güncelleme: 8 Aralık 2026. Durum: B.1 devam ediyor; boş proje ve ilk beş bağımsız değişken ekran görüntülerinden doğrulandı. Native AEDT henüz depoda doğrulanmadı.
 
 ## Amaç
 
@@ -17,7 +17,7 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 
 | Kod | Aşama | Beklenen çıktı | Durum |
 |---|---|---|---|
-| B.1 | Program parametrelerinin girilmesi (5. hafta) | Çözüm türü, ölçü birimleri, tasarım değişkenleri | Başlangıç |
+| B.1 | Program parametrelerinin girilmesi (5. hafta) | Çözüm türü, ölçü birimleri, tasarım değişkenleri | Devam ediyor |
 | B.2 | FEM geometrisi (7. hafta) | Stator, oluklar, rotor, kutuplar, sargı bölgeleri | Bekliyor |
 | B.3 | Malzeme ve sınır koşulları (8. hafta) | B–H, sargı akımları, sınırlar, mesh | Bekliyor |
 | B.4.1 | Magnetostatic (9. hafta) | Boşta alan, akı çizgileri, hava aralığı B, doyum | Bekliyor |
@@ -28,7 +28,9 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 ### Şimdi yapılacak
 
 - [x] B.1.1 başlangıç çözüm türü seçimi: Maxwell 2D Magnetostatic, Cartesian XY.
-- [ ] Boş proje oluştur, mm birimini seç, SG_Maxwell_Manual.aedt olarak kaydet ve ekran görüntüsüyle doğrula.
+- [x] Boş proje, Magnetostatic XY, mm ve SG_Maxwell_Manual proje adı ekran görüntülerinden doğrulandı; yerel kayıt kullanıcı tarafından bildirildi.
+- [x] İlk bağımsız değişkenler Dsi, Dso, gap, Qs, Np doğrulandı.
+- [ ] Maxwell2DDesign1 tasarımını SG_Magnetostatic olarak yeniden adlandır; dört türetilmiş değişkeni gir ve Evaluated Value kontrolü yap.
 - [ ] B.1 tasarım değişkenlerini gir ve kontrol et.
 - [ ] B.2 geometriye başla.
 
@@ -60,6 +62,7 @@ Ek girişler: 7 oluk bobin adımı, 8 tur/bobin, faz başına 2 paralel kol. Bun
 | Tarih | İş | Kanıt / sonuç | Sıradaki adım |
 |---|---|---|---|
 | 2026-12-07 | Kol B kapsamı ve başlangıç planı belirlendi | Bu kayıt; yeni çözücü sonucu yok | Boş Maxwell 2D tasarımı oluştur |
+| 2026-12-08 | B.1.4 ve B.1.5 kısmi uygulama | Kullanıcının beş ekran görüntüsünde Magnetostatic XY, mm, SG_Maxwell_Manual, Dsi=2521mm, Dso=2951mm, gap=5mm, Qs=180, Np=24; tasarım adı Maxwell2DDesign1 | Tasarım adını düzelt ve Dro, Rs_i, Rs_o, Rr_o ifadelerini gir |
 
 Her adımda neyi, neden ve nasıl yaptığımız, elde edilen gerçek çıktı ve rapora aktarılacak içerik açıklanır. Yeni çalışma dosyaları ve sonuçlar bu kol altında tutulur. [Sonuç kayıtları](Results/README.md).
 
