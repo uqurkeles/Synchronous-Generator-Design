@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 8 Aralık 2026. Durum: B.1 ilk parametre grubu tamamlandı; B.2.1 stator halkası görsel olarak doğrulandı; B.2.2 ilk oluk bekleniyor. Native AEDT henüz depoda doğrulanmadı.
+Güncelleme: 9 Aralık 2026. Durum: B.2.1–B.2.2 stator demir geometrisi alan ve topoloji ile doğrulandı; B.2.3.1 rotor boyunduruğu uygulaması bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -33,7 +33,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] Maxwell2DDesign1 tasarımını SG_Magnetostatic olarak yeniden adlandır; dört türetilmiş değişkeni gir ve Evaluated Value kontrolü yap.
 - [x] B.1 tasarım değişkenlerini gir ve kontrol et.
 - [x] B.2.1 iki daire ve Boolean Subtract ile Stator_Core halkası görsel olarak doğrulandı.
-- [ ] B.2.2 ilk kesici dikdörtgen Slot_Cutter oluştur; parametre ve konum kontrolü. Ardından 180 adet çevresel çoğaltma ve çıkarma.
+- [x] B.2.2 ilk kesici, 180 adet çevresel çoğaltma, Subtract ve stator alan/topoloji doğrulaması.
+- [ ] B.2.3.1 rotor boyunduruğu değişkenlerini gir ve halka geometrisini doğrula.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -100,3 +101,9 @@ Kullanıcının CreateRectangle ekranında Global koordinat sistemi, Position=(-
 Kullanıcının Duplicate Around Axis ekranında Z ekseni, 2 deg, Total Number=180 ve Attach To Original Object kapalı. Sonraki görünümde çevre boyunca kesici kopyaları görülüyor. Sayısal nesne sayısı henüz ayrı kontrol edilmedi. Measure Data ilk Slot_Cutter için Area=1908 mm², Volume=0 mm³, 1 sheet, 1 face, 4 edge gösteriyor. Analitik kesici alanı 18×106=1908 mm²; doğrulandı. Çoğaltma sayısal 2° ve 180 ile yapılmış; Qs değişirse çoğaltma ayarı ayrıca güncellenmeli. Sıradaki adım: Object seçim modunda tüm nesneleri seç, 181 nesne beklendiğini kontrol et. Modeler > Boolean > Subtract; Blank Parts yalnız Stator_Core, Tool Parts 180 kesici, Clone tool objects kapalı. Sonuç tek oluklu stator sheet olmalı. Subtract ve native AEDT henüz doğrulanmadı.
 
 Beklenen analitik alan kontrolü: oluksuz halka 1848010.46 mm²; tek oluğun çıkarılan alanı düz taban ve paralel yan duvarlar için yaklaşık 1890.1928 mm² (105×18 mm² ve iç daire eğriliğinden gelen 0.1928 mm²). 180 oluk sonrası beklenen stator alanı 1507775.76 mm². 1 mm kesici taşmasının stator boşluğunda kalan kısmı demir alanından çıkarılmaz. Bu değer gerçek Maxwell ölçümü değildir.
+
+### B.2.2.4 — Stator geometrisi doğrulaması (8 Aralık ekran görüntüsü)
+
+PASS: Maxwell Measure Data alanı 1507775.762 mm², analitik referans 1507775.761766632 mm². Mutlak fark 0.000233368 mm², bağıl fark yaklaşık 1.5478e-8 %. Gösterilen 0.001 mm² hassasiyetinde eşleşir. Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=721, CoEdges=721, Vertices=720. Her açık oluk üç düz kenar ve iki ağız/iki taban köşesi, oluklar arasında bir iç daire yayı; 180×4=720 köşe, 180×4+1=721 kenar (tek dış çember). Sonuç tek Stator_Core sheet ve iki Subtract geçmişi. Malzeme hâlâ vacuum; bu yalnız geometrik doğrulamadır. Native AEDT arşivlenmedi; ekran görüntüsünde kaydedilmemiş değişiklik işareti var. Ctrl+S yapılmalı.
+
+Sıradaki adım: B.2.3.1 Rotor_Yoke halkası. pole_h=197mm, ryoke_h=105mm, Rry_o=Rr_o-pole_h, Rry_i=Rry_o-ryoke_h. [Geometri ders notları](B02_Geometri.md).

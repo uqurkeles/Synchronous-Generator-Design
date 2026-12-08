@@ -72,3 +72,42 @@ Kullanıcının CreateRectangle ekranında Global koordinat sistemi, Position=(-
 Kullanıcının Duplicate Around Axis ekranında Z ekseni, 2 deg, Total Number=180 ve Attach To Original Object kapalı. Sonraki görünümde çevre boyunca kesici kopyaları görülüyor. Sayısal nesne sayısı henüz ayrı kontrol edilmedi. Measure Data ilk Slot_Cutter için Area=1908 mm², Volume=0 mm³, 1 sheet, 1 face, 4 edge gösteriyor. Analitik kesici alanı 18×106=1908 mm²; doğrulandı. Çoğaltma sayısal 2° ve 180 ile yapılmış; Qs değişirse çoğaltma ayarı ayrıca güncellenmeli. Sıradaki adım: Object seçim modunda tüm nesneleri seç, 181 nesne beklendiğini kontrol et. Modeler > Boolean > Subtract; Blank Parts yalnız Stator_Core, Tool Parts 180 kesici, Clone tool objects kapalı. Sonuç tek oluklu stator sheet olmalı. Subtract ve native AEDT henüz doğrulanmadı.
 
 Beklenen analitik alan kontrolü: oluksuz halka 1848010.46 mm²; tek oluğun çıkarılan alanı düz taban ve paralel yan duvarlar için yaklaşık 1890.1928 mm² (105×18 mm² ve iç daire eğriliğinden gelen 0.1928 mm²). 180 oluk sonrası beklenen stator alanı 1507775.76 mm². 1 mm kesici taşmasının stator boşluğunda kalan kısmı demir alanından çıkarılmaz. Bu değer gerçek Maxwell ölçümü değildir.
+
+### B.2.2.4 — Stator geometrisi doğrulaması (8 Aralık ekran görüntüsü)
+
+PASS: Maxwell Measure Data alanı 1507775.762 mm², analitik referans 1507775.761766632 mm². Mutlak fark 0.000233368 mm², bağıl fark yaklaşık 1.5478e-8 %. Gösterilen 0.001 mm² hassasiyetinde eşleşir. Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=721, CoEdges=721, Vertices=720. Her açık oluk üç düz kenar ve iki ağız/iki taban köşesi, oluklar arasında bir iç daire yayı; 180×4=720 köşe, 180×4+1=721 kenar (tek dış çember). Sonuç tek Stator_Core sheet ve iki Subtract geçmişi. Malzeme hâlâ vacuum; bu yalnız geometrik doğrulamadır. Native AEDT arşivlenmedi; ekran görüntüsünde kaydedilmemiş değişiklik işareti var. Ctrl+S yapılmalı.
+
+## B.2.3 — Rotor geometrisi
+
+### B.2.3.1 — Rotor boyunduruğu (Rotor Yoke)
+
+Rotor boyunduruğu komşu kutuplar arasında manyetik dönüş yolunu ve kutupların taşıyıcı gövdesini sağlar. [Analitik parametreler](../../Analytical_Design/parameters.json) ve [AutoCAD geometri kodu](../../AutoCAD/generate_geometry.cjs) ile aynı ölçüler korunur. Kutup yüksekliği 197 mm, rotor boyunduruk kalınlığı 105 mm.
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| pole_h | 197 | mm | Total Pole Height |
+| ryoke_h | 105 | mm | Rotor Yoke Thickness |
+| Rry_o | Rr_o-pole_h | boş | Rotor Yoke Outer Radius |
+| Rry_i | Rry_o-ryoke_h | boş | Rotor Yoke Inner Radius |
+
+Dış yarıçap 1058.5 mm, iç yarıçap 953.5 mm, dış çap 2117 mm ve iç çap 1907 mm. Rr_o rotor kutup tepe yarıçapı, Rry_o ise sadece boyunduruk dış yarıçapıdır. Bağımlı ifadelerde Unit alanı boş bırakılır.
+
+![Rotor boyunduruğu ölçüleri](Figures/b02-rotor-yoke.svg)
+
+$$
+R_{ry,o}=R_{ro}-h_p=1255.5-197=1058.5\ \mathrm{mm}
+$$
+
+$$
+R_{ry,i}=R_{ry,o}-h_{ry}=1058.5-105=953.5\ \mathrm{mm}
+$$
+
+### Uygulama
+
+1. Stator alanını doğruladıktan sonra Ctrl+S yap. Local Variables ekranında yukarıdaki dört değişkeni tanımla.
+2. Draw > Circle, içi dolu sheet. Rotor_Yoke nesnesi, Global merkez (0,0,0), Axis=Z, Radius=Rry_o, Number of Segments=0.
+3. Aynı merkezde Rotor_Yoke_Bore nesnesi, Radius=Rry_i, Axis=Z, Number of Segments=0. Stator_Core seçilmemeli.
+4. Yalnız Rotor_Yoke ve Rotor_Yoke_Bore seç, Modeler > Boolean > Subtract. Blank=Rotor_Yoke, Tool=Rotor_Yoke_Bore, Clone tool objects kapalı. Stator_Core nesnesi değişmeden korunacak.
+5. Measure > Object ile yalnız Rotor_Yoke alanını kontrol et. Beklenen analitik alan pi*(1058.5²−953.5²) = 663692.864 mm². Tek rotor halkası ve stator nesnesi kalmalı. Ctrl+S.
+
+Bu iç açıklık ileride göbek/mil yapısı için ayrılan bölgedir; 1907 mm doğrudan gerçek mil çapı olarak yorumlanmamalı. Şu an ek mekanik göbek/mil çizilmiyor. Malzemeler geçici vacuum. Rotor boyunduruğu ve sonraki kutup geometrisi henüz kullanıcı ekran görüntüsüyle doğrulanmadı.
