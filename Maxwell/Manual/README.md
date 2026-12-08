@@ -90,3 +90,7 @@ Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat
 ### B.2.1 halka kontrolü ve B.2.2 geçişi
 
 8 Aralık ekran görüntülerinde Blank Parts=Stator_Core, Tool Parts=Stator_Bore, Clone tool objects kapalı. Subtract sonrası tek halka Stator_Core sheet ve Subtract geçmişi görünüyor. B.2.1 görsel olarak tamamlandı. İç dairenin sayısal CreateCircle kaydı ve gerçek alan ölçümü ayrıca gösterilmedi; native AEDT henüz arşivlenmedi. Yeni aşama B.2.2: ilk açık dikdörtgen oluk kesicisini oluştur. [Geometri notları](B02_Geometri.md).
+
+### B.2.2 — İlk oluk kesicisi doğrulaması
+
+Kullanıcının CreateRectangle ekranında Global koordinat sistemi, Position=(-slot_w/2, Rs_i-slot_overlap, 0mm), Axis=Z, XSize=slot_w (18mm), YSize=slot_h+slot_overlap (106mm) doğrulandı. Başlangıç X=-9mm, Y=1259.5mm. Nominal taban Y=1365.5mm ve merkez hattındaki boyunduruk 110mm. Nesne adı ve nihai kayıt dosyası bu ekranda bağımsız doğrulanmadı. slot_angle değişkeni de bu ekranda gösterilmedi. Sıradaki işlem yalnız Slot_Cutter nesnesini seçerek Edit > Duplicate > Around Axis: Global Z, 2deg, Total Number=180 (orijinal dahil), Attach to Original Object kapalı. Alanlar kabul ediyorsa slot_angle ve Qs ifadeleri kullanılır; kabul etmiyorsa 2deg/180 sayısal girilir ve ileride çoğaltma parametresi ayrıca güncellenir. Çoğaltma ve Subtract henüz yapılmış kabul edilmedi. [ANSYS Maxwell Duplicate Around Axis](https://ansyshelp.ansys.com/public/views/secured/electronics/v251/en/Subsystems/Maxwell/Content/Modeler/DuplicatingObjectsAroundanAxis.htm).
