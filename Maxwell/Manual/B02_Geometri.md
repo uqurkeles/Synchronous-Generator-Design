@@ -35,3 +35,30 @@ Durum: eğitim hazır, gerçek geometri henüz doğrulanmadı.
 ### B.2.1 — Dış daire doğrulaması
 
 Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat sistemi, merkez (0,0,0) mm, Z ekseni, Radius=Rs_o ve Evaluated Value=1475.5mm, Number of Segments=0, CreateCircle ve CoverLines işlemleri doğrulandı. Fit All sonrasında ölçek binlerce mm mertebesinde. Dış daire tamamlandı; Stator_Bore ve Subtract henüz doğrulanmadı. Native AEDT arşivlenmedi.
+
+### B.2.1 — Halka doğrulaması
+
+8 Aralık kullanıcı ekran görüntülerinde Subtract penceresi: Blank Parts=Stator_Core, Tool Parts=Stator_Bore, Clone tool objects kapalı. Sonuç tek Stator_Core sheet ve halka biçiminde iç açıklık; CreateCircle, CoverLines, Subtract geçmişi görünüyor. B.2.1 görsel kontrol tamamlandı. İç dairenin sayısal parametresi ve alan ölçümü ayrı kanıtla doğrulanmadı. Native AEDT arşivlenmedi.
+
+## B.2.2 — Stator olukları
+
+Analitik parametre dosyasında 180 oluk, 18 mm genişlik ve 105 mm derinlik vardır. [CAD geometri kodu](../../AutoCAD/generate_geometry.cjs) düz kenarlı açık olukları, +Y yönündeki referans oluğundan başlayarak üretir. CAD'deki oluk tabanı y=Rs_i+slot_h, yan sınırlar x=±slot_w/2; ağız stator iç dairesiyle kesişir. Aynı kesiti Maxwell'de dikdörtgen kesici ile elde edeceğiz.
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| slot_w | 18 | mm | Stator Slot Width |
+| slot_h | 105 | mm | Stator Slot Depth |
+| slot_overlap | 1 | mm | Slot Cutting Overlap |
+| slot_angle | 360deg/Qs | boş | Stator Slot Pitch Angle |
+
+Genişlik bakır yerleşimini ve diş kesitini, derinlik sargı alanını ve boyunduruğu etkiler. Slot overlap, Boolean çıkarma sırasında kesiciyi stator iç açıklığına taşır; fiziksel tasarım ölçüsü değildir. Nominal taban yarıçapını değiştirmez. Stator iç yüzeyindeki oluk adımı pi*2521/180≈44.0 mm, mekanik açı 2°.
+
+![Referans oluk kesicisi](Figures/b02-slot-cutter.svg)
+
+### İlk oluk kesicisi
+
+Draw > Rectangle, kapalı 2D sheet; Name=Slot_Cutter, Global XY, Z normal. CreateRectangle özelliklerinde başlangıç köşesi (-slot_w/2,Rs_i-slot_overlap,0mm), XSize=slot_w, YSize=slot_h+slot_overlap. Beklenen başlangıç (-9,1259.5,0) mm, boyutlar 18×106 mm, son köşe (9,1365.5,0) mm. Kesici ağızdan 1 mm taşar, nominal derinlik 105 mm kalır. İç çemberle gerçek kesişim CAD'deki düz yan duvarları oluşturur. İlk kesici ekran görüntüsü doğrulanmadan çoğaltma yapılmayacak.
+
+Sonraki işlem Edit > Duplicate > Around Axis, Global Z, 2° adım ve orijinal dahil toplam 180 nesne. Ayrı nesneler için Attach to Original Object kapalı. Ardından yalnız kesicileri tool, Stator_Core nesnesini blank seçerek çıkarma. Henüz hiçbir oluk çizimi veya çoğaltma doğrulanmadı.
+
+ANSYS yardım: [Rectangle](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v252/en/Subsystems/Maxwell/Content/Modeler/DrawingaRectangle.htm), [Duplicate Around Axis](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v252/en/Subsystems/Maxwell/Content/Modeler/DuplicatingObjectsAroundanAxis.htm).

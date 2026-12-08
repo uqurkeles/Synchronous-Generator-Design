@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 8 Aralık 2026. Durum: B.1 ilk parametre grubu tamamlandı; B.2.1 stator halkası uygulaması bekleniyor. Native AEDT henüz depoda doğrulanmadı.
+Güncelleme: 8 Aralık 2026. Durum: B.1 ilk parametre grubu tamamlandı; B.2.1 stator halkası görsel olarak doğrulandı; B.2.2 ilk oluk bekleniyor. Native AEDT henüz depoda doğrulanmadı.
 
 ## Amaç
 
@@ -32,7 +32,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] İlk bağımsız değişkenler Dsi, Dso, gap, Qs, Np doğrulandı.
 - [x] Maxwell2DDesign1 tasarımını SG_Magnetostatic olarak yeniden adlandır; dört türetilmiş değişkeni gir ve Evaluated Value kontrolü yap.
 - [x] B.1 tasarım değişkenlerini gir ve kontrol et.
-- [ ] B.2.1 iki parametrik daire çiz ve Boolean Subtract ile Stator_Core halkasını oluştur. Ekran görüntüsü bekleniyor.
+- [x] B.2.1 iki daire ve Boolean Subtract ile Stator_Core halkası görsel olarak doğrulandı.
+- [ ] B.2.2 ilk kesici dikdörtgen Slot_Cutter oluştur; parametre ve konum kontrolü. Ardından 180 adet çevresel çoğaltma ve çıkarma.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -85,3 +86,7 @@ SG_Maxwell_Manual / SG_Magnetostatic ve dokuz değişkenin tamamı ekran görün
 ### B.2.1 — Dış daire doğrulaması
 
 Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat sistemi, merkez (0,0,0) mm, Z ekseni, Radius=Rs_o ve Evaluated Value=1475.5mm, Number of Segments=0, CreateCircle ve CoverLines işlemleri doğrulandı. Fit All sonrasında ölçek binlerce mm mertebesinde. Dış daire tamamlandı; Stator_Bore ve Subtract henüz doğrulanmadı. Native AEDT arşivlenmedi.
+
+### B.2.1 halka kontrolü ve B.2.2 geçişi
+
+8 Aralık ekran görüntülerinde Blank Parts=Stator_Core, Tool Parts=Stator_Bore, Clone tool objects kapalı. Subtract sonrası tek halka Stator_Core sheet ve Subtract geçmişi görünüyor. B.2.1 görsel olarak tamamlandı. İç dairenin sayısal CreateCircle kaydı ve gerçek alan ölçümü ayrıca gösterilmedi; native AEDT henüz arşivlenmedi. Yeni aşama B.2.2: ilk açık dikdörtgen oluk kesicisini oluştur. [Geometri notları](B02_Geometri.md).
