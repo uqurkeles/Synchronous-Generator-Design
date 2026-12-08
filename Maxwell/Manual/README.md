@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 8 Aralık 2026. Durum: B.1 devam ediyor; boş proje ve ilk beş bağımsız değişken ekran görüntülerinden doğrulandı. Native AEDT henüz depoda doğrulanmadı.
+Güncelleme: 8 Aralık 2026. Durum: B.1 ilk parametre grubu tamamlandı; B.2.1 stator halkası uygulaması bekleniyor. Native AEDT henüz depoda doğrulanmadı.
 
 ## Amaç
 
@@ -17,8 +17,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 
 | Kod | Aşama | Beklenen çıktı | Durum |
 |---|---|---|---|
-| B.1 | Program parametrelerinin girilmesi (5. hafta) | Çözüm türü, ölçü birimleri, tasarım değişkenleri | Devam ediyor |
-| B.2 | FEM geometrisi (7. hafta) | Stator, oluklar, rotor, kutuplar, sargı bölgeleri | Bekliyor |
+| B.1 | Program parametrelerinin girilmesi (5. hafta) | Çözüm türü, ölçü birimleri, tasarım değişkenleri | İlk grup tamamlandı |
+| B.2 | FEM geometrisi (7. hafta) | Stator, oluklar, rotor, kutuplar, sargı bölgeleri | Devam ediyor |
 | B.3 | Malzeme ve sınır koşulları (8. hafta) | B–H, sargı akımları, sınırlar, mesh | Bekliyor |
 | B.4.1 | Magnetostatic (9. hafta) | Boşta alan, akı çizgileri, hava aralığı B, doyum | Bekliyor |
 | B.4.2 | Transient (9. hafta) | Rotor hareketi, boşta EMK ve nominal yük sonuçları | Bekliyor |
@@ -30,9 +30,9 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.1.1 başlangıç çözüm türü seçimi: Maxwell 2D Magnetostatic, Cartesian XY.
 - [x] Boş proje, Magnetostatic XY, mm ve SG_Maxwell_Manual proje adı ekran görüntülerinden doğrulandı; yerel kayıt kullanıcı tarafından bildirildi.
 - [x] İlk bağımsız değişkenler Dsi, Dso, gap, Qs, Np doğrulandı.
-- [ ] Maxwell2DDesign1 tasarımını SG_Magnetostatic olarak yeniden adlandır; dört türetilmiş değişkeni gir ve Evaluated Value kontrolü yap.
-- [ ] B.1 tasarım değişkenlerini gir ve kontrol et.
-- [ ] B.2 geometriye başla.
+- [x] Maxwell2DDesign1 tasarımını SG_Magnetostatic olarak yeniden adlandır; dört türetilmiş değişkeni gir ve Evaluated Value kontrolü yap.
+- [x] B.1 tasarım değişkenlerini gir ve kontrol et.
+- [ ] B.2.1 iki parametrik daire çiz ve Boolean Subtract ile Stator_Core halkasını oluştur. Ekran görüntüsü bekleniyor.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -76,4 +76,8 @@ Manual oturumu yalnız bu klasöre rutin yazma yapar; Imported dosyaları salt o
 
 ### B.1.5 ikinci ekran kontrolü (8 Aralık)
 
-Tasarım adı SG_Magnetostatic doğrulandı. Dokuz değişken tanımlı; ilk beş ve Rs_i doğru, Dro=2.511mm, Rs_o=1.4755mm ve Rr_o=0.0012555mm hatalı. Bağımlı ifadelerde ayrı Unit alanına mm verilmemeli; Rs_i satırı örnek alınmalı. Düzeltme ve ekran doğrulaması bekleniyor. Bundan sonra her yeni parametrenin İngilizce açılımı, Türkçe anlamı, fiziksel önemi ve kullanılacağı geometri açıklanacak. B.2 henüz başlamadı.
+Tasarım adı SG_Magnetostatic doğrulandı. Dokuz değişken tanımlı; ilk beş ve Rs_i doğru, Dro=2.511mm, Rs_o=1.4755mm ve Rr_o=0.0012555mm hatalı. Bağımlı ifadelerde ayrı Unit alanına mm verilmemeli; Rs_i satırı örnek alınmalı. Bu sorun aşağıdaki üçüncü ekran kontrolünde giderildi. Bundan sonra her yeni parametrenin İngilizce açılımı, Türkçe anlamı, fiziksel önemi ve kullanılacağı geometri açıklanacak. İkinci ekran kontrolünde B.2 henüz başlamamıştı.
+
+### B.1.5 üçüncü ekran kontrolü ve B.2.1 geçişi (8 Aralık)
+
+SG_Maxwell_Manual / SG_Magnetostatic ve dokuz değişkenin tamamı ekran görüntüsünden doğrulandı. Bağımlı değişkenlerin Unit sütunları boş; Dro=2511mm, Rs_i=1260.5mm, Rs_o=1475.5mm, Rr_o=1255.5mm. Açıklama sütunları da doldurulmuş. B.1 başlangıç parametre grubu tamamlandı. [B.2.1 stator halkası eğitim notu](B02_Geometri.md) hazır; gerçek çizim henüz doğrulanmadı.
