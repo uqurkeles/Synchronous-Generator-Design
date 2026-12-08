@@ -66,3 +66,19 @@ Maxwell 2D > Design Properties > Local Variables > Add > Add Property. Değişke
 ## 8 Aralık 2026 — Uygulama kontrolü
 
 Kullanıcının ekran görüntülerinde proje adı SG_Maxwell_Manual ve tasarım adı Maxwell2DDesign1. Proje ve tasarım farklı nesnelerdir; Save As proje adını dosya adına göre değiştirir. Tasarım düğümünü SG_Magnetostatic olarak yeniden adlandırmak yalnız düzen içindir. Yerel kayıt kullanıcı tarafından bildirildi. Model extents −10000 ile +10000 mm; mevcut 2951 mm dış çap için yeterli. İlk beş değişkenin Evaluated Value sütunu doğru. Dro=Dsi-2*gap, Rs_i=Dsi/2, Rs_o=Dso/2, Rr_o=Dro/2 girilecek; birimler ifadelerden türetilir, ikinci bir mm çarpanı eklenmez. Beklenen sonuçlar sırasıyla 2511, 1260.5, 1475.5, 1255.5 mm. Henüz geometri veya analiz yok. Ekran görüntülerinin kendisi ve yerel kullanıcı yolu depoya eklenmedi.
+
+## B.1.5 — Değişken sözlüğü ve birim kontrolü (8 Aralık)
+
+| Ad | İngilizce açılım | Fiziksel anlam / kullanım |
+|---|---|---|
+| Dsi | Stator Inner Diameter | Stator iç çapı, rotorun yerleştirildiği açıklık |
+| Dso | Stator Outer Diameter | Stator demirinin dış çapı, muhafaza hariç |
+| gap | Air Gap | Kutup tepesi ile stator dişi arasındaki minimum radyal açıklık; manyetik relüktansı etkiler |
+| Qs | Number of Stator Slots | 180 oluk, çevresel oluk adımı 360°/180=2° |
+| Np | Number of Poles | 24 kutup (12 çift), kutup adımı 360°/24=15°; 120f/n |
+| Dro | Rotor Outer Diameter | Kutup tepe çapı; Dsi-2*gap=2511 mm |
+| Rs_i | Stator Inner Radius | Stator iç çemberinin yarıçapı; Dsi/2=1260.5 mm |
+| Rs_o | Stator Outer Radius | Stator dış çemberinin yarıçapı; Dso/2=1475.5 mm |
+| Rr_o | Rotor Outer Radius | Kutup tepe yarıçapı; Dro/2=1255.5 mm |
+
+D, R çap ve yarıçap; s, r stator ve rotor; i, o iç ve dış anlamındadır. Bunlar kullanıcı tanımlı isimlerdir. Yeni ekran görüntüsünde tasarım adı SG_Magnetostatic doğru. Rs_i birim sütunu boş ve hesaplanan değer 1260.5mm doğru. Dro, Rs_o, Rr_o satırlarında ayrı mm birimi nedeniyle sonuçlar 2.511mm, 1.4755mm, 0.0012555mm. Önceki eğitimde bağımlı değişken için Length/mm seçimi önerilmişti; bu ekranla yanlış olduğu görüldü. Bağımlı ifadelerde Unit boş bırakılacak (gerekirse yeniden oluştur); sayısal bağımsız uzunlukların mm birimi korunacak. Dro önce düzeltilmeli, ardından Rs_o ve Rr_o. Evaluated Value sütunundaki fiziksel boyutlar doğrulanmadan geometriye geçilmez. Kaynak: [ANSYS 2026 R1 Local Variables](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Variables/DefiningLocalVariablesatDesignLevel.htm). Native AEDT ve düzeltme henüz doğrulanmadı.

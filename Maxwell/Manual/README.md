@@ -73,3 +73,7 @@ Manual oturumu yalnız bu klasöre rutin yazma yapar; Imported dosyaları salt o
 ## B.1 eğitim notları
 
 [Program parametreleri ve boş proje kurulumu](B01_Program_Parametreleri.md). Eğitim adımları hazır; kullanıcı ekran görüntüsüyle gerçek uygulama doğrulanmadan B.1 tamamlandı sayılmaz.
+
+### B.1.5 ikinci ekran kontrolü (8 Aralık)
+
+Tasarım adı SG_Magnetostatic doğrulandı. Dokuz değişken tanımlı; ilk beş ve Rs_i doğru, Dro=2.511mm, Rs_o=1.4755mm ve Rr_o=0.0012555mm hatalı. Bağımlı ifadelerde ayrı Unit alanına mm verilmemeli; Rs_i satırı örnek alınmalı. Düzeltme ve ekran doğrulaması bekleniyor. Bundan sonra her yeni parametrenin İngilizce açılımı, Türkçe anlamı, fiziksel önemi ve kullanılacağı geometri açıklanacak. B.2 henüz başlamadı.
