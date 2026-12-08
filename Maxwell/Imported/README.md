@@ -57,3 +57,5 @@ Imported oturumu yalnız bu klasöre rutin yazma yapar; Manual dosyaları salt o
 [Manyetik malzeme B–H kontrolü](A02_01_Manyetik_Malzemeler.md). 8 Aralık: eski AEDT'den üç eğri çıkarıldı, rotor son eğimi 49,90 μ₀. Güncel 2026 R1 tablosu, H alanı ve uyarı doğrulaması açık; A.2 tamamlanmadı.
 
 8 Aralık GUI kontrolü: rotor B–H tablosu arşivle uyuştu. Imported aktif nesne/malzeme ve Mag_H alanı teyidi açık. [A.2.1 kayıt](A02_01_Manyetik_Malzemeler.md).
+
+8 Aralık Mag_H: Imported Rotor, 200 ms, ekran skalası maksimum 5741,033 A/m; son B–H veri aralığında, ekstrapolasyon sınırı altında. Diğer son periyot zamanları ve malzeme doğrulaması açık. [A.2.1 kayıt](A02_01_Manyetik_Malzemeler.md).
