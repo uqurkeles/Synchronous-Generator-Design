@@ -51,3 +51,7 @@ Yeni bu kola ait sonuçlar [Results](Results/README.md) altında tutulur. Öncek
 ## Eşzamanlı GitHub çalışması
 
 Imported oturumu yalnız bu klasöre rutin yazma yapar; Manual dosyaları salt okunur referanstır. Ortak rapor ve plan yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit öncesi güncel main ve ilgili dosyalar okunur, force push yapılmaz. Çakışmada güncel sürümle birleştir veya kullanıcıya bildir. Ayrıntılı zorunlu protokol: [PROJECT_GUIDELINES.md](../../PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü).
+
+## A.2.1 — Arşiv malzeme incelemesi
+
+[Manyetik malzeme B–H kontrolü](A02_01_Manyetik_Malzemeler.md). 8 Aralık: eski AEDT'den üç eğri çıkarıldı, rotor son eğimi 49,90 μ₀. Güncel 2026 R1 tablosu, H alanı ve uyarı doğrulaması açık; A.2 tamamlanmadı.
