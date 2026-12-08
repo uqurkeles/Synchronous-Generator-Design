@@ -31,3 +31,7 @@ Kullanıcının gönderdiği 2026 R1 B–H ekran görüntülerinde 18 veri nokta
 ## 8 Aralık — Imported rotor alanı, ilk transient sonucu
 
 Kullanıcının Create Field Plot ekranında Maxwell2DDesign1, Setup1 : Transient, Mag_H, Rotor ve 200 ms seçimi görüldü. Son ekran görüntüsünde 30° model, 200 ms, 250 rpm, konum 317,5° ve H skalası maksimum 5741,033 A/m okunuyor. Ekran görüntüsünden okunan alan maksimumu, ayrı Fields Calculator integrali veya ham alan exportu değildir. 5000 A/m sınırından %14,82 yüksek, 15000 A/m altında. Bu anda son veri aralığına giriliyor, tablo dışına ekstrapolasyon gözlenmiyor. Son aralık doğrusal kabul edilirse B yaklaşık 1,678 T; bu bir interpolasyon hesabıdır, gerçek Mag_B sonucu değildir. Tek zaman noktası bütün periyodu doğrulamaz. Sonraki adım: mevcut Mag_H plotunu koruyup model solution context üzerinden 185, 190, 195 ms zamanlarını (mevcutsa) incele, maksimumları kaydet. Plot güncellenmiyorsa context/plot zamanını kontrol et. Son periyot boyunca örneklenmiş maksimumlar sürekli maksimum garantisi değildir. Malzeme değiştirilmedi, yeni analiz başlatılmadı; A.2.1 açık.
+
+### Ek zaman örneği: 188 ms
+
+8 Aralık kullanıcı ekran görüntüsü: Rotor Mag_H maksimum 6027,824 A/m, 250 rpm, rotor konumu 299,5°. 200 ms örneğine göre %4,995 yüksek. Her iki örnek de 5000–15000 A/m aralığında, ekstrapolasyon gözlenmedi. Tüm periyot maksimumu bilinmiyor. Sonraki adım 180 ve 194 ms (alan kayıtları mevcutsa); malzeme değişikliği yok.

@@ -59,3 +59,5 @@ Imported oturumu yalnız bu klasöre rutin yazma yapar; Manual dosyaları salt o
 8 Aralık GUI kontrolü: rotor B–H tablosu arşivle uyuştu. Imported aktif nesne/malzeme ve Mag_H alanı teyidi açık. [A.2.1 kayıt](A02_01_Manyetik_Malzemeler.md).
 
 8 Aralık Mag_H: Imported Rotor, 200 ms, ekran skalası maksimum 5741,033 A/m; son B–H veri aralığında, ekstrapolasyon sınırı altında. Diğer son periyot zamanları ve malzeme doğrulaması açık. [A.2.1 kayıt](A02_01_Manyetik_Malzemeler.md).
+
+Ek Mag_H örneği: 188 ms, 6027,824 A/m. Sonraki adım 180 ve 194 ms, A.2.1 açık.
