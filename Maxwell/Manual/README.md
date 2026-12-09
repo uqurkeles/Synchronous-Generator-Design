@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: stator ve rotor boyunduruğu alan/topoloji ile doğrulandı; B.2.3.2 ilk kutup gövdesi bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: stator, rotor boyunduruğu ve ilk kutup gövdesi geometrik olarak doğrulandı; B.2.3.3 pabuç profili bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -35,7 +35,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.1 iki daire ve Boolean Subtract ile Stator_Core halkası görsel olarak doğrulandı.
 - [x] B.2.2 ilk kesici, 180 adet çevresel çoğaltma, Subtract ve stator alan/topoloji doğrulaması.
 - [x] B.2.3.1 rotor boyunduruğu değişkenleri ve halka alan/topoloji doğrulaması.
-- [ ] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
+- [x] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
+- [ ] B.2.3.3 ilk kutup pabucu profil eğrisi ve kapalı sheet.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -114,3 +115,9 @@ Sıradaki adım: B.2.3.1 Rotor_Yoke halkası. pole_h=197mm, ryoke_h=105mm, Rry_o
 PASS: kullanıcı değişken ekranında pole_h=197mm, ryoke_h=105mm, Rry_o=1058.5mm, Rry_i=953.5mm ve slot_angle=2deg doğru. Measure Data Rotor_Yoke=663692.864 mm²; analitik pi*(1058.5²−953.5²)=663692.86399738 mm². Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=2, CoEdges=2. Stator_Core korunmuş. Native AEDT depoda yok; yıldız işareti nedeniyle Ctrl+S önerildi.
 
 Sıradaki adım: B.2.3.2 Pole_Core, +Y referansı, parametrik dikdörtgen ve boyunduruğu koruyarak Subtract. [Geometri ders notları](B02_Geometri.md).
+
+### B.2.3.2 — Kutup gövdesi doğrulaması (9 Aralık)
+
+PASS: ekran görüntülerinde pole_core_w=171.5mm, pole_shoe_h=39.4mm, pole_core_h=157.6mm, pole_core_top=1216.1mm ve pole_root_overlap=5mm. Rotor_Yoke alanı 663692.864 mm² olarak korunmuş. Pole_Core ölçümü 27227.15524 mm²; analitik 27227.155240627 mm². Tek sheet, tek face, tek loop, 4 edge, 4 vertex. Kutup kökü kırpması geometrik olarak doğrulandı. Malzemeler vacuum, native AEDT henüz arşivlenmedi.
+
+Sıradaki adım: B.2.3.3 Equation Based Curve ile pabuç profili, henüz geometri oluşturulmadı. [Geometri notları](B02_Geometri.md).

@@ -137,3 +137,39 @@ Draw > Rectangle. Name=Pole_Core, Global XY, Axis=Z. Position=(-pole_core_w/2,Rr
 Kutup gövdesi ve boyunduruk farklı malzeme bölgeleri olarak korunacaktır. Yalnız Pole_Core ve Rotor_Yoke seç; Modeler > Boolean > Subtract: Blank=Pole_Core, Tool=Rotor_Yoke, Clone tool objects before operation AÇIK. Böylece boyunduruk silinmeden kutup gövdesindeki kesişen alan çıkarılır. Gövde kökü boyunduruk dış çemberiyle temas eder, örtüşmez. Trim sonrası beklenen alan 27227.155 mm². Ölçüm ve nesne kontrolü yapılacak. Pabuç daha sonra gövdeye birleştirilecek; boyunduruk ayrı kalacak. İlk kutup +Y seçildi; CAD kodunun sıfır açısı +X olsa da 90° altı kutup adımı ve 45 oluk adımı olduğundan tam 360° geometrinin konum kümesi eşdeğerdir. Sargı faz sırası ve elektriksel referans ileride ayrıca doğrulanmalı.
 
 [ANSYS 2026 R1 Subtract](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Modeler/SubtractingObjects.htm). Henüz kutup gövdesi çizimi veya kırpma doğrulanmadı.
+
+### B.2.3.2 — Kutup gövdesi doğrulaması (9 Aralık)
+
+PASS: ekran görüntülerinde pole_core_w=171.5mm, pole_shoe_h=39.4mm, pole_core_h=157.6mm, pole_core_top=1216.1mm ve pole_root_overlap=5mm. Rotor_Yoke alanı 663692.864 mm² olarak korunmuş. Pole_Core ölçümü 27227.15524 mm²; analitik 27227.155240627 mm². Tek sheet, tek face, tek loop, 4 edge, 4 vertex. Kutup kökü kırpması geometrik olarak doğrulandı. Malzemeler vacuum, native AEDT henüz arşivlenmedi.
+
+### B.2.3.3 — Kutup pabucu (Pole Shoe)
+
+Kutup pabucu akının stator çevresine dağılımını biçimlendirir. Hava aralığı büyüdüğünde yerel relüktans artar; demir relüktansı, oluk ve kaçak etkileri ihmal edilirse sabit yerel MMF altında B yaklaşık 1/gap ile değişir. Gerçek B dağılımı FEM ile doğrulanacak.
+
+CAD kaynak kodu (AutoCAD/generate_geometry.cjs) nominal kutup adımı 330mm, örtme oranı 0.75 ve stator iç yarıçapı 1260.5mm ile aşağıdaki profili oluşturur:
+
+$$
+\delta(s)=\frac{\delta_0}{\cos(\pi s/\tau_p)},\qquad r(s)=R_{si}-\delta(s)
+$$
+
+s, stator iç çemberi boyunca kutup merkezinden ölçülen yay koordinatıdır. Nominal pabuç yay genişliği 247.5mm, yarısı 123.75mm. Gerçek teğetsel uç koordinatı 122.270641mm, pabuç düz taban Y=1216.1mm. Minimum radyal aralık 5mm, uçta 13.065630mm. Nominal 330mm adım CAD ile uyumluluk için aynen korunur; yuvarlatılmış Dsi üzerinden hesaplanan çevresel adım çok az farklıdır.
+
+![Kutup pabucu profili ve ideal hava aralığı](Figures/b02-pole-shoe.svg)
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| pole_pitch_ref | 330 | mm | Nominal Pole Pitch |
+| pole_cover | 0.75 | boş | Pole Coverage Ratio |
+| pole_half_arc | pole_cover*pole_pitch_ref/2 | boş | Half Pole Shoe Arc Length |
+
+Yeni parametreler girildikten sonra Draw > Equation Based Curve. Global XY, _t=-1…1, s=_t*pole_half_arc. Aday ifadeler:
+
+X(_t) = (Rs_i-gap/cos(PI*pole_cover*_t/2))*sin(_t*pole_half_arc/Rs_i)
+Y(_t) = (Rs_i-gap/cos(PI*pole_cover*_t/2))*cos(_t*pole_half_arc/Rs_i)
+Z(_t) = 0
+
+Start_t=-1, End_t=1, Points=33. Referans CAD 33 örnek ve 32 düz segment kullanıyor; Maxwell equation-based curve aynı noktaları hedefler ancak interpolasyon biçimi farklı olabilir. 2026 R1 yardımında birimli değişkenlerin değerlendirilmesine ilişkin uyarı var; merkez (0,1255.5), uçlar (±122.270641,1241.427565) mm kontrol edilmeden yüzey oluşturulmayacak. PI yazımı Equation Dialog Insert Quantity menüsünden doğrulanabilir. Eğer birim veya ifade sorunu oluşursa önce sayısal eşdeğer ile test yapılacak.
+
+Sonraki aşamada eğri uçları düz yan kenarlar ve Y=pole_core_top tabanı ile kapatılır, Unite ve Cover Lines kullanılarak sheet oluşturulur; kutup gövdesiyle Unite edilir, Rotor_Yoke ayrı kalır. Henüz bu işlemler yapılmadı.
+
+Kaynak: [ANSYS 2026 R1 Equation Based Curve](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Maxwell/Content/Modeler/DrawinganEquationBasedCurve.htm), [Cover Lines](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Modeler/CoveringLines.htm).
