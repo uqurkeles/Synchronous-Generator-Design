@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: ilk magnetostatik çözüm 3 pass, 109242 üçgen, Energy Error %0.13554, Delta Energy %0.16749 ile yakınsadı. Cast steel B-H uyarısı açık; alan haritaları ve fiziksel doğrulama sırada. Native AEDT checkpoint bekliyor.
+Güncelleme: 9 Aralık 2026. Durum: Manual ilk çözüm yakınsadı; Mag_B plot max 2.123267 T, Rotor_Yoke Mag_H plot max 13845.473 A/m. Cast steel özgün veri aralığı aşılıyor; yerel H konumu ve yayılımı kontrol edilecek. Native AEDT checkpoint bekliyor.
 
 ## Amaç
 
@@ -216,3 +216,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.4.1.1 İlk çözüm ve global yakınsama (cast steel B-H uyarısı açık).
 - [ ] B.4.1.2 Mag_B, Rotor_Yoke Mag_H, kutup polaritesi ve hava aralığı Br: [analiz notları](B04_Analiz.md).
+
+- [x] B.4.1.2.1 İlk Mag_B ve Rotor_Yoke Mag_H grafikleri alındı.
+- [ ] B.4.1.2.2 Boyunduruk H>5000 A/m bölgesini ve maksimum konumunu doğrula; sonra malzeme duyarlılığı ve Br.
