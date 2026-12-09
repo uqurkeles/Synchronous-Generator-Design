@@ -190,3 +190,11 @@ Bu bölüm önceki Maxwell/FEMM çalışma sırasına göre güncel kapsamı tan
 Planlanan öncelik: 7–8 Aralık Imported kontrol ve çalışma noktaları, 9 Aralık karşılaştırma/optimizasyon, 10 Aralık rapor/teslim. Manual bağımsız paralel öğrenme akışı; çözücü, lisans ve donanım uygunluğuna göre ilerle. Bu tarihler hedef, tamamlanma kanıtı değildir.
 
 **Paralel çalışma güvenliği:** İki Maxwell kolu main üzerinde ayrı klasörlerde rutin yazma yapar. Ortak plan ve rapor yalnız ana aşama/ortak karar değişiminde güncellenir. Her commit güncel main üzerinden hazırlanır; yalnız fast-forward, çakışmada güncel sürümle birleştirme ve yayımlama sonrası doğrulama uygulanır. [Dosya sahipliği ve güvenli commit protokolü](PROJECT_GUIDELINES.md#7-aralık-2026--eşzamanlı-çalışma-ve-güvenli-commit-protokolü) geçerlidir.
+
+## 9 Aralık 2026 — Maxwell Manual kapanışı ve 10 Aralık teslimi (v0.75)
+
+- [x] Manual 360° bağımsız geometri, malzeme, uyartım, mesh, ilk magnetostatik çözüm ve alan raporları.
+- [x] Manual radyal B/FFT ve 10 noktalı OCC; 6300 V temel EMK için 47,58956 A enterpolasyon. FEMM baseline B1 farkı %0,2281.
+- [x] Native Manual AEDT ve ham CSV dosyaları main'e gönderildi (f6bb258); .aedtresults yerelde korunur.
+- [x] Ana Quarto kaynak raporuna Manual sonuçları ve Imported 8 Aralık malzeme kontrolleri eklendi. PDF render açık.
+- [ ] Manual B–H/yerel mesh duyarlılığı, her OCC varyasyonunun yakınsaması; Imported nominal yük ve zaman adımı doğrulaması; optimizasyon. 10 Aralık sunumunda mevcut ön tasarım ve sonuçlar gösterilecek, yeni analiz zorunlu değil.
