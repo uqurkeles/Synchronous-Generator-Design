@@ -217,3 +217,31 @@ PASS: kullanıcı ekranında Pole_Shoe, Sheets altında; CreateEquationCurve, Un
 2. Local Variables: pole_angle=360deg/Np (Unit boş, Description=Rotor Pole Pitch Angle); beklenen 15deg. Bu mekanik açıdır, 12 kutup çifti nedeniyle elektriksel karşılığı 180deg.
 3. Yalnız Rotor_Pole seç; Edit > Duplicate > Around Axis, Global Z, Angle=15deg, Total Number=24 (orijinal dahil), Attach To Original Object kapalı. Ayrı kutup nesneleri korunur. Arayüzde değişken kabul edilmezse sayısal ayarlar kullanılır; Np değişirse tekrar düzenlenir.
 4. Fit All. Beklenen 24 kutup + Rotor_Yoke + Stator_Core = 26 sheet nesnesi. 24 kutbun toplam referans alanı 862134.865872 mm²; rotor demirinin toplam referans alanı 1525827.729872 mm². Her kutup boyundurukla ortak sınırda, stator dişlerinden minimum nominal 5 mm radyal aralıkta olmalı. Görsel ve örnek alan kontrolü yapılacak. Henüz Unite veya çoğaltma doğrulanmadı. Sıradaki B.2.4 sargı bölgeleri; kutuplara N/S niteliği henüz atanmadı, bunu uyartım akım yönleri belirleyecek.
+
+### B.2.3.4 — Rotor kutbu ve çevresel çoğaltma kontrolü (9 Aralık)
+
+Kullanıcı ekranlarında Rotor_Pole alanı 35922.28608 mm² (referans 35922.286078 mm²), Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=39, CoEdges=39, Vertices=39. Unite başarılı. pole_angle=360deg/Np=15deg doğru. Fit All ekranında tam çevresel kutup dizilimi ve DuplicateAroundAxis geçmişi görülüyor; 24 kutup hedefiyle görsel olarak uyumlu. Duplicate ayar penceresi ve toplam 26 nesne sayısı ayrıca ölçülmedi. B.2.3 demir geometrisi görsel/örnek alan kontrolü tamamlandı; tüm kopyaların alanı, min. hava aralığı, örtüşme ve model validation daha sonra kontrol edilecek. Malzemeler vacuum. Native AEDT arşivlenmedi; Ctrl+S gerekli.
+
+## B.2.4 — Rotor uyarma sargıları (Field Winding)
+
+Kaynaklar: [analitik parametreler](../../Analytical_Design/parameters.json), [CAD geometri kodu](../../AutoCAD/generate_geometry.cjs). Her kutup için 103 aktif sarım ve CAD detayında 1 pasif sarım, 34×1 mm şerit, 130 mm paket yüksekliği, 2.5 mm kutup izolasyonu, 9.5 mm alt destek. İlk kutup +Y yönünde. XY kesitinde her bobinin iki kenarı ±Z yönlü akım taşıyan iki ayrı bölgedir; N/S dizilimi B.3 uyartım aşamasında kurulacak. MMF=NI_f, örnek 50 A için 5150 At/kutup; gerçek akım henüz atanmadı. Eşdeğer sargı bölgesi izolasyonları da içerir, tamamı saf bakır değildir. Aktif bakır doluluk oranı 103×34×1/(34×130)=79.23%; pasif sarım dahil geometrik bakır oranı 80%. Kayıp hesabı için fiziksel sarım uzunlukları ve etkin bakır kesiti ayrıca dikkate alınmalı.
+
+![İlk kutbun rotor sargı bölgeleri](Figures/b02-field-coils.svg)
+
+### Yeni değişkenler
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| field_turns | 103 | boş | Active Field Turns per Pole |
+| field_coil_w | 34 | mm | Field Coil Width |
+| field_coil_h | 130 | mm | Field Coil Pack Height |
+| field_ins | 2.5 | mm | Pole Core Insulation |
+| field_support | 9.5 | mm | Field Coil Bottom Support Height |
+| field_coil_y0 | Rry_o+field_support | boş | Field Coil Bottom Y Position |
+| field_coil_x | pole_core_w/2+field_ins | boş | Field Coil Inner X Offset |
+
+field_coil_y0=1068 mm, field_coil_x=88.25 mm. CAD ile aynı referans: y=1068..1198 mm, sağ x=88.25..122.25 mm, sol x=-122.25..-88.25 mm. Pabuç tabanına açıklık 1216.1−1198=18.1 mm, kutup yan yüzeyine 2.5 mm, yoke dış yarıçapına merkez hattı referansıyla 9.5 mm (gerçek bobin köşelerindeki radyal açıklık daha büyük). Sol/sağ dikdörtgenin alanı 34×130=4420 mm², çift alanı 8840 mm².
+
+### Uygulama
+
+Draw > Rectangle ile iki sheet oluştur. CreateRectangle, Global XY, Axis Z. Sol: Field_Coil_L, Position=(-field_coil_x-field_coil_w,field_coil_y0,0mm), XSize=field_coil_w, YSize=field_coil_h. Sağ: Field_Coil_R, Position=(field_coil_x,field_coil_y0,0mm), aynı boyut. Başlangıç noktaları (-122.25,1068,0) ve (88.25,1068,0) mm. İki bölge ayrı tutulmalı; rotor demirine Unite yapılmayacak. Şimdilik vacuum, B.3'te eşdeğer sargı malzemesi/uyartım tanımlanacak. İlk iki bobin bölgesinin alanları ve açıklıkları ekran görüntüsüyle doğrulandıktan sonra yalnız bu iki nesne birlikte Z ekseninde 15° ve Total Number=24 ile çoğaltılır (Attach kapalı). 48 sargı bölgesi beklenir; henüz oluşturulmadı. Stator sargıları sonraki aşama.

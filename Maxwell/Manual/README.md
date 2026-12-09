@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: stator, rotor boyunduruğu, ilk kutup gövdesi ve pabucu geometrik olarak doğrulandı; B.2.3.4 birleştirme ve çoğaltma bekliyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: stator ve rotor demir geometrisi görsel/örnek alan kontrolü tamamlandı; B.2.4 rotor uyarma sargıları bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -37,7 +37,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.3.1 rotor boyunduruğu değişkenleri ve halka alan/topoloji doğrulaması.
 - [x] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
 - [x] B.2.3.3 ilk kutup pabucu profil eğrisi, kapalı sheet, alan ve topoloji doğrulaması.
-- [ ] B.2.3.4 ilk kutbu birleştir, 24 kutbu çoğalt ve geometriyi kontrol et.
+- [x] B.2.3.4 ilk kutbu birleştir ve çevresel çoğaltmayı görsel olarak kontrol et (toplam adet ayrıca doğrulanacak).
+- [ ] B.2.4 ilk rotor bobininin iki sargı bölgesini oluştur ve kontrol et; ardından 48 bölgeye çoğalt.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -152,3 +153,9 @@ Kullanıcı sayısal koordinat giriş yöntemiyle Polyline1 nesnesini oluşturdu
 PASS: kullanıcı ekranında Pole_Shoe, Sheets altında; CreateEquationCurve, Unite ve CoverLines geçmişi görülüyor. Measure Data: Area=8695.130838 mm², Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=35, CoEdges=35, Vertices=35. CAD 33 örnekli profil referans alanıyla gösterilen hassasiyette eşleşiyor. 35 kenar, 32 profil segmenti ve 3 düz kenar ile uyumlu. Polyline'ın sayısal koordinatlarla oluşturulduğu biliniyor; tüm profil değişkenleri değiştirilerek yeniden oluşturulma testi yapılmadı. Bu nedenle nominal geometri doğrulandı ancak tam parametrik güncelleme doğrulanmadı. Malzeme vacuum, native AEDT arşivlenmedi.
 
 Sıradaki adım: B.2.3.4 Rotor_Pole Unite, 24 kutup çevresel çoğaltma. [Geometri ders notları](B02_Geometri.md).
+
+### B.2.3.4 — Rotor kutbu ve çevresel çoğaltma kontrolü (9 Aralık)
+
+Kullanıcı ekranlarında Rotor_Pole alanı 35922.28608 mm² (referans 35922.286078 mm²), Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=39, CoEdges=39, Vertices=39. Unite başarılı. pole_angle=360deg/Np=15deg doğru. Fit All ekranında tam çevresel kutup dizilimi ve DuplicateAroundAxis geçmişi görülüyor; 24 kutup hedefiyle görsel olarak uyumlu. Duplicate ayar penceresi ve toplam 26 nesne sayısı ayrıca ölçülmedi. B.2.3 demir geometrisi görsel/örnek alan kontrolü tamamlandı; tüm kopyaların alanı, min. hava aralığı, örtüşme ve model validation daha sonra kontrol edilecek. Malzemeler vacuum. Native AEDT arşivlenmedi; Ctrl+S gerekli.
+
+Sıradaki adım: B.2.4 Field_Coil_L ve Field_Coil_R, 34×130 mm; [geometri ders notları](B02_Geometri.md).
