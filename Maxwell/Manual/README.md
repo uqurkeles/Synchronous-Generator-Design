@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: aktif geometri ve malzemeler doğrulandı, Model Depth 372.857143 mm GUI girişi doğrulandı; B.3.3 ilk rotor uyartım çifti bekleniyor. Yeni native AEDT checkpoint henüz push edilmedi.
+Güncelleme: 9 Aralık 2026. Durum: Model Depth girişi ve ilk iki rotor uyartımı ekranla doğrulandı; kalan 46 uyartım için IronPython betiği hazır, henüz çalıştırılmadı.
 
 ## Amaç
 
@@ -206,3 +206,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 - [x] B.3.2 Model Depth=372.857143 mm gir ve doğrula; [gerekçe](B03_Malzeme_ve_Sinir_Kosullari.md#b32--model-depth-eksenel-model-derinliği).
 
 - [ ] B.3.3 İlk +Y kutbunda ±5848.49038 A kesit akımını doğrula; sonra 48 rotor bölgesini N–S dizilimiyle tamamla.
+
+- [x] B.3.3.1 İlk iki parametrik rotor akım kaynağı ekranla doğrulandı.
+- [ ] B.3.3.2 Kalan 46 kaynağı tamamla ve işaretleri kontrol et.
