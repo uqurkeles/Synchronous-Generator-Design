@@ -219,3 +219,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.4.1.2.1 İlk Mag_B ve Rotor_Yoke Mag_H grafikleri alındı.
 - [ ] B.4.1.2.2 Boyunduruk H>5000 A/m bölgesini ve maksimum konumunu doğrula; sonra malzeme duyarlılığı ve Br.
+
+- [x] B.4.1.2.2 H yoğunlaşması kutup kökü köşelerinde görsel olarak tespit edildi; maksimum koordinatı/alan oranı ve malzeme duyarlılığı açık.
+- [ ] B.4.1.2.3 Flux_Lines / B_Vector ve ardından signed Br dağılımı.
