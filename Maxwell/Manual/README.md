@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: 434 nesneli geometri arşivli; malzeme atamaları ekranla doğrulandı. B.3.2 için 372.857143 mm etkili derinlik seçildi, GUI girişi bekleniyor. Malzemeli AEDT checkpoint henüz push edilmedi.
+Güncelleme: 9 Aralık 2026. Durum: aktif geometri ve malzemeler doğrulandı, Model Depth 372.857143 mm GUI girişi doğrulandı; B.3.3 ilk rotor uyartım çifti bekleniyor. Yeni native AEDT checkpoint henüz push edilmedi.
 
 ## Amaç
 
@@ -203,4 +203,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 9 Aralık: Rotor_Yoke dökme çelik ataması ve 408 copper nesnesi doğrulandı. Eşdeğer sargı ve gerçek bakır kesiti ayrımı B.3 notlarına eklendi. Ayrı malzeme doğrulaması/solver kontrolü açık.
 
-- [ ] B.3.2 Model Depth=372.857143 mm gir ve doğrula; [gerekçe](B03_Malzeme_ve_Sinir_Kosullari.md#b32--model-depth-eksenel-model-derinliği).
+- [x] B.3.2 Model Depth=372.857143 mm gir ve doğrula; [gerekçe](B03_Malzeme_ve_Sinir_Kosullari.md#b32--model-depth-eksenel-model-derinliği).
+
+- [ ] B.3.3 İlk +Y kutbunda ±5848.49038 A kesit akımını doğrula; sonra 48 rotor bölgesini N–S dizilimiyle tamamla.
