@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: B.3.5 mesh/setup ekranla doğrulandı, Validation 7/7 PASS. B.4.1 ilk magnetostatik çözüm bekliyor. Native malzemeli AEDT checkpoint henüz doğrulanmadı.
+Güncelleme: 9 Aralık 2026. Durum: ilk magnetostatik çözüm 3 pass, 109242 üçgen, Energy Error %0.13554, Delta Energy %0.16749 ile yakınsadı. Cast steel B-H uyarısı açık; alan haritaları ve fiziksel doğrulama sırada. Native AEDT checkpoint bekliyor.
 
 ## Amaç
 
@@ -214,4 +214,5 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.3.5 Yerel mesh, Setup_NoLoad ve Validation Check 7/7 PASS.
 
-- [ ] B.4.1 İlk çözüm, yakınsama ve alan dağılımı: [analiz notları](B04_Analiz.md).
+- [x] B.4.1.1 İlk çözüm ve global yakınsama (cast steel B-H uyarısı açık).
+- [ ] B.4.1.2 Mag_B, Rotor_Yoke Mag_H, kutup polaritesi ve hava aralığı Br: [analiz notları](B04_Analiz.md).

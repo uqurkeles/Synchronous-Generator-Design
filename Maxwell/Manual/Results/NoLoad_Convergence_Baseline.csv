@@ -1,0 +1,4 @@
+pass,triangles,total_energy_J,energy_error_percent,delta_energy_percent
+1,63764,16717,0.4465,
+2,84032,16765,0.26104,0.2845
+3,109242,16793,0.13554,0.16749
