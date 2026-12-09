@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: B.2 aktif geometri 790103a ile arşivli; stator ve kutup malzemesi tanımları doğrulandı, boyunduruk ataması ve 408 bakır sargı bölgesi bekliyor.
+Güncelleme: 9 Aralık 2026. Durum: 434 nesneli aktif geometri 790103a ile arşivli; demir malzeme grupları ve 408 bakır sargı bölgesi ataması ekranla doğrulandı. B.3.2 model derinliği sırada; yeni AEDT checkpoint henüz push edilmedi.
 
 ## Amaç
 
@@ -200,3 +200,5 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 9 Aralık: SG_Pole_Steel doğrulama yeşil tik; sıradaki SG_Rotor_Cast_Steel. [B.3 ders notları](B03_Malzeme_ve_Sinir_Kosullari.md).
 
 - [ ] B.3.1.4 Demir atamaları doğrulandıktan sonra 408 sargı bölgesine copper ata, 434 toplam nesneyi koru.
+
+9 Aralık: Rotor_Yoke dökme çelik ataması ve 408 copper nesnesi doğrulandı. Eşdeğer sargı ve gerçek bakır kesiti ayrımı B.3 notlarına eklendi. Ayrı malzeme doğrulaması/solver kontrolü açık.
