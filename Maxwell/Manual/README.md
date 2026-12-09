@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: 48 rotor uyartım adı, vacuum Region ve Outer_Balloon ekranla doğrulandı; gerçek kaynak özellikleri ve dış kenarlar ayrıca kontrol edilecek. B.3.5 mesh/setup bekliyor.
+Güncelleme: 9 Aralık 2026. Durum: B.3.5 mesh/setup ekranla doğrulandı, Validation 7/7 PASS. B.4.1 ilk magnetostatik çözüm bekliyor. Native malzemeli AEDT checkpoint henüz doğrulanmadı.
 
 ## Amaç
 
@@ -212,4 +212,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.3.4 Region ve Outer_Balloon oluşturuldu; sayısal offset ve kenar ataması ayrıca kontrol edilecek.
 
-- [ ] B.3.5 Yerel mesh, Setup_NoLoad, Validation Check ve ilk çözüm.
+- [x] B.3.5 Yerel mesh, Setup_NoLoad ve Validation Check 7/7 PASS.
+
+- [ ] B.4.1 İlk çözüm, yakınsama ve alan dağılımı: [analiz notları](B04_Analiz.md).

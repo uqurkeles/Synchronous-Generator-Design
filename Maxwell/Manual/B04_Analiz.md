@@ -1,0 +1,9 @@
+# B.4 — Magnetostatic analiz ve sonuçlar
+
+## B.4.1 — İlk boşta alan çözümü
+
+9 Aralık 2026: B.3.5 Validation 7/7 PASS. 360 derece, 24 kutup, 180 oluk, 435 beklenen nesne, 372.857143 mm model depth, If=56.78146 A, her rotor bobin kenarında işaretli 5848.49038 A, stator uyartımı yok. Rotor sabit. Magnetostatic denklemler curl H=J, div B=0; B-H nonlinear malzemeler. Bu çözüm gerilim zaman dalga şeklini doğrudan hesaplamaz.
+
+Ctrl+S; Analysis > Setup_NoLoad sağ tık > Analyze. Message Manager ve Progress izle. Dökme çelik son B-H eğimi 6e-5 H/m olduğundan ekstrapolasyon uyarısı beklenebilir; uyarıyı sakla, hata varsa çözümü incele. Setup_NoLoad sağ tık > Convergence; son pass, mesh elemanları, Energy Error ve Delta Energy (%) ve hedef yakınsama durumu kaydedilecek. Max pass'e ulaşma yakınsama garantisi değildir. Mesh Statistics ayrıca kaydedilecek. Çözüm varsa Object modunda tüm model sheet'lerini seç, Maxwell 2D > Fields > Fields > B > Mag_B (veya Field Overlays sağ tık), Setup_NoLoad : LastAdaptive; T biriminde ilk dağılımı göster. Önce otomatik renk ölçeği ve tüm makine, sonra hava aralığına yakınlaştır. Mag_B büyüklüğü N/S işaretini göstermez; B_Vector veya radyal Br daha sonra. Dökme çelik Mag_H ve 5000 A/m veri sınırı, demir doyumu, mesh ve Br temel bileşeni r=1258 mm sonraki kontroller. Gerçek sonuç henüz yok. Native AEDT kullanıcıya ait, değiştirilmedi.
+
+Kaynaklar: https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Maxwell/AnalysisParameters.htm ; https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/Subsystems/Maxwell/Content/ReportsandPostProc/ViewingConvergenceData.htm ; https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Maxwell/PlottingStandardFieldQuantities.htm .
