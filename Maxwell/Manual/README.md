@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: 434 nesne doğrulandı, B.2 aktif geometri tamamlandı; B.3.1 stator malzeme tanımı bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: 434 nesne doğrulandı, B.2 aktif geometri tamamlandı ve native AEDT 790103a commit'i ile arşivlendi; B.3.1 stator malzeme tanımı bekleniyor.
 
 ## Amaç
 
@@ -187,3 +187,7 @@ Yalnız Stator_Coil_Deep ve Stator_Coil_Bore seç; Edit > Duplicate > Around Axi
 ### B.2.5.2 — Tam aktif geometri envanter doğrulaması (9 Aralık 2026)
 
 Ekranda '434 objects are selected'. Beklenen 1 stator, 1 rotor boyunduruğu, 24 kutup, 48 rotor ve 360 stator sargı bölgesi envanteriyle uyumlu; B.2 aktif geometri görsel/adet/örnek alan kontrolleri tamamlandı. Tüm kopyalar için örtüşme ve min. aralık kontrolü, Maxwell Validation, native AEDT arşivleme henüz yapılmadı. Malzemeler vacuum, yıldız işareti nedeniyle Ctrl+S önerildi. Sonraki [B.3 malzeme ve sınır koşulları](B03_Malzeme_ve_Sinir_Kosullari.md).
+
+### Native geometri sürümü — 9 Aralık 2026
+
+Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekledi; git pull --ff-only başarılı oldu. [790103a](https://github.com/uqurkeles/Synchronous-Generator-Design/commit/790103aa4e51374632ec423c2d1040309c1e1461) ile yedi dosya main'e gönderildi; kullanıcı git status -sb çıktısı temiz. GitHub dizininde [SG_Maxwell_Manual.aedt](SG_Maxwell_Manual.aedt) 2201658 byte olarak ayrıca doğrulandı. Bu sürüm nominal aktif geometrinin arşividir; AEDT yeniden açılışı veya solver doğrulaması burada yapılmadı. Native AEDT/DWG dosyalarının sahibi kullanıcıdır; sohbetler bunların üzerine yazmayacak. Sonraki kilometre taşlarında kaydet/kapat, yalnız ilgili native dosyaları stage ve commit et, uzak değişiklik varsa fetch ve kontrollü entegrasyon, ardından push. Force push ve git add . kullanılmaz. Eski kayıtlardaki 'native AEDT arşivlenmedi' ifadeleri tarihsel durumdur. B.3.1 malzeme verisi zaten yerel depoya alınmıştır.
