@@ -227,4 +227,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 - [ ] B_Vector ile N/S polaritesi, ardından signed Br.
 
 - [x] B.4.1.4 Airgap Br CSV analyzed: B1=1.033249 T, estimated no-load LL fundamental=7106.35 V; FEMM baseline difference -0.2281%.
-- [ ] Preserve baseline and run 50 A OCC test; material/mesh sensitivity remains open.
+- [x] OCC sweep 0–80 A and baseline analyzed; 6.3 kV no-load target interpolated at 47.59 A; material/mesh sensitivity remains open.
+
+- [x] 9 Aralık kapanışı: magnetostatik OCC tamamlandı; transient ve optimizasyon ertelendi. Native AEDT ve ham CSV kullanıcı tarafından arşivlenecek.

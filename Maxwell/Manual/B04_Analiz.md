@@ -69,3 +69,24 @@ Ekranda Named Expressions altında B_radial = ScalarX(ToCylindrical(<Bx,By,0>,..
 Kullanıcı Br_Airgap_NoLoad.csv ve rapor ekranını gönderdi. CSV 3601 satır veri, Distance [meter], B_radial []; fiziksel birim B için T (calculator etiketi boş). s=0..7.904247 m, eşit adım 0.00219562416666667 m; ilk/son Br=0.538480608998678 T. FFT için son tekrar çıkarıldı (N=3600), tek taraflı genlik 2|FFT|/N, DC ve Nyquist yarım ağırlık. 24 işaret değişimi; 12 uzaysal mekanik periyot. Br min=-1.19093560215515 T, max=1.20757927946434 T, mean=0.000321500563206411 T, RMS=0.752637585760626 T. B1=1.0332493733898773 T peak (mekanik order 12), B1 RMS=0.730617638580733 T. Temel dışı AC RMS/temel RMS=%24.73584 (uzaysal alan THD; gerilim THD değil). Elektriksel 14/16 ve 29/31 harmonikleri 15 oluk/elektriksel periyot nedeniyle oluk geçirgenlik yan bantlarıyla uyumlu. [Seçili harmonikler](Results/Br_Airgap_NoLoad_Harmonics.csv). Ham CSV kullanıcıda; bu commit yalnız türetilmiş sonuçları içerir.
 
 Boduroğlu (41), (45) ve rapor FEM-001.4 ile ortak nominal tau_p=0.330 m, Li=0.372857143 m, wa=180*8/(3*2)=240 seri tur/kol, xi_a1=0.951436445, f=50 Hz, Y. Phi1=(2/pi)*tau_p*Li*B1=0.0809359895506478 Wb; E_phase=4.44*f*wa*xi_a1*Phi1=4102.850385 V RMS; U_LL1=sqrt(3)*E_phase=7106.345323 V RMS. 6300 V hedefe göre +12.799132%. Ölçüm yarıçapı üzerinden tam geometrik tau=pi*1.258/12=0.3293436 m kullanılırsa Phi1=0.080775007831 Wb, yaklaşık 7092.21 V; karşılaştırmada nominal 330 mm tanımı korundu. Analitik B1=0.9160083 T, FEMM baseline=1.035611628 T, Maxwell B1=1.033249373 T; Maxwell-FEMM farkı=-0.228102%. Analitik fark iki FEM modelinde de benzer; bağımsız fiziksel doğrulama değil (ortak malzeme/geometri/model varsayımları). Cast steel uyarısı, yerel mesh duyarlılığı, etkin derinlik ve gerçek faz bağlantıları açık. EMK temel harmonik tahmini; transient terminal gerilimi değil. If=56.78146 A baseline. Doğrusal orantı ile 6300 V için kaba If=50.33856 A; doygunluk nedeniyle gerçek OCC ölçümü gerekir. Sonraki adım baseline AEDT/CSV koru, ayrı If=50 A çözümü ile aynı Br raporunu çıkar, sonra OCC/mesh/malzeme duyarlılığı. Native AEDT değiştirilmedi.
+
+### B.4.1.7 — OCC (Open Circuit Characteristic), 9 Aralık 2026
+
+Optimetrics > Add > Parametric, OCC_Sweep: field_current 0–80 A, 10 A step, Setup_NoLoad. Save Fields And Mesh ve Copy geometrically equivalent meshes açık; continue adaptive passes seçildi. Ekran günlüğü 21:49:34–22:09:12 arası 9 varyasyonun tamamlandığını gösterdi; SG_Rotor_Cast_Steel B-H uyarısı devam etti. Results > Create Fields Report > Rectangular Plot; LastAdaptive, Airgap_Probe, 3601 points, Distance, Calculator Expressions > B_radial, Families > field_current=All, Br_Airgap_OCC.csv. Kullanıcı CSV'sinde 10 çalışma noktası (9 tarama + 56.78146 A nominal), 36010 veri satırı; eksik değer yok, her grupta 3601 örnek, 0–7.904247 m, eşit aralık ve aynı ilk/son B. Her grupta son nokta çıkarılıp N=3600 FFT uygulanmıştır; B1=2|FFT[12]|/3600. CSV'de B birim etiketi boş; fiziksel B birimi Tesla kabul edildi. Phi1=(2/pi)*0.330*0.372857143*B1; E_LL1=sqrt(3)*4.44*50*240*0.951436445*Phi1. Önceki analitik nominal kutup taksimatı ve efektif derinlik korundu.
+
+![OCC](Figures/b04-occ.svg)
+
+| If (A) | B1 (T, peak) | Phi1 (mWb) | E_LL1 (V RMS) |
+|---:|---:|---:|---:|
+| 0 | 0.000000 | 0.000 | 0.00 |
+| 10 | 0.197893 | 15.501 | 1361.04 |
+| 20 | 0.399601 | 31.301 | 2748.32 |
+| 30 | 0.601083 | 47.084 | 4134.05 |
+| 40 | 0.794395 | 62.226 | 5463.58 |
+| 50 | 0.954633 | 74.778 | 6565.65 |
+| 56.78146 | 1.033249 | 80.936 | 7106.35 |
+| 60 | 1.059467 | 82.990 | 7286.66 |
+| 70 | 1.129971 | 88.512 | 7771.56 |
+| 80 | 1.177511 | 92.236 | 8098.53 |
+
+6300 V, 40 ve 50 A arasında; doğrusal yerel interpolasyon If=40+(6300-5463.583776)/(6565.645103-5463.583776)*10=47.589562 A. Analitik 56.78146 A referansından %16.19 daha düşük. 20–30 A sekant eğimi 138.57 V/A, 40–50 A 110.21 V/A, 70–80 A 32.70 V/A: doyumla artımsal geçirgenlik ve gerilim kazancı düşüyor. 0 A sonucu sıfır, remanans/histerezis modellenmedi. 56.78146 A önceki referans çözüm ve diğer 9 noktanın mesh geçmişleri farklı olabilir; her varyasyonun yakınsama tablosu ayrıca incelenmedi. 47.59 A yeni çözüm değil, interpolasyon; 6.3 kV boşta temel hat EMK tahmini, nominal yükte uyartım değil. 80 A termik olarak doğrulanmadı. B-H ekstrapolasyon uyarısı, yerel mesh duyarlılığı ve stator gerçek faz bağlantıları açık. Bu aşama bugünkü Maxwell Manual kapanış noktası; transient, optimizasyon, ileri doğrulama ertelendi. Kullanıcı native AEDT ve ham CSV'yi kendisi kaydedip push edecek; bu commit yalnız türetilmiş sonuç ve dokümantasyon içerir.
