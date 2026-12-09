@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: stator/rotor demir ve rotor sargı geometrisi, 74 nesne adedi doğrulandı; B.2.5 ilk stator sargı çifti bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: 74 nesne ve ilk stator sargı çifti alan/topoloji ile doğrulandı; B.2.5.2 stator sargılarının çevresel çoğaltılması bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -40,7 +40,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.3.4 ilk kutbu birleştir ve çevresel çoğaltmayı görsel olarak kontrol et (toplam adet ayrıca doğrulanacak).
 - [x] B.2.4.1 ilk rotor bobininin iki sargı bölgesini oluştur ve alan/topoloji kontrolü yap.
 - [x] B.2.4.2 iki sargı bölgesini çoğalt ve toplam 74 nesneyi kontrol et.
-- [ ] B.2.5 ilk olukta Deep ve Bore eşdeğer bobin kenarlarını oluştur ve alanlarını doğrula.
+- [x] B.2.5.1 ilk olukta Deep ve Bore eşdeğer bobin kenarlarını oluştur ve alanlarını doğrula.
+- [ ] B.2.5.2 iki sargı bölgesini 180 oluğa çoğalt, toplam 434 nesneyi doğrula.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -173,3 +174,11 @@ Yalnız Field_Coil_L ve Field_Coil_R birlikte seçilir. Edit > Duplicate > Aroun
 ### B.2.4.2 — Rotor sargıları adet doğrulaması (9 Aralık 2026)
 
 Ekran görüntüsünde durum çubuğu '74 objects are selected' gösteriyor. Tam çevresel geometri ve Rotor_Pole_23 görünümüyle birlikte beklenen 1 stator + 1 boyunduruk + 24 kutup + 48 sargı bölgesi envanteriyle uyumlu. Toplam nesne adedi PASS; her kopyanın alanı ve örtüşmesizliği ayrı ayrı ölçülmedi. B.2.4 geometrik aşaması tamamlandı. Native AEDT arşivlenmedi; proje yıldız işareti nedeniyle Ctrl+S önerildi. Excitation ve malzeme henüz atanmadı.
+
+### B.2.5.1 — İlk stator sargı çifti doğrulaması (9 Aralık 2026)
+
+Kullanıcı ekranlarında stator_turns=8, coil_pitch=7, parallel_paths=2, stator_coil_w=11.76mm, stator_coil_h=30.24mm, stator_bottom_clear=2.9mm, stator_layer_gap=8.8mm, stator_deep_y=1332.36mm, stator_bore_y=1293.32mm doğru. Measure Data: Stator_Coil_Deep ve Stator_Coil_Bore ayrı ayrı 355.6224 mm² (11.76×30.24), Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=4, CoEdges=4, Vertices=4. İlk çift +Y referans oluğunda görsel olarak doğru konumda; gerçek kenar mesafeleri ve örtüşmesizlik ayrıca ölçülmedi. Sarım sayısı/bağlantılar henüz excitation olarak atanmadı; malzeme vacuum. Native AEDT arşivlenmedi.
+
+### B.2.5.2 — Stator sargılarının çevresel çoğaltılması
+
+Yalnız Stator_Coil_Deep ve Stator_Coil_Bore seç; Edit > Duplicate > Around Axis, Global Z, Angle=2deg, Total Number=180 (orijinal dahil), Attach To Original Object kapalı. İki nesne birlikte çoğaltılarak 360 ayrı sargı bölgesi elde edilir. Fit All, Object seçim modu, Ctrl+A: beklenen toplam 74+360=434 nesne. Stator sargı bölgeleri toplam alanı 360×355.6224=128024.064 mm²; gerçek çıplak bakır kesitlerinin toplamı 360×240=86400 mm². Bu toplamlar eksenel uç bağlantılarını veya hacmi içermez. Bir örnek kopyanın alanı ve yakın görünümde oluk yerleşimi kontrol edilir, seçim kaldırılır, Ctrl+S. Henüz çoğaltma doğrulanmadı. Sonraki B.3 aşamasında model derinliği, uygun B-H malzemeleri, sargı uyartımı, çözüm bölgesi ve sınırlar tanımlanacak. İlk boşta magnetostatik analizde stator akımı sıfır; tam faz bağlantı haritası transient/ yük analizi öncesinde doğrulanacak. Geometrik doğrulama elektromanyetik doğrulama değildir.
