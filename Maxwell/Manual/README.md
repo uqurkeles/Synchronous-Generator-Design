@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: ilk iki rotor uyartımı doğrulandı; kalan 46 uyartım betiğinin sonucu bekleniyor. B.3.4 Region ve Balloon sınır prosedürü hazır, uygulama doğrulanmadı.
+Güncelleme: 9 Aralık 2026. Durum: 48 rotor uyartım adı, vacuum Region ve Outer_Balloon ekranla doğrulandı; gerçek kaynak özellikleri ve dış kenarlar ayrıca kontrol edilecek. B.3.5 mesh/setup bekliyor.
 
 ## Amaç
 
@@ -208,6 +208,8 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 - [ ] B.3.3 İlk +Y kutbunda ±5848.49038 A kesit akımını doğrula; sonra 48 rotor bölgesini N–S dizilimiyle tamamla.
 
 - [x] B.3.3.1 İlk iki parametrik rotor akım kaynağı ekranla doğrulandı.
-- [ ] B.3.3.2 Kalan 46 kaynağı tamamla ve işaretleri kontrol et.
+- [x] B.3.3.2 48 kaynak ismi ve işaret isim dizilimi ekranla doğrulandı (özellikler ayrıca kontrol edilecek).
 
-- [ ] B.3.4 Region (500 mm dış offset) ve Outer_Balloon sınırını oluştur; 435 nesne ve 48 Current kaynağı kontrol et.
+- [x] B.3.4 Region ve Outer_Balloon oluşturuldu; sayısal offset ve kenar ataması ayrıca kontrol edilecek.
+
+- [ ] B.3.5 Yerel mesh, Setup_NoLoad, Validation Check ve ilk çözüm.
