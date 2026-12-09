@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: 434 nesne doğrulandı, B.2 aktif geometri tamamlandı ve native AEDT 790103a commit'i ile arşivlendi; B.3.1 stator malzeme tanımı bekleniyor.
+Güncelleme: 9 Aralık 2026. Durum: B.2 aktif geometri 790103a ile arşivli; SG_Stator_Steel ataması doğrulandı, B.3.1.2 rotor kutup malzemesi bekleniyor.
 
 ## Amaç
 
@@ -42,7 +42,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.4.2 iki sargı bölgesini çoğalt ve toplam 74 nesneyi kontrol et.
 - [x] B.2.5.1 ilk olukta Deep ve Bore eşdeğer bobin kenarlarını oluştur ve alanlarını doğrula.
 - [x] B.2.5.2 iki sargı bölgesini 180 oluğa çoğalt, toplam 434 nesneyi doğrula.
-- [ ] B.3.1 SG_Stator_Steel nonlinear B-H ve laminasyon tanımını oluştur, doğrula ve ata.
+- [x] B.3.1.1 SG_Stator_Steel nonlinear B-H ve laminasyon tanımı, statora atama (ayrı Validate sonucu görülmedi).
+- [ ] B.3.1.2 SG_Pole_Steel klonla, SF=0.96, 24 kutba ata.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -191,3 +192,5 @@ Ekranda '434 objects are selected'. Beklenen 1 stator, 1 rotor boyunduruğu, 24 
 ### Native geometri sürümü — 9 Aralık 2026
 
 Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekledi; git pull --ff-only başarılı oldu. [790103a](https://github.com/uqurkeles/Synchronous-Generator-Design/commit/790103aa4e51374632ec423c2d1040309c1e1461) ile yedi dosya main'e gönderildi; kullanıcı git status -sb çıktısı temiz. GitHub dizininde [SG_Maxwell_Manual.aedt](SG_Maxwell_Manual.aedt) 2201658 byte olarak ayrıca doğrulandı. Bu sürüm nominal aktif geometrinin arşividir; AEDT yeniden açılışı veya solver doğrulaması burada yapılmadı. Native AEDT/DWG dosyalarının sahibi kullanıcıdır; sohbetler bunların üzerine yazmayacak. Sonraki kilometre taşlarında kaydet/kapat, yalnız ilgili native dosyaları stage ve commit et, uzak değişiklik varsa fetch ve kontrollü entegrasyon, ardından push. Force push ve git add . kullanılmaz. Eski kayıtlardaki 'native AEDT arşivlenmedi' ifadeleri tarihsel durumdur. B.3.1 malzeme verisi zaten yerel depoya alınmıştır.
+
+9 Aralık: SG_Stator_Steel ataması ekranla doğrulandı. Sıradaki: SG_Pole_Steel klonlama ve 24 kutba atama. [B.3 ders notları](B03_Malzeme_ve_Sinir_Kosullari.md).
