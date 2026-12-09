@@ -8162,7 +8162,7 @@ Stator ve kutuplar için doğrusal olmayan B–H eğrilerini ve sırasıyla 0,91
 
 ### Eşdeğer eksenel derinlik ve rotor uyartımı
 
-Altı radyal soğutma kanalı bulunan 390 mm fiziksel uzunluk için net demir boyu 330 mm'dir. Analitik A.d bölümündeki kanal düzeltmesi her 10 mm kanal için 2,857143 mm'dir:
+Altı radyal soğutma kanalı bulunan 390 mm brüt stator uzunluğunda kanallar hariç paket boyu 330 mm'dir. 0,91 paketleme katsayısıyla net demir boyu 300,3 mm olur. Boduroğlu (27)–(30) ve analitik A.d bölümündeki kanal saçaklanması yaklaşımıyla her 10 mm kanalın etkili manyetik boy kaybı 2,857143 mm'dir:
 
 $$
 b_{\mathrm{eff}}=\frac{10}{1+5\cdot5/10}=2{,}857143\ \mathrm{mm}
