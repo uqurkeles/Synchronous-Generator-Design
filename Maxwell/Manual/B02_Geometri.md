@@ -111,3 +111,29 @@ $$
 5. Measure > Object ile yalnız Rotor_Yoke alanını kontrol et. Beklenen analitik alan pi*(1058.5²−953.5²) = 663692.864 mm². Tek rotor halkası ve stator nesnesi kalmalı. Ctrl+S.
 
 Bu iç açıklık ileride göbek/mil yapısı için ayrılan bölgedir; 1907 mm doğrudan gerçek mil çapı olarak yorumlanmamalı. Şu an ek mekanik göbek/mil çizilmiyor. Malzemeler geçici vacuum. Rotor boyunduruğu ve sonraki kutup geometrisi henüz kullanıcı ekran görüntüsüyle doğrulanmadı.
+
+### B.2.3.1 — Rotor boyunduruğu doğrulaması (9 Aralık)
+
+PASS: kullanıcı değişken ekranında pole_h=197mm, ryoke_h=105mm, Rry_o=1058.5mm, Rry_i=953.5mm ve slot_angle=2deg doğru. Measure Data Rotor_Yoke=663692.864 mm²; analitik pi*(1058.5²−953.5²)=663692.86399738 mm². Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=2, CoEdges=2. Stator_Core korunmuş. Native AEDT depoda yok; yıldız işareti nedeniyle Ctrl+S önerildi.
+
+### B.2.3.2 — Kutup gövdesi (Pole Core)
+
+DC uyarma bobini (103 sarım/kutup) kutup gövdesini çevreler. Gövde akıyı boyunduruktan pabuca taşır. Genişliği doyum ve bobin yerleşimini belirler. Analitik kaynakta genişlik 171.5 mm, pabuç yüksekliği 39.4 mm, toplam kutup yüksekliği 197 mm. Nominal gövde yüksekliği 157.6 mm, +Y referansında gövde üst sınırı 1216.1 mm.
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| pole_core_w | 171.5 | mm | Pole Core Width |
+| pole_shoe_h | 39.4 | mm | Pole Shoe Height |
+| pole_core_h | pole_h-pole_shoe_h | boş | Pole Core Height |
+| pole_core_top | Rr_o-pole_shoe_h | boş | Pole Core Top Position |
+| pole_root_overlap | 5 | mm | Pole Root Drawing Overlap |
+
+Kutup kökünün düz alt kenarı yalnız geçici oluşturulur. Boyunduruk yarıçapı 1058.5 mm, yarı gövde genişliği 85.75 mm. Çemberin yan kenarlardaki Y koordinatı sqrt(1058.5²−85.75²)=1055.020942 mm. 5 mm çizim payıyla alt kenar 1053.5 mm olur, yani her iki köşede de boyunduruğa taşar. Bu pay fiziksel boşluk veya ek kutup yüksekliği değildir. Geometri değişirse bu taşma tekrar kontrol edilmeli.
+
+![Kutup kökü çizim ve kesme geometrisi](Figures/b02-pole-core.svg)
+
+Draw > Rectangle. Name=Pole_Core, Global XY, Axis=Z. Position=(-pole_core_w/2,Rry_o-pole_root_overlap,0mm), XSize=pole_core_w, YSize=pole_core_h+pole_root_overlap. Beklenen başlangıç (-85.75,1053.5,0) mm; boyut 171.5×162.6 mm; üst sınır 1216.1 mm. İlk dikdörtgen alanı 27885.900 mm².
+
+Kutup gövdesi ve boyunduruk farklı malzeme bölgeleri olarak korunacaktır. Yalnız Pole_Core ve Rotor_Yoke seç; Modeler > Boolean > Subtract: Blank=Pole_Core, Tool=Rotor_Yoke, Clone tool objects before operation AÇIK. Böylece boyunduruk silinmeden kutup gövdesindeki kesişen alan çıkarılır. Gövde kökü boyunduruk dış çemberiyle temas eder, örtüşmez. Trim sonrası beklenen alan 27227.155 mm². Ölçüm ve nesne kontrolü yapılacak. Pabuç daha sonra gövdeye birleştirilecek; boyunduruk ayrı kalacak. İlk kutup +Y seçildi; CAD kodunun sıfır açısı +X olsa da 90° altı kutup adımı ve 45 oluk adımı olduğundan tam 360° geometrinin konum kümesi eşdeğerdir. Sargı faz sırası ve elektriksel referans ileride ayrıca doğrulanmalı.
+
+[ANSYS 2026 R1 Subtract](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Modeler/SubtractingObjects.htm). Henüz kutup gövdesi çizimi veya kırpma doğrulanmadı.

@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: B.2.1–B.2.2 stator demir geometrisi alan ve topoloji ile doğrulandı; B.2.3.1 rotor boyunduruğu uygulaması bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: stator ve rotor boyunduruğu alan/topoloji ile doğrulandı; B.2.3.2 ilk kutup gövdesi bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -34,7 +34,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.1 tasarım değişkenlerini gir ve kontrol et.
 - [x] B.2.1 iki daire ve Boolean Subtract ile Stator_Core halkası görsel olarak doğrulandı.
 - [x] B.2.2 ilk kesici, 180 adet çevresel çoğaltma, Subtract ve stator alan/topoloji doğrulaması.
-- [ ] B.2.3.1 rotor boyunduruğu değişkenlerini gir ve halka geometrisini doğrula.
+- [x] B.2.3.1 rotor boyunduruğu değişkenleri ve halka alan/topoloji doğrulaması.
+- [ ] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -107,3 +108,9 @@ Beklenen analitik alan kontrolü: oluksuz halka 1848010.46 mm²; tek oluğun ç�
 PASS: Maxwell Measure Data alanı 1507775.762 mm², analitik referans 1507775.761766632 mm². Mutlak fark 0.000233368 mm², bağıl fark yaklaşık 1.5478e-8 %. Gösterilen 0.001 mm² hassasiyetinde eşleşir. Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=721, CoEdges=721, Vertices=720. Her açık oluk üç düz kenar ve iki ağız/iki taban köşesi, oluklar arasında bir iç daire yayı; 180×4=720 köşe, 180×4+1=721 kenar (tek dış çember). Sonuç tek Stator_Core sheet ve iki Subtract geçmişi. Malzeme hâlâ vacuum; bu yalnız geometrik doğrulamadır. Native AEDT arşivlenmedi; ekran görüntüsünde kaydedilmemiş değişiklik işareti var. Ctrl+S yapılmalı.
 
 Sıradaki adım: B.2.3.1 Rotor_Yoke halkası. pole_h=197mm, ryoke_h=105mm, Rry_o=Rr_o-pole_h, Rry_i=Rry_o-ryoke_h. [Geometri ders notları](B02_Geometri.md).
+
+### B.2.3.1 — Rotor boyunduruğu doğrulaması (9 Aralık)
+
+PASS: kullanıcı değişken ekranında pole_h=197mm, ryoke_h=105mm, Rry_o=1058.5mm, Rry_i=953.5mm ve slot_angle=2deg doğru. Measure Data Rotor_Yoke=663692.864 mm²; analitik pi*(1058.5²−953.5²)=663692.86399738 mm². Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=2, Edges=2, CoEdges=2. Stator_Core korunmuş. Native AEDT depoda yok; yıldız işareti nedeniyle Ctrl+S önerildi.
+
+Sıradaki adım: B.2.3.2 Pole_Core, +Y referansı, parametrik dikdörtgen ve boyunduruğu koruyarak Subtract. [Geometri ders notları](B02_Geometri.md).
