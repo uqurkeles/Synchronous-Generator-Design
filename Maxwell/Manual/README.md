@@ -125,3 +125,7 @@ Sıradaki adım: B.2.3.3 Equation Based Curve ile pabuç profili, henüz geometr
 ### B.2.3.3 — Equation Based Curve ilk deneme (9 Aralık)
 
 Kullanıcı ekranında pole_pitch_ref=330mm, pole_cover=0.75, pole_half_arc=123.75mm doğru. Equation Based Curve penceresinde 'You need to input an equation' hatası görülüyor; modal pencere diğer alanları kapattığı için kesin neden bilinmiyor. Önceki PI yazımı Maxwell dokümantasyonundaki küçük harfli pi ile değiştirilecek. X/Y ifadeleri ayrı alanlara, Z(_t)=0, Start_t=-1, End_t=1, Points=33 girilecek; gerekirse ... Edit Equation ile onaylanacak. Hata devam ederse yalnız sayısal eşdeğer ifadeler ile teşhis yapılacak. 2026 R1 yardımında birim dönüşümü uyarısı olduğundan merkez (0,1255.5) mm ve uçlar (±122.270641,1241.427565) mm ölçülmeden eğri kabul edilmeyecek. Sayısal test parametrik model yerine kalıcı çözüm değildir. Profil henüz oluşmadı. Kaynaklar: https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/Subsystems/Maxwell/Content/DefininganExpression.htm ve https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/Maxwell/Content/Modeler/DrawinganEquationBasedCurve.htm .
+
+### B.2.3.3 — Eğri görsel kontrolü (9 Aralık)
+
+Z(_t)=0 girildiğinde hata kalktı (kullanıcı bildirimi). EquationCurve Lines altında görsel olarak oluştu. Koordinat ölçümü, kapatma polyline, Unite ve Cover Lines bekliyor. [Geometri notları](B02_Geometri.md). Native AEDT arşivlenmedi.
