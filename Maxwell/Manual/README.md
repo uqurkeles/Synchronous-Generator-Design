@@ -225,3 +225,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] Flux_Lines_NoLoad grafiği ekranla doğrulandı, Az max 0.122 Wb/m.
 - [ ] B_Vector ile N/S polaritesi, ardından signed Br.
+
+- [x] B.4.1.4 Airgap Br CSV analyzed: B1=1.033249 T, estimated no-load LL fundamental=7106.35 V; FEMM baseline difference -0.2281%.
+- [ ] Preserve baseline and run 50 A OCC test; material/mesh sensitivity remains open.

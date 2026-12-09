@@ -1,0 +1,32 @@
+{
+  "source": "user-exported Br_Airgap_NoLoad.csv, derived values; raw CSV not included",
+  "samples": 3601,
+  "fft_samples": 3600,
+  "circumference_m": 7.904247,
+  "field_current_A": 56.78146,
+  "zero_crossings": 24,
+  "Br_min_T": -1.19093560215515,
+  "Br_max_T": 1.20757927946434,
+  "Br_mean_T": 0.00032150056320641066,
+  "Br_rms_T": 0.7526375857606262,
+  "B1_peak_T": 1.0332493733898773,
+  "spatial_THD_percent": 24.735840729322128,
+  "pole_pitch_reference_m": 0.33,
+  "effective_length_m": 0.372857143,
+  "turns_series_per_phase_path": 240,
+  "winding_factor": 0.951436445,
+  "frequency_Hz": 50,
+  "phi1_Wb": 0.08093598955064779,
+  "E_phase_rms_V": 4102.8503850909265,
+  "E_LL1_rms_V": 7106.345322831018,
+  "error_vs_6300_percent": 12.799132108428868,
+  "B1_FEMM_baseline_T": 1.035611628,
+  "delta_vs_FEMM_percent": -0.22810236446308974,
+  "linear_field_current_guess_A": 50.33856106748984,
+  "limitations": [
+    "cast steel BH extrapolation",
+    "local mesh sensitivity not confirmed",
+    "analytical winding factor and effective depth assumed",
+    "not transient terminal voltage"
+  ]
+}
