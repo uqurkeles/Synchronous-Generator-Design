@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: Model Depth girişi ve ilk iki rotor uyartımı ekranla doğrulandı; kalan 46 uyartım için IronPython betiği hazır, henüz çalıştırılmadı.
+Güncelleme: 9 Aralık 2026. Durum: ilk iki rotor uyartımı doğrulandı; kalan 46 uyartım betiğinin sonucu bekleniyor. B.3.4 Region ve Balloon sınır prosedürü hazır, uygulama doğrulanmadı.
 
 ## Amaç
 
@@ -209,3 +209,5 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.3.3.1 İlk iki parametrik rotor akım kaynağı ekranla doğrulandı.
 - [ ] B.3.3.2 Kalan 46 kaynağı tamamla ve işaretleri kontrol et.
+
+- [ ] B.3.4 Region (500 mm dış offset) ve Outer_Balloon sınırını oluştur; 435 nesne ve 48 Current kaynağı kontrol et.
