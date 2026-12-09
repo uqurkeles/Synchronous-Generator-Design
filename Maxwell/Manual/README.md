@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: 434 nesneli aktif geometri 790103a ile arşivli; demir malzeme grupları ve 408 bakır sargı bölgesi ataması ekranla doğrulandı. B.3.2 model derinliği sırada; yeni AEDT checkpoint henüz push edilmedi.
+Güncelleme: 9 Aralık 2026. Durum: 434 nesneli geometri arşivli; malzeme atamaları ekranla doğrulandı. B.3.2 için 372.857143 mm etkili derinlik seçildi, GUI girişi bekleniyor. Malzemeli AEDT checkpoint henüz push edilmedi.
 
 ## Amaç
 
@@ -45,7 +45,7 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.3.1.1 SG_Stator_Steel nonlinear B-H ve laminasyon tanımı, statora atama (ayrı Validate sonucu görülmedi).
 - [x] B.3.1.2 SG_Pole_Steel tanımı ve Validate Material (görünen kutuplara atandı).
 - [ ] SG_Pole_Steel grubunda 24 kutbun tamamını kontrol et.
-- [ ] B.3.1.3 SG_Rotor_Cast_Steel tanımı ve Rotor_Yoke ataması.
+- [x] B.3.1.3 SG_Rotor_Cast_Steel tanımı ve Rotor_Yoke ataması (ayrı Validate ekranı yok).
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -199,6 +199,8 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 9 Aralık: SG_Pole_Steel doğrulama yeşil tik; sıradaki SG_Rotor_Cast_Steel. [B.3 ders notları](B03_Malzeme_ve_Sinir_Kosullari.md).
 
-- [ ] B.3.1.4 Demir atamaları doğrulandıktan sonra 408 sargı bölgesine copper ata, 434 toplam nesneyi koru.
+- [x] B.3.1.4 408 copper sargı nesnesi ekranla doğrulandı.
 
 9 Aralık: Rotor_Yoke dökme çelik ataması ve 408 copper nesnesi doğrulandı. Eşdeğer sargı ve gerçek bakır kesiti ayrımı B.3 notlarına eklendi. Ayrı malzeme doğrulaması/solver kontrolü açık.
+
+- [ ] B.3.2 Model Depth=372.857143 mm gir ve doğrula; [gerekçe](B03_Malzeme_ve_Sinir_Kosullari.md#b32--model-depth-eksenel-model-derinliği).
