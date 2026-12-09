@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: stator, rotor boyunduruğu ve ilk kutup gövdesi geometrik olarak doğrulandı; B.2.3.3 pabuç profili bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: stator, rotor boyunduruğu, ilk kutup gövdesi ve pabucu geometrik olarak doğrulandı; B.2.3.4 birleştirme ve çoğaltma bekliyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -36,7 +36,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.2 ilk kesici, 180 adet çevresel çoğaltma, Subtract ve stator alan/topoloji doğrulaması.
 - [x] B.2.3.1 rotor boyunduruğu değişkenleri ve halka alan/topoloji doğrulaması.
 - [x] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
-- [ ] B.2.3.3 ilk kutup pabucu profil eğrisi ve kapalı sheet.
+- [x] B.2.3.3 ilk kutup pabucu profil eğrisi, kapalı sheet, alan ve topoloji doğrulaması.
+- [ ] B.2.3.4 ilk kutbu birleştir, 24 kutbu çoğalt ve geometriyi kontrol et.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -145,3 +146,9 @@ Kullanıcı sayısal koordinat girişinde ilk Enter sonrasında çizime devam ed
 ### B.2.3.3 — Kapatma polylinesi oluştu (9 Aralık)
 
 Kullanıcı sayısal koordinat giriş yöntemiyle Polyline1 nesnesini oluşturduğunu bildirdi. Ekran görüntüsünde Lines altında EquationCurve1 ve Polyline1/CreatePolyline ile üç kenarlı U biçimi doğru konumda görünüyor. Polyline uçlarının hassas koordinatları ve değişkenlere bağlılığı ayrı Properties ölçümüyle doğrulanmadı; sayısal çizim tam parametrik kabul edilmeyecek. Sıradaki işlem: Ctrl+S, yalnız EquationCurve1 ve Polyline1 nesnelerini Ctrl ile seç, Modeler > Boolean > Unite, tek kapalı kontur oluşursa Modeler > Surface > Cover Lines, sheet adını Pole_Shoe yap. Hata varsa uç bağlantıları kontrol edilir. Pole_Core ile henüz Unite yapılmayacak; önce Measure > Object ile pabuç alanı kontrol edilecek. Kaynak: https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/maxwell/content/Modeler/CoveringLines.htm . Native AEDT henüz arşivlenmedi.
+
+### B.2.3.3 — Kutup pabucu alan ve topoloji doğrulaması (9 Aralık)
+
+PASS: kullanıcı ekranında Pole_Shoe, Sheets altında; CreateEquationCurve, Unite ve CoverLines geçmişi görülüyor. Measure Data: Area=8695.130838 mm², Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=35, CoEdges=35, Vertices=35. CAD 33 örnekli profil referans alanıyla gösterilen hassasiyette eşleşiyor. 35 kenar, 32 profil segmenti ve 3 düz kenar ile uyumlu. Polyline'ın sayısal koordinatlarla oluşturulduğu biliniyor; tüm profil değişkenleri değiştirilerek yeniden oluşturulma testi yapılmadı. Bu nedenle nominal geometri doğrulandı ancak tam parametrik güncelleme doğrulanmadı. Malzeme vacuum, native AEDT arşivlenmedi.
+
+Sıradaki adım: B.2.3.4 Rotor_Pole Unite, 24 kutup çevresel çoğaltma. [Geometri ders notları](B02_Geometri.md).
