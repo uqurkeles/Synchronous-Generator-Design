@@ -253,3 +253,27 @@ Kullanıcı ekran görüntülerinde field_turns=103, field_coil_w=34mm, field_co
 ### B.2.4.2 — Rotor sargılarının çevresel çoğaltılması
 
 Yalnız Field_Coil_L ve Field_Coil_R birlikte seçilir. Edit > Duplicate > Around Axis: Z, 15deg, Total Number=24 (orijinal dahil), Attach To Original Object kapalı. İki nesne birlikte çoğaltıldığı için toplam 48 ayrı eşdeğer sargı kesiti oluşması beklenir; 48 değeri Total Number alanına girilmez. Toplam eşdeğer sargı alanı 48×4420=212160 mm²; bu saf bakır alanı değildir. Beklenen model envanteri 1 stator + 1 rotor boyunduruğu + 24 kutup + 48 sargı bölgesi = 74 sheet nesnesi. Fit All ve Object seçim modunda Ctrl+A ile toplam nesne sayısı kontrol edilir; seçimi kaldırıp Ctrl+S yapılır. Örnek kopya alanı 4420 mm² olmalı. Çoğaltma henüz doğrulanmadı. B.3 aşamasında ilk +Y kutbu için örnek N yönü sol +Z, sağ −Z; sonraki kutupta terslenir. Tüm bölgeler için net eksenel amper-sarım toplamı sıfır olmalı. Akım yönleri ve gerçek excitation ayrı aşamada doğrulanacak. Sonraki B.2.5 stator çift katmanlı sargıları.
+
+### B.2.4.2 — Rotor sargıları adet doğrulaması (9 Aralık 2026)
+
+Ekran görüntüsünde durum çubuğu '74 objects are selected' gösteriyor. Tam çevresel geometri ve Rotor_Pole_23 görünümüyle birlikte beklenen 1 stator + 1 boyunduruk + 24 kutup + 48 sargı bölgesi envanteriyle uyumlu. Toplam nesne adedi PASS; her kopyanın alanı ve örtüşmesizliği ayrı ayrı ölçülmedi. B.2.4 geometrik aşaması tamamlandı. Native AEDT arşivlenmedi; proje yıldız işareti nedeniyle Ctrl+S önerildi. Excitation ve malzeme henüz atanmadı.
+
+## B.2.5 — Çift katmanlı stator sargıları
+
+Kaynak: [analitik parametreler](../../Analytical_Design/parameters.json), [CAD geometri üreticisi](../../AutoCAD/generate_geometry.cjs), [oluk detay çizimi üreticisi](../../AutoCAD/generate_slot_sheet.cjs). CAD assembly kodu her katmanda x=±5.88 mm, yükseklik 30.24 mm, derin katmanın taban tarafından uzaklığı 2.9 mm ve iki eşdeğer katman arasındaki radyal boşluk 8.8 mm kullanır. İki tarafta 2.4 mm ana izolasyon ve arada 4 mm ayırıcı kabulüyle 8.8 mm elde edilir. 2.9 mm taban mesafesi CAD yerleşim kabulüdür (2.4 mm ana izolasyon + 0.5 mm pay); üretim onayı değildir. 8 sarım/bobin, sarım başına 2 paralel tel, çıplak tel 5×3 mm, bobin adımı 7 oluk, 2 paralel faz kolu. 16 tel, 16 sarım demek değildir. Bir bobin kenarında bakır kesiti 240 mm²; eşdeğer bölge alanı 355.6224 mm² ve bakır doluluğu yaklaşık %67.49. Ana izolasyon eşdeğer bölge dışında kalır. İlk magnetostatik boşta analizde stator akımı sıfır olacak. Elektriksel bağlantılar ve akım yönleri sonraki aşamada tanımlanır.
+
+![İlk oluğun iki eşdeğer bobin kenarı](Figures/b02-stator-coils.svg)
+
+| Name | Value | Unit | Description |
+|---|---|---|---|
+| stator_turns | 8 | boş | Turns per Stator Coil |
+| coil_pitch | 7 | boş | Coil Pitch in Slots |
+| parallel_paths | 2 | boş | Parallel Paths per Phase |
+| stator_coil_w | 11.76 | mm | Stator Coil Side Width |
+| stator_coil_h | 30.24 | mm | Stator Coil Side Height |
+| stator_bottom_clear | 2.9 | mm | Slot Bottom to Coil Clearance |
+| stator_layer_gap | 8.8 | mm | Gap Between Coil Side Envelopes |
+| stator_deep_y | Rs_i+slot_h-stator_bottom_clear-stator_coil_h | boş | Deep Coil Side Bottom Y |
+| stator_bore_y | stator_deep_y-stator_layer_gap-stator_coil_h | boş | Bore Coil Side Bottom Y |
+
+İlk oluk +Y yönünde. Deep (alt katman): başlangıç (-5.88,1332.36,0) mm, bitiş (5.88,1362.60,0) mm. Bore (üst katman): başlangıç (-5.88,1293.32,0) mm, bitiş (5.88,1323.56,0) mm. İki eşdeğer dikdörtgen arasındaki boşluk 8.8 mm; slot duvarlarına 3.12 mm yan mesafe, nominal ağızdan bore bölgesine 32.82 mm. Her nesne 355.6224 mm². Draw > Rectangle, Global XY, Axis Z, XSize=stator_coil_w, YSize=stator_coil_h. Nesne adları Stator_Coil_Deep ve Stator_Coil_Bore; Position sırasıyla (-stator_coil_w/2,stator_deep_y,0mm) ve (-stator_coil_w/2,stator_bore_y,0mm). Ayrı sheet nesneleri, geçici vacuum. İlk iki bölge ölçülmeden çoğaltılmayacak. Sonraki işlem iki bölgeyi birlikte 2° ve Total Number=180 ile çoğaltmak; 360 stator sargı bölgesi, toplam 434 sheet nesnesi (hava bölgesi henüz hariç). Henüz stator sargısı çizilmedi.
