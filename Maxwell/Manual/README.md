@@ -1,6 +1,6 @@
 # Maxwell Manual — Kol B
 
-Güncelleme: 9 Aralık 2026. Durum: stator ve rotor demir geometrisi görsel/örnek alan kontrolü tamamlandı; B.2.4 rotor uyarma sargıları bekleniyor. Native AEDT henüz arşivlenmedi.
+Güncelleme: 9 Aralık 2026. Durum: stator ve rotor demir geometrisi, ilk rotor sargı çifti alan/topoloji ile doğrulandı; B.2.4.2 çevresel sargı çoğaltması bekleniyor. Native AEDT henüz arşivlenmedi.
 
 ## Amaç
 
@@ -38,7 +38,8 @@ Boduroğlu hesaplarından hareketle Maxwell 2D modelini boş bir projeden başla
 - [x] B.2.3.2 ilk kutup gövdesi ve boyundurukla örtüşmesiz temas kontrolü.
 - [x] B.2.3.3 ilk kutup pabucu profil eğrisi, kapalı sheet, alan ve topoloji doğrulaması.
 - [x] B.2.3.4 ilk kutbu birleştir ve çevresel çoğaltmayı görsel olarak kontrol et (toplam adet ayrıca doğrulanacak).
-- [ ] B.2.4 ilk rotor bobininin iki sargı bölgesini oluştur ve kontrol et; ardından 48 bölgeye çoğalt.
+- [x] B.2.4.1 ilk rotor bobininin iki sargı bölgesini oluştur ve alan/topoloji kontrolü yap.
+- [ ] B.2.4.2 iki sargı bölgesini 48 bölgeye çoğalt ve toplam 74 sheet nesnesini kontrol et.
 
 Başlangıçta 360° model öğrenme amacıyla tercih edildi. Çözüm maliyeti yüksek çıkarsa periyodik sektör ayrı bir karar olarak değerlendirilecek. Magnetostatic çözüm tek başına dönen makinenin zamana bağlı EMK'sını üretmez. Transient ayrı tasarım olarak kurulacak.
 
@@ -159,3 +160,11 @@ Sıradaki adım: B.2.3.4 Rotor_Pole Unite, 24 kutup çevresel çoğaltma. [Geome
 Kullanıcı ekranlarında Rotor_Pole alanı 35922.28608 mm² (referans 35922.286078 mm²), Volume=0, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=39, CoEdges=39, Vertices=39. Unite başarılı. pole_angle=360deg/Np=15deg doğru. Fit All ekranında tam çevresel kutup dizilimi ve DuplicateAroundAxis geçmişi görülüyor; 24 kutup hedefiyle görsel olarak uyumlu. Duplicate ayar penceresi ve toplam 26 nesne sayısı ayrıca ölçülmedi. B.2.3 demir geometrisi görsel/örnek alan kontrolü tamamlandı; tüm kopyaların alanı, min. hava aralığı, örtüşme ve model validation daha sonra kontrol edilecek. Malzemeler vacuum. Native AEDT arşivlenmedi; Ctrl+S gerekli.
 
 Sıradaki adım: B.2.4 Field_Coil_L ve Field_Coil_R, 34×130 mm; [geometri ders notları](B02_Geometri.md).
+
+### B.2.4.1 — İlk rotor sargı çifti doğrulaması (9 Aralık 2026)
+
+Kullanıcı ekran görüntülerinde field_turns=103, field_coil_w=34mm, field_coil_h=130mm, field_ins=2.5mm, field_support=9.5mm, field_coil_y0=1068mm, field_coil_x=88.25mm doğrulandı. Measure Data: Field_Coil_L ve Field_Coil_R ayrı ayrı 4420 mm², Volume=0 mm³, Lumps=1, Sheets=1, Faces=1, Loops=1, Edges=4, CoEdges=4, Vertices=4. Alan referansı 34×130=4420 mm² ile eşleşir. İlk çift görsel olarak +Y kutbunun iki yanında, demirden ayrı. Açıklıklar sayısal mesafe ölçümüyle ayrıca doğrulanmadı. 103 sarım yalnız tasarım değişkenidir; excitation henüz atanmadı. Malzemeler vacuum. Native AEDT arşivlenmedi.
+
+### B.2.4.2 — Rotor sargılarının çevresel çoğaltılması
+
+Yalnız Field_Coil_L ve Field_Coil_R birlikte seçilir. Edit > Duplicate > Around Axis: Z, 15deg, Total Number=24 (orijinal dahil), Attach To Original Object kapalı. İki nesne birlikte çoğaltıldığı için toplam 48 ayrı eşdeğer sargı kesiti oluşması beklenir; 48 değeri Total Number alanına girilmez. Toplam eşdeğer sargı alanı 48×4420=212160 mm²; bu saf bakır alanı değildir. Beklenen model envanteri 1 stator + 1 rotor boyunduruğu + 24 kutup + 48 sargı bölgesi = 74 sheet nesnesi. Fit All ve Object seçim modunda Ctrl+A ile toplam nesne sayısı kontrol edilir; seçimi kaldırıp Ctrl+S yapılır. Örnek kopya alanı 4420 mm² olmalı. Çoğaltma henüz doğrulanmadı. B.3 aşamasında ilk +Y kutbu için örnek N yönü sol +Z, sağ −Z; sonraki kutupta terslenir. Tüm bölgeler için net eksenel amper-sarım toplamı sıfır olmalı. Akım yönleri ve gerçek excitation ayrı aşamada doğrulanacak. Sonraki B.2.5 stator çift katmanlı sargıları.
