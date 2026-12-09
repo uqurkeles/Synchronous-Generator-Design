@@ -222,3 +222,6 @@ Kullanıcı 6 DWG ve SG_Maxwell_Manual.aedt dosyasını depo dışında yedekled
 
 - [x] B.4.1.2.2 H yoğunlaşması kutup kökü köşelerinde görsel olarak tespit edildi; maksimum koordinatı/alan oranı ve malzeme duyarlılığı açık.
 - [ ] B.4.1.2.3 Flux_Lines / B_Vector ve ardından signed Br dağılımı.
+
+- [x] Flux_Lines_NoLoad grafiği ekranla doğrulandı, Az max 0.122 Wb/m.
+- [ ] B_Vector ile N/S polaritesi, ardından signed Br.
