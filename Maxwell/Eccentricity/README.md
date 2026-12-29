@@ -72,3 +72,10 @@ Bu çalışma rotor merkezleme hatasının alan dağılımı, uzaysal yan harmon
 Kaynak: 16 Aralık 2026 tarihli MAX-MAN-006 açıklamalı analiz raporu (ECC_Rapor.pdf). Aşağıdaki literatür kaynakları bu çalışmada kullanılan rapordan alınmıştır: Perers vd., DOI 10.1109/TMAG.2007.903275; Zhang vd., DOI 10.3390/pr11030899; Wallin vd., IEEE Transactions on Magnetics 47(12), 4827–4833, 2011; Wallin vd., DOI 10.1109/TMAG.2013.2259633.
 
 Sayısal özet: [force_summary.csv](force_summary.csv). Ham alan CSV'leri ve native eksantriklik modeli bu depoya henüz aktarılmadı.
+
+## Özgün çalışma dosyaları
+
+- [Açıklamalı 18 sayfalık PDF raporu](ECC_Rapor.pdf)
+- [Quarto kaynak dosyaları ve özgün grafikler](ECC_Quarto.zip)
+
+16 Aralık 2026 tarihli özgün dosyalar değiştirilmeden arşivlenmiştir. ZIP içinde ECC_Report.qmd, özgün alan/kuvvet grafikleri ve açıklamalar vardır; native AEDT veya ham alan CSV dosyaları bulunmaz.
