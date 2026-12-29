@@ -27,10 +27,3 @@ j=json.loads((ROOT/"Validation/cad_geometry_checks.json").read_text())
 assert j["slots"]==180 and j["poles"]==24 and j["field_turn_balance"]==0
 assert abs(j["center_gap_mm"]-5)<1e-9
 assert abs(j["edge_gap_mm"]-13.06562965)<1e-6
-# Verify numerical postprocess against an analytic sine, not FEM data.
-import sys
-sys.path.insert(0,str(ROOT/"FEMM"))
-from analyze_airgap import calculate
-a=calculate([(30*i/360,.9160083*math.cos(2*math.pi*i/360),0.) for i in range(361)])
-assert abs(a["estimated_open_circuit_line_V"]-6300)<.1
-print("Analytic sine postprocess test OK; no FEM solution implied.")

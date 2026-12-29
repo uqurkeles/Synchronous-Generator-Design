@@ -142,4 +142,4 @@
 - k_d, k_q ve oluk dağılma geometrisi geçici. X_d/X_q sonuçları ön tasarım, bağımsız doğrulama değil.
 - D bölümünün ayrıntılı kutup profili, kutup çekirdeği boyutları ve rotor boyunduruğu; E bölümünün bütün B–H/MMK tablosu; F.a ve F.c.2–5 tam sonuçları; G ve H; I kayıp bileşenleri; J.b.2–J.d henüz tam kaynak metniyle elde değil.
 - Rotor bobini turu, akımı, kesiti ve fiziksel pencere son güncel H bölümünden gelmeden eski R10 değerleriyle doldurulmayacak.
-- Çizim ve simülasyon dosyası henüz üretilmedi. İlk iş stator 2D kesiti, ardından rotorun güncel boyutları ve sargı yerleşimi; sonrasında RMxprt/FEMM/Maxwell karşılaştırması.
+- Çizim ve simülasyon dosyası henüz üretilmedi. İlk iş stator 2D kesiti, ardından rotorun güncel boyutları ve sargı yerleşimi; sonrasında Maxwell karşılaştırması.

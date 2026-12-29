@@ -42,7 +42,7 @@ Kullanıcı ekran görüntülerinden Stator_Core sheet nesnesi, Global koordinat
 
 ## B.2.2 — Stator olukları
 
-Analitik parametre dosyasında 180 oluk, 18 mm genişlik ve 105 mm derinlik vardır. [CAD geometri kodu](../../AutoCAD/generate_geometry.cjs) düz kenarlı açık olukları, +Y yönündeki referans oluğundan başlayarak üretir. CAD'deki oluk tabanı y=Rs_i+slot_h, yan sınırlar x=±slot_w/2; ağız stator iç dairesiyle kesişir. Aynı kesiti Maxwell'de dikdörtgen kesici ile elde edeceğiz.
+Analitik parametre dosyasında 180 oluk, 18 mm genişlik ve 105 mm derinlik vardır. [CAD geometri kodu](../AutoCAD/generate_geometry.cjs) düz kenarlı açık olukları, +Y yönündeki referans oluğundan başlayarak üretir. CAD'deki oluk tabanı y=Rs_i+slot_h, yan sınırlar x=±slot_w/2; ağız stator iç dairesiyle kesişir. Aynı kesiti Maxwell'de dikdörtgen kesici ile elde edeceğiz.
 
 | Name | Value | Unit | Description |
 |---|---|---|---|
@@ -81,7 +81,7 @@ PASS: Maxwell Measure Data alanı 1507775.762 mm², analitik referans 1507775.76
 
 ### B.2.3.1 — Rotor boyunduruğu (Rotor Yoke)
 
-Rotor boyunduruğu komşu kutuplar arasında manyetik dönüş yolunu ve kutupların taşıyıcı gövdesini sağlar. [Analitik parametreler](../../Analytical_Design/parameters.json) ve [AutoCAD geometri kodu](../../AutoCAD/generate_geometry.cjs) ile aynı ölçüler korunur. Kutup yüksekliği 197 mm, rotor boyunduruk kalınlığı 105 mm.
+Rotor boyunduruğu komşu kutuplar arasında manyetik dönüş yolunu ve kutupların taşıyıcı gövdesini sağlar. [Analitik parametreler](../Analytical_Design/parameters.json) ve [AutoCAD geometri kodu](../AutoCAD/generate_geometry.cjs) ile aynı ölçüler korunur. Kutup yüksekliği 197 mm, rotor boyunduruk kalınlığı 105 mm.
 
 | Name | Value | Unit | Description |
 |---|---|---|---|
@@ -224,7 +224,7 @@ Kullanıcı ekranlarında Rotor_Pole alanı 35922.28608 mm² (referans 35922.286
 
 ## B.2.4 — Rotor uyarma sargıları (Field Winding)
 
-Kaynaklar: [analitik parametreler](../../Analytical_Design/parameters.json), [CAD geometri kodu](../../AutoCAD/generate_geometry.cjs). Her kutup için 103 aktif sarım ve CAD detayında 1 pasif sarım, 34×1 mm şerit, 130 mm paket yüksekliği, 2.5 mm kutup izolasyonu, 9.5 mm alt destek. İlk kutup +Y yönünde. XY kesitinde her bobinin iki kenarı ±Z yönlü akım taşıyan iki ayrı bölgedir; N/S dizilimi B.3 uyartım aşamasında kurulacak. MMF=NI_f, örnek 50 A için 5150 At/kutup; gerçek akım henüz atanmadı. Eşdeğer sargı bölgesi izolasyonları da içerir, tamamı saf bakır değildir. Aktif bakır doluluk oranı 103×34×1/(34×130)=79.23%; pasif sarım dahil geometrik bakır oranı 80%. Kayıp hesabı için fiziksel sarım uzunlukları ve etkin bakır kesiti ayrıca dikkate alınmalı.
+Kaynaklar: [analitik parametreler](../Analytical_Design/parameters.json), [CAD geometri kodu](../AutoCAD/generate_geometry.cjs). Her kutup için 103 aktif sarım ve CAD detayında 1 pasif sarım, 34×1 mm şerit, 130 mm paket yüksekliği, 2.5 mm kutup izolasyonu, 9.5 mm alt destek. İlk kutup +Y yönünde. XY kesitinde her bobinin iki kenarı ±Z yönlü akım taşıyan iki ayrı bölgedir; N/S dizilimi B.3 uyartım aşamasında kurulacak. MMF=NI_f, örnek 50 A için 5150 At/kutup; gerçek akım henüz atanmadı. Eşdeğer sargı bölgesi izolasyonları da içerir, tamamı saf bakır değildir. Aktif bakır doluluk oranı 103×34×1/(34×130)=79.23%; pasif sarım dahil geometrik bakır oranı 80%. Kayıp hesabı için fiziksel sarım uzunlukları ve etkin bakır kesiti ayrıca dikkate alınmalı.
 
 ![İlk kutbun rotor sargı bölgeleri](Figures/b02-field-coils.svg)
 
@@ -260,7 +260,7 @@ Ekran görüntüsünde durum çubuğu '74 objects are selected' gösteriyor. Tam
 
 ## B.2.5 — Çift katmanlı stator sargıları
 
-Kaynak: [analitik parametreler](../../Analytical_Design/parameters.json), [CAD geometri üreticisi](../../AutoCAD/generate_geometry.cjs), [oluk detay çizimi üreticisi](../../AutoCAD/generate_slot_sheet.cjs). CAD assembly kodu her katmanda x=±5.88 mm, yükseklik 30.24 mm, derin katmanın taban tarafından uzaklığı 2.9 mm ve iki eşdeğer katman arasındaki radyal boşluk 8.8 mm kullanır. İki tarafta 2.4 mm ana izolasyon ve arada 4 mm ayırıcı kabulüyle 8.8 mm elde edilir. 2.9 mm taban mesafesi CAD yerleşim kabulüdür (2.4 mm ana izolasyon + 0.5 mm pay); üretim onayı değildir. 8 sarım/bobin, sarım başına 2 paralel tel, çıplak tel 5×3 mm, bobin adımı 7 oluk, 2 paralel faz kolu. 16 tel, 16 sarım demek değildir. Bir bobin kenarında bakır kesiti 240 mm²; eşdeğer bölge alanı 355.6224 mm² ve bakır doluluğu yaklaşık %67.49. Ana izolasyon eşdeğer bölge dışında kalır. İlk magnetostatik boşta analizde stator akımı sıfır olacak. Elektriksel bağlantılar ve akım yönleri sonraki aşamada tanımlanır.
+Kaynak: [analitik parametreler](../Analytical_Design/parameters.json), [CAD geometri üreticisi](../AutoCAD/generate_geometry.cjs), [oluk detay çizimi üreticisi](../AutoCAD/generate_slot_sheet.cjs). CAD assembly kodu her katmanda x=±5.88 mm, yükseklik 30.24 mm, derin katmanın taban tarafından uzaklığı 2.9 mm ve iki eşdeğer katman arasındaki radyal boşluk 8.8 mm kullanır. İki tarafta 2.4 mm ana izolasyon ve arada 4 mm ayırıcı kabulüyle 8.8 mm elde edilir. 2.9 mm taban mesafesi CAD yerleşim kabulüdür (2.4 mm ana izolasyon + 0.5 mm pay); üretim onayı değildir. 8 sarım/bobin, sarım başına 2 paralel tel, çıplak tel 5×3 mm, bobin adımı 7 oluk, 2 paralel faz kolu. 16 tel, 16 sarım demek değildir. Bir bobin kenarında bakır kesiti 240 mm²; eşdeğer bölge alanı 355.6224 mm² ve bakır doluluğu yaklaşık %67.49. Ana izolasyon eşdeğer bölge dışında kalır. İlk magnetostatik boşta analizde stator akımı sıfır olacak. Elektriksel bağlantılar ve akım yönleri sonraki aşamada tanımlanır.
 
 ![İlk oluğun iki eşdeğer bobin kenarı](Figures/b02-stator-coils.svg)
 

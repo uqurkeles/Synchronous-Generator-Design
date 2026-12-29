@@ -3,7 +3,6 @@ on:
   push:
     paths:
       - 'AutoCAD/**'
-      - 'FEMM/**'
       - 'Validation/**'
       - '.github/workflows/cad.yml'
   workflow_dispatch:

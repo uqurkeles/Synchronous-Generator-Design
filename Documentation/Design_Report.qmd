@@ -1,6 +1,6 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.75"
+subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.76"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -7531,7 +7531,7 @@ python Analytical_Design/coupled_model.py --sweep --output coupled_sweep.json
 
 # CAD ve ilk elektromanyetik model (Aşama 7)
 
-Teslim önceliği nedeniyle A–J hesaplarındaki geometriyi doğrudan DXF ve FEMM betiğine aktarıyoruz. AutoCAD'de elle çizim eğitimini ayrıca yapacağız. Bu dosyalar üretim resmi değil, analitik ön tasarımın geometrik karşılığıdır.
+Teslim önceliği nedeniyle A–J hesaplarındaki geometriyi doğrudan DXF çizimlerine aktarıyoruz. AutoCAD'de elle çizim eğitimini ayrıca yapacağız. Bu dosyalar üretim resmi değil, analitik ön tasarımın geometrik karşılığıdır.
 
 | Ölçü | Değer (mm) | Kaynak |
 |---|---:|---|
@@ -7557,9 +7557,7 @@ Kutup ortasında 5 mm, uçta 13,066 mm hava aralığı var. Profil her kutupta 3
 
 AutoCAD klasöründe altı DXF dosyası bulunuyor. Çizimler mm cinsinden 1:1 model uzayında. Stator ve rotor kesitleri, oluk detayı, rotor sarım detayı, eksenel kesit ve birleşik kesit ayrı saklanıyor. Validation klasöründeki JSON dosyası geometri sayılarını ve açıklık kontrollerini içeriyor.
 
-İlk FEMM modelinde tam makineyi kullanıyoruz. Böylece henüz doğrulanmayan sargı periyodikliğiyle uğraşmadan boşta alanı inceleyebiliriz. Stator akımı sıfır, rotor uyarma akımı 56,78146 A. 48 rotor bobin kesitinde işaretli 103 sarım tanımlanıyor. Etkin derinlik 372,857 mm. Yaklaşık B–H eğrileri E bölümünden geliyor. Dış hava sınırı stator dış yarıçapının 200 mm ötesinde ve A=0. No_Load.lua betiği modeli oluşturur, çözer ve hava aralığı radyal B değerlerini CSV olarak kaydeder. FEMM çözücüsü bu ortamda çalıştırılamadı. Bu nedenle henüz FEM sonuçları veya yakınsama doğrulaması yok. İlk çözümden sonra ekran görüntüsünü, CSV verisini ve analitik karşılaştırmayı ekleyeceğiz.
 
-FEMM çözümü elde edildiğinde airgap_B.csv dosyasından temel harmonik endüksiyonunu Fourier analiziyle hesaplayacağız. (41) ile temel kutup akısı ve (39b) ile yaklaşık hat gerilimi bulunur. FEMM/analyze_airgap.py bu işlemi yapar. Validation/analytical_vs_fem.csv dosyasında analitik referansları koruyoruz. FEM sonuçları çözüm elde edilene kadar boş bırakıldı. DXF dosyaları bağımsız ezdxf okuyucusu ile kontrol edilecek. Bu kontrol AutoCAD uygulamasında görsel inceleme veya FEMM çözümü değildir.
 
 
 ## CAD-000. Geometrik tasarım kontrolü
@@ -7771,372 +7769,18 @@ Kutup merkezindeki nominal hava aralığı stator iç dairesine göre hesaplanı
 
 ![CAD-006 birleşik generatör teknik resmi. Aynı DXF geometrisinden üretilen ön izleme, gerçek AutoCAD baskısı değildir.](Figures/cad006-assembly.svg){width=100%}
 
-CAD-006 gerçek AutoCAD 2027 görsel kontrolü ve SG-CAD-006_Generator_Assembly.pdf A3 yatay baskısı incelendi. Ana kesit, beş parça referansı, ölçü tablosu ve antet okunabilir. PDF tek sayfa ve 65448 bayt. Merkez çizgileri merkezdeki yazıya temas ediyor ancak yazı okunabilir. Doğrulama kaydı Validation/CAD-006_plot.md dosyasındadır. Özgün PDF kullanıcıda saklanır. Böylece CAD-000–006 ön tasarım ve teknik resim kontrolleri tamamlandı. Üretim toleransları, mil, yataklar, amortisör, kama/dolgu ve gerçek sargı destekleri açık. FEMM analizi yalnızca temiz geometriye dayanacak. Sunum katmanları FEM'e aktarılmayacak.
+CAD-006 gerçek AutoCAD 2027 görsel kontrolü ve SG-CAD-006_Generator_Assembly.pdf A3 yatay baskısı incelendi. Ana kesit, beş parça referansı, ölçü tablosu ve antet okunabilir. PDF tek sayfa ve 65448 bayt. Merkez çizgileri merkezdeki yazıya temas ediyor ancak yazı okunabilir. Doğrulama kaydı Validation/CAD-006_plot.md dosyasındadır. Özgün PDF kullanıcıda saklanır. Böylece CAD-000–006 ön tasarım ve teknik resim kontrolleri tamamlandı. Üretim toleransları, mil, yataklar, amortisör, kama/dolgu ve gerçek sargı destekleri açık. Maxwell modeli analitik ölçülerle bağımsız oluşturulmuştur.
 
 ## AutoCAD aşamasının kapanışı
 
-Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Sıradaki aşama FEM-001, boşta magnetostatik modelin kurulması ve ilk gerçek çözümüdür. Mevcut No_Load.lua betiğinde 24 kutup, 180 oluk, 56,78146 A rotor uyarma akımı, sıfır stator akımı ve 372,857143 mm eşdeğer derinlik kullanılıyor. B–H eğrileri yaklaşık. İlk gerçek çözücü çıktısı sonraki FEMM bölümünde incelendi, mesh yakınsaması henüz yok.
+Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Sıradaki aşama Maxwell 2D magnetostatik modelinin kurulması ve boşta çözümüdür.
 
 
-# FEMM ile elektromanyetik doğrulama
+# Maxwell ile elektromanyetik model
 
-## FEM-001. İlk gerçek boşta magnetostatik çözüm
+## MAX-001. Tam makine geometrisi ve malzemeler
 
-Ders planının 5, 7–11 ve 12. haftalarında FEM girdileri, geometri, malzeme, sınır koşulları, sonuç karşılaştırması ve parametrik optimizasyon bulunuyor. Herhangi bir FEM programı kabul edildiği için ilk bağımsız elektromanyetik çözümde FEMM kullanıyoruz. Maxwell ve RMxprt ilave karşılaştırma araçlarıdır.
-
-2 Aralık 2026 tarihinde No_Load.lua kullanılarak kullanıcının FEMM 4.2 ortamında gerçek çözüm elde edildi. No_Load.fem ve No_Load.ans dosyaları incelendi. No_Load_B.bmp gerçek renkli alan çıktısıdır. Model tam 360 derece, 180 oluk ve 24 kutup içeriyor. Stator akımı sıfır, rotor akımı 56,78146 A ve aktif sarım sayısı 103/kutup. Çözüm 351556 düğüm ve 702750 üçgen eleman içeriyor. 0 Hz seçimi rotorun sabit konumundaki magnetostatik çözüm içindir, anma frekansı 50 Hz değişmemiştir.
-
-| Girdi | Değer |
-|---|---:|
-| Planar derinlik | 372,857143 mm |
-| Sayısal tolerans | 1e-8 |
-| Minimum mesh açısı | 30 derece |
-| Dış sınır | A = 0, r = 1675,5 mm |
-| Hava aralığı örnek yarıçapı | 1258 mm |
-| Rotor uyarma MMK, kutup çifti | 11696,981 A·sarım |
-
-Malzemelerdeki B–H verileri yaklaşık. İki boyutlu eşdeğer uzunluk, paketleme ve kanal etkileri, kaçak akı ve malzeme modeli farkları ayrıca araştırılacak. Rotor mil ve amortisör yoktur. Bir başarılı çözücü çalışması doğruluk kanıtı değildir.
-
-## FEM-002. Hava aralığı alanı ve temel harmonik
-
-Gerçek airgap_B.csv dosyasında 0–30 mekanik derece arasında 361 eşit aralıklı örnek bulunuyor. Son örnek periyot sonu olduğu için Fourier hesabında 360 bağımsız nokta kullanıyorum. Elektriksel açı, çift kutup sayısı 12 ile mekanik açının çarpımıdır.
-
-$
-\theta_e=12\theta_m
-$
-
-Radyal endüksiyonun h mertebeli uzay harmonik genliğini ayrık Fourier katsayılarından hesaplıyorum.
-
-$
-a_h=\frac{2}{N}\sum_{i=0}^{N-1}B_{r,i}\cos(2\pi hi/N),\qquad
-b_h=\frac{2}{N}\sum_{i=0}^{N-1}B_{r,i}\sin(2\pi hi/N)
-$
-
-$
-B_h=\sqrt{a_h^2+b_h^2}
-$
-
-Temel harmonik 1,035611628 T. Analitik 0,9160083 T ile farkı yüzde 13,0570. Bu fark henüz açıklanmadı.
-
-![İlk gerçek FEMM hava aralığı CSV verisinin 1 mT hassasiyetle çizilmiş grafiği. Turuncu kesikli çizgi tam hassasiyetli temel Fourier bileşeni.](Figures/fem001-airgap.svg){width=100%}
-
-0 mekanik derecede rotor kutup merkezinin karşısında stator oluk ağzı var. 15 derecede diğer kutup merkezi stator dişinin karşısına geliyor. Radyal endüksiyon bu iki noktada sırasıyla +0,547358 ve -1,192935 T. Analitik 0,888528 T pürüzsüz/eşdeğer kutup ortası endüksiyonudur. Bu yerel değerlerden tek bir kutup ortası hata yüzdesi çıkarılmıyor. Yerel en büyük mutlak radyal değer 1,192935 T, teğetsel değer 0,266344 T.
-
-Olukların periyodik geçirgenlik değişimi 15 oluk/elektriksel periyot nedeniyle 14 ve 16, ayrıca 29 ve 31 mertebelerinde alan yan bantlarıyla uyumlu. Örneklenmiş radyal alanın temel dışı AC RMS değerinin temel RMS değerine oranı yüzde 24,969. Bu, gerilim THD değeri değildir.
-
-![Gerçek CSV'nin seçili uzay harmonikleri, temel genliğe göre yüzde.](Figures/fem001-harmonics.svg){width=100%}
-
-### Boşta gerilimin ilk tahmini
-
-HESAP-027 ve Boduroğlu (45) ile aynı seri tur, sargı faktörü, kutup taksimatı ve fiktif boyu kullanarak temel akıyı tahmin ediyorum.
-
-$
-\Phi_{1,FEM}=\frac{2}{\pi}\tau_p L_i B_1
-=\frac{2}{\pi}(0{,}330)(0{,}372857143)(1{,}035611628)
-=0{,}081121029\ \mathrm{Wb}
-$
-
-$
-U_{LL,1}\simeq\sqrt{3}\,4{,}44fw_a\xi_{a1}\Phi_1
-=\sqrt{3}\,4{,}44(50)(240)(0{,}951436445)(0{,}081121029)
-=7122{,}59\ \mathrm{V}
-$
-
-| Büyüklük | Analitik | FEMM / türetilen | Fark |
-|---|---:|---:|---:|
-| Temel endüksiyon (T) | 0,916008 | 1,035612 | +%13,057 |
-| Temel kutup akısı (mWb) | 71,7523 | 81,1210 | +%13,057 |
-| Boşta temel hat gerilimi (V) | 6300 | 7122,59 | +%13,057 |
-| Boşta uyarma (A) | 56,78146 | 56,78146 | Girdi |
-
-Analitik faydalı kutup akısı 71,063 mWb ile analitik temel harmonik akısı 71,7523 mWb aynı büyüklük değildir. Örneklenen radyal alanın 15 mekanik derecelik kutup bölgelerinde doğrudan integrali yaklaşık +80,835 ve -80,852 mWb. Bu iki değer modelin örnek yarıçapı ve etkin derinliği için işaretli akı integralleridir. Analitik faydalı akıyla birebir eşleştirmeden önce tanımları kontrol edeceğiz.
-
-İlk gerilim tahmini doğrudan sargı akı halkalanması veya geçici çözüm sonucu değildir. Geometri, sınır, malzeme, etkin boy, sargı faktörü ve mesh kontrolünden sonra farklı uyarma akımlarıyla OCC oluşturacağız. Hedefe uyması için girdiler değiştirilmedi.
-
-### Sıradaki kontrol: mesh duyarlılığı
-
-FEMM/Mesh_Study.lua, ilk geometrinin ve malzemelerin aynısını koruyarak bölge mesh boyutlarını 1,5 veya 0,8 ile çarpar. Her koşul ayrı çıktı klasörüne yazılmalıdır. Yay segmentasyon ayarı sabit tutuluyor. İlk karşılaştırmada 1,5 ve 0,8 katsayılarıyla temel alan, gerilim ve seçili yerel değerlerin değişimi izlenecek. Sonrasında gerekirse yay çözünürlüğü ve dış sınır için ayrı duyarlılık kontrolleri yapılacak. Mesh yakınsaması henüz tamamlanmadı. Ön değerlendirme için son iki mesh arasında temel bileşende yüzde 1 hedefi kullanacağız, bu hoca tarafından verilen sınır değildir.
-
-Doğrulama kaydı Validation/FEM-001_evidence.md. Tam hassasiyetli özet FEMM/Results/baseline/airgap_analysis.json dosyasında. Depodaki Br grafiği ve örnek CSV 1 mT'ye yuvarlatılmış görselleştirme kopyasıdır. Orijinal CSV, FEM, ANS ve BMP dosyaları kullanıcıda korunur. Gerçek çözücü dosyalarının ikili aktarımı bu commit kapsamında yapılmadı.
-
-
-### FEM-001.5. Kaba mesh çözümü (1,5)
-
-2 Aralık 2026 tarihinde ikinci gerçek FEMM çözümünü aldık. Yüklenen iki FEM dosyasını karşılaştırdım. 77 bölge etiketinin mesh boyutları dışında bütün satırlar ve diğer etiket sütunları aynı. Her bölge mesh boyutu 1,5 ile çarpılmış. Geometri, B–H, dış sınır, uyarma akımı, sarım yönü, derinlik, yay bölümlenmesi ve çözüm ayarları korunuyor. Yeni ANS çözümünde 298413 düğüm ve 596464 üçgen bulunuyor.
-
-| Bölge | Başlangıç (mm) | Kaba (mm) |
-|---|---:|---:|
-| Hava aralığı | 3 | 4,5 |
-| Stator demiri | 18 | 27 |
-| Rotor boyunduruğu | 20 | 30 |
-| Rotor kutbu | 12 | 18 |
-| Rotor bobini | 7 | 10,5 |
-| Dış hava | 45 | 67,5 |
-
-| Büyüklük | Kaba mesh | Başlangıç mesh | İnce mesh |
-|---|---:|---:|---|
-| Eleman sayısı | 596464 | 702750 | Bekliyor |
-| Temel endüksiyon (T) | 1,035367588 | 1,035611628 | Bekliyor |
-| Temel akı (mWb) | 81,101912 | 81,121029 | Bekliyor |
-| Tahmini temel hat gerilimi (V) | 7120,9137 | 7122,5921 | Bekliyor |
-| Uzaysal alan THD (%) | 25,0302 | 24,9687 | Bekliyor |
-| Analitik gerilimden fark (%) | +13,0304 | +13,0570 | Bekliyor |
-
-$
-\varepsilon_{\mathrm{mesh}}=
-100\frac{|1{,}035367588-1{,}035611628|}{1{,}035611628}
-=0{,}023565\%
-$
-
-Eleman sayısı yüzde 15,1243 azaldığı halde temel endüksiyon yüzde 0,023565 azaldı. İki örneklenmiş radyal alan arasındaki RMS fark 0,9555 mT, en büyük mutlak noktasal fark 5,7086 mT. Bu iki çözüm bölge mesh boyutu değişimine karşı düşük duyarlılık gösteriyor. Gerilim farkının 1,6784 V olması, analitik ile sayısal model arasındaki yaklaşık yüzde 13 farkın bu mesh değişimi ile açıklanamadığını gösteriyor.
-
-![Üç gerçek FEMM çözümünde temel endüksiyon ve eleman sayısı. Endüksiyon ekseni küçük değişimi görünür kılmak için daraltıldı.](Figures/fem001-mesh-study.svg){width=100%}
-
-İnce mesh 0,8 katsayısı ile aynı modelde çözüldü; sonraki alt bölümde sonuçlar bulunuyor. Yay segmentasyonu ve dış sınır duyarlılığı bu iki çözümle sınanmış değildir. Kaba çözüm aşamasında yakınsama henüz onaylanmamıştı. B–H, etkin eksenel boy, demir doluluk modeli ve analitik alan faktörleri sonraki fiziksel kontrollerdir. Orijinal dört dosya kullanıcıda korunuyor. Özet ve dosya kimlikleri depoda, ham dosyalar aktarılmadı.
-
-
-
-### FEM-001.5. İnce mesh ve bölgesel yakınsama kontrolü
-
-Üçüncü gerçek çözümde 419778 düğüm ve 839194 eleman bulunuyor. Başlangıç ve ince FEM dosyalarının 77 blok etiketinden önceki bölümleri birebir aynı; etiketlerde yalnız mesh boyutu değişiyor ve her boyut 0,8 ile çarpılmış. Uyarma, malzeme ve sınır koşulları korunuyor.
-
-| Büyüklük | Kaba | Başlangıç | İnce |
-|---|---:|---:|---:|
-| Eleman | 596464 | 702750 | 839194 |
-| Temel endüksiyon (T) | 1,035367588 | 1,035611628 | 1,035869705 |
-| Temel akı (mWb) | 81,101912 | 81,121029 | 81,141244 |
-| Tahmini temel hat gerilimi (V) | 7120,9137 | 7122,5921 | 7124,3671 |
-| Uzaysal alan THD (%) | 25,0302 | 24,9687 | 24,9052 |
-
-$
-\varepsilon_{\mathrm{mesh}}=100\frac{|1{,}035869705-1{,}035611628|}{1{,}035611628}=0{,}0249202\%
-$
-
-Başlangıçtan ince çözüme eleman sayısı yaklaşık yüzde 19,42 artarken temel endüksiyon yüzde 0,02492 arttı. RMS noktasal fark 1,12145 mT; maksimum fark 6,89549 mT. Bölge mesh boyutu duyarlılığı için belirlenen yüzde 1 kriteri sağlandı. Bu, kesin hata sınırı veya tüm mesh parametrelerinin yakınsaması değildir. Yay bölümlenmesi ve dış sınır mesafesi sabit kaldı; ayrı kontrol gerekli. Analitik hedefe göre ince mesh temel gerilim tahmini yüzde 13,0852 yüksek. Fiziksel model farkı incelenmeden geometri veya uyarma değiştirilmedi. Başlangıç çözümü referans olarak korunuyor; ince çözüm ayrıca kaydedildi.
-
-Doğrulama: Validation/FEM-001_fine_evidence.md; FEMM/Results/mesh_comparison.csv. Ham dosyalar kullanıcıda korunur.
-
-# RMxprt ile bağımsız analitik karşılaştırma
-
-## ANS-001.1–2. Makine ve stator malzemesi girdileri
-
-Ansys Electronics Desktop Student 2025 R2.4 ortamında RMxprt, Rotating-Field Synchronous Machine, Generate RMxprt Solutions yolu ile tasarım açıldı. Ekran kontrollerinde 24 kutup, 180 oluk, Y3 ve Slot Type 5 seçili. Type 5 açık dikdörtgen oluğa dönüştürülmek üzere seçildi; henüz oluk boyutları veya geometri doğrulanmadı.
-
-Stator Core penceresinde dış/iç çap 2951/2521 mm, Length 390 mm ve Stacking Factor 0,91. Havalandırma kanalları henüz tanımlanmadı. Altı adet 10 mm kanalın hesaba katılması veya eşdeğer temsilin gerekmesi açık; net demir boyu hedefi 300,3 mm. Bu girdi seti henüz son model değil.
-
-ELK516_Stator_Steel malzemesine FEMM'deki yaklaşık 28 B–H noktası içe aktarıldı. Ekranda ilk noktalar eşleşiyor, bütün veri tablosu henüz dışa aktarılıp kontrol edilmedi. Electrical Steel kayıp modeli, yoğunluk 7650 kg/m³ ve katsayılar Kh=290,7, Kc=1,224, Ke=0 olarak girildi. Boduroğlu s. 110 (223), HESAP-126 ile aynı yaklaşık malzeme senaryosunu SI hacimsel kayıp katsayılarına çeviriyoruz.
-
-$
-K_h=\rho_{Fe}\sigma_H/100=7650\cdot3{,}8/100=290{,}7
-$
-
-$
-K_c=\rho_{Fe}\sigma_W\Delta^2/100^2
-=7650\cdot6{,}4\cdot0{,}5^2/10000=1{,}224
-$
-
-Ke sıfır: kitap modelinde ayrı excess terimi yok. Bulk Conductivity ve termik özellikler sıfır geçici girdilerdir, gerçek fiziksel özellikler değildir. Validate Material yeşil işareti ve Steel Type ataması ekran görüntüsünde görüldü. Bu yalnız yazılım giriş kontrolü; malzeme ölçümü, gerçek üretici sınıfı veya RMxprt performans çözümü değildir. Sıradaki adım stator oluk geometrisi ve kanal temsilinin kontrolüdür.
-
-
-### FEM-001.6. Yay çözünürlüğü duyarlılığı (ArcFine)
-
-Başlangıç ve ArcFine FEM dosyalarının 4033 satırı karşılaştırıldı. Yalnız 236 yay segmentinin maksimum segment açısı yarıya indirilmiş. Dış sınırın dört yayı dahil diğer satırlar korunuyor. 361 örnekli CSV'de 360 ayrı periyot örneğiyle temel harmonik hesaplandı.
-
-| Büyüklük | Baseline | ArcFine |
-|---|---:|---:|
-| Temel endüksiyon (T) | 1,035611628 | 1,035391940 |
-| Tahmini boşta hat gerilimi (V) | 7122,592 | 7121,081 |
-| Uzaysal alan THD (%) | 24,968712 | 24,975301 |
-
-Temel endüksiyon farkı -%0,021213. Noktasal radyal endüksiyon RMS farkı 3,8554 mT, maksimum farkı 17,2194 mT. Temel bileşen için seçilen yüzde 1 duyarlılık kriteri sağlanıyor; bu kesin hata sınırı değildir. Analitik gerilime göre ArcFine temel gerilim tahmini yaklaşık yüzde 13,033 yüksek. Sınır mesafesi duyarlılığı bekleniyor. ANS dosyası verilmedi ve BMP 1 × 1 piksel; eleman sayısı ve alan görseli henüz doğrulanmadı. Ham dosyalar kullanıcıda korunuyor.
-
-### ANS-001.3–13. RMxprt geometri ve sargı girişleri
-
-Slot Type 5, Hs0/Hs1/Hs2 = 0,1/0,1/104,8 mm, Bs0/Bs1/Bs2 = 18 mm. Sıfır Hs0 kabul edilmediği için toplam 105 mm korunarak küçük pozitif değerler seçildi. Stator Winding: 2 tabaka, Whole-Coiled, 2 paralel kol, 16 aktif iletken/oluk, 7 oluk adımı, 2 strand, 5 × 3 mm bakır, 0,6 mm çift taraflı Wire Wrap. End/Insulation: Half Turn Length 1021,2 mm, End Clearance 5 mm, Slot Liner 2,4 mm, Wedge Thickness 5,5 mm, Layer Insulation 8,8 mm; son üçü eşdeğer yalıtım temsili. Winding Editor ilk bobinlerde 8 sarım ve 7 oluk adımı görüldü. Bütün faz ve paralel kol düzeni doğrulanmadı.
-
-Rotor Core: 2511/1907 mm çap, 380 mm boy, Stacking Factor 1, ELK516_Rotor_Steel. Pole Type 1; Second Air Gap 0, Pole Body Width/Height 171,5/157,6 mm, Pole Shoe Width/Height 244,54/39,4 mm, Pole Arc Offset 717,28 mm, Second Pole Arc kapalı, Stacking Factor 0,96, ELK516_Stator_Steel. Dairesel pabuç yaklaşımının gerçek CAD profiline uygunluğu açık. Rotor B–H eğrisi FEMM RotorSteel ile eşleştirilmek üzere aktarıldı. Rotor yoğunluğu 7850 kg/m³ tipik çelik kabulü. Stator ve rotor Bulk Conductivity sırasıyla 2e6 ve 7e6 S/m yaklaşık değerleriyle güncellendi; malzeme listesinde ikisi Steel sınıfında görüldü. Üretici verisi değildir; kayıp ve Maxwell çözümünde kontrol gerekli.
-
-Rotor Field: Shoe Insulation 4,5 mm, Pole Insulation 2,5 mm, Winding Clearance 33,9 mm, Exciter Efficiency 0,95 (ölçek kontrolü açık), Exciting Current 127,013 A nominal. Rotor Winding: EdgewiseCoil, Parallel Branches 1, Conductors per Pole 206 (103 aktif tur/kutup hedefi, çıktı kontrolü açık), Wire Wrap 0, Inter-Turn Insulation 0,2 mm, Wire Size 34 × 1 mm, copper, Axial Clearance 2,5 mm, Winding Fillet 0, Limited Cross Width/Height 34/130 mm. Sargı yerleşimi ve direnç doğrulanmadı.
-
-Shaft için önerilen girişler: Magnetic Shaft kapalı (mil geometrisi belirsiz), Frictional Loss 9010 W, Windage Loss or Power 0 W ve Reference Speed 250 rpm. HESAP-140–141 toplam kaybı anma noktasında tek alanda temsil eden geçici kabul; ayrı hız bağımlılıkları doğrulanmadı. Shaft girişlerinin uygulanması henüz doğrulanmadı. Stator havalandırma kanalları ve net demir boyu temsili, makine doğrulaması ve analiz kurulumu açık. Bu girişler bir çözücü sonucu değildir.
-
-
-### ANS-001.14–19. İlk RMxprt çözümü ve Design Sheet denetimi (5 Aralık 2026)
-
-Shaft ekranında 9010 W, 0 W, 250 rpm ve Magnetic Shaft kapalı girildi. Vent: 6 adet 10 mm radyal kanal, 57,142857 mm adım, manyetik spacer ve eksenel delik yok. Rated_Load: Generator, Infinite Bus, 2650 kVA, 6300 V, 250 rpm, 75 °C, 0,8 endüktif güç faktörü, 50 Hz. Validation Check dört kategoride başarılı. İlk Analyze sırasında COM Engine yanıt vermedi ve kapandı. Yeniden başlatma sonrası bjs7-6-1, SalientPoleStator, SalientPoleRotor ve SG_RMxprt_Baseline modelleri başarıyla çözüldü. Başarılı baseline mesajı 15:32:29 yerel saat. Hatanın kesin sebebi belirlenmedi.
-
-Kullanıcının paylaştığı Rated_Load.res Design Sheet metni, geometri ve sargı girişlerinin önemli kısmını doğruluyor. Ancak raporda bu makine yapısı için performans sonuçlarının sunulmadığı belirtiliyor. Bu nedenle Solved durumu elektromanyetik performans doğrulaması değildir.
-
-| Parametre | Analitik / hedef | GRM raporu |
-|---|---:|---:|
-| Oluk alanı (mm²) | 1890 | 1890 |
-| Sargı faktörü | 0,951436 | 0,951436 |
-| Sarım/kutup | 103 | 103 |
-| Half Turn Length (mm) | 1021,2 | 0 |
-| Pole Stacking Factor | 0,96 | 1 |
-| Pole Steel | ELK516_Stator_Steel | ELK516_Rotor_Steel |
-| Inter-Turn Insulation (mm) | 0,2 | 0 |
-| Maksimum rotor sargı genişliği (mm) | en az 34 hedef | -3,82161 |
-| Maksimum rotor sargı yüksekliği (mm) | ideal paket 123,4 | 55,7112 |
-| Yerleştirilebilir sarım/kutup | en az 103 | 0 |
-
-İdeal paket yüksekliği 103 × 1 + 102 × 0,2 = 123,4 mm; ilave mekanik ve yalıtım payları hariçtir. Raporda winding control dimension yetersizliği uyarısı bulunur. Gerçek CAD geometrisinde sargının sığmadığı henüz kanıtlanmış değildir. Yazılımın kutup/sargı geometrisi ve girişlerin kaydedilmesi ayrı ayrı kontrol edilecek.
-
-Rapordaki Rated Output Power (kW) = 2650 etiketi, çözüm ayarlarında girilmiş 2650 kVA ile çelişir; 2,65 MVA ve 0,8 güç faktörü için aktif güç hedefi 2120 kW'dır. Bu bir hesaplanmış performans sonucu olarak kullanılmayacak. Slot Fill Factor %58,6004 rapor değeri ile nominal keskin köşeli çıplak bakır/brüt oluk oranı 16 × 2 × 5 × 3 / 1890 = %25,3968 farklı tanımlardır; RMxprt paydası ve yuvarlatılmış kesit etkisi doğrulanmadan eşitlenmeyecek.
-
-Karar: GRM baseline korunacak. Ayrı bir Standard Three-Phase Synchronous Machine modeli ile analitik performans çıktılarının kullanılabilirliği kontrol edilecek; önce hazır bjs7-6-1 örneğinin Performance/Design Sheet çıktısı incelenecek. GRM giriş uyuşmazlıkları ve rotor winding arrangement açık. Maxwell 2D öğrenci sürümünün mesh sınırları nedeniyle tam makine çözümü garanti değildir; FEMM bağımsız alan doğrulaması ana yol olarak korunacak. BoundaryFar, OCC, d-q ve yük analizi açık.
-
-
-
-### ANS-002.1–6. Standard RMxprt modeli, otomasyon ve ilk performans karşılaştırması (5 Aralık 2026)
-
-Hazır bjs7-6-1 Standard örneği performans verileri üretti; kendi örneğinde bile doluluk ve rotor sarım kapasitesi uyarıları vardı. Standard model SG_RMxprt_Standard / RMxprtDesign2 olarak ayrı kopyada oluşturuldu. RMxprt_Export_Parameters.py ve RMxprt_Standard_Import.py kullanıldı. Kullanıcının aktarım günlüğünde 70 girişin 68'i final readback ile eşleşti. Limited Fill Factor okunamadı; Interturn Insulation 0,2 mm daha sonra GUI'den doğrulandı. Half Turn Length 1021,2 mm GUI'de doğrulandı. Vent 6 × 10 mm, pitch 57,142857 mm ve 0 manyetik spacer. Rated_Load: 2650 kVA, 6300 V, 250 rpm, 75 °C, 0,8, Wye, Infinite Bus, uyartıcı %95, Input Exciting Current kapalı. 24 kutuptan 50 Hz. Validation başarılı; ilk çözüm syng3.exe Bs1 > Bs0 şartında durdu. Standard modelde Bs0 17,9 mm, Bs1/Bs2 18 mm olarak değiştirildi. Orijinal CAD/FEMM/analitik 18 mm korundu. Bu yazılıma özgü yaklaşımın fiziksel etkisi ölçülmedi. Sonraki Design Sheet performans verisi üretti.
-
-| Büyüklük | Güncel analitik referans (75 °C) | RMxprt | Bağıl fark (%) |
-|---|---:|---:|---:|
-| Aktif çıkış (kW) | 2120 | 2118,42 | -0,075 |
-| Sargı faktörü | 0,951436 | 0,951436 | 0 |
-| Stator DC faz direnci (Ω) | 0,173804 | 0,181955 | +4,69 |
-| Rotor direnci (Ω) | 1,924618 | 1,9695 | +2,33 |
-| Boşta uyartım (A) | 56,78146 | 70,6534 | +24,43 |
-| Yükte uyartım (A) | 127,013 | 128,61 | +1,26 |
-| Kaçak reaktans (Ω) | 2,790835 | 1,88938 | -32,30 |
-| Xd (Ω) | 21,099183 | 18,3254 | -13,15 |
-| Xq (Ω) | 11,291140 | 10,1094 | -10,47 |
-| Toplam kayıp (kW) | 113,203282 | 119,941 | +5,95 |
-| Verim (%) | 94,931 | 94,6415 | -0,2895 yüzde puan (mutlak) |
-
-Reaktans referansı HESAP-089 güncel ön hesap, eski 21,286/11,378 Ω değil. Stator DC direnç kıyası; analitik AC bakır kaybı 31,688606 kW ile RMxprt 32,1939 kW arasındaki fark ayrıca +%1,59. RMxprt 75 °C tel özdirenci 0,0217 Ω·mm²/m, GRM 0,020797 idi. İletken köşe yuvarlatması, bobin başı ve sıcaklık düzeltmesi aynı tanımlarda karşılaştırılacak.
-
-Rotor sarımı 103/kutup ve maksimum 103; 34 × 1 mm, 0,2 mm sarımlar arası yalıtım, control width 34,2 mm ve height 130 mm. Yerleşim algoritması başarılı ancak ek sarım rezervi yok; tolerans ve mekanik üretilebilirlik açık. Pole Steel Stator Steel ve stacking 0,96; yoke Rotor Steel ve stacking 1. Stator 480 toplam tur/faz ve iki paralel kol ile 240 seri tur. Slot Fill Factor %58,6004; limit ve payda tanımı açık.
-
-Hava aralığı minimum 5 mm, oran 2,61311 ve maksimum 13,06555 mm. Boşta MMK 7277,3 At/kutup, hava aralığı 4872,41 At (%66,95), diş 1975,14 At (%27,14). Stator diş endüksiyonu 1,88658 T. RMxprt gap B=0,972568 T değerinin analitik temel harmonik veya yerel tepe değeri ile tanımı eşleştirilmedi. FEMM 56,78146 A girişinde B1=1,035611628 T ve 7122,592 V tahmin etmişti; RMxprt 6300 V için 70,6534 A istiyor. Aynı işletme noktası ve alan tanımıyla OCC/akı halkalanması üzerinden karşılaştırılmalı. Boşta alan THD RMxprt %5,52566, FEMM yaklaşık %24,97; uzaysal örnekleme, harmonik bandı, alan bileşeni ve uyartım farklılığı kontrol edilmeden doğrudan fark oranı hesaplanmayacak.
-
-| Kayıp grubu (kW) | Analitik ana senaryo | RMxprt |
-|---|---:|---:|
-| Temel demir + kutup yüzeyi | 29,07990 | 31,1964 |
-| Mekanik | 9,010 | 9,010 |
-| Stator bakır | 31,688606 | 32,1939 |
-| Rotor bakır + uyartıcı / bağlantı | 34,316826 | 34,29116 |
-| Cephe metal / ek kayıp | 9,10795 | 13,250 |
-| Toplam | 113,203282 | 119,941 |
-
-Ek kayıp tanımları eşdeğer kabul edilmez; RMxprt 13,25 kW = 2650 kVA sayısal değerinin %0,5'i, bu ilişki tek başına yazılım yöntemini kanıtlamaz. Toplam kayıp farkı 6,738 kW; verim farkı 0,2895 yüzde puan. 75 °C, fan hariç analitik ön bütçe ve RMxprt kendi güç muhasebesi kullanır; termik doğrulama değil. RMxprt nominal tork 85499 Nm, SCR 1,20159, Xd transient 4,72793 Ω. Damper girilmedi; subtransient değerler raporlanmadı. Equivalent Model Depth 363,238 mm, stator factor 0,82673, rotor factor 1,04615; eşdeğer rotor faktörü fiziksel doluluk olarak yorumlanmayacak. FEMM 372,857 mm ile derinlik modeli farklıdır. General Data'da tekrarlanan Windage Loss etiketi 250 değeri ile birlikte bulunuyor; Full Load windage 0 W ve mekanik kayıp 9010 W. Etiket sorunu açık.
-
-Sonuç: Standard analitik baseline çalışıyor, fakat fiziksel doğrulama tamamlanmadı. Ham AEDT/RES dosyaları ve otomasyon betikleri bu committe bulunmuyor; kullanıcı metninden seçili sonuçlar JSON olarak kayıtlı. Öncelik BoundaryFar, FEMM OCC (eşit 6300 V referansı), akı ve B tanımlarının eşleştirilmesi, kaçak reaktans bileşenleri ve kayıp bütçesi. Geometriyi sırf sonuçları eşleştirmek için değiştirmiyoruz.
-
-
-
-### ANS-002.7–8. RMxprt karakteristiklerinin otomatik aktarımı ve sayısal değerlendirmesi
-
-5 Aralık 2026: RMxprt ReportSetup üzerinden `Rated_Load : Performance` için kaydedilen gerçek CreateReport komutu, ExcitingCurrent domain, _I2 sweep, PhaseVoltage quantity. Kullanıcı RMxprt_Export_Curves.py çalıştırdı; Curves_20261205_164638.zip içindeki log ve 19 CSV incelendi. 20 nicelikten 19'u başarılı, 4754 sonlu sayısal çift. Speed/Torque sayısal veri üretmedi. OCC ve ZPF CSV'leri ortak x satırları içeriyor; boş y satırları çıkarıldı. 41 OCC, 36 ZPF; 4 Angle × 61, 12 ElectricDegree × 361, 1 V-eğrisi × 101. Ham ZIP bu committe bulunmuyor; aşağıdaki grafikler gerçek CSV verilerinden oluşturuldu. Kaynak CSV başlığında PhaseVoltage [V] yazmasına rağmen 0–1,6 değerleri GUI per-unit ölçeği ve 1 pu noktasının Design Sheet ile eşleşmesiyle pu olarak tanındı. Hat gerilimi = 6300 × pu.
-
-![RMxprt boşta ve sıfır güç faktörü karakteristikleri.](Figures/rmxprt-occ-zpf.svg){width=100%}
-
-OCC 0,8 pu: 42,759723 A; 1 pu: 70,653375 A; 1,2 pu: 178,642212 A. 56,78146 A için doğrusal interpolasyonla 5732,942 V hat gerilimi; Boduroğlu 6300 V, FEMM temel harmonik tahmini 7122,592 V. ZPF 1 pu: 169,681753 A, sıfır gerilim: 58,799911 A. SCR = 70,653375 / 58,799911 = 1,20159. Tam SCC eğrisi henüz elde edilmedi. ArmatureCurrent CSV V biçimlidir, SCC değildir; minimum 85,833171 A uyartımda 239,972921 A stator akımı. Sabit güç koşulu rapor bağlamından doğrulanacak.
-
-![Endüvi akımının uyartım akımıyla değişimi; gerçek CSV'den her beşinci örnek.](Figures/rmxprt-v-curve.svg){width=100%}
-
-![Boşta ve yükte hava aralığı endüksiyonu; gerçek CSV'den 5 elektriksel derece adım.](Figures/rmxprt-gap-waveforms.svg){width=100%}
-
-FFT: 0–360 derece dosyasında son tekrar örneği çıkarıldı; 360 örnek, 1 derece adım. Tek taraflı genlik spektrumu, THD = yüksek harmoniklerin kareleri toplamının karekökü / temel genlik. Boşta B mT'den T'ye çevrildi.
-
-| Büyüklük | Boşta | Tam yük |
-|---|---:|---:|
-| B tepe (T) | 0,972568 | 1,060964 |
-| B temel tepe (T) | 0,914525 | 0,994654 |
-| B THD (%) | 5,53156 | 20,21205 |
-| Endüklenen faz gerilimi RMS (kV) | 3,638655 | 3,986642 |
-| Endüklenen faz THD (%) | 2,55622 | 12,43451 |
-| Endüklenen hat gerilimi RMS (kV) | 6,300325 | 6,852493 |
-| Endüklenen hat THD (%) | 0,38641 | 0,75840 |
-
-Design Sheet 0,972568 T artık tepe değeri olarak tanımlandı. Analitik 0,9160083 T temel B'ye karşı RMxprt 0,914525 T temel B farkı -%0,162; aynı nominal boşta gerilim ancak farklı uyartım. Bu güçlü bir EMK kapanışı tutarlılığıdır, bağımsız ölçüm değildir. Diş doyumu ve MMK ayrılığı açık. Tam yükte endüklenen 6,852493 kV, terminal 6,3 kV değildir. Üçüncü harmonik faz geriliminde boşta %2,5017 ve yükte %12,4001; dengeli üç faz hat farkında yok olur. THD'nin Design Sheet'ten küçük farkı harmonik bant/sayısal yöntem kaynaklı olabilir, kesin sebep doğrulanmadı. FEMM alan THD ile karşılaştırmada aynı harmonik bant, uzay koordinatı, örnek yarıçapı ve uyartım gerekli.
-
-![Yük açısı–aktif güç; CSV'nin 61 örneği.](Figures/rmxprt-power-angle.svg){width=100%}
-
-Anma yük açısı 20,6117 derece: interpolasyon P=2,117920 MW, I=242,800 A, PF=0,798879, verim %94,6319; Design Sheet ile uyumlu. Taranan güç eğrisi en büyük örnek 75 derecede 6,003886 MW; akım 593,013 A, anma 242,854 A'nın 2,44 katı. Bu sürekli güç kapasitesi veya onaylanmış aşırı yük değildir. En yüksek örnek verim 51 derecede %96,2847, ancak 474,211 A akım nedeniyle anma noktası olarak kullanılmaz. Cogging torque mutlak tepe 128,821767 Nm; nominal şaft momentine oran %0,151, yük moment ripple değeri değildir. Damper sargısı yok; termik/mekanik doğrulama açık.
-
-Sıradaki: FEMM BoundaryFar tamamla, OCC için boşta sabit rotor konumlarında uyartım taraması ve sargı akı halkalanmasıyla temel gerilim hesabı. RMxprt ham ZIP ve AEDT dosyası kullanıcı arşivinde korunacak; geometri ve analitik referanslar değiştirilmedi.
-
-
-
-### FEM-001.6 son kontrol ve FEM-003 hazırlığı (6 Aralık 2026)
-
-BoundaryFar gerçek FEM, ANS, CSV, BMP dosyaları incelendi. ANS'nin [Solution] öncesi model tanımı, sondaki boşluklar hariç FEM ile byte düzeyinde aynı; 354088 düğüm, 707814 eleman. CSV 0–30 mekanik derece arası 361 örnek (360 benzersiz). Görsel 976×385 piksel ve geçerli alan haritası. Dış sınır 2075,5 mm, uyartım 56,78146 A, derinlik 372,857142857 mm.
-
-| Durum | B1 (T) | Baseline'a göre fark (%) |
-|---|---:|---:|
-| Baseline | 1,035611628 | 0 |
-| Coarse | 1,035367588 | -0,023565 |
-| Fine | 1,035869705 | +0,02492 |
-| ArcFine | 1,035391940 | -0,021213 |
-| BoundaryFar | 1,035496671 | -0,0111004 |
-
-![Bağımsız ağ/yay/dış sınır duyarlılığı denetimleri.](Figures/femm-sensitivity-summary.svg){width=100%}
-
-Önerilen sayısal kabul sınırı |ΔB1|/B1 < %0,1; dört test de geçiyor. BoundaryFar temel akı 0,08111202 Wb, temel EMK tahmini 7121,8015 V (6300 V'a göre +%13,0445), uzaysal THD %25,01014. Bu sonuçlar test edilen sayısal ayarların ~%13 farkı açıklamadığını gösterir; fiziksel modelin doğruluğunu kanıtlamaz. ArcFine'ın ham ANS dosyası hâlâ eksik. BoundaryFar ham ANS/CSV/BMP kullanıcı arşivinde saklanmalı; hash ve hesap özeti Results/boundary_far/airgap_analysis.json içinde.
-
-FEM-003 için `FEMM/OCC_Sweep.lua` mevcut BoundaryFar modelini yeniden kullanır. 56,78146 A noktası hazır; 50, 40 ve 70,653375 A noktaları ayrı model kopyalarında çözülür. 40/50 A anma gerilimi kesişimini çevrelemek için seçilmiş adaylar; kesişimin bu aralıkta bulunduğu henüz doğrulanmamıştır. 70,653375 A RMxprt'nin anma boşta gerilim uyartımıdır. Modelde stator sargı devreleri bulunmadığı için ilk seyrek OCC yalnızca B1 ve temel EMK tahmini verecek; doğrudan sargı akı halkalanması değil. Betik henüz FEMM ortamında çalıştırılmadı.
-
-Maxwell model aktarımı mevcut (30° sektör); 5 Aralık kayıtlarına göre GUI iki kez çöktüğünden validation/mesh/çözüm tamamlanmamıştır. Sebep bilinmiyor, Student lisansına kesin olarak atfedilmez. MAX-001 transfer incelemesine bakınız. 10 Aralık teslimi için FEMM ve CAD öncelikli, Maxwell ek doğrulamadır.
-
-
-### FEM-003.1 — İlk seyrek OCC taraması (7 Aralık 2026)
-
-Kullanıcının If040, If050 ve If070p653375 FEM/ANS/CSV ve durum dosyaları incelendi. Üç FEM modeli yalnızca Field akımı bakımından farklıdır. ANS dosyalarının [Solution] öncesi tanımı ilgili FEM ile sondaki boşluklar dışında aynıdır. Her modelde 354088 düğüm, 707814 eleman, 0 Hz magnetostatik çözüm, 372,857142857 mm derinlik; 0–30 mekanik derece arası 361 CSV satırı, son tekrar çıkarılınca 360 örnek. Radyal B'nin tek taraflı FFT temel genliği ve Nyquist genliği düzeltilmiş THD kullanıldı. Gerilim önceki BoundaryFar ölçeğinden (7121,8015 V / 1,035496671 T = 6877,66721 V/T) türetilen temel hat EMK tahminidir; doğrudan sargı akı halkalanması değildir.
-
-| If (A) | B1 tepe (T) | Temel hat EMK tahmini (V) | Uzaysal Br THD (%) |
-|---:|---:|---:|---:|
-| 40 | 0.800353073 | 5504.56 | 24.58978 |
-| 50 | 0.960168573 | 6603.72 | 24.79533 |
-| 56.78146 | 1.035496671 | 7121.80 | 25.01014 |
-| 70.653375 | 1.137580693 | 7823.90 | 25.55331 |
-
-56,78146 A noktası önceki BoundaryFar analizinden. Diğerleri yeni CSV'lerden. 40–50 A aralığında doğrusal enterpolasyonla 6300 V için If=47,236794 A; bu akım henüz çözülmedi. Boduroğlu 56,78146 A, RMxprt 70,653375 A; FEMM tahmini sırasıyla yaklaşık %16,8 ve %33,1 düşük. Farkın nedeni kesinleşmedi. Aynı fiziksel B–H, hava aralığı örnekleme tanımı, geometri, paket katsayıları, sargı halkalanması ve derinlik kontrol edilecek. Alan THD, gerilim THD değildir. Sıradaki tek doğrulama noktası yaklaşık 47,24 A; doğrudan akı halkalanması ve genişletilmiş OCC açık.
-
-![FEMM temel EMK tahmininin dört gerçek çözüm noktası ve doğrusal enterpolasyon.](Figures/femm-occ-initial.svg){width=100%}
-
-### MAX-003/004 — Akademik lisans ve ilk Maxwell Transient çözümü (7 Aralık 2026)
-
-Electronics Desktop 2026 R1 ve Motor-CAD kuruldu. İTÜ VPN ve lisans sunucusu bağlantısı, isim çözümleme düzeltmesi, lisans listesi ve AEDT açılışı başarılı. 2025 R2 Student projesinin ayrı 2026 R1 kopyası açıldı. Validation 7/7 PASS; örnek Field_0 103 iletken, PhA_0 8 iletken, Field 128,61 A, üç faz gerilim tipinde 5143,93 V tepe, 50 Hz, 2 paralel kol. Motion 250 rpm sabit hız, Global Z pozitif, başlangıç 17,5 derece. Independent/Dependent eşlemesi iki radyal kenarda, Bdep=Bind; A=0 dış yayda. 30 derece sektör, 12 simetri çarpanı. Setup1 stop 0,2 s, dt 0,0002 s, Every 20 steps fields (4 ms), Fast Reach ve Auto Detect etkin. Tüm bobin polariteleri, tam faz ifadeleri, kayıp atamaları ve gerçek çözüm son zamanı ayrıca doğrulanacak.
-
-Kullanıcı ekranında SOLVED ve Normal completion of simulation on server: Local Machine (18:39:44) görüldü. Bu ilk akademik lisanslı transient çözümünün tamamlandığını gösterir; henüz sayısal sonuçlar aktarılmadı. Sürüm geçişinde legacy geometry ID uyarısı vardı. Çözücü ELK516_Rotor_Steel_2DSF1.046 malzemesinin B–H son iki nokta eğiminin 49,903 × mu0 olduğunu ve fiziksel olmayan sonuca yol açabileceğini bildirdi. Bu uyarı kapanmadan sonuç nihai kabul edilmez. Maxwell 2026 R1 yardımına göre eğrinin son iki noktası ekstrapolasyonda kullanılır ve eğimin mu0'a yakın olması gerekir. FEMM RotorSteel ham eğrisi de 1,50 T/4000 A/m ve 1,56 T/5000 A/m'de biter; son sekant yaklaşık 47,75 × mu0. Maxwell'deki türetilmiş eğrinin birebir aynı olduğu doğrulanmadı. Kaynak malzeme verisi ve kullanılan H aralığı kontrol edilecek; gerekirse doygunluk uzantısı ayrı malzeme kopyasında varsayım olarak sınanacak, eski sonuç korunacak.
-
-Sıradaki: ilk çözümü kaydet, mesh/gerçek zaman aralığını çıkar, Currents, Induced Voltages, Voltages, Torque, Powers, Flux Linkages ve kayıpları CSV olarak dışa aktar. Son periyotta RMS, güç, tork ve THD kontrolü; sonra malzeme ve mesh/zaman adımı duyarlılığı. İlk çözüm için yeni AEDT/RES veya ham OCC dosyaları bu committe arşivlenmedi. PDF render doğrulanmadı.
-
-
-### MAX-004.1–2 — İlk transient sonuçlarının değerlendirilmesi (7 Aralık 2026)
-
-Kullanıcı tarafından gönderilen Reports_20261207_192822_000000.rar arşivinden 9 CSV ve export_log.txt çıkarıldı. Her CSV 0–200 ms arası 0,2 ms adımda 1001 satır; tüm grafiklerin son periyodu 180 <= t < 200 ms (100 örnek, tekrar uç nokta hariç) hesaplandı. 140–160, 160–180, 180–200 ms ortalama çıkış güçleri 2897,801 / 2898,012 / 2898,190 kW; moment büyüklükleri 113,285 / 113,298 / 113,308 kNm. Ortalama büyüklükler yakınsamış, küçük DC akım bileşeni kalmış. Önceki .mstat incelemesinde 2194 eleman raporlandı; zaman boyunca değişen mesh ve bölgesel yakınsama henüz doğrulanmadı.
-
-![Son periyottaki üç faz akımı, gerçek CSV'den 1 ms aralıklı gösterim (hesaplar 0,2 ms örneklerle).](Figures/maxwell-baseline-currents.svg){width=100%}
-
-| Büyüklük | Maxwell ilk çözüm | RMxprt anma referansı |
-|---|---:|---:|
-| Terminal hat RMS (V) | 6300,002 (dayatılmış) | 6300 |
-| Faz RMS A/B/C (A) | 307,340 / 305,909 / 305,302 | 242,854 |
-| Ortalama faz RMS (A) | 306,184 | 242,854 |
-| Aktif çıkış (kW) | 2898,190 | 2118,42 |
-| Görünür güç (kVA) | 3341,052 | 2650 |
-| Güç faktörü büyüklüğü | 0,86745 | 0,799403 |
-| Elektromanyetik moment büyüklüğü (kNm) | 113,308 | Şaft 85,499 (farklı tanım) |
-| Endüklenen hat RMS ort. (V) | 6592,081 | 6852,493 |
-
-Çıkış güç ve akım farkları RMxprt'ye göre +%36,81 ve +%26,08. Faz gerilim/akımlarından bağımsız kontrol: P=mean(sum(vk*ik))=-2898190,321 W, CSV ElecPower ile eşleşir. Negatif işaret şebekeye güç aktarımıyla uyumlu. MechPower=-2966405,879 W, T*omega ile aynı; 68,216 kW fark tüm makine kayıp bütçesi değildir. R1=0,1819546 ohm ile stator I²R tahmini 51,174 kW. Rotor DC uyartım gücü, demir/kayıp tanımları, ek ve mekanik kayıplar doğrulanmadan verim hesaplanmayacak. Üç faz akım toplamı yaklaşık 1e-12 A. Moment tepe-tepe 11,265 kNm, ortalamaya oran %9,9423.
-
-Akım THD A/B/C %1,276 / 1,316 / 1,174; DC hariç 2–50. harmonik, Nyquist RMS düzeltmesi, 100 örnek FFT. Endüklenen faz THD %8,222 / 8,277 / 8,290; hat THD %1,277 / 0,926 / 0,910. Terminal gerilimi sinüzoidal giriş olarak tanımlandığından terminal THD bir başarı ölçütü değildir. Faz DC bileşenleri 5,164 / -1,712 / -3,451 A. Faz RMS gerilim 3637,308 V; endüklenen faz RMS ort. 3818,700 V.
-
-L_d=39,09075 mH, L_q=24,32750 mH zaman ortalaması, omega L=12,28072 / 7,64271 ohm. Bunlar çalışan transient modelin rapor nicelikleri; incremental/secant tanımları, end-winding katkısı ve doyum işletme noktası kontrol edilmeden analitik senkron Xd/Xq ile eşdeğer sayılmaz. Flux_d/q ort. 16,29749 / -5,28558 Wb, I_d/q -333,74394 / -275,77734 A; dönüşüm konvansiyonu doğrulanacak.
-
-Sonuç: ilk çalışan şebeke bağlantılı çözüm, anma yükü doğrulaması değil. Yük açısı -20,611694 derece ve If=128,61 A RMxprt'den aktarıldı. Önce özgün baseline saklanarak rotor B–H uç eğimi ve alanın gerçek H aralığı, malzeme/stacking/derinlik ve sargı atamaları kontrol edilecek. Ardından bölgesel mesh ve zaman adımı yakınsaması; fiziksel model sabitken yük açısı ve If ile P=2,12 MW, Q=1,59 MVAr (generatör teslimi, 0,8 gecikmeli) hedefi ayrı çalışma noktası olarak ayarlanacak. İlk çözümün sapması gizlenmeyecek. Ham CSV arşivi kullanıcıda; sayısal özet JSON ve örneklenmiş SVG burada. Yeni AEDT/RES, .mstat ham dosyası ve PDF render bu committe doğrulanmadı.
-
-
-# Maxwell Manual ile bağımsız elektromanyetik model (9 Aralık 2026)
-
-## MAX-MAN-001. Tam makine geometrisi ve malzemeler
-
-RMxprt'den aktarılan 30° transient modeli ile bu modeli birbirinden ayırıyoruz. Manual kolunda hesapladığımız boyutları kullanarak Maxwell 2D Cartesian XY ortamında 360° statik kesiti sıfırdan oluşturduk. Amaç, stator akımı sıfırken rotor uyartımının hava aralığı alanını nasıl oluşturduğunu bağımsız bir FEM modeliyle incelemektir. Aynı analitik geometriyi kullanmak iki çözüm arasındaki farkların yorumlanmasını kolaylaştırır.
+Analitik tasarımda hesapladığımız boyutları kullanarak Maxwell 2D Cartesian XY ortamında 360° statik kesiti sıfırdan oluşturduk. Amaç, stator akımı sıfırken rotor uyartımının hava aralığı alanını nasıl oluşturduğunu bağımsız bir FEM modeliyle incelemektir. Analitik sonuçlarla aynı uyartım ve geometri üzerinden karşılaştırma yapıyoruz.
 
 | Geometri veya sargı parametresi | Değer |
 |---|---:|
@@ -8154,7 +7798,7 @@ RMxprt'den aktarılan 30° transient modeli ile bu modeli birbirinden ayırıyor
 
 180 oluğu 2° adımla, 24 çıkık kutbu 15° adımla çoğalttık. Kutup pabucu profilinde analitik hava aralığı dağılımını kullandık. İki katmanlı stator sargısını her olukta iki ayrı bobin yanı ile temsil ettik. Böylece 1 stator, 1 rotor boyunduruğu, 24 kutup, 48 rotor bobin yanı ve 360 stator bobin yanı olmak üzere 434 aktif kesit nesnesi oluşturduk. Dış hava bölgesi eklendiğinde model nesnesi sayısı 435 oldu. Ölçüm çemberi model dışı bir çizgidir.
 
-![Rotor bobin yanlarının yerleşim prensibi. Manual geometri adımlarının açıklayıcı şemasıdır, FEM alan sonucu değildir.](Figures/maxwell-manual-field-coils.svg){width=85%}
+![Rotor bobin yanlarının yerleşim prensibi. Maxwell geometri adımlarının açıklayıcı şemasıdır, FEM alan sonucu değildir.](Figures/maxwell-manual-field-coils.svg){width=85%}
 
 ![Statorun iki tabakalı eşdeğer sargı bölgeleri. Geometri açıklama şeması.](Figures/maxwell-manual-stator-coils.svg){width=85%}
 
@@ -8174,7 +7818,7 @@ $$
 L_{\mathrm{model}}=390-6\cdot2{,}857143=372{,}857142\ \mathrm{mm}
 $$
 
-Maxwell ve FEMM karşılaştırmasında bu analitik fiktif boyu 372,857143 mm olarak kullandık. Bu değer net demir boyu değildir.
+Maxwell modelinde bu analitik fiktif boyu 372,857143 mm olarak kullandık. Bu değer net demir boyu değildir.
 
 ![Eşdeğer model derinliği için açıklayıcı şema.](Figures/maxwell-manual-model-depth.svg){width=90%}
 
@@ -8186,7 +7830,7 @@ $$
 
 Bu nedenle Maxwell'de her rotor bobin yanına işaretli toplam kesit akımı olan field_AT atandı. 48 akım kaynağı komşu kutuplarda N–S sıralaması oluşturacak şekilde işaretlendirildi. Stator akımları sıfırdır. Dış vakum bölgesine Outer_Balloon atandı. Tam çevre modellenmiş olduğundan periyodik sektör sınırı gerekmedi. Sargıların gerçek faz bağlantı haritası ve 3B bobin başı etkileri bu boşta modelinde doğrulanmış değildir.
 
-## MAX-MAN-002. Magnetostatik çözüm ve alan dağılımı
+## MAX-002. Magnetostatik çözüm ve alan dağılımı
 
 Setup_NoLoad ayarında stator ve rotor kutupları için 10 mm başlangıç mesh kontrolü, en fazla 10 adaptif geçiş, %1 enerji hata hedefi ve en az 3 geçiş seçtik. Validation 7/7 başarılı oldu. İlk gerçek çözümün yakınsama tablosu:
 
@@ -8207,7 +7851,7 @@ $$
 
 Doyumda artımsal geçirgenliğin $\mu_0$ değerine yaklaşmasını bekleriz. Maxwell bu yüksek uç eğimini uyarı olarak bildirdi. Boyunduruk H maksimumu tablo sınırının üstündedir. Görsel incelemede yüksek H özellikle kutup kökündeki keskin köşelerde yoğunlaştı. Tek başına bu maksimumla boyunduruk kesitini değiştirmiyoruz. Fiziksel malzeme verisi ve bölgesel mesh duyarlılığı açık kalıyor.
 
-## MAX-MAN-003. Hava aralığı alanından temel EMK hesabı
+## MAX-003. Hava aralığı alanından temel EMK hesabı
 
 Akı yoğunluğunun büyüklüğü tek başına N ve S kutuplarını ayırmaz. Bu nedenle Fields Calculator'da B vektörünü silindirik koordinatlara dönüştürüp radyal bileşeni aldık:
 
@@ -8244,11 +7888,11 @@ $$
 
 Bu, 250 dev/dak ve 50 Hz için boşta temel hat EMK'sinin RMS tahminidir. Rotorun gerçekten döndürüldüğü transient terminal gerilimi değildir. Tam geometrik ölçüm yarıçapından kutup taksimatı hesaplanırsa yaklaşık 7092 V elde edilir. Karşılaştırma boyunca önceki nominal taksimat korunmuştur.
 
-## MAX-MAN-004. Boşta çalışma karakteristiği (OCC)
+## MAX-004. Boşta çalışma karakteristiği (OCC)
 
 Optimetrics'te field_current değişkenini 0–80 A aralığında 10 A adımla taradık. Save Fields And Mesh ve eşdeğer mesh kopyalama etkin, adaptif geçişlere devam etme seçiliydi. Dokuz parametrik çözüm 19 dakika 38 saniyede tamamlandı. İlk nominal referans da rapora dahil edildi. Br_Airgap_OCC.csv toplam 10 çalışma noktası ve 36010 veri satırı içeriyor. Her noktada aynı FFT ve EMK dönüşümünü kullandık.
 
-![Maxwell Manual boşta karakteristiği. Gerçek FEM alan verilerinden hesaplanan temel hat EMK tahmini.](Figures/maxwell-manual-occ.svg){width=100%}
+![Maxwell boşta karakteristiği. Gerçek FEM alan verilerinden hesaplanan temel hat EMK tahmini.](Figures/maxwell-manual-occ.svg){width=100%}
 
 | Uyartım (A) | Temel B tepe (T) | Temel kutup akısı (mWb) | Temel hat EMK (V RMS) |
 |---:|---:|---:|---:|
@@ -8278,50 +7922,93 @@ $$
 
 Analitik 56,78146 A değerinden yaklaşık %16,19 düşük bir boşta uyartım tahmini bulduk. Bu, yeni bir FEM çalışma noktası değildir ve nominal yük uyartımı olarak kullanılamaz. 80 A üst tarama noktası da termik olarak onaylanmış bir sürekli çalışma akımı değildir.
 
-## MAX-MAN-005. Analitik, FEMM, Maxwell ve RMxprt karşılaştırması
+## MAX-005. Analitik tasarım ve Maxwell sonuçlarının karşılaştırılması
 
-Önce aynı 56,78146 A uyartımındaki sonuçları karşılaştıralım. FEMM baseline, daha önceki ilk çözümümüzdür. BoundaryFar ayrı sayısal sınır duyarlılığı çalışmasıdır.
+Aynı 56,78146 A uyartımında Boduroğlu analitik hesabı ve Maxwell çözümünü karşılaştırıyoruz.
 
 | Yöntem | Temel B (T) | Temel kutup akısı (mWb) | Boşta temel hat EMK (V) |
 |---|---:|---:|---:|
 | Boduroğlu analitik | 0,916008 | 71,752 | 6300,00 |
-| FEMM baseline | 1,035612 | 81,121 | 7122,59 |
-| FEMM BoundaryFar | 1,035497 | 81,112 | 7121,80 |
-| Maxwell Manual | 1,033249 | 80,936 | 7106,35 |
+| Maxwell | 1,033249 | 80,936 | 7106,35 |
 
-![Aynı uyartım akımında temel EMK karşılaştırması.](Figures/maxwell-manual-comparison.svg){width=90%}
+Maxwell'de hesaplanan temel EMK analitik hedeften %12,80 yüksektir. 6300 V hedefi için OCC üzerinden 47,5896 A enterpolasyonu elde edildi; analitik referans 56,78146 A'dir. Bu fark model geometrisi, malzeme B–H kabulleri, etkin derinlik ve sargı faktörü gibi etkenler incelenmeden tek bir nedene bağlanamaz. Enterpolasyon noktası ayrıca çözülmüş değildir. Yerel mesh, gerçek malzeme verisi ve doğrudan sargı akı halkalanması doğrulaması açık kalmaktadır.
 
-Maxwell Manual temel alanı FEMM baseline'dan %0,2281 düşük, analitik gerilim hedefinden %12,799 yüksek. İki FEM çözümünün yakın olması sayısal tutarlılık sağlar, fakat ortak geometri, B–H verileri, 2B ve sargı faktörü kabulleri nedeniyle bağımsız deneysel doğrulama değildir. FEMM'de test edilen ağ ve sınır değişiklikleri temel B'yi %0,1'den az değiştirdi. Maxwell'de ayrı yerel mesh duyarlılığı henüz yapılmadı.
+# Statik rotor eksantrikliği (MAX-006)
 
-Ayrı olarak her yöntemin 6300 V boşta hedefini sağlayan uyartım akımı:
+## Model ve çalışma koşulları
 
-| Yöntem | Boşta uyartım (A) | Durum |
-|---|---:|---|
-| Boduroğlu | 56,78146 | Analitik referans |
-| RMxprt Standard | 70,6534 | Analitik yazılım Design Sheet |
-| FEMM BoundaryFar OCC | 47,23679 | 40–50 A enterpolasyonu |
-| Maxwell Manual OCC | 47,58956 | 40–50 A enterpolasyonu |
+Rotor ve stator merkezleri çakıştığında karşılıklı kutupların manyetik çekme kuvvetleri birbirini dengeler. Rotor gövdesini, kutupları ve uyartım sargılarını birlikte +X yönünde kaydırarak bu simetriyi bozduk. Stator sabit, stator akımı sıfır ve uyartım akımı 56,78146 A'dir. 360° Maxwell 2D magnetostatik modeli, 103 sarım/kutup ve 372,857 mm etkin derinlik ile beş ayrı çalışma noktasında çözüldü.
 
-FEMM ve Maxwell OCC tahminleri arasında yaklaşık 0,353 A fark var. RMxprt değerini aynı uyartımdaki temel alan tablosuna dahil etmedik, çünkü farklı çalışma noktası ve model kabulleri kullanıyor.
+Nominal kutup tepesi hava aralığı $\delta_0=5$ mm, rotorun merkez kayması $e$ ve bağıl eksantriklik $\varepsilon=e/\delta_0$ olarak tanımlanır. İdeal dairesel zarf için ilk mertebe yaklaşımı:
 
-## MAX-005. Imported malzeme kontrolü (8 Aralık 2026)
+$$
+\delta(\theta)\simeq\delta_0-e\cos\theta
+$$
 
-Imported kolunda önceki 30° transient çözüm korundu. Rotor B–H son iki noktası (5000 A/m, 1,6317 T) ve (15000 A/m, 2,2588 T); uç eğimi yaklaşık 49,90 $\mu_0$. 200 ms anındaki rotor Mag_H plot maksimumu 5741,033 A/m, 188 ms anında 6027,824 A/m olarak okundu. Bu iki örnek son veri aralığına giriyor ancak 15000 A/m üzerinde değil. Bütün zaman aralığının maksimumu ve fiziksel eğri doğrulanmadı. İlk transient çözüm 6,3 kV dayatılmış terminal geriliminde 2,898 MW ve 306,18 A verdi; anma hedefi 2,12 MW ve 242,85 A olduğundan nominal yük çözümü olarak sunulmuyor.
+2 mm kaymada dar ve geniş taraftaki ideal aralıklar 3 ve 7 mm olur. Gerçek çıkık kutup profilini bu denklemle değiştirmedik. %40 eksantriklik bir test noktasıdır, izin verilen mekanik tolerans değildir.
 
-## 10 Aralık teslimi için güncel tasarım durumu
+## Dengesiz manyetik çekme kuvveti (UMP)
 
-A–J analitik ön tasarım, parametrik hesap modeli, altı AutoCAD ön tasarım teknik resmi, FEMM boşta çözüm ve sayısal duyarlılık testleri, RMxprt Standard performans hesabı, Imported ilk transient çözümü ve bağımsız Maxwell Manual magnetostatik/OCC çalışması mevcut. Manual model ve iki ham CSV main dalında arşivlendi. Açık kalan işler:
+| Kayma (mm) | Eksantriklik (%) | Fx (kN) | Fy (N) |
+|---:|---:|---:|---:|
+| 0 | 0 | -0,000019 | -0,019 |
+| 0,5 | 10 | 24,929 | -23,847 |
+| 1 | 20 | 49,805 | -3,067 |
+| 1,5 | 30 | 74,751 | -2,899 |
+| 2 | 40 | 100,124 | 13,954 |
 
-- Rotor dökme çeliğin doğrulanmış yüksek H verileri ve ayrı B–H duyarlılığı.
-- Maxwell yerel mesh ve tüm OCC varyasyonlarının yakınsama kontrolü, doğrudan sargı akı halkalanması.
-- Imported nominal P/Q ayarı ve zaman adımı duyarlılığı, gerçek kayıp kapsamı.
-- Isıl ve mekanik uygunluk, amortisör sargısı ve üretim ayrıntıları.
-- Parametrik optimizasyon ve nihai tasarım onayı.
+![Rotor kaymasına karşı Maxwell çözümünden elde edilen X yönündeki net kuvvet.](Figures/ecc-ump.svg){width=90%}
 
-Bu teslim aşamasında yeni analiz başlatılmadı. Ön tasarım ve ilk analizlerin sonuçlarını sunuyoruz; anma yükü ve nihai üretim tasarımı onaylanmış değildir.
+Dar aralıkta relüktans azalır ve alan yoğunlaşır. Manyetik gerilme alanın karesiyle ilişkili olduğundan karşılıklı kutupların kuvvetleri artık dengelenmez. Merkezdeki net kuvvet yaklaşık 0,027 N iken 2 mm kaymada X bileşeni 100,124 kN olur. Y bileşeni eksantrik noktalarda X bileşeninin %0,10'undan küçüktür. 0–2 mm aralığında sekant gradyanı:
 
-**Dosya kayıtları:** Maxwell/Manual/SG_Maxwell_Manual.aedt, Maxwell/Manual/Results/Br_Airgap_NoLoad.csv, Maxwell/Manual/Results/Br_Airgap_OCC.csv, Maxwell/Manual/Results/OCC_Summary.csv, Maxwell/Manual/B04_Analiz.md ve Maxwell/Imported/A02_01_Manyetik_Malzemeler.md. Manual native çözüm alanları için kullanıcının yerel .aedtresults klasörü korunmalıdır. Bu rapor kaynak dosyası güncellendi; PDF render henüz doğrulanmadı.
+$$
+k_m=\frac{100{,}124-(-0{,}000019)}{2}
+\simeq50{,}062\ \mathrm{kN/mm}
+$$
 
+Bu kuvvet kaymanın yönünde arttığından mekanik geri çağırıcı rijitliği azaltır. Doğrusal regresyon eğimi 50,014 kN/mm ve $R^2=0{,}999986$ bulunmuştur. Bunlar sabit rotor konumu ve boşta çalışma sonuçlarıdır; yatak reaksiyonu veya dinamik kararlılık hesabı değildir.
+
+## Alan dağılımı ve uzaysal harmonikler
+
+Stator merkezine göre sabit 1,258 m yarıçaplı çemberde 0,1° adımla 3600 örnek alındı. Global Kartezyen alan bileşenlerinden radyal ve teğetsel bileşenler hesaplandı:
+
+$$
+B_r=B_x\cos\theta+B_y\sin\theta,\qquad
+B_\theta=-B_x\sin\theta+B_y\cos\theta
+$$
+
+Merkezde ve 2 mm kaymada tepe alan sırasıyla 1,213 T ve 1,421 T, tepe radyal gerilme 575 kPa ve 804 kPa olarak elde edildi. 24 kutuplu makinenin elektriksel temel bileşeni bir mekanik turda 12. uzaysal mertebedir. Eksantriklik alanı birinci uzaysal mertebede modüle ettiğinden 11 ve 13. yan harmonikler oluşur. Temel alan yaklaşık aynı kalırken yan bantlar büyür.
+
+## Maxwell gerilme tensörü ile kuvvet kontrolü
+
+Hava bölgesinde radyal ve teğetsel manyetik gerilme bileşenleri:
+
+$$
+t_r=\frac{B_r^2-B_\theta^2}{2\mu_0},\qquad
+t_\theta=\frac{B_rB_\theta}{\mu_0}
+$$
+
+Çember üzerindeki gerilmeler Kartezyen doğrultulara dönüştürülüp etkin derinlikle integre edilerek net kuvvetler elde edildi:
+
+$$
+F_x=RL\int_0^{2\pi}(t_r\cos\theta-t_\theta\sin\theta)\,d\theta
+$$
+
+$$
+F_y=RL\int_0^{2\pi}(t_r\sin\theta+t_\theta\cos\theta)\,d\theta
+$$
+
+X yönünde Maxwell Rotor_Force raporu ile aynı FEM alanından yapılan integral arasında en fazla %1,37 fark bulundu. Bu, iki hesap yönteminin tutarlılığıdır; bağımsız deneysel doğrulama değildir. Basit birinci mertebe analitik modelde kuvvet gradyanı 125,19 kN/mm, FEM'de 50,06 kN/mm; %20 eksantriklikte basit model yaklaşık 2,51 kat yüksek kuvvet verir. Gerçek çıkık kutup geometrisi, oluklar, doğrusal olmayan manyetik devre ve teğetsel alan basit modelde ihmal edilmiştir; fark tek bir nedene atfedilemez.
+
+## Değerlendirme ve sınırlar
+
+Bu çalışma rotor merkezleme hatasının alan dağılımı, uzaysal yan harmonikler ve net manyetik kuvvet üzerindeki etkisini gösterir. Literatürdeki statik eksantriklik mekanizmasıyla nitel uyum gözlenmiştir. Amortisör sargısı ve paralel stator kollarındaki dolaşım akımları magnetostatik modelde çözülmedi. Yerel mesh yakınsaması ve rotor çeliğinin B–H uyarısı henüz kapatılmadı. Dinamik rotor hareketi, sıcaklık, mil ve yatak rijitliği ayrıca incelenmelidir; bu sonuçla güvenli montaj toleransı belirlenemez.
+
+Kaynak: 16 Aralık 2026 tarihli MAX-MAN-006 açıklamalı analiz raporu (ECC_Rapor.pdf). Aşağıdaki literatür kaynakları bu çalışmada kullanılan rapordan alınmıştır: Perers vd., DOI 10.1109/TMAG.2007.903275; Zhang vd., DOI 10.3390/pr11030899; Wallin vd., IEEE Transactions on Magnetics 47(12), 4827–4833, 2011; Wallin vd., DOI 10.1109/TMAG.2013.2259633.
+
+## Genel sonuç ve tasarımın sınırları
+
+Analitik A–J hesapları, parametrik modeller, altı AutoCAD teknik resmi, bağımsız Maxwell magnetostatik ve OCC analizleri ile statik rotor eksantrikliği çalışması mevcuttur. Bunlar ön tasarım sonuçlarıdır. Gerçek malzeme, yerel ağ duyarlılığı, nominal yük, termik ve mekanik uygunluk, üretim toleransları ve deneysel doğrulama açık kalmaktadır.
 
 # Kaynaklar
 

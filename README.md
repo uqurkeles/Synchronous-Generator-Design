@@ -21,43 +21,22 @@ The project includes 197 indexed calculation records, Python-based parametric ca
 
 ## Electromagnetic Analysis
 
-FEMM was used for magnetostatic analysis, mesh and boundary sensitivity studies, air-gap flux density analysis and the open-circuit characteristic (OCC).
+The full-machine 360° Maxwell 2D magnetostatic model was built independently from the analytical design. The model includes no-load field analysis, air-gap flux density, spatial harmonics and a 10-point open-circuit characteristic. At 56.78146 A excitation, the fundamental line EMF estimate is 7106.35 V; interpolation gives 47.59 A for 6.3 kV.
 
-ANSYS RMxprt was used to develop and compare a machine model. Two separate Maxwell models were then developed:
+## Static Rotor Eccentricity
 
-- [Maxwell Imported](Maxwell/Imported/README.md): A transient model transferred from RMxprt.
-- [Maxwell Manual](Maxwell/Manual/README.md): An independently constructed full-machine magnetostatic model.
-
-## Preliminary Results
-
-| Parameter | FEMM | Maxwell Manual |
-| --- | ---: | ---: |
-| Interpolated excitation current for 6.3 kV fundamental EMF | 47.237 A | 47.590 A |
-
-The recorded difference in fundamental air-gap flux density between the Maxwell Manual model and the FEMM baseline is 0.2281%. The initial FEMM voltage estimate was 7122.59 V, approximately 13.06% above the rated voltage at the original excitation point. The subsequent OCC studies were used to estimate the excitation current required for the rated voltage.
-
-These are preliminary numerical results, not experimental measurements or final machine validation.
-
-## Current Status
-
-Based on the recorded roadmap update of 9 December 2026, the preliminary analytical design, CAD drawings, FEMM studies and independent Maxwell magnetostatic model are available. The imported Maxwell transient model has also been solved, but its initial operating point was above rated load.
-
-Material B-H data, winding assumptions, local mesh and time-step convergence, rated-load operation, thermal and cooling performance, mechanical design and manufacturing verification remain open.
+The rotor was translated by 0–2 mm at fixed excitation. The computed unbalanced magnetic pull reaches 100.124 kN at 2 mm, with a secant magnetic force gradient of 50.062 kN/mm. This is a no-load magnetostatic preliminary analysis, not a bearing-load or safety assessment.
 
 ## Project Files
 
 - [Design report](Documentation/Design_Report.qmd) (Turkish)
-- [Roadmap](ROADMAP.md)
 - [Analytical design](Analytical_Design)
+- [AutoCAD drawings](AutoCAD)
+- [Maxwell model and analysis](Maxwell)
+- [Rotor eccentricity](Maxwell/Eccentricity)
+- [Roadmap](ROADMAP.md)
 - [Validation plan](Validation/VALIDATION_PLAN.md)
-- [Project guidelines](PROJECT_GUIDELINES.md)
-- [References](References/README.md)
 
-The design report is maintained in Quarto and uses Typst for PDF output.
+Rated-load and physical material, thermal and mechanical validation remain open.
 
-To preview the report:
-
-```powershell
-cd Documentation
-quarto preview Design_Report.qmd --to typst
-```
+Render the report with `quarto render Documentation/Design_Report.qmd --to typst`.

@@ -34,7 +34,7 @@ Cartesian XY radyal kesitinde makine ekseni Z doğrultusundadır. 2D model eksen
 2. Project > Insert Maxwell 2D Design.
 3. Maxwell 2D > Solution Type: Magnetostatic, Cartesian XY.
 4. Modeler > Units: mm. Boş modelde yeniden ölçeklendirme gerekli değil.
-5. Tasarım adı: SG_Magnetostatic. Proje adı: SG_Maxwell_Manual.aedt. Yeni dosya Maxwell/Manual altında tutulacak; Imported projesinden bağımsız.
+5. Tasarım adı: SG_Magnetostatic. Proje adı: SG_Maxwell_Manual.aedt. Yeni dosya Maxwell altında tutulacak.
 6. Kaydedilmiş proje ağacı ve Solution Type ekranı kullanıcıdan doğrulama için beklenecek.
 
 ## B.1.5 — İlk tasarım değişkenleri
