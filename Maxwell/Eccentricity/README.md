@@ -22,7 +22,7 @@ $$
 | 1,5 | 30 | 74,751 | -2,899 |
 | 2 | 40 | 100,124 | 13,954 |
 
-![Rotor kaymasına karşı Maxwell çözümünden elde edilen X yönündeki net kuvvet.](../../Documentation/Figures/ecc-ump.svg){width=90%}
+![Rotor kaymasına karşı Maxwell çözümünden elde edilen X yönündeki net kuvvet.](../../Documentation/Figures/01_UMP.svg){width=90%}
 
 Dar aralıkta relüktans azalır ve alan yoğunlaşır. Manyetik gerilme alanın karesiyle ilişkili olduğundan karşılıklı kutupların kuvvetleri artık dengelenmez. Merkezdeki net kuvvet yaklaşık 0,027 N iken 2 mm kaymada X bileşeni 100,124 kN olur. Y bileşeni eksantrik noktalarda X bileşeninin %0,10'undan küçüktür. 0–2 mm aralığında sekant gradyanı:
 
@@ -71,7 +71,7 @@ Bu çalışma rotor merkezleme hatasının alan dağılımı, uzaysal yan harmon
 
 Kaynak: 16 Aralık 2026 tarihli MAX-MAN-006 açıklamalı analiz raporu (ECC_Rapor.pdf). Aşağıdaki literatür kaynakları bu çalışmada kullanılan rapordan alınmıştır: Perers vd., DOI 10.1109/TMAG.2007.903275; Zhang vd., DOI 10.3390/pr11030899; Wallin vd., IEEE Transactions on Magnetics 47(12), 4827–4833, 2011; Wallin vd., DOI 10.1109/TMAG.2013.2259633.
 
-Sayısal özet: [force_summary.csv](force_summary.csv). Ham alan CSV'leri ve native eksantriklik modeli bu depoya henüz aktarılmadı.
+Sayısal özet: [force_summary.csv](force_summary.csv). Native model ve iki tamamlanmış dışa aktarım arşivi bu klasörde bulunur. İlk eksik dışa aktarım Git geçmişinde kaldı.
 
 ## Özgün çalışma dosyaları
 

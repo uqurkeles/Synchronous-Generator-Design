@@ -1,8 +1,8 @@
 from pathlib import Path
 import ezdxf
 root=Path(__file__).resolve().parents[1]
-a=ezdxf.readfile(root/"AutoCAD/Axial_Section.dxf")
-b=ezdxf.readfile(root/"AutoCAD/Axial_Technical_Drawing.dxf")
+a=ezdxf.readfile(root/"AutoCAD/Geometry/Axial_Section.dxf")
+b=ezdxf.readfile(root/"AutoCAD/Technical_Drawings/Axial_Technical_Drawing.dxf")
 assert not b.audit().errors
 x=[e for e in a.modelspace() if e.dxftype()=="LINE"]
 y=[e for e in b.modelspace() if e.dxf.layer in {"STATOR","POLE","YOKE","ROTOR_COIL"}]

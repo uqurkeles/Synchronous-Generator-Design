@@ -1,6 +1,6 @@
 # Parametrik analitik model — ilk çalışan kapsam
 
-Kaynak: Documentation/Design_Report.qmd v0.47; hesap indeksi v0.47 sabit commit 2820c8fbe208575e593cffff44c2224d79639a25 satır numaralarına bağlıdır. Design_Register.md eski tarihsel kayıttır; güncel değer kaynağı değildir.
+Kaynak: Documentation/Design_Report.qmd v0.47; hesap indeksi v0.47 sabit commit 2820c8fbe208575e593cffff44c2224d79639a25 satır numaralarına bağlıdır. Eski tasarım kayıtları önceki Git commitlerinde saklıdır; güncel parametreler parameters.json içindedir.
 
 Python 3.10+ standart kütüphane; ek paket yok. Depo kökünden:
 

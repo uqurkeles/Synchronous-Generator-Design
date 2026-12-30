@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'Documentation/**'
+      - 'AutoCAD/*.pdf'
       - '.github/workflows/report-render.yml'
   workflow_dispatch:
 permissions:
@@ -12,7 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verified rendering dependencies
+        run: |
+          curl -fL https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-1-amd64.deb -o /tmp/pandoc.deb
+          sudo dpkg -i /tmp/pandoc.deb
+          pip install typst==0.15.2 pymupdf
       - name: Check equation delimiters and figures
         run: |
           python - <<'PY'
@@ -26,9 +34,8 @@ jobs:
               assert (p.parent / x).is_file(), x
           print('Equation delimiters and figure paths OK')
           PY
-      - name: Render Quarto Typst PDF
-        working-directory: Documentation
-        run: quarto render Design_Report.qmd --to typst
+      - name: Render report from Quarto source
+        run: python Documentation/build_report.py
       - uses: actions/upload-artifact@v4
         with:
           name: Design_Report

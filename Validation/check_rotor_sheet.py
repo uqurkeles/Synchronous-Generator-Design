@@ -1,8 +1,8 @@
 from pathlib import Path
 import ezdxf
 root=Path(__file__).resolve().parents[1]
-a=ezdxf.readfile(root/"AutoCAD/Rotor_Section.dxf")
-b=ezdxf.readfile(root/"AutoCAD/Rotor_Technical_Drawing.dxf")
+a=ezdxf.readfile(root/"AutoCAD/Geometry/Rotor_Section.dxf")
+b=ezdxf.readfile(root/"AutoCAD/Technical_Drawings/Rotor_Technical_Drawing.dxf")
 assert not b.audit().errors
 x=list(a.modelspace());y=[e for e in b.modelspace() if e.dxf.layer in {"YOKE","POLE","POLE_ROOT","ROTOR_COIL"}]
 assert len(x)==len(y)==1156

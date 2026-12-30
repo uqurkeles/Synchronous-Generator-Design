@@ -1,8 +1,8 @@
 from pathlib import Path
 import ezdxf
 root=Path(__file__).resolve().parents[1]
-a=ezdxf.readfile(root/"AutoCAD/Generator_Assembly.dxf")
-b=ezdxf.readfile(root/"AutoCAD/Generator_Technical_Drawing.dxf")
+a=ezdxf.readfile(root/"AutoCAD/Geometry/Generator_Assembly.dxf")
+b=ezdxf.readfile(root/"AutoCAD/Technical_Drawings/Generator_Technical_Drawing.dxf")
 assert not b.audit().errors
 x=list(a.modelspace());y=[e for e in b.modelspace() if e.dxf.layer in {"STATOR","YOKE","POLE","POLE_ROOT","ROTOR_COIL","STATOR_COIL"}]
 assert len(x)==len(y)==3320

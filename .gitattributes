@@ -1,2 +1,7 @@
 # Keep native solver archives byte-for-byte intact across platforms.
 *.aedt binary
+
+*.pdf binary
+*.png binary
+*.zip binary
+*.dwg binary

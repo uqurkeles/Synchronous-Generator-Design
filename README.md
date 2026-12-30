@@ -29,7 +29,7 @@ The rotor was translated by 0–2 mm at fixed excitation. The computed unbalance
 
 ## Project Files
 
-- [Design report](Documentation/Design_Report.qmd) (Turkish)
+- [Design report (PDF)](Documentation/Design_Report.pdf) and [Quarto source](Documentation/Design_Report.qmd) (Turkish)
 - [Analytical design](Analytical_Design)
 - [AutoCAD drawings](AutoCAD)
 - [Maxwell model and analysis](Maxwell)
@@ -39,4 +39,4 @@ The rotor was translated by 0–2 mm at fixed excitation. The computed unbalance
 
 Rated-load and physical material, thermal and mechanical validation remain open.
 
-Render the report with `quarto render Documentation/Design_Report.qmd --to typst`.
+Build instructions: [Documentation](Documentation/README.md).

@@ -9,7 +9,7 @@ expected={"Stator_Section.dxf":{"STATOR":724},
           "Rotor_Coil_Detail.dxf":{"COPPER":824,"DEAD_TURN":8},
           "Axial_Section.dxf":{"STATOR":56,"ROTOR_COIL":16}}
 for name,layers in expected.items():
-    doc=ezdxf.readfile(ROOT/"AutoCAD"/name)
+    doc=ezdxf.readfile(ROOT/"AutoCAD"/"Geometry"/name)
     auditor=doc.audit()
     if auditor.errors:
         raise AssertionError((name,auditor.errors))

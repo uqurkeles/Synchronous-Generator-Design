@@ -1,0 +1,52 @@
+{
+  "source_git_blob": "8130db52527f7b79b8f3f888c924cde364a75f3b",
+  "original_display_math_blocks": 771,
+  "retained_original_display_math_blocks_exact": 771,
+  "original_calculation_headings": 187,
+  "retained_original_calculation_headings": 187,
+  "calculation_index_ids": 197,
+  "original_tables": 104,
+  "retained_original_tables": 104,
+  "original_illustrations": 224,
+  "retained_or_added_illustrations": 43,
+  "book_figure_references_converted_to_text": 79,
+  "removed_navigation_paragraphs": 10,
+  "original_source_lines": 8081,
+  "revised_source_lines": 7385,
+  "v0.79_cleanup": {
+    "removed_missing_graph_captions": 60,
+    "removed_book_image_placeholders": 74,
+    "converted_numeric_book_note": 1,
+    "corrected_false_figure_cross_reference": 1,
+    "corrected_formula_leads": 2
+  },
+  "v0.80": {
+    "original_math_blocks_preserved": 771,
+    "original_table_rows_preserved": 875,
+    "original_calculation_index": 197,
+    "cad_images_added": 6,
+    "full_A3_pages": 6,
+    "source_heading_reorganization": true,
+    "missing_standalone_calc_headings": [],
+    "new_source_chars": 369684,
+    "previous_source_chars": 369497,
+    "rendered_pages": 155,
+    "renamed_calc_heading": {
+      "HESAP-004": "Kutup başına görünür güç"
+    }
+  },
+  "v0.81": {
+    "display_math_blocks_preserved_after_decimal_normalization": 771,
+    "calculation_index_ids": 197,
+    "semicolon_count": 0,
+    "svg_files_decimal_labels_updated": 15,
+    "rewritten_lines": 73,
+    "new_source_chars": 367652,
+    "old_source_chars": 369684,
+    "reactance_requirements_removed": true,
+    "separate_symbols_page": true,
+    "rendered_pages": 156,
+    "pdf_decimal_commas_in_extracted_text": [],
+    "pdf_semicolon_pages": []
+  }
+}

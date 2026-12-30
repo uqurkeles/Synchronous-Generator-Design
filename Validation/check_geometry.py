@@ -7,7 +7,7 @@ import ezdxf
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(name):
-    return list(ezdxf.readfile(ROOT/"AutoCAD"/(name+".dxf")).modelspace())
+    return list(ezdxf.readfile(ROOT/"AutoCAD"/"Geometry"/(name+".dxf")).modelspace())
 def vertices(e):
     if e.dxftype()=="LINE":
         return [(e.dxf.start.x,e.dxf.start.y),(e.dxf.end.x,e.dxf.end.y)]

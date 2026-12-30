@@ -2,7 +2,10 @@
 .quarto/
 .quarto_ipynb
 *_files/
-**/Design_Report.pdf
+Documentation/body.pdf
+Documentation/.prepare.md
+Documentation/.prepare.typ
+Documentation/Design_Report.typ
 # Python
 __pycache__/
 .venv/
@@ -25,3 +28,6 @@ Thumbs.db
 # Ham kitap PDF dosyaları
 References/*.pdf
 References/Private/
+
+AutoCAD/Generated_Previews/
+Documentation/Figures/Private/
