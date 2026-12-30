@@ -63082,7 +63082,7 @@ $begin 'AnsoftProject'
 				$end 'GeometryDependencies'
 			$end 'GeometryCore'
 			$begin 'AssignedEntities'
-				AssignedObject[73: 6, 3493, 3598, 3679, 3760, 3841, 3922, 4003, 4084, 4165, 4246, 4327, 4408, 4489, 4570, 4651, 4732, 4813, 4894, 4975, 5056, 5137, 5218, 5299, 5380, 5461, 5485, 5498, 5509, 5520, 5531, 5542, 5553, 5564, 5575, 5586, 5597, 5608, 5619, 5630, 5641, 5652, 5663, 5674, 5685, 5696, 5707, 5718, 5729, 5740, 5752, 5763, 5774, 5785, 5796, 5807, 5818, 5829, 5840, 5851, 5862, 5873, 5884, 5895, 5906, 5917, 5928, 5939, 5950, 5961, 5972, 5983, 5994]
+				AssignedObject[74: 6, 3493, 3598, 3679, 3760, 3841, 3922, 4003, 4084, 4165, 4246, 4327, 4408, 4489, 4570, 4651, 4732, 4813, 4894, 4975, 5056, 5137, 5218, 5299, 5380, 5461, 5485, 5498, 5509, 5520, 5531, 5542, 5553, 5564, 5575, 5586, 5597, 5608, 5619, 5630, 5641, 5652, 5663, 5674, 5685, 5696, 5707, 5718, 5729, 5740, 5752, 5763, 5774, 5785, 5796, 5807, 5818, 5829, 5840, 5851, 5862, 5873, 5884, 5895, 5906, 5917, 5928, 5939, 5950, 5961, 5972, 5983, 5994, 9980]
 				$begin 'AssignedEdge'
 					kID=9971
 					$begin 'EdgeData'
@@ -63643,7 +63643,7 @@ $begin 'AnsoftProject'
 				$end 'GlobalLengthMeshSetup'
 			$end 'MeshSettings'
 			$begin 'MeshOperations'
-				NextUniqueID=2
+				NextUniqueID=3
 				MoveBackwards=false
 				$begin 'Mesh_Stator'
 					RefineInside=true
@@ -63671,6 +63671,20 @@ $begin 'AnsoftProject'
 					ApplyToInitialMesh=true
 					IsGlobal=false
 				$end 'Mesh_Rotor_Poles'
+				$begin 'airgap'
+					RefineInside=false
+					ID=2
+					Type='LengthBased'
+					IsComponent=false
+					Enabled=true
+					Objects(9980)
+					RestrictElem=false
+					NumMaxElem='1000'
+					RestrictLength=true
+					MaxLength='0.5mm'
+					ApplyToInitialMesh=false
+					IsGlobal=false
+				$end 'airgap'
 			$end 'MeshOperations'
 		$end 'MeshSetup'
 		$begin 'AnalysisSetup'
@@ -63756,7 +63770,7 @@ $begin 'AnsoftProject'
 				Default_PlotFolder='Automatic'
 			$end 'PlotDefaults'
 			$begin 'FieldsPlotManagerID'
-				NextUniqueID=4
+				NextUniqueID=5
 				MoveBackwards=false
 				NumQuantityType=3
 				$begin 'QuantityFolder_1'
@@ -64413,12 +64427,12 @@ $begin 'AnsoftProject'
 							$end 'Sweep'
 							$begin 'Sweep'
 								Variable='field_current'
-								Column='56.78146A'
+								Column='0A;10A;20A;30A;40A;50A;56.78146A;60A;70A;80A'
 								Units='A'
 							$end 'Sweep'
 							$begin 'Sweep'
 								Variable='field_AT'
-								Column='5848.49038A'
+								Column='0A;1030A;2060A;3090A;4120A;5150A;5848.49038A;6180A;7210A;8240A'
 								Units='A'
 							$end 'Sweep'
 						$end 'Sweeps'
@@ -64482,7 +64496,7 @@ $begin 'AnsoftProject'
 				DesignInstanceID=1
 				$begin 'WindowPosition'
 					$begin 'EditorWindow'
-						Circuit(Editor3d(View('View Orientation Gadget'=1, WindowPos(3, -1, -1, -8, -31, 0, 0, 903, 245), OrientationMatrix(0.00045445907744579, 1.67433653205061e-13, 3.96594168705633e-06, 0, -3.46083020019705e-08, 0.00045445907744579, 3.96578025174676e-06, 0, -3.96577706851531e-06, -3.96592122342554e-06, 0.000454441789770499, 0, 1.19209289550781e-07, -1.19209289550781e-07, -5.0695915222168, 1, 0, -1.37002456188202, 1.14077079296112, -0.653436839580536, 0.86136394739151, -1.27894115447998, 11.4181241989136), Drawings[437: 'Region', 'Stator_Core', 'Rotor_Yoke', 'Rotor_Pole_4', 'Rotor_Pole_8', 'Rotor_Pole_10', 'Rotor_Pole_16', 'Rotor_Pole_22', 'Rotor_Pole_17', 'Rotor_Pole_20', 'Rotor_Pole', 'Rotor_Pole_1', 'Rotor_Pole_2', 'Rotor_Pole_6', 'Rotor_Pole_9', 'Rotor_Pole_12', 'Rotor_Pole_15', 'Rotor_Pole_18', 'Rotor_Pole_23', 'Rotor_Pole_14', 'Rotor_Pole_7', 'Rotor_Pole_21', 'Rotor_Pole_5', 'Rotor_Pole_13', 'Rotor_Pole_11', 'Rotor_Pole_3', 'Rotor_Pole_19', 'Field_Coil_R_13', 'Field_Coil_L_10', 'Field_Coil_L_13', 'Field_Coil_L_22', 'Field_Coil_R_10', 'Field_Coil_L_7', 'Field_Coil_L_9', 'Field_Coil_L_15', 'Field_Coil_L_16', 'Field_Coil_R_7', 'Field_Coil_R_15', 'Field_Coil_R_22', 'Field_Coil_L_11', 'Field_Coil_L_3', 'Field_Coil_L_23', 'Field_Coil_R_8', 'Field_Coil_R_20', 'Field_Coil_L', 'Field_Coil_L_1', 'Field_Coil_L_6', 'Field_Coil_L_12', 'Field_Coil_L_18', 'Field_Coil_L_19', 'Field_Coil_R_1', 'Field_Coil_R_5', 'Field_Coil_R', 'Field_Coil_L_17', 'Field_Coil_R_6', 'Field_Coil_R_12', 'Field_Coil_R_18', 'Field_Coil_R_19', 'Field_Coil_R_2', 'Field_Coil_R_9', 'Field_Coil_R_11', 'Field_Coil_R_16', 'Field_Coil_L_8', 'Field_Coil_R_23', 'Field_Coil_L_2', 'Field_Coil_L_5', 'Field_Coil_L_20', 'Field_Coil_R_3', 'Field_Coil_R_17', 'Field_Coil_L_4', 'Field_Coil_L_21', 'Field_Coil_R_4', 'Field_Coil_R_14', 'Field_Coil_R_21', 'Field_Coil_L_14', 'Stator_Coil_Deep_68', 'Stator_Coil_Deep_65', 'Stator_Coil_Bore_112', 'Stator_Coil_Bore_157', 'Stator_Coil_Deep_112', 'Stator_Coil_Deep_157', 'Stator_Coil_Bore_158', 'Stator_Coil_Deep_114', 'Stator_Coil_Bore_68', 'Stator_Coil_Bore_102', 'Stator_Coil_Deep_67', 'Stator_Coil_Bore_159', 'Stator_Coil_Deep_22', 'Stator_Coil_Deep_23', 'Stator_Coil_Deep_113', 'Stator_Coil_Deep_12', 'Stator_Coil_Deep_21', 'Stator_Coil_Deep_24', 'Stator_Coil_Deep_33', 'Stator_Coil_Deep_66', 'Stator_Coil_Deep_111', 'Stator_Coil_Bore_30', 'Stator_Coil_Bore_105', 'Stator_Coil_Bore_150', 'Stator_Coil_Bore_58', 'Stator_Coil_Bore_109', 'Stator_Coil_Bore_147', 'Stator_Coil_Deep_110', 'Stator_Coil_Bore_26', 'Stator_Coil_Bore_125', 'Stator_Coil_Bore_161', 'Stator_Coil_Bore_168', 'Stator_Coil_Deep_15', 'Stator_Coil_Deep_75', 'Stator_Coil_Deep_105', 'Stator_Coil_Deep_150', 'Stator_Coil_Deep_158', 'Stator_Coil_Bore_12', 'Stator_Coil_Bore_20', 'Stator_Coil_Bore_22', 'Stator_Coil_Bore_23', 'Stator_Coil_Bore_113', 'Stator_Coil_Bore_165', 'Stator_Coil_Deep_30', 'Stator_Coil_Deep_120', 'Stator_Coil_Bore_33', 'Stator_Coil_Deep_78', 'Stator_Coil_Deep_155', 'Stator_Coil_Deep_57', 'Stator_Coil_Deep_123', 'Stator_Coil_Bore_123', 'Stator_Coil_Deep_26', 'Stator_Coil_Deep_116', 'Stator_Coil_Bore_13', 'Stator_Coil_Bore_70', 'Stator_Coil_Bore_74', 'Stator_Coil_Bore_77', 'Stator_Coil_Bore_115', 'Stator_Coil_Bore_148', 'Stator_Coil_Bore_156', 'Stator_Coil_Bore_17', 'Stator_Coil_Bore_54', 'Stator_Coil_Deep_60', 'Stator_Coil_Deep_102', 'Stator_Coil_Deep_147', 'Stator_Coil_Deep_165', 'Stator_Coil_Deep_168', 'Stator_Coil_Bore_15', 'Stator_Coil_Bore_60', 'Stator_Coil_Bore_67', 'Stator_Coil_Bore_120', 'Stator_Coil_Deep_69', 'Stator_Coil_Bore_75', 'Stator_Coil_Deep_20', 'Stator_Coil_Bore_21', 'Stator_Coil_Bore_24', 'Stator_Coil_Bore_57', 'Stator_Coil_Bore_66', 'Stator_Coil_Bore_95', 'Stator_Coil_Bore_111', 'Stator_Coil_Bore_116', 'Stator_Coil_Bore_160', 'Stator_Coil_Bore_69', 'Stator_Coil_Bore_78', 'Stator_Coil_Bore_79', 'Stator_Coil_Bore_65', 'Stator_Coil_Deep_64', 'Stator_Coil_Deep_79', 'Stator_Coil_Deep_119', 'Stator_Coil_Deep_159', 'Stator_Coil_Bore_106', 'Stator_Coil_Bore_164', 'Stator_Coil_Bore_28', 'Stator_Coil_Bore_32', 'Stator_Coil_Bore_40', 'Stator_Coil_Bore_126', 'Stator_Coil_Deep_99', 'Stator_Coil_Deep_156', 'Stator_Coil_Bore_25', 'Stator_Coil_Bore_64', 'Stator_Coil_Deep_103', 'Stator_Coil_Bore_110', 'Stator_Coil_Deep_25', 'Stator_Coil_Deep_71', 'Stator_Coil_Deep_127', 'Stator_Coil_Bore_80', 'Stator_Coil_Bore_103', 'Stator_Coil_Bore_175', 'Stator_Coil_Deep_32', 'Stator_Coil_Deep_77', 'Stator_Coil_Deep_151', 'Stator_Coil_Bore_43', 'Stator_Coil_Bore_61', 'Stator_Coil_Bore_114', 'Stator_Coil_Bore_155', 'Stator_Coil_Deep_88', 'Stator_Coil_Deep_178', 'Stator_Coil_Bore_133', 'Stator_Coil_Bore_178', 'Stator_Coil_Deep_73', 'Stator_Coil_Deep_125', 'Stator_Coil_Bore_31', 'Stator_Coil_Bore_104', 'Stator_Coil_Bore_119', 'Stator_Coil_Bore_151', 'Stator_Coil_Bore_86', 'Stator_Coil_Bore_99', 'Stator_Coil_Deep_133', 'Stator_Coil_Bore_29', 'Stator_Coil_Bore_73', 'Stator_Coil_Deep_18', 'Stator_Coil_Deep_27', 'Stator_Coil_Bore_18', 'Stator_Coil_Bore_27', 'Stator_Coil_Bore_127', 'Stator_Coil_Deep_109', 'Stator_Coil_Bore_4', 'Stator_Coil_Bore_36', 'Stator_Coil_Deep_58', 'Stator_Coil_Deep_161', 'Stator_Coil_Bore_177', 'Stator_Coil_Deep_6', 'Stator_Coil_Deep_51', 'Stator_Coil_Deep_70', 'Stator_Coil_Deep_84', 'Stator_Coil_Deep_115', 'Stator_Coil_Deep_129', 'Stator_Coil_Bore_3', 'Stator_Coil_Bore_48', 'Stator_Coil_Bore_49', 'Stator_Coil_Bore_53', 'Stator_Coil_Bore_93', 'Stator_Coil_Bore_146', 'Stator_Coil_Deep_1', 'Stator_Coil_Deep_16', 'Stator_Coil_Deep_34', 'Stator_Coil_Deep_118', 'Stator_Coil_Deep_146', 'Stator_Coil_Deep_160', 'Stator_Coil_Deep_163', 'Stator_Coil_Bore_34', 'Stator_Coil_Bore_41', 'Stator_Coil_Bore_47', 'Stator_Coil_Bore_71', 'Stator_Coil_Bore_131', 'Stator_Coil_Bore_139', 'Stator_Coil_Bore_176', 'Stator_Coil_Deep', 'Stator_Coil_Bore', 'Stator_Coil_Deep_45', 'Stator_Coil_Deep_90', 'Stator_Coil_Deep_135', 'Stator_Coil_Bore_45', 'Stator_Coil_Bore_90', 'Stator_Coil_Bore_135', 'Stator_Coil_Bore_2', 'Stator_Coil_Bore_88', 'Stator_Coil_Bore_92', 'Stator_Coil_Bore_136', 'Stator_Coil_Deep_91', 'Stator_Coil_Deep_134', 'Stator_Coil_Deep_141', 'Stator_Coil_Deep_179', 'Stator_Coil_Bore_42', 'Stator_Coil_Bore_87', 'Stator_Coil_Deep_2', 'Stator_Coil_Deep_14', 'Stator_Coil_Deep_56', 'Stator_Coil_Deep_108', 'Stator_Coil_Deep_124', 'Stator_Coil_Deep_137', 'Stator_Coil_Deep_166', 'Stator_Coil_Bore_11', 'Stator_Coil_Bore_19', 'Stator_Coil_Bore_35', 'Stator_Coil_Bore_56', 'Stator_Coil_Bore_82', 'Stator_Coil_Bore_85', 'Stator_Coil_Bore_101', 'Stator_Coil_Bore_130', 'Stator_Coil_Bore_145', 'Stator_Coil_Bore_166', 'Stator_Coil_Deep_46', 'Stator_Coil_Deep_49', 'Stator_Coil_Deep_86', 'Stator_Coil_Deep_92', 'Stator_Coil_Deep_94', 'Stator_Coil_Bore_5', 'Stator_Coil_Bore_14', 'Stator_Coil_Bore_50', 'Stator_Coil_Bore_81', 'Stator_Coil_Bore_171', 'Stator_Coil_Deep_43', 'Stator_Coil_Deep_53', 'Stator_Coil_Deep_61', 'Stator_Coil_Deep_106', 'Stator_Coil_Deep_164', 'Stator_Coil_Deep_173', 'Stator_Coil_Deep_174', 'Stator_Coil_Bore_16', 'Stator_Coil_Bore_59', 'Stator_Coil_Bore_72', 'Stator_Coil_Bore_76', 'Stator_Coil_Bore_84', 'Stator_Coil_Bore_97', 'Stator_Coil_Bore_117', 'Stator_Coil_Deep_28', 'Stator_Coil_Deep_47', 'Stator_Coil_Deep_74', 'Stator_Coil_Bore_94', 'Stator_Coil_Bore_140', 'Stator_Coil_Bore_143', 'Stator_Coil_Bore_149', 'Stator_Coil_Deep_4', 'Stator_Coil_Deep_41', 'Stator_Coil_Deep_139', 'Stator_Coil_Deep_176', 'Stator_Coil_Deep_39', 'Stator_Coil_Deep_37', 'Stator_Coil_Deep_3', 'Stator_Coil_Deep_8', 'Stator_Coil_Deep_42', 'Stator_Coil_Deep_48', 'Stator_Coil_Deep_54', 'Stator_Coil_Deep_98', 'Stator_Coil_Bore_172', 'Stator_Coil_Deep_80', 'Stator_Coil_Deep_131', 'Stator_Coil_Deep_154', 'Stator_Coil_Bore_46', 'Stator_Coil_Bore_89', 'Stator_Coil_Bore_137', 'Stator_Coil_Deep_44', 'Stator_Coil_Deep_89', 'Stator_Coil_Deep_96', 'Stator_Coil_Deep_136', 'Stator_Coil_Bore_6', 'Stator_Coil_Bore_51', 'Stator_Coil_Bore_179', 'Stator_Coil_Deep_11', 'Stator_Coil_Deep_17', 'Stator_Coil_Deep_29', 'Stator_Coil_Deep_31', 'Stator_Coil_Deep_81', 'Stator_Coil_Deep_87', 'Stator_Coil_Deep_100', 'Stator_Coil_Deep_101', 'Stator_Coil_Deep_104', 'Stator_Coil_Deep_132', 'Stator_Coil_Deep_152', 'Stator_Coil_Deep_169', 'Stator_Coil_Bore_1', 'Stator_Coil_Bore_9', 'Stator_Coil_Bore_10', 'Stator_Coil_Bore_44', 'Stator_Coil_Bore_55', 'Stator_Coil_Bore_91', 'Stator_Coil_Bore_118', 'Stator_Coil_Bore_134', 'Stator_Coil_Bore_154', 'Stator_Coil_Bore_162', 'Stator_Coil_Bore_163', 'Stator_Coil_Bore_170', 'Stator_Coil_Deep_138', 'Stator_Coil_Bore_124', 'Stator_Coil_Deep_40', 'Stator_Coil_Deep_52', 'Stator_Coil_Deep_59', 'Stator_Coil_Deep_76', 'Stator_Coil_Deep_93', 'Stator_Coil_Deep_121', 'Stator_Coil_Deep_128', 'Stator_Coil_Deep_143', 'Stator_Coil_Deep_175', 'Stator_Coil_Deep_177', 'Stator_Coil_Bore_7', 'Stator_Coil_Bore_8', 'Stator_Coil_Bore_37', 'Stator_Coil_Bore_62', 'Stator_Coil_Bore_98', 'Stator_Coil_Bore_107', 'Stator_Coil_Bore_121', 'Stator_Coil_Bore_173', 'Stator_Coil_Deep_97', 'Stator_Coil_Bore_52', 'Stator_Coil_Bore_63', 'Stator_Coil_Bore_128', 'Stator_Coil_Bore_132', 'Stator_Coil_Bore_144', 'Stator_Coil_Deep_9', 'Stator_Coil_Deep_167', 'Stator_Coil_Bore_152', 'Stator_Coil_Bore_138', 'Stator_Coil_Deep_82', 'Stator_Coil_Deep_95', 'Stator_Coil_Deep_172', 'Stator_Coil_Deep_13', 'Stator_Coil_Deep_35', 'Stator_Coil_Deep_145', 'Stator_Coil_Deep_148', 'Stator_Coil_Bore_169', 'Stator_Coil_Deep_19', 'Stator_Coil_Deep_7', 'Stator_Coil_Deep_10', 'Stator_Coil_Deep_55', 'Stator_Coil_Deep_62', 'Stator_Coil_Deep_83', 'Stator_Coil_Deep_107', 'Stator_Coil_Deep_144', 'Stator_Coil_Deep_149', 'Stator_Coil_Deep_171', 'Stator_Coil_Bore_38', 'Stator_Coil_Bore_83', 'Stator_Coil_Bore_100', 'Stator_Coil_Bore_142', 'Stator_Coil_Deep_5', 'Stator_Coil_Deep_130', 'Stator_Coil_Deep_140', 'Stator_Coil_Deep_170', 'Stator_Coil_Bore_153', 'Stator_Coil_Deep_126', 'Stator_Coil_Deep_38', 'Stator_Coil_Deep_142', 'Stator_Coil_Deep_36', 'Stator_Coil_Deep_63', 'Stator_Coil_Deep_72', 'Stator_Coil_Deep_117', 'Stator_Coil_Bore_108', 'Stator_Coil_Bore_122', 'Stator_Coil_Deep_50', 'Stator_Coil_Deep_85', 'Stator_Coil_Deep_122', 'Stator_Coil_Bore_39', 'Stator_Coil_Deep_162', 'Stator_Coil_Bore_96', 'Stator_Coil_Bore_167', 'Stator_Coil_Bore_141', 'Stator_Coil_Bore_174', 'Stator_Coil_Deep_153', 'Stator_Coil_Bore_129', 'Airgap_Probe', 'B_NoLoad_Magnitude'], 'View Data'('Render Mode'=1, 'Show Ruler'=1, 'Coordinate Systems View Mode'=1, 'CS Triad View Mode'=0, 'Render Facets'=1, GridVisible=1, GridAutoAdjust=1, GridAutoExtents=1, GridType='Rect', GridStyle='Line', NumPixels=30, dXForGrid=200, dYForGrid=200, dZForGrid=200, dRForGrid=200, dThetaForGrid=10), ClipPlanes(ClipPlaneOptions(DisableWhenDrawingNewPlane=true, ForceOpqaueForUnclipped=false, ShowClipped=false, Transparency=0, HandleColor=16776960)))))
+						Circuit(Editor3d(View('View Orientation Gadget'=1, WindowPos(5, -1, -1, -8, -31, 0, 0, 903, 245), OrientationMatrix(0.000444766861619428, 1.50572395796189e-06, 7.04646008671261e-05, 0, -6.99761767464224e-06, 0.000448932725703344, 3.45754015143029e-05, 0, -7.0132446126081e-05, -3.52442402800079e-05, 0.000443423603428528, 0, 0.094456672668457, 0.0145567059516907, -5.25947666168213, 1, 0, -2.44010424613953, 4.1392993927002, -0.875127792358398, 1.14776349067688, -1.03094911575317, 11.5499019622803), Drawings[436: 'Region', 'Stator_Core', 'Rotor_Yoke', 'Rotor_Pole_4', 'Rotor_Pole_8', 'Rotor_Pole_10', 'Rotor_Pole_16', 'Rotor_Pole_22', 'Rotor_Pole_17', 'Rotor_Pole_20', 'Rotor_Pole', 'Rotor_Pole_1', 'Rotor_Pole_2', 'Rotor_Pole_6', 'Rotor_Pole_9', 'Rotor_Pole_12', 'Rotor_Pole_15', 'Rotor_Pole_18', 'Rotor_Pole_23', 'Rotor_Pole_14', 'Rotor_Pole_7', 'Rotor_Pole_21', 'Rotor_Pole_5', 'Rotor_Pole_13', 'Rotor_Pole_11', 'Rotor_Pole_3', 'Rotor_Pole_19', 'Field_Coil_R_13', 'Field_Coil_L_10', 'Field_Coil_L_13', 'Field_Coil_L_22', 'Field_Coil_R_10', 'Field_Coil_L_7', 'Field_Coil_L_9', 'Field_Coil_L_15', 'Field_Coil_L_16', 'Field_Coil_R_7', 'Field_Coil_R_15', 'Field_Coil_R_22', 'Field_Coil_L_11', 'Field_Coil_L_3', 'Field_Coil_L_23', 'Field_Coil_R_8', 'Field_Coil_R_20', 'Field_Coil_L', 'Field_Coil_L_1', 'Field_Coil_L_6', 'Field_Coil_L_12', 'Field_Coil_L_18', 'Field_Coil_L_19', 'Field_Coil_R_1', 'Field_Coil_R_5', 'Field_Coil_R', 'Field_Coil_L_17', 'Field_Coil_R_6', 'Field_Coil_R_12', 'Field_Coil_R_18', 'Field_Coil_R_19', 'Field_Coil_R_2', 'Field_Coil_R_9', 'Field_Coil_R_11', 'Field_Coil_R_16', 'Field_Coil_L_8', 'Field_Coil_R_23', 'Field_Coil_L_2', 'Field_Coil_L_5', 'Field_Coil_L_20', 'Field_Coil_R_3', 'Field_Coil_R_17', 'Field_Coil_L_4', 'Field_Coil_L_21', 'Field_Coil_R_4', 'Field_Coil_R_14', 'Field_Coil_R_21', 'Field_Coil_L_14', 'Stator_Coil_Deep_68', 'Stator_Coil_Deep_65', 'Stator_Coil_Bore_112', 'Stator_Coil_Bore_157', 'Stator_Coil_Deep_112', 'Stator_Coil_Deep_157', 'Stator_Coil_Bore_158', 'Stator_Coil_Deep_114', 'Stator_Coil_Bore_68', 'Stator_Coil_Bore_102', 'Stator_Coil_Deep_67', 'Stator_Coil_Bore_159', 'Stator_Coil_Deep_22', 'Stator_Coil_Deep_23', 'Stator_Coil_Deep_113', 'Stator_Coil_Deep_12', 'Stator_Coil_Deep_21', 'Stator_Coil_Deep_24', 'Stator_Coil_Deep_33', 'Stator_Coil_Deep_66', 'Stator_Coil_Deep_111', 'Stator_Coil_Bore_30', 'Stator_Coil_Bore_105', 'Stator_Coil_Bore_150', 'Stator_Coil_Bore_58', 'Stator_Coil_Bore_109', 'Stator_Coil_Bore_147', 'Stator_Coil_Deep_110', 'Stator_Coil_Bore_26', 'Stator_Coil_Bore_125', 'Stator_Coil_Bore_161', 'Stator_Coil_Bore_168', 'Stator_Coil_Deep_15', 'Stator_Coil_Deep_75', 'Stator_Coil_Deep_105', 'Stator_Coil_Deep_150', 'Stator_Coil_Deep_158', 'Stator_Coil_Bore_12', 'Stator_Coil_Bore_20', 'Stator_Coil_Bore_22', 'Stator_Coil_Bore_23', 'Stator_Coil_Bore_113', 'Stator_Coil_Bore_165', 'Stator_Coil_Deep_30', 'Stator_Coil_Deep_120', 'Stator_Coil_Bore_33', 'Stator_Coil_Deep_78', 'Stator_Coil_Deep_155', 'Stator_Coil_Deep_57', 'Stator_Coil_Deep_123', 'Stator_Coil_Bore_123', 'Stator_Coil_Deep_26', 'Stator_Coil_Deep_116', 'Stator_Coil_Bore_13', 'Stator_Coil_Bore_70', 'Stator_Coil_Bore_74', 'Stator_Coil_Bore_77', 'Stator_Coil_Bore_115', 'Stator_Coil_Bore_148', 'Stator_Coil_Bore_156', 'Stator_Coil_Bore_17', 'Stator_Coil_Bore_54', 'Stator_Coil_Deep_60', 'Stator_Coil_Deep_102', 'Stator_Coil_Deep_147', 'Stator_Coil_Deep_165', 'Stator_Coil_Deep_168', 'Stator_Coil_Bore_15', 'Stator_Coil_Bore_60', 'Stator_Coil_Bore_67', 'Stator_Coil_Bore_120', 'Stator_Coil_Deep_69', 'Stator_Coil_Bore_75', 'Stator_Coil_Deep_20', 'Stator_Coil_Bore_21', 'Stator_Coil_Bore_24', 'Stator_Coil_Bore_57', 'Stator_Coil_Bore_66', 'Stator_Coil_Bore_95', 'Stator_Coil_Bore_111', 'Stator_Coil_Bore_116', 'Stator_Coil_Bore_160', 'Stator_Coil_Bore_69', 'Stator_Coil_Bore_78', 'Stator_Coil_Bore_79', 'Stator_Coil_Bore_65', 'Stator_Coil_Deep_64', 'Stator_Coil_Deep_79', 'Stator_Coil_Deep_119', 'Stator_Coil_Deep_159', 'Stator_Coil_Bore_106', 'Stator_Coil_Bore_164', 'Stator_Coil_Bore_28', 'Stator_Coil_Bore_32', 'Stator_Coil_Bore_40', 'Stator_Coil_Bore_126', 'Stator_Coil_Deep_99', 'Stator_Coil_Deep_156', 'Stator_Coil_Bore_25', 'Stator_Coil_Bore_64', 'Stator_Coil_Deep_103', 'Stator_Coil_Bore_110', 'Stator_Coil_Deep_25', 'Stator_Coil_Deep_71', 'Stator_Coil_Deep_127', 'Stator_Coil_Bore_80', 'Stator_Coil_Bore_103', 'Stator_Coil_Bore_175', 'Stator_Coil_Deep_32', 'Stator_Coil_Deep_77', 'Stator_Coil_Deep_151', 'Stator_Coil_Bore_43', 'Stator_Coil_Bore_61', 'Stator_Coil_Bore_114', 'Stator_Coil_Bore_155', 'Stator_Coil_Deep_88', 'Stator_Coil_Deep_178', 'Stator_Coil_Bore_133', 'Stator_Coil_Bore_178', 'Stator_Coil_Deep_73', 'Stator_Coil_Deep_125', 'Stator_Coil_Bore_31', 'Stator_Coil_Bore_104', 'Stator_Coil_Bore_119', 'Stator_Coil_Bore_151', 'Stator_Coil_Bore_86', 'Stator_Coil_Bore_99', 'Stator_Coil_Deep_133', 'Stator_Coil_Bore_29', 'Stator_Coil_Bore_73', 'Stator_Coil_Deep_18', 'Stator_Coil_Deep_27', 'Stator_Coil_Bore_18', 'Stator_Coil_Bore_27', 'Stator_Coil_Bore_127', 'Stator_Coil_Deep_109', 'Stator_Coil_Bore_4', 'Stator_Coil_Bore_36', 'Stator_Coil_Deep_58', 'Stator_Coil_Deep_161', 'Stator_Coil_Bore_177', 'Stator_Coil_Deep_6', 'Stator_Coil_Deep_51', 'Stator_Coil_Deep_70', 'Stator_Coil_Deep_84', 'Stator_Coil_Deep_115', 'Stator_Coil_Deep_129', 'Stator_Coil_Bore_3', 'Stator_Coil_Bore_48', 'Stator_Coil_Bore_49', 'Stator_Coil_Bore_53', 'Stator_Coil_Bore_93', 'Stator_Coil_Bore_146', 'Stator_Coil_Deep_1', 'Stator_Coil_Deep_16', 'Stator_Coil_Deep_34', 'Stator_Coil_Deep_118', 'Stator_Coil_Deep_146', 'Stator_Coil_Deep_160', 'Stator_Coil_Deep_163', 'Stator_Coil_Bore_34', 'Stator_Coil_Bore_41', 'Stator_Coil_Bore_47', 'Stator_Coil_Bore_71', 'Stator_Coil_Bore_131', 'Stator_Coil_Bore_139', 'Stator_Coil_Bore_176', 'Stator_Coil_Deep', 'Stator_Coil_Bore', 'Stator_Coil_Deep_45', 'Stator_Coil_Deep_90', 'Stator_Coil_Deep_135', 'Stator_Coil_Bore_45', 'Stator_Coil_Bore_90', 'Stator_Coil_Bore_135', 'Stator_Coil_Bore_2', 'Stator_Coil_Bore_88', 'Stator_Coil_Bore_92', 'Stator_Coil_Bore_136', 'Stator_Coil_Deep_91', 'Stator_Coil_Deep_134', 'Stator_Coil_Deep_141', 'Stator_Coil_Deep_179', 'Stator_Coil_Bore_42', 'Stator_Coil_Bore_87', 'Stator_Coil_Deep_2', 'Stator_Coil_Deep_14', 'Stator_Coil_Deep_56', 'Stator_Coil_Deep_108', 'Stator_Coil_Deep_124', 'Stator_Coil_Deep_137', 'Stator_Coil_Deep_166', 'Stator_Coil_Bore_11', 'Stator_Coil_Bore_19', 'Stator_Coil_Bore_35', 'Stator_Coil_Bore_56', 'Stator_Coil_Bore_82', 'Stator_Coil_Bore_85', 'Stator_Coil_Bore_101', 'Stator_Coil_Bore_130', 'Stator_Coil_Bore_145', 'Stator_Coil_Bore_166', 'Stator_Coil_Deep_46', 'Stator_Coil_Deep_49', 'Stator_Coil_Deep_86', 'Stator_Coil_Deep_92', 'Stator_Coil_Deep_94', 'Stator_Coil_Bore_5', 'Stator_Coil_Bore_14', 'Stator_Coil_Bore_50', 'Stator_Coil_Bore_81', 'Stator_Coil_Bore_171', 'Stator_Coil_Deep_43', 'Stator_Coil_Deep_53', 'Stator_Coil_Deep_61', 'Stator_Coil_Deep_106', 'Stator_Coil_Deep_164', 'Stator_Coil_Deep_173', 'Stator_Coil_Deep_174', 'Stator_Coil_Bore_16', 'Stator_Coil_Bore_59', 'Stator_Coil_Bore_72', 'Stator_Coil_Bore_76', 'Stator_Coil_Bore_84', 'Stator_Coil_Bore_97', 'Stator_Coil_Bore_117', 'Stator_Coil_Deep_28', 'Stator_Coil_Deep_47', 'Stator_Coil_Deep_74', 'Stator_Coil_Bore_94', 'Stator_Coil_Bore_140', 'Stator_Coil_Bore_143', 'Stator_Coil_Bore_149', 'Stator_Coil_Deep_4', 'Stator_Coil_Deep_41', 'Stator_Coil_Deep_139', 'Stator_Coil_Deep_176', 'Stator_Coil_Deep_39', 'Stator_Coil_Deep_37', 'Stator_Coil_Deep_3', 'Stator_Coil_Deep_8', 'Stator_Coil_Deep_42', 'Stator_Coil_Deep_48', 'Stator_Coil_Deep_54', 'Stator_Coil_Deep_98', 'Stator_Coil_Bore_172', 'Stator_Coil_Deep_80', 'Stator_Coil_Deep_131', 'Stator_Coil_Deep_154', 'Stator_Coil_Bore_46', 'Stator_Coil_Bore_89', 'Stator_Coil_Bore_137', 'Stator_Coil_Deep_44', 'Stator_Coil_Deep_89', 'Stator_Coil_Deep_96', 'Stator_Coil_Deep_136', 'Stator_Coil_Bore_6', 'Stator_Coil_Bore_51', 'Stator_Coil_Bore_179', 'Stator_Coil_Deep_11', 'Stator_Coil_Deep_17', 'Stator_Coil_Deep_29', 'Stator_Coil_Deep_31', 'Stator_Coil_Deep_81', 'Stator_Coil_Deep_87', 'Stator_Coil_Deep_100', 'Stator_Coil_Deep_101', 'Stator_Coil_Deep_104', 'Stator_Coil_Deep_132', 'Stator_Coil_Deep_152', 'Stator_Coil_Deep_169', 'Stator_Coil_Bore_1', 'Stator_Coil_Bore_9', 'Stator_Coil_Bore_10', 'Stator_Coil_Bore_44', 'Stator_Coil_Bore_55', 'Stator_Coil_Bore_91', 'Stator_Coil_Bore_118', 'Stator_Coil_Bore_134', 'Stator_Coil_Bore_154', 'Stator_Coil_Bore_162', 'Stator_Coil_Bore_163', 'Stator_Coil_Bore_170', 'Stator_Coil_Deep_138', 'Stator_Coil_Bore_124', 'Stator_Coil_Deep_40', 'Stator_Coil_Deep_52', 'Stator_Coil_Deep_59', 'Stator_Coil_Deep_76', 'Stator_Coil_Deep_93', 'Stator_Coil_Deep_121', 'Stator_Coil_Deep_128', 'Stator_Coil_Deep_143', 'Stator_Coil_Deep_175', 'Stator_Coil_Deep_177', 'Stator_Coil_Bore_7', 'Stator_Coil_Bore_8', 'Stator_Coil_Bore_37', 'Stator_Coil_Bore_62', 'Stator_Coil_Bore_98', 'Stator_Coil_Bore_107', 'Stator_Coil_Bore_121', 'Stator_Coil_Bore_173', 'Stator_Coil_Deep_97', 'Stator_Coil_Bore_52', 'Stator_Coil_Bore_63', 'Stator_Coil_Bore_128', 'Stator_Coil_Bore_132', 'Stator_Coil_Bore_144', 'Stator_Coil_Deep_9', 'Stator_Coil_Deep_167', 'Stator_Coil_Bore_152', 'Stator_Coil_Bore_138', 'Stator_Coil_Deep_82', 'Stator_Coil_Deep_95', 'Stator_Coil_Deep_172', 'Stator_Coil_Deep_13', 'Stator_Coil_Deep_35', 'Stator_Coil_Deep_145', 'Stator_Coil_Deep_148', 'Stator_Coil_Bore_169', 'Stator_Coil_Deep_19', 'Stator_Coil_Deep_7', 'Stator_Coil_Deep_10', 'Stator_Coil_Deep_55', 'Stator_Coil_Deep_62', 'Stator_Coil_Deep_83', 'Stator_Coil_Deep_107', 'Stator_Coil_Deep_144', 'Stator_Coil_Deep_149', 'Stator_Coil_Deep_171', 'Stator_Coil_Bore_38', 'Stator_Coil_Bore_83', 'Stator_Coil_Bore_100', 'Stator_Coil_Bore_142', 'Stator_Coil_Deep_5', 'Stator_Coil_Deep_130', 'Stator_Coil_Deep_140', 'Stator_Coil_Deep_170', 'Stator_Coil_Bore_153', 'Stator_Coil_Deep_126', 'Stator_Coil_Deep_38', 'Stator_Coil_Deep_142', 'Stator_Coil_Deep_36', 'Stator_Coil_Deep_63', 'Stator_Coil_Deep_72', 'Stator_Coil_Deep_117', 'Stator_Coil_Bore_108', 'Stator_Coil_Bore_122', 'Stator_Coil_Deep_50', 'Stator_Coil_Deep_85', 'Stator_Coil_Deep_122', 'Stator_Coil_Bore_39', 'Stator_Coil_Deep_162', 'Stator_Coil_Bore_96', 'Stator_Coil_Bore_167', 'Stator_Coil_Bore_141', 'Stator_Coil_Bore_174', 'Stator_Coil_Deep_153', 'Stator_Coil_Bore_129', 'Airgap_Probe'], 'View Data'('Render Mode'=1, 'Show Ruler'=1, 'Coordinate Systems View Mode'=1, 'CS Triad View Mode'=0, 'Render Facets'=1, GridVisible=1, GridAutoAdjust=1, GridAutoExtents=1, GridType='Rect', GridStyle='Line', NumPixels=30, dXForGrid=500, dYForGrid=500, dZForGrid=500, dRForGrid=500, dThetaForGrid=10), ClipPlanes(ClipPlaneOptions(DisableWhenDrawingNewPlane=true, ForceOpqaueForUnclipped=false, ShowClipped=false, Transparency=0, HandleColor=16776960)))))
 					$end 'EditorWindow'
 				$end 'WindowPosition'
 				$begin 'ReportSetup'
@@ -64769,11 +64783,292 @@ $begin 'AnsoftProject'
 									DesignInstanceID=1
 								$end 'TraceDef'
 							$end 'Br_Airgap_NoLoad'
+							$begin 'Br_Airgap_OCC'
+								ReportID=3
+								ReportName='Br_Airgap_OCC'
+								$begin 'TraceDef'
+									TraceDefinitionType='TraceDefinition'
+									$begin 'DesignSolnDefn'
+										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
+											DesignID=0
+											SolutionID=113
+											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
+												ReportType=9
+												SimValueContext(0, 0, 2, 0, false, false, 9980, 1, 0, 1, 1, '', 0, 0, 'PC', false, '3601')
+											$end 'REPORT_TYPE_SIM_VALUE_CONTEXT'
+										$end 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
+									$end 'DesignSolnDefn'
+									ID=2
+									VersionID=3
+									Name='B_radial'
+									TieNameToExpr=true
+									$begin 'Components'
+										$begin 'TraceComponentDefinition'
+											Expr='Distance'
+										$end 'TraceComponentDefinition'
+										$begin 'TraceComponentDefinition'
+											Expr='B_radial'
+										$end 'TraceComponentDefinition'
+									$end 'Components'
+									$begin 'ExtendedTraceInfo'
+										NumPoints=0
+										TraceType=0
+										Offset=0
+										XLabel=''
+										SamplingPeriod='0'
+										SamplingPeriodOffset='0'
+										AutoDelay=true
+										DelayValue='0ps'
+										AutoCompCrossAmplitude=true
+										CrossingAmplitude='0mV'
+										YAxis=1
+										AutoCompEyeMeasurementPoint=true
+										EyeMeasurementPoint='0ps'
+										PamLevels=0
+										EyePamLow()
+										EyePamVRef()
+										EyePamHigh()
+										EyePamNames()
+										EyePamStrictVRef=false
+									$end 'ExtendedTraceInfo'
+									$begin 'TraceFamiliesDisplayDefinition'
+										DisplayFamiliesType='DisplayAll'
+									$end 'TraceFamiliesDisplayDefinition'
+									$begin 'PointsetDefinition'
+										$begin 'SubsweepDefParamsContainer'
+											$begin '0'
+												SubsweepType='Special'
+												SweepVariableName='Distance'
+												HasMinMaxLimit=false
+											$end '0'
+											$begin '1'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='Dsi'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '1'
+											$begin '2'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='Dso'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '2'
+											$begin '3'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='gap'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '3'
+											$begin '4'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='Qs'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '4'
+											$begin '5'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='Np'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '5'
+											$begin '6'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='slot_w'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '6'
+											$begin '7'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='slot_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '7'
+											$begin '8'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='slot_overlap'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '8'
+											$begin '9'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '9'
+											$begin '10'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='ryoke_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '10'
+											$begin '11'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_core_w'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '11'
+											$begin '12'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_shoe_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '12'
+											$begin '13'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_root_overlap'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '13'
+											$begin '14'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_pitch_ref'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '14'
+											$begin '15'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='pole_cover'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '15'
+											$begin '16'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='field_turns'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '16'
+											$begin '17'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='field_coil_w'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '17'
+											$begin '18'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='field_coil_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '18'
+											$begin '19'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='field_ins'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '19'
+											$begin '20'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='field_support'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '20'
+											$begin '21'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='stator_turns'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '21'
+											$begin '22'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='coil_pitch'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '22'
+											$begin '23'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='parallel_paths'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '23'
+											$begin '24'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='stator_coil_w'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '24'
+											$begin '25'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='stator_coil_h'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '25'
+											$begin '26'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='stator_bottom_clear'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '26'
+											$begin '27'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='stator_layer_gap'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '27'
+											$begin '28'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='L_total'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '28'
+											$begin '29'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='N_duct'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '29'
+											$begin '30'
+												SubsweepType='Regular'
+												SubsweepChoiceType='Nominal'
+												SweepVariableName='duct_w'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '30'
+											$begin '31'
+												SubsweepType='Regular'
+												SubsweepChoiceType='All'
+												SweepVariableName='field_current'
+												AllowSelecteValues=true
+												SweepHasConsistentValues=true
+											$end '31'
+										$end 'SubsweepDefParamsContainer'
+										FamilyBlock()
+									$end 'PointsetDefinition'
+									DesignInstanceID=1
+								$end 'TraceDef'
+							$end 'Br_Airgap_OCC'
 						$end 'Reports'
-						NextUniqueID=2
+						NextUniqueID=6
 						MoveBackwards=false
 						$begin 'NextVersID'
-							NextUniqueID=2
+							NextUniqueID=6
 							MoveBackwards=false
 						$end 'NextVersID'
 					$end 'ReportManager'
@@ -66059,7 +66354,7 @@ $begin 'AnsoftProject'
 															$begin 'LayoutRect'
 																Top=955
 																Left=1825
-																Bottom=9830
+																Bottom=9878
 																Right=8272
 															$end 'LayoutRect'
 														$end 'BasicLayoutAttribute'
@@ -66070,7 +66365,7 @@ $begin 'AnsoftProject'
 															$begin 'LayoutRect'
 																Top=955
 																Left=1825
-																Bottom=9830
+																Bottom=9878
 																Right=8272
 															$end 'LayoutRect'
 														$end 'BasicLayoutAttribute'
@@ -66100,7 +66395,7 @@ $begin 'AnsoftProject'
 															$begin 'GridRect'
 																Top=955
 																Left=1825
-																Bottom=9830
+																Bottom=9878
 																Right=8272
 															$end 'GridRect'
 															AxisCollapsed=false
@@ -66119,7 +66414,7 @@ $begin 'AnsoftProject'
 															$begin 'GridRect'
 																Top=955
 																Left=1825
-																Bottom=9830
+																Bottom=9878
 																Right=8272
 															$end 'GridRect'
 															AxisCollapsed=false
@@ -66131,8 +66426,8 @@ $begin 'AnsoftProject'
 													$begin 'SubMapItem'
 														DataSourceID=2
 														$begin 'CartesianCurveGroupLayoutAttribute'
-															X_spc=2
-															X_fwd=2
+															X_spc=1
+															X_fwd=1
 															X_fpr=0
 															Y1_spc=1
 															Y1_fwd=1
@@ -66191,6 +66486,1635 @@ $begin 'AnsoftProject'
 								$end 'PlotDisplayDataManager'
 							$end 'Report2D'
 						$end 'Br_Airgap_NoLoad'
+						$begin 'Br_Airgap_OCC'
+							ReportID=3
+							$begin 'Report2D'
+								name='Br_Airgap_OCC'
+								ReportID=3
+								ReportType=9
+								DisplayType=1
+								Title=''
+								Domain=''
+								$begin 'Migration'
+									MigVersion(0, 0, 'mig(0.0)')
+								$end 'Migration'
+								$begin 'Graph2DsV2'
+									$begin 'Graph2D'
+										TraceDefID=2
+										Type='Continuous'
+										Axis='Y1'
+									$end 'Graph2D'
+								$end 'Graph2DsV2'
+								$begin 'PlotDisplayDataManager'
+									NextUniqueID=57
+									MoveBackwards=false
+									$begin 'PlotHeaderDataSource'
+										CompanyName=''
+										ShowDesignName=true
+										ProjectFileName=''
+										ShowAnsysLogo=true
+									$end 'PlotHeaderDataSource'
+									StockNameIDMap(AxisX=6, AxisY1=7, AxisY10=16, AxisY11=17, AxisY12=18, AxisY13=19, AxisY14=20, AxisY15=21, AxisY16=22, AxisY17=23, AxisY18=24, AxisY19=25, AxisY2=8, AxisY20=26, AxisY3=9, AxisY4=10, AxisY5=11, AxisY6=12, AxisY7=13, AxisY8=14, AxisY9=15, Grid=27, Header=0, Legend=3, XYHorizScroller=5)
+									$begin 'SourceList'
+									$end 'SourceList'
+									Version='17.0:20150830'
+									$begin 'DocAttributes'
+										$begin 'PlotAttributeStoreMap'
+										$end 'PlotAttributeStoreMap'
+									$end 'DocAttributes'
+									$begin 'DisplayTypeAttributes'
+										$begin 'PlotAttributeStoreMap'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=27
+													$begin 'CartesianGridDescAttribute'
+														ShowXMinor=true
+														ShowYMinor=true
+														ShowXMajor=true
+														ShowYMajor=true
+														ShowBorder=true
+													$end 'CartesianGridDescAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=37
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=39
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=41
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=43
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=45
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=47
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=49
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=51
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=53
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=55
+													$begin 'CurveCartesianAttribute'
+														YAxis='Y1'
+													$end 'CurveCartesianAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=37
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=0, G=128, B=0)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HollowHorizontalLeftTriangle'
+														SymbolColor(R=255, G=140, B=0)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=39
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=0, G=197, B=197)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='Circle'
+														SymbolColor(R=255, G=53, B=115)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=41
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=33, G=150, B=243)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HollowVerticalDownTriangle'
+														SymbolColor(R=254, G=58, B=255)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=43
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=62, G=61, B=255)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='VerticalEllipse'
+														SymbolColor(R=253, G=216, B=53)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=45
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=128, G=159, B=172)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HollowVerticalEllipse'
+														SymbolColor(R=229, G=57, B=53)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=47
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=154, G=51, B=203)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='VerticalDownTriangle'
+														SymbolColor(R=223, G=166, B=95)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=49
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=154, G=210, B=143)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HollowCircle'
+														SymbolColor(R=163, G=222, B=0)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=51
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=163, G=222, B=0)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HorizontalLeftTriangle'
+														SymbolColor(R=154, G=210, B=143)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=53
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=223, G=166, B=95)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='HollowHorizontalLeftTriangle'
+														SymbolColor(R=154, G=51, B=203)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=55
+													$begin 'CurveRenderAttribute'
+														$begin 'LineRenderAttribute'
+															LineStyle='Solid'
+															LineWidth=3
+															ColorVersion=1
+															LineColor(R=229, G=57, B=53)
+														$end 'LineRenderAttribute'
+														TraceType='Continuous'
+														SymbolType='Circle'
+														SymbolColor(R=128, G=159, B=172)
+														ShowSymbols=false
+														SymbolFrequency=15
+														ShowArrows=false
+													$end 'CurveRenderAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=0
+													$begin 'HeaderRenderAttribute'
+														$begin 'TitleFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=14
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TitleFont'
+														$begin 'SubtitleFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=10
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'SubtitleFont'
+													$end 'HeaderRenderAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=3
+													$begin 'LegendRenderAttribute'
+														$begin 'LegendTableAttrib'
+															$begin 'TableRenderAttribute'
+																$begin 'TableFontAttrib'
+																	$begin 'FontAttribute'
+																		$begin 'Font'
+																			HeightInPts=8
+																			Width=0
+																			Escapement=0
+																			Orientation=0
+																			Weight=400
+																			Italic=0
+																			Underline=0
+																			StrikeOut=0
+																			CharSet=0
+																			OutPrecision=7
+																			ClipPrecision=48
+																			Quality=6
+																			PitchAndFamily=0
+																			FaceName='Arial'
+																		$end 'Font'
+																		ColorVersion=1
+																	$end 'FontAttribute'
+																$end 'TableFontAttrib'
+																$begin 'TableTitleFontAttrib'
+																	$begin 'FontAttribute'
+																		$begin 'Font'
+																			HeightInPts=8
+																			Width=0
+																			Escapement=0
+																			Orientation=0
+																			Weight=400
+																			Italic=0
+																			Underline=0
+																			StrikeOut=0
+																			CharSet=0
+																			OutPrecision=7
+																			ClipPrecision=48
+																			Quality=6
+																			PitchAndFamily=0
+																			FaceName='Arial'
+																		$end 'Font'
+																		ColorVersion=1
+																	$end 'FontAttribute'
+																$end 'TableTitleFontAttrib'
+																TableBorderLineWidth=1
+																ColorVersion=1
+																TableGridLineWidth=1
+																TableGridLineColor=12632256
+																ColorVersion=1
+																TableHeaderBackgroundColor=14408667
+															$end 'TableRenderAttribute'
+														$end 'LegendTableAttrib'
+														LegendName=''
+														ShowTraceName=true
+														ShowSolutionName=true
+														ShowVariationKey=true
+														FileNameDisplayModeInVariationKey=0
+														DockMode='None'
+													$end 'LegendRenderAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+											$begin 'MainMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=6
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=7
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=8
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=9
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=10
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=11
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=12
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=13
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=14
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=15
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=16
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=17
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=18
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=19
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=20
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=21
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=22
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=23
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=24
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=25
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+												$begin 'SubMapItem'
+													DataSourceID=26
+													$begin 'LineAxisRenderAttribute'
+														DecimalFieldWidth=3
+														DecimalFieldPrecision=2
+														ManualTitle=''
+														ColorVersion=1
+														MinScale=0
+														MaxScale=1
+														TickSpacing=1
+														ManualUnits=false
+														Units='mm'
+														AxisScale='Linear'
+														NumberFormat='Auto'
+														$begin 'TextFont'
+															$begin 'FontAttribute'
+																$begin 'Font'
+																	HeightInPts=9
+																	Width=0
+																	Escapement=0
+																	Orientation=0
+																	Weight=400
+																	Italic=0
+																	Underline=0
+																	StrikeOut=0
+																	CharSet=0
+																	OutPrecision=7
+																	ClipPrecision=48
+																	Quality=6
+																	PitchAndFamily=0
+																	FaceName='Arial'
+																$end 'Font'
+																ColorVersion=1
+															$end 'FontAttribute'
+														$end 'TextFont'
+														InfMapMode=false
+														InfMapValue=1.79769313486232e+306
+														AutoRangeMin=true
+														AutoRangeMax=true
+														AutoSpacing=true
+														kNumMinorDivisions=5
+														ShowAxisTitle=true
+														ShowAxisUnits=true
+														vwm='FullWnd'
+														viewWndWd=#nan
+														ActivateMargins=true
+														MarginPercent=0
+														NeverCollapse=false
+														AxisStripes=true
+													$end 'LineAxisRenderAttribute'
+												$end 'SubMapItem'
+											$end 'MainMapItem'
+										$end 'PlotAttributeStoreMap'
+									$end 'DisplayTypeAttributes'
+									$begin 'DocDefaultAttributes'
+										$begin 'PlotAttributeStoreMap'
+										$end 'PlotAttributeStoreMap'
+									$end 'DocDefaultAttributes'
+									$begin 'PerViewPlotAttributeStoreMap'
+										$begin 'MapItem'
+											ItemID=36
+											$begin 'PlotAttributeStoreMap'
+												$begin 'MainMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=2
+														$begin 'BasicLayoutAttribute'
+															$begin 'LayoutRect'
+																Top=620
+																Left=1138
+																Bottom=9834
+																Right=8930
+															$end 'LayoutRect'
+														$end 'BasicLayoutAttribute'
+													$end 'SubMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=28
+														$begin 'BasicLayoutAttribute'
+															$begin 'LayoutRect'
+																Top=620
+																Left=1138
+																Bottom=9834
+																Right=8930
+															$end 'LayoutRect'
+														$end 'BasicLayoutAttribute'
+													$end 'SubMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=35
+														$begin 'BasicLayoutAttribute'
+															$begin 'LayoutRect'
+																Top=75
+																Left=75
+																Bottom=9925
+																Right=897
+															$end 'LayoutRect'
+														$end 'BasicLayoutAttribute'
+													$end 'SubMapItem'
+												$end 'MainMapItem'
+												$begin 'MainMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=31
+														$begin 'CartesianAxisLayoutAttribute'
+															$begin 'AxisRect'
+																Top=75
+																Left=8930
+																Bottom=9925
+																Right=9925
+															$end 'AxisRect'
+															$begin 'GridRect'
+																Top=620
+																Left=1138
+																Bottom=9834
+																Right=8930
+															$end 'GridRect'
+															AxisCollapsed=false
+															AxisExpandCollapseByUser=false
+														$end 'CartesianAxisLayoutAttribute'
+													$end 'SubMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=32
+														$begin 'CartesianAxisLayoutAttribute'
+															$begin 'AxisRect'
+																Top=75
+																Left=1138
+																Bottom=620
+																Right=8930
+															$end 'AxisRect'
+															$begin 'GridRect'
+																Top=620
+																Left=1138
+																Bottom=9834
+																Right=8930
+															$end 'GridRect'
+															AxisCollapsed=false
+															AxisExpandCollapseByUser=false
+														$end 'CartesianAxisLayoutAttribute'
+													$end 'SubMapItem'
+												$end 'MainMapItem'
+												$begin 'MainMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=2
+														$begin 'CartesianCurveGroupLayoutAttribute'
+															X_spc=1
+															X_fwd=1
+															X_fpr=0
+															Y1_spc=0.2
+															Y1_fwd=2
+															Y1_fpr=1
+														$end 'CartesianCurveGroupLayoutAttribute'
+													$end 'SubMapItem'
+												$end 'MainMapItem'
+												$begin 'MainMapItem'
+													$begin 'SubMapItem'
+														DataSourceID=4
+														$begin 'DockableOverlayLayoutAttribute'
+															$begin 'Dock_0'
+																$begin 'OverlayLayoutAttribute'
+																	$begin 'BoundingRect'
+																		Top=4850
+																		Left=997
+																		Bottom=9850
+																		Right=8497
+																	$end 'BoundingRect'
+																	ModifySize=false
+																	ModifyPosition=false
+																$end 'OverlayLayoutAttribute'
+															$end 'Dock_0'
+														$end 'DockableOverlayLayoutAttribute'
+													$end 'SubMapItem'
+												$end 'MainMapItem'
+											$end 'PlotAttributeStoreMap'
+											PlotType=1
+										$end 'MapItem'
+									$end 'PerViewPlotAttributeStoreMap'
+									IsViewAttribServer=false
+									ViewID=-1
+									$begin 'SourceIDMap'
+										IDMapItem(2, 0, -1, 37)
+										IDMapItem(2, 1, -1, 39)
+										IDMapItem(2, 2, -1, 41)
+										IDMapItem(2, 3, -1, 43)
+										IDMapItem(2, 4, -1, 45)
+										IDMapItem(2, 5, -1, 47)
+										IDMapItem(2, 6, -1, 49)
+										IDMapItem(2, 7, -1, 51)
+										IDMapItem(2, 8, -1, 53)
+										IDMapItem(2, 9, -1, 55)
+									$end 'SourceIDMap'
+									$begin 'TraceCharacteristicsMgr'
+									$end 'TraceCharacteristicsMgr'
+									$begin 'CartesianXMarkerManager'
+										RefMarkerID=-1
+										CurrentMarkerID=-1
+										$begin 'ReferenceCurves'
+										$end 'ReferenceCurves'
+									$end 'CartesianXMarkerManager'
+									$begin 'CartesianYMarkerManager'
+									$end 'CartesianYMarkerManager'
+									XAxisStackID=-1
+									$begin 'AllTransSrcDwg'
+										$begin 'PT'
+											ID=1
+											TransSrcDwg(-1, 0, 35, 3, 4, 6, 31, 7, 32, 27, 28, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56)
+										$end 'PT'
+									$end 'AllTransSrcDwg'
+									$begin 'AllPtSVID'
+										PtID(1, -1, 2)
+									$end 'AllPtSVID'
+								$end 'PlotDisplayDataManager'
+							$end 'Report2D'
+						$end 'Br_Airgap_OCC'
 					$end 'Reports'
 					$begin 'ReportsWindowInfoList'
 						$begin 'Br_Airgap_NoLoad'
@@ -66198,6 +68122,11 @@ $begin 'AnsoftProject'
 							$begin 'WindowInfoList'
 							$end 'WindowInfoList'
 						$end 'Br_Airgap_NoLoad'
+						$begin 'Br_Airgap_OCC'
+							ReportID=3
+							$begin 'WindowInfoList'
+							$end 'WindowInfoList'
+						$end 'Br_Airgap_OCC'
 					$end 'ReportsWindowInfoList'
 				$end 'ReportSetup'
 				$begin 'Properties'
@@ -66250,164 +68179,141 @@ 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\
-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'
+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\
+j+5lBQk223C3wSX2Zt7tdD//2Q=='
 	$begin 'DesignInfo'
 		DesignName='SG_Magnetostatic'
 		Notes=''
@@ -66427,458 +68333,380 @@ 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\
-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'
+Pk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/iiivnTwXo3jvx1p+veIbn41/EbQv+LjfFrQb\
+PR9B0X4N/2Tp2k+EPil4x8I6LaWra78J768l26RodiJJLi7nkkk3uz/ADYGc6nJKMFBzlJN6cuyaTvz\
+NfzIynV5JQgqcqkppvTl2i4p35pR/mR9F0V5F/wrbxl/0cD8Xf8AwS/AX/5yVH/CtvGX/RwPxd/8Evw\
+F/wDnJVPtJ/8AQPP76f8A8mT7Wp/0DT++n/8ALD12ivIv+FbeMv8Ao4H4u/8Agl+Av/zkqP8AhW3jL/\
+o4H4u/+CX4C/8AzkqPaT/6B5/fT/8Akw9rU/6Bp/fT/wDlh67RXkX/AArbxl/0cD8Xf/BL8Bf/AJyVH\
+/CtvGX/AEcD8Xf/AAS/AX/5yVHtJ/8AQPP76f8A8mHtan/QNP76f/yw9doryL/hW3jL/o4H4u/+CX4C\
+/wDzkqP+FbeMv+jgfi7/AOCX4C//ADkqPaT/AOgef30//kw9rU/6Bp/fT/8Alh67RXkX/CtvGX/RwPx\
+d/wDBL8Bf/nJUf8K28Zf9HA/F3/wS/AX/AOclR7Sf/QPP76f/AMmHtan/AEDT++n/APLD12ivIv8AhW\
+3jL/o4H4u/+CX4C/8AzkqP+FbeMv8Ao4H4u/8Agl+Av/zkqPaT/wCgef30/wD5MPa1P+gaf30//lh67\
+RXkX/CtvGX/AEcD8Xf/AAS/AX/5yVH/AArbxl/0cD8Xf/BL8Bf/AJyVHtJ/9A8/vp//ACYe1qf9A0/v\
+p/8Ayw9doryL/hW3jL/o4H4u/wDgl+Av/wA5Kj/hW3jL/o4H4u/+CX4C/wDzkqPaT/6B5/fT/wDkw9r\
+U/wCgaf30/wD5Yeu0V+MP/BTfX/jP4c0P9nH9mD4RftO/G3w/8Yf2zPj34V+Fuk67okvw18M+IfBfww\
+8O3Vp4p+MPxG0XWvAPw50fVrKfSdCi0uOT7JqNuzxa5IrsYy6NwP7D/wC0X8Ybz9gH46eMviz8bPi74\
+k+PX7BSfH34Z/GrwpNe/Cc33iXxR+zvpWt6zpLXXivxj8HNb1eSTWPC+n6PDPrOoyapcz6jHqF1IbqR\
+JI6rnly39jK99rwv6/Ha3zv5Fe0ny83sJ3va14X9fjtb538j93KK/nZ+BP8AwVJ+MHxP8dfsjWPxH+E\
+f7UPwV+D37Z1wfDXwh+M+qeOP2W/FlpqXxAtrCP7fow8F6Z+zjbX1v4VbX5Ba6fq9/Jp8+pWkianBpK\
+2/nJBoaT/wVD+Jfiv9onxp8K/h/wDDb9qX4i/Cz4c/HrVf2fvG/wAR/BHi/wDZR8TfF3RPEOg6y2g65\
+4w/4ZN0T4B3PjG6+HFreR3E8msKBbrZW0jvsvY5LBJ9pP8A6B5/fT/+TJ9rU/6Bp/fT/wDlh/QtRX4q\
+eKP28tW+HPiH/got4V+KPi34u+C9d/YM8GaB8RdFtf8AhJfgJqUfx78F+NfDt7q3gbU9Enl/ZetR4Pu\
+73Wz4c0i5hxq8djfeJ4YzcXDRSJXgnxM/4KufGj4O+O/2XfAuk/B34m/FT4wfF34BaD+0n4++CPjX4w\
+fs6/D7RND8GeM/Dfi+XSfBHhfxtefA/wAPX/jr4l2d7o8V3LZ2FrbtNPpn9jWtvf3V232Y9rK6vQkk2\
+lduGl2l/P59Lvsm7XPbTur4ecU2ldunZXaV3+86X6XfZN2T/omorzH4L/Ep/jF8KfAfxPl8DePfhnce\
+NfDljrd38P8A4oeGtR8H+P8AwffTqyX3h/xR4e1WCOax1G2vIp4923yriNUubdpLeaKRitjc9OryL4J\
+f8ibrX/ZXf2gf/V9fEmvXa8i+CX/Im61/2V39oH/1fXxJrGX+8Uv8FT/0qmYS/wB5o/8AXup/6VSPXa\
+KKK2NwooooAKKKKACiiigAooooAKKKKACiiigAooooA/H79o//AIJg6f8Attftwv8AF39ryw8GfEH9k\
+/wB8Cbf4e/Bf4S6J49+KPhvxivxJ1XxHp/iHxV4/wDGLeFINGTTYjCdS0+GGy1y9W7gsNNmuYIZIWjH\
+lvgn/gk54o/Zy8c/txeDv2Ubr4b+Cf2S/wBrn9kTXPhjpXwy8UeO/ijq/iXwN+0H/wAIl4i8JeH/ABN\
+9q17Qtdku/h/NbeJNbm1C4fWJ9Rjl11kttOe2sLWCT906/Fj/AIKvfHDwx8P/ABH8FPhzoX7Tviz4F/\
+tBfEiDUrX4XNdfH7SfgL8Bvhzplr4j8PX/AIn/AGgvjre315p8Xjyz0nStJv8ATtH8L6peajYeIJ9Vu\
+7K20Ce5EuoWQAJ/wTj+Ny/C/wD4JJeCf+Eo+FX9q/sFfEDwX4r+MFwNb8W/2f4k0/w7otpp1/D8Npf+\
+EG8zWL17iB2iXVItHRlILyI2VHzJ+09/wSA/ax/aN+M/iTUtX+JH7Hx8I678XLD4g6H+1Hb/AAe1X4c\
+/t0fD7w3YazYanpvg/TNV+EOkaN4a8bXWn2Vktnb6vrbS6nOALhri1byYbf1fRvjf8U4P+ChHizQfE3\
+xm+Inh97H4+ftGaJ8RPAU3irUV8A/Dz9iXwp+xz4W8Z/Cj40Wfw/1ZLnQfD1sfjRLBJb+Lm09ptT1LV\
+NR0e6u7y2tpLK3+VfCv7TnjjxT+zd+0D8Sv2c/2k/Hvjv4HXX7QX7IXgdYfiH+1RceJ/wBoXwF8Fv8A\
+hONQ8K/HX4+fFPxzp0mra1+yV4W8f3MMQhRdPsv+EV0bw3qfiHStD0lXNnCAVv8Agop8MfA/7bX/AAV\
+W+Bn7PXwO17xZqfiSTwvpnwt/4KIaNbeDfFWj+FdN+Avw68feAP2hPCVv4k8UalokFhq9/qU9vLDZXF\
+nJcxG8XRrJrkFzbV9q/wDBUP8AYg/aD/aS+KnwXvvhzqH7KHxB8A6zFqvw4svg9+1P8J2n0vwN4n/4Q\
+L4h69eeNvBnxX+FugxeMbe1m0DR5mGjS6p/Zses6Lp14YpoyEsuz8TfGXxXqH/BGH42fFnwZ4o+MHhn\
+xX4f+Bv7QJ8K+O/EnxUv/GvxFguvBvibxxouieLfCvxu0vRNDv8Axx4Zkh0q2uPC3id7S01PVNBbTNR\
+vZJr6ae6m+LdJv/2jrH4t/F74UXvxa8f/ALNvjnw38NPDHjPwB8P/ABL8efi/+2o+s6N/wob9pTVvFX\
+7Tfwc+Kv7Q7WOoaXHfRTR+EptMis/svh3W9Mg1G9sLl2sornKrJximusoL75xX6mNeTjCLXWdNffUiv\
+1P2y/YT/Zu179kP9k34Mfs6eJ/iBd/FDXfhl4f1HTdR8ZXSXUUV5Nq3iPWvEY0rSYb64lmh8O6ZFrMe\
+maYkr7l0/R7ZfLhAEMZWz+xJr+u+K/2Mf2RvFPinW9X8S+JvEv7MPwD1/wAR+I9f1K81nXdf13WfhV4\
+T1HV9b1vV9RmkuNV1e61C5uJ7m5nkkmnmneWV2dmYlamx9O15F8Ev+RN1r/srv7QP/q+viTXrteRfBL\
+/kTda/7K7+0D/6vr4k1jL/AHil/gqf+lUzCX+80f8Ar3U/9KpHrtFFFbG4UUUUAFFFfnp+0N+3XpHg/\
+UdQ+Hn7Pcfgf4t/ErS73WtD8ca9deJ5J/ht8FtY06e+0ObS/F83heG4m8Y/FKy16AzXHgO2u9GvI7DS\
+5z4g8Q+EH1Lw3LreGIxNDC0pVsRUVOnHq/ySWrfkjmxWLw+Coyr4mqqVOPV7vySWrfkkfcHjjx54G+G\
+XhfVPHHxI8Z+FPh94L0T7F/bPi/xx4i0jwn4X0j+0tRtNI07+1Nf168t7Sw+0atf2NrB5syebcXsMEe\
+6WRFb83fiD/wAFJDq0F9pX7PHwh8V65cz4i0v4q/GnTrj4Y/Da3tZ9Pkhudasfh3fXKeP/ABLrWm+IJ\
+rdDoGsaB4Is9bt9Jv5LTxdYW8mk32o/j78c/wBor4d+Cdem8ffHj4neK/jp8W/CX2hLW78R6h4b1rX/\
+AAVdal4XN1Ppnhbw9Zx6H4K+A2taz4A0ppBY6XaeFrzx1D4WZ1g8Sa3GTN+W3xC/a7/aj/aV/sHwn8C\
+NB8caJeeOL28tPCvgH4H+E/GHjDx7rk/hexk17xtpF/8AECy0u1v7nxNpFlo+g6yLTwppot/+Ee8fOu\
+uX6vavbzfK4niDFYiXs8BS9hBuynJc03fa0VdL/wAmv3R8Xi+KMZipeyyyh9XpydlOa5pu+3LFXS8vj\
+9UfvP8AFj9sb46N9lT4z/theFPgtpviLTb/AEJfC3wu0f4ffA7w94r0eDA1u4tfEHxQ1PxZ400nxW0G\
+tR21xqvhjxjokunwHTp9Lh0rVo31S7+N/En7TfwQHhLxdqWuftE/tF+OfCOnW2paXq2geJf2iv2qfEv\
+gT4kW8umfEZ38KWll8Q/iMPC/xS8O63H8LviBpUcE0t7oGtT6dJo80s5vYre4/Kj4b/sefHL46eHk8c\
+eFdC+GXh/w3qWi2Fj4N8Y/Ej4gXHxF8Q614Q+w+MPDFrozyaHFrGm2+taT4bvdD0ed5dB0C60ifwJo7\
+aNaaTqVpqpk6PWv2UrL4j/s6ftvftK+Mf2idX8TfF79kf4keFfBvir4Tj4fXFlpNze/Fj4taBpOoeMN\
+J8ZtrgsLLwfd/EbxD8czY6Vp+l291I/huLWb+20f+2F02vIVTGYuck8bOrOEZSa57LlirysrpaJN2Tv\
+o7J6nhqpj8dUnGWYVK1SEZSkvacqUYrmlZXS0SbaTvo7Jn0h/w1B/wTZ/tT7B/wAKc8GfZP8AoN/8KA\
+8J/wBl/wDI3/8ACNf6r+y/tv8AyBf+Kh/48/8AkD/uP+Q//wASOvqTw3+038ED4S8I6lof7RP7Rfgbw\
+jqNtpul6ToHhr9or9qnw14E+G9vFpnw5dPCl3ZfDz4jHwv8LfDuiR/FH4f6VJBDLZaBos+ox6PDLAbK\
+W3t/kL/h3/8Assf8Kb/4Xh/wkv7QH/CJ/wDCsv8Ahav9n/2z8Ov+Eh/4R7/hFv8AhLvsf2T/AIQz7N/\
+bX9m/J5f2vyPP+X7T5f72vCNF/ZSsvhx+zp+xD+0r4O/aJ1fwz8Xv2uPiR4q8G+FfhOfh9cXuk2178J\
+/i1r+k6f4w1bxmuuGwvfB9p8RvD3wMN9pWoaXcXUb+JJdZsLbWP7HbTaxoQnNVZ4erOHsleTUuXS6Xd\
+X1aVld3tYww9Oc4154WvUpqhHmm+fl926XdX95pWSbu9Efv58J/2xvjov2pPgx+2F4U+NOm+HdNsNCb\
+wt8UdH+H3xx8PeFNHnyNEuLrxB8L9T8J+NNW8VrBosltb6r4n8Y63LqEA1GfVIdV1aRNUtPuT4ff8FJ\
+DpMFjpX7Q/wAIfFeh3MGYtU+KvwW064+J3w2uLWDT44bbWr74d2Ny/j/w1rWpeIIbhBoGj6B43s9Et9\
+WsJLvxdf28erX2nfx+fEj9jz45fAvw8/jjxVoXwy8QeG9N0W/sfGXjH4b/ABAuPh14h0Xwh9h8H+GLr\
+Rkk1yLR9NuNa1bw3Za5o8DxaDr91q8/jvWG1m01bUrvSjH3Hw9/a7/aj/Zq/t7wn8d9B8ca3eeB72zt\
+PFXgH44eE/GHg/x7oc/iixj17wTpFh8QL3S7q/tvE2r2Wsa9rJtPFemm3/4R7wCi6Hfs90lvD24fNMy\
+oLnpYn6zTTSaqe8vS+6vbTVaHoYXOM3wy56OM+t0otJxq+8vTmvzK9tLyjpsf32+CPHngb4m+F9L8cf\
+Dfxn4U+IPgvW/tv9jeL/BHiLSPFnhfV/7N1G70jUf7L1/Qby4tL/7Pq1hfWs/lTP5VxZTQSbZY3Verr\
++TD4GftFfDvxtr0Pj74D/E7xX8C/i34t+zpdXfh3UPDei6/41utN8Li6g0zxT4evI9c8FfHnWtG8Aaq\
+shsdUtPFN54Fh8Uq7QeG9bkBh/cT9nn9uvSPGGo6f8PP2hI/A/wk+JWqXui6H4H1618TyQfDb406xqM\
+9jocOl+EJvFENvN4O+KV7r04mt/Adzd6zeSWGqQHw/wCIfF76b4kl0T6XL88w2MkqNVfVsQ/syfuyf9\
+2Wn3Oz7XPrcr4jwuPlHD14vB4t7Rk7xl/hlp22aXZOR+hdFFFe4fRhRRRQAV5F8Sf+Ry/Z+/7K7rX/A\
+KoX42167XkXxJ/5HL9n7/srutf+qF+NtY1/gj/jp/8ApyJhiP4cf+vlL/07A9dooorY3CvIvgl/yJut\
+f9ld/aB/9X18Sa9dryL4Jf8AIm61/wBld/aB/wDV9fEmsZf7xS/wVP8A0qmYS/3mj/17qf8ApVI9doo\
+orY3Ciivz0/br/aG1HwfpEf7Pfw81C90v4lfFvwP4nute8caHrU+nax8FvhtPJD4Xm8X6XNod8l/o3x\
+S1i91HV7bwHcTfZbCO88G+IfEBn1J/CEvhvW8MTiKWFoVMRWly06au/wAkl5t6HNi8VRwWHq4mvLlp0\
+ld+b2SXm3ZI84/az/az1HxFqPiD4G/A3xBe6VYaVe3/AId+MPxh8O389jqNjqNjPLYa78JPhJrthKst\
+n4whuYri08UeKLSRX8LPHP4f8PzjxwNT1P4ffzz/AB+/a60fwp4e8QeBfhDZ6LB4H0HwZbW7eNfCOqX\
+Vvbx+FLuxGg2v/CrrvwZZSw+GdFe9e78O6J4zs113TPD3jnw3F4e8RaBplre6dq8p+118fvD3hTR7P4\
+Q+BfEHgzQfA8Gi6p4R8atb2tjd+FI7e3urLwZd/C77LoIaaXRdMsruKz8Z6J4dm03xz4e0zx1oHiLw9\
+Fe2umavp0t39mL9mLRfGWi6Z8XPi5pll4v0bxfZaZ408D+B/GmmaB4jnWfxHoG27+IfxDu18+x8R/ED\
+UtEv9Osbq6sbfSrfxBb+FdH8U+KdHbxmyroP53jcdVx1b6xiNILSEFtFabd2+re+nSyX5VmGYVsxrPF\
+4vSmtKdNXtFX2XeT3lJ76aWsl8Y+B/gL8SvHvx2+Gdt8evFXiz4EeOPjB8O9P+LXhDRNX8DajbePdfs\
+F+KXjfxLq/iT4Vy399f/8ACnTqmtfDbxl4mOsTjw3IuoeK7hfD3hu98L6rDLefpdpvh3RP2BfiT8K/2\
+oPgRpNl4c0L4ZWXijwV408Aza/aeF/C/jzRfiI8n2S0+JXj+/nGr65ZX3i1fDui6fJrl/qWjeFNZ1bw\
+74yks49H8J6vputc18ZNT+Kuh/BPwV+ybY6B4i+LXjP4Z3Om+Lf2JPHcd/p0viLwho/gnUPDEXizwX8\
+VPEfiO4iE/wAINMtE8Ja5Fpd7qNrpsfj/AME/D6PTrXXvCF7H4C+GHtFj8N/Ffjufw14f+L2jy/Hb4i\
+69ZImifBH4Q+DvFd18P7mSJ9KttWv9f8H6p4gvbLxBoFt4r1vw5bTeL/Hdxp3hLw9NN4fu3HhO9ubm+\
+1CZT5K+GqYKpKTai4xS99SW6slZ2adt1bfW6FOo6eJwlXL60qjajKMVH31NaNcqVnZp2vf3d9bxPn/9\
+nLxh4A+HV78W/APwW0DxN8Vvh7/wnFvrXwq1/wCHfhuCax8ReFzodl4Z8KWPi3xjcR6Z4V0P4pS/Bjw\
+X8MvGXisavqnh6/XxD8VtR8P3WgaV4l0u60U2fHHwS+O/xIj/AGgtEtLHwR8PvAP7UPhjwNo/jWzv/i\
+Dr2q+MNI1Pwh8SPgL4s8P+LPEXhvw/4FXRfFeraJ4M+DOraZpWhf21PDpWqfFnxVdWPi+40/UWt5P2d\
++H37Afx48ewWOr/ABX+I+i/AfQL/Mlx4D+HOj6T8Q/jDaadLp8eoaVPffFLxQ9x4R8G+K01S4istZ0a\
+28JeOdLjh0i7/sjxbdvqVpqGlfVPhz/gm/8Asm6RLpt54n8GeKvi3f21sq61H8Zfij8SPiN4L8Zam9m\
+0F5rfin4La54obwDcXMl8738FnaeFbPSdK1BLe50PTdLNlYLa+ph8kzKpUlXUYYLnurSbclGSs0kk/s\
+tq0rPe9tGexheHc2q1ZYlRhl6q3VpycpKMlZpRimvhbSUrPvbRn4Af8KN+Mn/Cm/8AhR//AAt34Zf8I\
+n/wrL/hVX9of8KP8U/8JD/wj3/CLf8ACI/bPtf/AAv37N/bX9m/P5n2TyPP+b7N5f7qvOPA/wAEvjv8\
+N4/2fdEu7HwR8QfAP7L3hjxzo/gqzsPiDr2leMNX1Pxf8SPj14s8QeLPDvhvxB4FbRfCmra34M+M2k6\
+Zquhf21BDquqfCbwrdX3i+30/Tlt4/wCoT/hg/wDYd/6M0/ZS/wDEd/hD/wDMfXA+I/8Agm/+ybq8up\
+3nhjwZ4q+El/c2zLosfwb+KPxI+HPgvwbqaWawWet+FvgtofihfANvcx3yJfz2d34VvNJ1XUHuLnXNN\
+1Q3t+t1u+HMbCnUjSxdOXtVaScXFNXT3SfVLt6nS+FMwp06saONpT9srSi4uKaupbpN35ku3r0P5sP2\
+jfGHgD4i3vwk8A/GnQPE3wp+Hv8AwnFxrXxV1/4ieG4IbHw74XGh3vhnxXY+EvGNvHqfhXXPilF8GPG\
+nxN8ZeFBpGqeIb9vEPwp07w/a6BqviXVLXRR3upeHdE/b6+JPxU/ag+O+k2XiPQvibZeGPBXgvwDDr9\
+p4o8L+A9F+Hbx/a7T4a+P7Cc6vodlY+LW8RaLqMmh3+m6N4r1nSfEXjKOzk0fxZpGm6L+tPxB/YD+PH\
+gKC+1f4UfEfRfjxoFhiS38B/EbR9J+Hnxhu9Oi0+TUNVnsfil4Xe38I+MvFb6pby2WjaNc+EvA2lyQ6\
+vaf2v4ttH0271DVfzZvvhv4r8CT+JfD/AMIdHl+BPxF0GydNb+CPxe8HeK7X4f20kr6rbaTf6B4P0vx\
+BZWXh/QLnxXoniO2h8X+BLjUfCXiGaHxBdoPFl7bW19p/kYnC47AUHQq0XSpzkpOafNGTWkbyW1ryaT\
+197VXSa8PGYTMsswzwtag6FKc1J1IvmhJrSK5l8PLeTinr72quk1+R3jj4C/ErwF8dviZbfAXxV4s+O\
+/jj4P8Aw71D4teL9E0jwNqNz490Cwb4peCPEukeJPipLYX1h/wuI6XrXxJ8G+JhrEA8SSNqHhS3XxD4\
+bsvC+lTS2f2D8Af2utH8V+HvD/gX4vWeiz+B9e8GXVuvjXxdql1cW8nhS0sToN1/wtG78Z2UUPibRUv\
+UtPDut+M7xdC0zxD458SS+HvDugana2Wo6vF6R8G9T+KuufBPxt+ybfaB4i+EvjP4mXOpeLf22/Hcl/\
+p0XiLxfo/jbUPE8XhPwX8K/Efhy4lEHwg1O0fxbrkul2Wo3WmyeP8Axt8QY9RtdB8IWUngL4n8J+07+\
+zFovg3RdT+Lnwj0yy8IaN4QstT8aeOPA/gvTNA8OTtP4c0DbafEP4eXbeRY+HPiBpuiWGo2NrdX1vqt\
+v4ft/FWseKfC2jr4zVl17Ct7C1GmqjqVHFOTVklJ6pRtvZbvvdaqzObEfVrUKSqurWcU5yslFSeqUWt\
+7Jq7a3utVZn9Bf7Jn7Weo+HdR8P8AwN+OXiC91Ww1W9sPDvwe+MPiK/nvtRvtRvp4rDQvhJ8W9dv5Wl\
+vPGE1zLb2nhfxRdyM/il5IPD/iCc+ODpmp/EH9Uq/iV/ZF+P3h7xXo958IfHXiDwZr3gefRdL8I+Cmu\
+LWxtPCklvcXV74MtPhd9l14LNFoup2VpLZ+DNE8RTal458Q6Z4F1/xF4hisrXU9I06L+l/9hT9obUfG\
+GkSfs9/EPUL3VPiV8JPA/hi60HxxrmtT6jrHxp+G0Ek3heHxfqk2uXz3+s/FLR73TtItvHlxD9qsJLz\
+xl4e8QCfTX8XxeG9E+qyPNp1msDi5XrRXuTd7zSWsX/eS6vdb6q7+z4dzqpWkstx0+avBfu5u96iSvy\
+y/vRWt27tb6q7/AELooor6Y+wCvIviT/yOX7P3/ZXda/8AVC/G2vXa8i+JP/I5fs/f9ld1r/1QvxtrG\
+v8ABH/HT/8ATkTDEfw4/wDXyl/6dgeu0UUVsbhXkXwS/wCRN1r/ALK7+0D/AOr6+JNeu15F8Ev+RN1r\
+/srv7QP/AKvr4k1jL/eKX+Cp/wClUzCX+80f+vdT/wBKpHrtFFFbG5ynjzxv4X+GXgbxn8SPG+qf2J4\
+L+H3hTxF438X6z9i1HUv7I8L+E9IvNe1/VP7O0i0uLu/+z6TYXcvkWsE9xL5XlwQySsqN/K3+0V8c9e\
+8E/Dv4nfHjx9N/wiXxb+OnivUPEV3apceF9SuvBWv614bjs/D3hbTJ7o2nh/xnrXgL4K+CNK0uxEh0q\
+Hx1efC2BXaPW/EhM37Bf8FJPiDBqx+EP7PGlX3n3OueK9O+NPxV0uIafPa2/wANvhjcXN98O7HWrmGR\
+9Q8Na1qXx+h8A6xoBSO0t9bs/gj4utJL+S3sL7SdR/k0/a7+IX/DSv7Ueg/AjwnoN744vNE8ceE/gf4\
+B8K2l5Y+F59c8e+MPGGl2XxAv9I8ba9JZw+EPE0uv6Z4b8KWg1mw1/wAPfZxf64r2rrbvN8bxBiZYjF\
+UsBTu4UbSmlrzTl8Kt1sn/AOTPsfBcT4uWKxtDLKV5U8Pac0teactIxt5J+vvPsZnwF8D/AB28e/Erx\
+T8erb4Z/Dv4weOPgR4s8DavovhD4taf8UlsNf8AHttqN9fy/CvxJq/iXxv4bvfFB8HHXUn1g+JtZ1bU\
+Fk+G/hvw8txqvhe9lhvP0J1P4yfBPQ/iroFj+yb4Kufhn4z+LXiK/j8d/sSeLdN1DwTo/hDxFLp1x4j\
+8R/FTwX4si8MCHw18IHFr4ivdLi1zSdE8fx6bpdrp0fw+vfCGveAo/hh0vh3TfiT+wLomk/Aj9qD4V2\
+Xwy0Lw5Za/N4B8aeCvFD/ETRfHnhfwvaT3/j/4lWlp5g1fXbK+8Wrr+uSadounXes+FNG8S2cnjHw74\
+T0ePTdX1r0P4b2M/jvxVo/xe8P+GrLXviL8dpfB3wh+COiIjxSXPw/uvFfiDVPB+v3+rW2lX2radoGo\
+aNrOoeO/F81tprzeHvCXh0Pd+H7m98J31zqHiSlXg6mBqYdXm0oxcbTU9FGz0auul+V372Z87Uniabr\
+ZfVwibqSioxlG01PRRs1Zq61tfl1vvys9o+DXwa8cePfHE/gTwJPZeJ/i34nstK1v4nfE7W9Kuh4Q+H\
+HhAXWqWeka5rmkWeqCXTvCNvcp4itfBfgu11FNR8RajBqckuprt8d+O9M/eH4G/s6/Cr9nzQ7nTvh/4\
+etl8Ra7baWvj74k6tZ6VcfEv4panpLalLZ638RfFdhpts+vXME2s6uNPs0jt9J0K0v/AOyfD2m6RosF\
+pp1ufs6/A3Q/2fPhV4e+H+nXNtrviJbaz1b4k+Pl0ttJ1P4pfEu40rTbDxX8Rdbs5dSvXsbm/m023Sz\
+08XlxaaFpOn6b4e0nyNF0jTrS39xr7XKcqp5fSU5pTxVRLml2/ux7JbN/a9LJfoOSZJSyukqlRKpjaq\
+9+f8v9yHaK6tfF6WSKKKK9g94KKKKACvDvjl+zr8Kv2g9DttO+IHh62bxFoVtqi+AfiTpNnpVv8S/hb\
+qerNpst5rfw68V3+m3L6DczzaNpA1CzeO40nXbSw/snxDpur6LPd6dce40VM4QqRlCpFThJWaaumvNM\
+ipTp1YSp1YKpTmrOLV012aZ/Nb8Zfg1448BeOIPAnjuey8MfFvwxZarrfwx+J2iaVdHwh8R/CButLs9\
+X1zQ9IvNUMuo+Ebi5fw7a+NPBd1qL6j4d1GfTJItTbd4E8d6n8X6Z8ZPgnrnxV1+x/ay8FXPxM8Z/CX\
+xFYR+BP2JPCWm6h420fxf4ii0638R+HPip408WS+GDD4l+ECC68O3uqRaHpOt+P5NN1S706T4fWXhDQ\
+fHsfxP/AKsf2ivgbof7Qfwq8Q/D/Ubm20LxE1teat8NvHzaW2ran8LfiXb6VqVh4U+IuiWcWpWT31zY\
+TalcJeaeby3tNd0nUNS8Pat5+i6vqNpcfzbfEixn8CeKtY+L3iDw1ZaD8RfgTL4x+EPxu0R0eWS2+H9\
+r4r8P6p4w1+w1a50qx1bUdA0/RtG0/wAd+EJrnTUm8Q+EvERe08P2174ssbnT/hcyy/8AsnEwr0aarY\
+eo3yKSvyT3UX3XWPNdPVNOzv8Am+a5Z/YeLp4qhTVfC1W/Zqevs6m6i9bSXWPNdP7Sdnzfkd8evA/x2\
+8BfErwt8ern4Z/Dv4P+OPjv4s8c6vrXhD4S6f8AFJrDQPHtzqNjfxfCvw3q/hrxv4kvfC58YnQnn0c+\
+GdZ0nUGk+JHiTw81xpXheyihs/1c/Z1+OeveNvh38Mfjx4Bm/wCEt+LfwL8V6f4itLV7jwvpt1411/R\
+fDcln4h8LanPam78P+DNa8e/BXxvqul3wjOqw+Bbz4pTqjSa34bBh5HxFpvxJ/b60TVvgR+y/8K7L4m\
+6F4jstAm8feNPGvih/h3ovgPwv4otIL/wB8Sru08w6voVlY+LW0DXI9O1rTrTWfFejeGryTwd4d8WaP\
+JqWr6L+cn7InxC/4Zq/aj174EeLNBvfA95rfjjxZ8D/AB94Vu7yx8UT6H498H+MNUsvh/f6v420GS8h\
+8X+Jotf1PxJ4Uuxo1hoHh77ObDXGe6drh4fNaxKhTxjg4TjLmhJKybi76enZdreR5LjjPZ0se6cqVSM\
+3KE1GycovmdvTt5W7pf32+A/G/hf4m+BvBnxI8Eap/bfgv4g+FPDvjfwhrP2LUdN/tfwv4s0iz17QNU\
+/s7V7S3u7D7RpN/aS+RdQQXEXm+XPDHKrIvV1+WX/BNv4gwaSfi9+zxqt95FzofivUfjT8KtLmGnwWt\
+x8NvidcW198RLHRbmaRNQ8S61pvx+m8faxr5eO7t9Es/jd4RtI7+O3v7HSdO/U2v0TBYmOMwtDER09r\
+FNrtLaS+Tuj9Vy/Fxx+Dw+Lhp7aKbS6S2kvlK6CvIviT/wAjl+z9/wBld1r/ANUL8ba9dryL4k/8jl+\
+z9/2V3Wv/AFQvxtrSv8Ef8dP/ANORNcR/Dj/18pf+nYHrtFFFbG4V5F8Ev+RN1r/srv7QP/q+viTXrt\
+eRfBL/AJE3Wv8Asrv7QP8A6vr4k1jL/eKX+Cp/6VTMJf7zR/691P8A0qkeu0UUVsbn8537Y3xY3fHT9\
+sL4zpa6b4i034LeFNH+F3hVdCv/ACNH8V+Hvgd8PtT+KHiC1uNbAvY38V2nxp+K/wAYvDGq3FsvkafL\
+4Jh0ufTo9W0rVHu/54P2PPhv4e+Onxy0Lwr44TRdS8N+H/hl8QPiR4x8G2NhY/8ACIa14h+ItxFocj6\
+Na+GPGE2m+Etaj8N+MfAUrz6PY6FPpF14CtNGbR7TUtJOqyfqv+034k8JD4IftE65qXi6207wj45/aL\
+/aK8S6Bq2l6lpktv8AEjwJ4l/ap+I3xDsrTwo7/Ebwuvjbw74p+Fwu5oI9K8QW0+taBrUs2jyXpnt4r\
+j8y/wBlLWv2dPiPZftE+Mf2lf23viR+yP8AF7xNq/w+Hwn8VeDfCvxa+LF7c6TZXGuN4z0nxhqGk6Bq\
+HiPVvB8Ogr4Y0/SrE+OdNeS60+2v9Zi1j+x9NWvzepz4zGYyUZRhOrOdpSkopJXsuZ2W10tVrZXPyao\
+qmOx+YSjOMKlapUtKUlGKUb8q5pNRWmi1Wtlc+8/GH7OV78OvAGgfBbwD8W/HH/Cvfit4m8N/DvX/AI\
+Va1b6GfC/iKxmgjuPGPi2x8KeGbLRfBl18UrH4VeGPFGrjxX4y8M+K/EK3/wAPtAuvD+o6Z4l0rRbo/\
+tN+wH8PoPHvx4+I/wAV9Xsft+gfAfRdH+HPgO4kOny6dafGH4h6S/ij4pX0+lahHJdQeK9G+EeofCa2\
+0bWbJbOGPS/jl4t0j7XqT3eoWmlfjF8EvHEfxI+O9jaaJ+0F4Y/ah8A/D7wR8Qb+z8a6P4G+JHhDU9I\
+8Yarr3gXw/wCG/EXizw/4s+AvgzRfBOrat4Mi8a/2FpWmXfizVNKhvfF9jdeKtR0+4t2k/pG/4JveHJ\
+dI/ZN8GeJ7zTba2v8A4t+Kvij8ZI9aVbN9T8ZeC/iN8SfFGufBbxTrd5AzT3FzJ8A3+FdpZwX5XUNK0\
+nSNN0O5t7I6Wtha9+R4epUzJKvL2n1ODktVKKbsopNXjpfmVuqfY9Lh3C1aubRWJl7X+z4SmrSU4qUm\
+oxSavHZ8ySe68mj7rooor7k/RwooooAKKKKACiiigAr8a/2/Ph9B4C+PHw4+K+kWP2DQPjxousfDnx5\
+cRnT4tOu/jD8PNJTxR8Lb6DStPjjup/Fes/CPT/izbazrN6t5DJpfwN8JaR9r017TT7TVf2Ur4U/4KQ\
++HJdX/AGTfGfiez022ub/4SeKvhd8ZJNaZbNNT8G+C/hz8SfC+ufGnxTol5Oyz29zH8A0+KlpeQWBbU\
+NV0nV9S0O2t706o1hdedmuHWKy/E07XkouUdLvmj7yt62t3szys7wqxmV4yk1eUYOcbK75oe8rb6u3L\
+prZtH82Hg/8AZyvfiL4A1/4LePvi344/4V78KfE3iT4d6B8KtFt9DHhfw7YwwSXHg7xbfeFPE1lrXgy\
+1+KV98KvE/hfVz4r8G+GfCniFr/4g6/deINR1PxLqutXQ/On9sP4b+HvgX8ctd8K+B00XTfDfiD4ZfD\
+/4keDvBt9YWP8AwiGi+Ifh1cS6HG+s2vifxhDpvi3WpPDfg7x7Kk+sWOuz6vdePbvRl0e71LVhqsf6P\
+/G3xxH8N/jvfWmt/tBeGP2XvAPxB8EfD6/vPGuseBviR4v1PV/GGla9468P+JPEXhPw/wCE/gL4z0Xx\
+tq2k+DJfBX9u6Vqd34T1TVYbLwhY2virTtPt7ho/gP8Aat1r9nT4cWX7O3jH9mr9t74kftcfF7wzq/x\
+BHxY8VeMvCvxa+E97baTe3Ght4M0nwfqGraBp/iPSfB82gt4n0/VbEeOdSeO61C5v9Gi0f+2NSWvhKd\
+KvUhLETqxlBJWTnHmeqVlG/NZPysopu/f82o0sVWhLF1K8ZU1FWUqked6pWUL89k/Kyim79/38/Y5+L\
+G346fse/Gd7XTfDum/GnwprHwu8VLrt/wCfo/hTw98cfh9pnxQ8P2tvrZFlGniu7+NPwo+DvhjSri5X\
+yNQl8bTaXBp0mrarpb2n9GNfyDfsyeJPCR+CH7O2uab4uttR8I+Bv2i/2dfEuv6tqmpaZFb/AA38CeG\
+v2qfhz8Q7208VunxG8UL4J8O+FvhcbSaePVfEFzPougaLFNrElkYLiK3/AK+a+o4Zm3g69JvSlUdvSS\
+T27Xu/vPsuEKjeBxNBvShWdu6Ukn9102vmFeRfEn/kcv2fv+yu61/6oX42167XkXxJ/wCRy/Z+/wCyu\
+61/6oX42171f4I/46f/AKcifS4j+HH/AK+Uv/TsD12iiitjcK8i+CX/ACJutf8AZXf2gf8A1fXxJr12\
+vIvgl/yJutf9ld/aB/8AV9fEmsZf7xS/wVP/AEqmYS/3mj/17qf+lUj12iiitjc/hi/ag/tT/h2z8HP\
+sH/Hp/wAIZ8AP7b/5G/8A5Bf/AAiel+V/yLX+hf8AIa/sj/kYf+JP/wA8P+J//YdY3/BP/wD4U3/wyx\
+4l/wCF4f8ACsv+ET/4aA1n+z/+Fq/8It/wj3/CQ/8ACuvBn2T7H/wl3+jf21/Zv9reXs/f+R9p2/u/N\
+r69/ab8N+Ej8EP2idD1Lwjbaj4R8DftF/tFeGtA0nS9N0yK3+G/gTw1+1T8Rvh5ZXfhRH+HPihfBPh3\
+wt8LjdwwSaV4fuZ9F0DRZYdHjsjBby2/5l/spaL+zp8OLL9onwd+0r+xD8SP2uPi94Z1f4fH4T+FfBv\
+ir4tfCe9ttJvbjXF8Z6t4w0/Sdf0/xHpPg+bQW8MahpV8fA2pPHdahbWGsy6P/bGmtX5jToxlKph51l\
+R5JyTm72930TetklZN3aR+PUsPGc62FnXjQVOpO85X5fdv/KpS1skrJu7SP1D+Bv8Awpv/AIXJ8Xf+F\
+H/8Ky/4RP8A4Vl8D/7Q/wCFVf8ACLf8I9/wkP8AwlXx9+1/bP8AhEf9G/tr+zf7J8zf+/8AI+zbv3fl\
+V/R7+wf/AMmO/sZ/9mpfs7/+qh8H1/L38EvA8fw3+O9jd6J+z74Y/Ze8A/EHwR8QbCz8FaP45+JHi/U\
+9X8YaVr3gXxB4b8O+LPEHiz49eM9F8batpPgyXxr/AGFqumWnhPVNVhsvF99deFdO0+3t1j/pG/4Jve\
+I5dX/ZN8GeGLzUra5v/hJ4q+KPwbj0VWs01Pwb4L+HPxJ8UaH8FvC2t2cCrPb3MfwDT4V3dnPfhtQ1X\
+SdX03XLm4vTqi3917nDjhDHYqlGoqvNTi1JXs+VpPezvr26P5/R8KOnTzHG0Y1VW56UXGSvZqLSfxJO\
+9326Pyv910UUV9kffBRRRQAUUUUAFFFFABXyl+3h/wAmO/tmf9mpftEf+qh8YV9W18Kf8FIfEcukfsm\
++M/DFnqVtbX/xb8VfC74NyaKzWb6n4y8F/Eb4k+F9D+NPhbRLOdWnuLmT4Bv8VLu8nsAuoaVpOkalrl\
+tcWR0tr+1wxM408NiKkvhhCTfyi2c2MqRo4TFVZ/DTpzk+9lFvS9te2u5+AHxy/wCFN/8AC5PhF/wvD\
+/hWX/CJ/wDCsvjh/Z//AAtX/hFv+Ee/4SH/AISr4BfZPsf/AAl3+jf21/Zv9reXs/f+R9p2/u/Nr4z/\
+AOCgH/Cm/wDhljw1/wAKP/4Vl/wif/DQGjf2h/wqr/hFv+Ee/wCEh/4V14z+1/bf+ER/0b+2v7N/snz\
+N/wC/8j7Nu/d+VX0L8bfA8fxI+O99d63+z74Y/ah8A/D7wR8PrC88Fax45+JHhDU9I8Yarr3jrxB4k8\
+O+E/EHhP49eDNF8E6tq3gyLwV/buq6naeLNU0qG98IX1r4V1HT7i4WT4D/AGrdF/Z0+I9l+zt4O/Zq/\
+Yh+JH7I/wAXvE2r/EE/Fjwr4y8VfFr4sXtzpNlcaGvgzVvB+n6tr+oeI9W8Hw6CvifUNVvh4G015LrT\
+7mw0aXWP7H1Jq/NqNCEqaq/WYqdOzdP3uZptbe7y7O7969k9NLH5Lh8PTlRjW+txVSlZuk+bmacunu8\
+rsnzP3r2Tdnax9Ifsv/2p/wAO2fjH9v8A+PT/AIQz4/8A9if8jf8A8gv/AIRPVPN/5GX/AEL/AJDX9r\
+/8i9/xJ/8Anv8A8T/+3K/udr+Qb9mTw34SHwQ/Z20PTfCNtp3hHxz+0X+zr4a1/SdU03TJbf4keBPEv\
+7VPw5+Hl7d+K0T4c+F18beHfFPwuFpDPJqvh+2n1rQNaih1iO9M9xLcf1819RwzG8MdU6TnFW/wpv8A\
+9u/A+w4Qg+XM619J1Ixt25VJv/0r8AryL4k/8jl+z9/2V3Wv/VC/G2vXa8i+JP8AyOX7P3/ZXda/9UL\
+8ba+ir/BH/HT/APTkT6zEfw4/9fKX/p2B67RRRWxuFeRfBL/kTda/7K7+0D/6vr4k167XkXwS/wCRN1\
+r/ALK7+0D/AOr6+JNYy/3il/gqf+lUzCX+80f+vdT/ANKpHrtFFFbG5/Od+2N8J9vx0/bC+DCXWm+Hd\
+N+NPhTR/ij4VbQrDz9H8KeHvjj8PtT+F/iC6uNEBso08V3fxp+FHxi8T6rb2zeRqEvjaHVJ9Rk1bVdU\
+S0/ng/Y8+JHh74F/HLQvFXjh9F03w34g+GXxA+G/jHxlY39j/wAIhoviH4dXEWuSJo114Y8Hw6b4t1q\
+Tw34O8BRPBo99rs+r3Xj201ltYu9S1Y6VH/YH/wAFJPh9BpJ+EP7Q+lWPkXOh+K9O+C3xV1SI6fBa3H\
+w2+J1xc2Pw7vtatoY01DxLrWm/H6bwDo+gBJLu30Sz+N3i67ksI7e/vtW07+TT9rv4e/8ADNX7Ueg/H\
+fwnr174HvNb8ceE/jh4B8VWlnY+KJ9D8e+D/GGl3vxAsNI8E69HeQ+L/E0Wv6n4b8V2h1m/0Dw99nN/\
+oapdO1ukP59mmHVHMsTSneNLEP2iaXSXxW2vZ30vbQ/L84wqw2b4yjO8aWL/AHsWld2lfmtte0uZ2vb\
+3bH294w/aNvfiL4A0D40+AfhJ44/4V78KfE3hv4ia/wDFXWrjQx4X8O2MMEdv4x8JWPivwze614Mtfi\
+lffCrxP4o0geFPGXibwp4ha/8AiDoFr4f07U/Euq6Laj9pv2A/iDB4C+PHxH+FGr332DQPjxouj/Ebw\
+HbyDT4tOu/jD8PNJfwv8UrGfVdQkjup/Fes/CPT/hNc6No1k15DJpfwN8W6v9k017TULvVfyW8O6l8S\
+f2+tE0n47/tQfFSy+JuheI7LX4fAPgvwV4Xf4d6L4D8L+KLSew8f/DW0u/LOr6FZWPi1tf0OTUdF1G0\
+1nxXo3hqzj8Y+IvFmjyabpGi+h/De+n8CeKtH+EPh/wAS2Wg/EX4Ey+Dvi98EdbR3lktvh/a+K/EGl+\
+D9Av8ASbbVbHVtR0DT9G0bUPAni+G21JJvEPhLxEEu/EFte+LL620/nwuKo4DHUquHcpUqTtNyVnKMr\
+KXupu1t1FuWtnpqly4TGYfLMyoVsK5zpUG41HJWcoS0l7qbtyvVRcpa2ejul/V1RXh37Ovxy0P9oP4V\
+eHviBp1tbaF4ia2s9J+JPgFdUbVtT+FvxLt9K02/8V/DrW7yXTbJ765sJtSt3s9QFnb2mu6TqGm+IdJ\
+8/RdX067uPca/R4ThUhGpCSlCaTTWzT1TP1enUhVpwq05KdOok4tbNPVNBRRRVFhRRRQAUUUUAFfjX+\
+358QYPHvx4+HHwo0i++36B8B9F1j4jePLeMafLp1p8YfiHpKeF/hbYwarp8kl1B4r0b4R6h8WbnWdGv\
+Ws4Y9L+OXhLV/smpPd6fd6V+kf7RXxy0P8AZ8+FXiH4gajbW2u+IltrzSfht4BbVG0nU/il8S7jStSv\
+/Cnw60S8i029exub+bTbh7zUDZ3FpoWk6fqXiHVvI0XSNRu7f+bb4kX0/jvxVrHwh8QeJbLXviL8dpf\
+GPxe+N2tu7xSXPw/uvFfh/S/GGgWGk3Oq32radoGoaNrOn+BPCENzqTzeHvCXh0paeILm98J2NtqHzn\
+EWNjSwywcZfvcTbmt9mCd23bu1ZLqrnyfFeYxo4T6hTn++xXxW3jTTu2/8TVkuq5j5/wDB/wC0be/Dr\
+wBr/wAafH3wk8cf8K9+K3ibxJ8RNA+Kui3Ghnwv4isZoJLfwd4SvvFfia90XwZdfFKx+FXhjwvpB8Ke\
+DfE3ivxCt/8AD7X7XxBp2meJdK1q1P50/th/Ejw98dPjlrvirwO+i6l4b8P/AAy+H/w38HeMr6/sf+E\
+Q1rxD8RbiXXI01m68T+D5tN8Ja1H4b8Y+PYkg1i+0KfSLrwFd6yusWmpaSNKk/VPxFqXxJ/YF0TVvjv\
+8Asv8AxUsvhloXhyy0CHx94L8a+F3+Imi+PPC/he0gsPAHw1u7vyxq+u2V94tXQNDj1HWtRu9Z8KaN4\
+lvI/B3iLwno8epaRrX5yfsifD3/AIaV/aj1747+LNevfHF5onjjxZ8cPH3iq7s7HwvPrnj3xh4w1S9+\
+H9hq/gnQY7OHwh4ml1/TPEniu7OjX+v+Hvs4sNDZLV1uEm+TthlTVelKSnqpRaulta0rq99rcqte12r\
+M+JSwapLE0ZTU1dShJJpbWtNNXvty8q5b2u9GfvP+xz8J93x0/Y9+DD3Wm+ItN+C3hTWPij4qbXbDyN\
+H8V+Hvgd8PtM+F/h+6t9EJvY38V2nxp+K/wd8T6Vb3LeRp8vgmbVINRj1bStLS7/oxr8sv+Cbfw+g1Y\
+/F79ofVbHz7nXPFeo/Bb4VapMdPntbf4bfDG4trH4iX2i200b6h4a1rUvj9D4+0fXw8lpb63Z/BHwjd\
+x2ElvYWOraj+ptfbZDh3h8upOXx4huo/SVuX/wAlSfzP0PhrCywuVUZTVqmJbqv0lbl/8lSfzCvIviT\
+/AMjl+z9/2V3Wv/VC/G2vXa8i+JP/ACOX7P3/AGV3Wv8A1Qvxtr06/wAEf8dP/wBORPYxH8OP/Xyl/w\
+CnYHrtFFFbG4V5F8Ev+RN1r/srv7QP/q+viTXrteRfBL/kTda/7K7+0D/6vr4k1jL/AHil/gqf+lUzC\
+X+80f8Ar3U/9KpHrtFFFbG5ynjzwR4X+Jvgbxn8N/G+l/234L+IPhTxF4I8X6N9t1HTf7X8L+LNIvNB\
+1/S/7R0i7t7uw+0aTf3cXn2s8FxF5vmQTRyqrr/K3+0V8DNe8bfDv4nfAfx9D/wlvxb+BfivUPDt3dJ\
+b+F9NuvGuv6L4bjvPD3inTILoXfh/wZrXj34K+N9K1SxMg1WHwLefFKBnWTW/DZEP9Z9fnp+3X+zzqP\
+jDSI/2hPh5p97qnxK+EngfxPa694H0PRZ9R1j40/DaCSHxRN4Q0uHQ7F7/AFn4paPe6dq9z4Dt5vtVh\
+JeeMvEPh8waa/i+XxJonh55l8sZh41aKviMNdxX80Xbmj07Jr0aW587xHlc8fhY1qCvisG3KK/mi/ij\
+07Jr0aXxH8b/AMBfHHx28BfErxT8Bbb4mfDv4P8Ajj47+LPA2kaL4v8Ai1qHxSaw0Dx7c6jfWEvxU8S\
+aR4l8EeJL3wufGJ0JINYHibRtJ1BpPiR4b8Qrb6V4XspZrP8AQnU/g38E9c+KugX37JvjW5+JnjP4S+\
+Ir+Tx3+234t1LUPG2j+L/EUWnXHhzxH8K/BfhOLxOYfEvwgQXXiKy0uXXNW1vx/JpuqWuox/EGy8IaD\
+4Ck+J/m/wC118AfD3ivR7P4veBfD/gzXvA8+i6p4u8arb3VjaeFJLe4urLxnd/FH7VoJWaLRdTsrSK8\
+8Z634dh1Lxz4h0zwLoHh3w9LZWup6vqMV39mL9p3RfBui6Z8I/i5qdl4Q0bwhZaZ4L8D+OPGmp6B4cn\
+afw5oG67+HnxDtF8ix8OfEDTdEsNOvrq1sbjVbfw/b+KtH8LeKdYXxmqtr3xftl7CcadGLq1N5NXkkr\
+XSTutertfpezaPz76xH6rVVLDwdaq1zTavJRSs4pO6V9G3a/nZtH6F/Br4y+OPAXjifx34EgsvDHxb8\
+MWWlaJ8Tvhjreq3R8IfEfwgbrVLzSND1zV7PSzLqPhG4uX8RXXgvxpa6c+o+HdRn1OOXTG3eO/Amp/v\
+D8Df2ivhV+0HodzqPw/8Q2zeItCttLbx98NtWvNKt/iX8LdT1ZtSis9E+IvhSw1K5fQbmebRtXOn3iS\
+XGk67aWH9reHtS1fRZ7TUbj+U74yaZ8Vdc+Cfgr9rKx1/xF8JfGfxMudN8JfsSeBI7DTovEXi/R/G2o\
+eGJfFnjT4qeHPEdvKIPhBqdo/hLQ4tUvdOutNk8f8Ajb4fSaddaD4Qso/HvxP9osfiR4r8CT+GvEHxe\
+1iX4E/EXQbJH0T43fCHxj4rtfh/bSSvpVzq1hr/AIw1Tw/ZWXh/QLnxXonhy5m8IeO7fUfCXiGaHw/a\
+OfFl7bXNjp/qZfmWJyn2dHEQdTD1UpKF/fhfrFPv8XK+jTVr3fsZZmuLyP2dDFU3Vwtdc6p3/eU731i\
+n0kve5XumpK17y/q6or8a/h9+358ePAUFjpHxX+HGi/HjQLDMdx48+HOsaT8PPjDd6dFp8en6VBffC3\
+xQlv4R8ZeK31S3ivdZ1m28W+BtLkh1e7/sjwlaPptpp+q/VPhz/gpB+ybq8um2fifxn4q+El/c2ytrU\
+nxl+F3xI+HPgvwbqaWbT3mieKfjTrnhdfANvcx3yPYQXlp4qvNJ1XUHt7bQ9S1Q3tg119Xh81y/FJOn\
+iYxk7Llk+WV3bS0rXettLq+iZ9thc7yvGKLpYyEZSsuWb5JXdtLStd62926b2Z910V8pf8N4fsO/9Hl\
+/spf+JEfCH/5sK4HxH/wUg/ZN0iXU7Pwx4z8VfFu/trZm0WT4N/C74kfEbwX4y1N7NZ7PRPC3xp0Pwu\
+3gG4uZL50sJ7y78VWek6VqCXFtrmpaWbK/a16p4rDU481TEQhHu5xX5s7KmMwlKPPVxVOnHu5xXS9tX\
+vbofddeHfHL9or4Vfs+aHbaj8QPENsviLXbbVG8A/DbSbzSrj4l/FLU9JbTYrzRPh14Uv8AUrZ9euYJ\
+tZ0g6hePJb6ToVpf/wBreIdS0jRYLvUbf83PiD+358ePHsF9pHwo+HGi/AfQL/Edv48+I2saT8Q/jDa\
+adLp8mn6rBY/C3wulx4R8G+K01S4lvdG1m58W+OdLjh0i0/tfwldvqV3p+lfmzffEjxX47n8S+IPhDr\
+Evx2+IuvWTvrfxu+L3jHxXdfD+5kifVbnSbDQPGGl+H72y8QaBbeK9b8R3MPhDwJb6d4S8PTTeILRD4\
+Tvbm2sdQ8PG8RYalGUMH/tFX+bVU4+bbs38tH3PnMx4rwlGM6eA/wBqr7czTVOL7tuzl5JaP+Y9o+Mv\
+xl8cePfHEHjvx3BZeJ/i34nstV0T4Y/DHRNVuh4Q+HHhAXWl3mr6Hoer3mliXTvCNvcp4duvGnjS605\
+NR8RajBpkcWmLt8CeBNM+L9M+DfwT0P4q6/fftZeNbn4Z+M/i14isJPAn7bfhLUtQ8E6P4Q8RS6db+H\
+PDnwr8aeE5fE4h8NfCBxa+HbLVJdD1bRPH8em6Xd6jJ8Qb3whr3j2T4YHwb0z4q6H8E/G37WV9r/iL4\
+teM/hnc6l4S/bb8CSWGnS+IvCGj+CdQ8Ty+E/Gnwr8OeHLeIT/CDTLRPFuhy6pZada6bH4/8E/EGTUb\
+rXvCF7J49+GHCftO/tO6L4y0XU/hH8I9TsvF+jeL7LU/Bfjjxx4L1PQPEc6z+I9A3Wnw8+Hlo3n2PiP\
+4galol/qN9a2t9caVb+ILfwrrHhbwtrDeM2ZtB+WlPFU8VDEYiKxDxCUm5K8ZxdrpPol8Pu2cWrKzSt\
+8bKWMo4yGKxUFinilzylPWNSL3Sf2VH4fds4tWVmkl8Y/Hrxx8dvHvxK8LfAW5+Jnw7+MHjj4EeLPHO\
+ka14v8AhLqHxSWw1/x7bajY2EXxU8N6R4a8EeG73xQfBx114NHHhnRtW1BZPhv4k8Qtb6r4XvYprz9X\
+P2dfgZr3gn4d/DH4D+AYf+ES+Lfx08V6f4dtLp7fwvqV14K1/WvDcl54h8U6nBai08P+M9a8BfBXwRq\
+uqXxjGlQ+Orz4Wzsix634kAm+ZP2RfgD4e8KaPefF7x14f8GaD4Hg0XS/F3gpbi6sbvwpHb291e+M7T\
+4o/ateLTS6Lplldy3ngzW/EUOm+OfD2meOtf8ADviGW9tdM0jUZf6X/wBhT9nnUfB+kSftCfEPT73S/\
+iV8W/A/hi10HwPrmiz6drHwW+G08k3iiHwhqkOuWKX+jfFLWL3UdIufHlvD9lsI7zwb4e8PiDUn8IRe\
+JNb6MvwX9o4uNKEOTC0nzVLbct7qG+71XW2+tjqyzL/7Vx0aEIcmDoS56ttlG7agtd5O8VvbfofcHgP\
+wR4X+GXgbwZ8N/BGl/wBieC/h94U8O+CPCGjfbdR1L+yPC/hPSLPQdA0v+0dXu7i7v/s+k2FpF591PP\
+cS+V5k80krM7dXRRX6GkkkkrJbI/U0kkklZLRJbJBXkXxJ/wCRy/Z+/wCyu61/6oX42167XkXxJ/5HL\
+9n7/srutf8AqhfjbWVf4I/46f8A6ciY4j+HH/r5S/8ATsD12iiitjcK8i+CX/Im61/2V39oH/1fXxJr\
+12vIvgl/yJutf9ld/aB/9X18Saxl/vFL/BU/9KpmEv8AeaP/AF7qf+lUj12iiitjcKKKKAPyt/az/ZM\
+1Hw7qPiD45fA3w/e6rYare3/iL4w/B7w7YT32o32o308t/rvxb+EmhWETS3njCa5luLvxR4XtI2fxS8\
+k/iDw/AfHB1PTPiD/PP8fv2RdH8V+HvEHjr4Q3miz+B9e8GW1w3grwjpd1cW8nhS0sRr1r/wAKutPBl\
+7FD4m0VL1LvxFongyzbQtM8Q+OfEkXiHxFr+p2tlp2kRf21V+en7Q37CmkeMNR1D4h/s9yeB/hJ8StU\
+vda1zxxoN14Ykg+G3xp1jUZ77XJtU8Xw+F5rebwd8Ur3XpzDcePLa01m8ksNUnHiDw94vfTfDcWifM5\
+rkjqzli8ClGs9ZQ0Sm77p6JS6vo99He/x+dcOyrVJ47LUoV5azp6JVHf4o9Iy3b6N66O9/wCN/wAD/H\
+r4leAvjt8M7n49eFfFnx38cfB/4d6f8JfCGt6v451G58e6BYN8UvG/hrV/Dfwriv7Gw/4XEdL1r4k+M\
+vDJ0ec+JJG1DwpcN4e8SWXhfSoYrP8AS7TfEWift9fEn4V/sv8AwI1ay8R6F8TbLxR418aePptAtPFH\
+hfwHovw7eT7Jd/ErwBfwHV9DsrHxa3h3WtPj1yw03RvFes6T4d8GyXkmj+LNX1LReu+Of7Ovw78ba9N\
+4B+PHwx8V/Av4t+LftD2tp4j0/wAN6Lr/AI1utN8Lm1n1Pwt4hs5Nc8FfHnWtG8Aaq0YvtLu/FN54Fh\
+8Usiz+G9bkIh/Lb4hfsiftR/s1f2D4s+BGveONbvPA97eXfhXx98D/ABZ4w8H+PdDn8UWMmg+NtXv/A\
+If2WqXV/beJtXstY0HRhd+FNSNv/wAI94BdtcsGe6e4h+Xi4fWYfXYSU6bipwleMml097bTRbeXQ+Pi\
+6f1ym8wpzjUpSipwk3GTiul5babbeXRr7e/Zy8H+APiLe/Fvx98Ftf8AE3wp+Hv/AAnFvovwq0D4d+J\
+IIbHw74XGh2XibwpfeLfB1xJqfhXXPilF8GPGnwy8G+Kzq+l+Ib9vEPwp1HxBda/qviXVLrWhZ8cfG3\
+47/DeP9oLW7S+8EfEHwD+y94Y8Dax41vL/AOH2vaV4w1fU/F/xI+AvhPw/4T8ReJPD/jptF8Katrfgz\
+4zatqela7/YsEOq6p8JvFVrY+ELfT9Oa4j/ADg+G/7Yfxy+Bfh5PA/hXXfhl4g8N6bothfeDfB3xI+H\
+9x8OvEOi+EPsPjDxPa6y8ehy6PptxrWreG7LQ9YnSXXtfutXn8d6OujXerald6qI+j1r9q2y+HH7On7\
+b37NXjH9nbV/DPxe/a4+JHhXxl4q+LA+INxe6TbXvwn+LWgatqHg/SfBjaGbC98H2nxG8PfHMWOq6fq\
+lxdRv4ki0a/udY/sddSp0qcKterPEtKEozaVnrLl91Kyuk5W7RSvd96pUYVsTWqYuSVOUakkrPWfK+R\
+Kyulz27RSvd9/1D/wCF5fGT/hTf/C8P+FRfDL/hE/8AhWX/AAtX+z/+F4eKf+Eh/wCEe/4Rb/hLvsf2\
+T/hQX2b+2v7N+Ty/tfkef8v2ny/3teceB/jb8d/iRH+z7rd3feCPh94B/ah8MeOdY8FXlh8Pte1Xxhp\
+Gp+EPiR8evCfiDwn4d8SeIPHS6L4r1bRPBnwZ0nU9V13+xZ4dK1T4s+FbW+8IXGn6itxJ89f8PAP2WP\
+8AhTf/AAo//hGv2gP+ET/4Vl/wqr+0P7G+HX/CQ/8ACPf8It/wiP2z7X/wmf2b+2v7N+fzPsnkef8AN\
+9m8v91XhGi/tW2XxH/Z0/Yh/Zq8Hfs7av4m+L37I/xI8VeMvCvxYPxBuLLSbm9+LHxa1/VtP8H6t4MX\
+QxYWXg+7+I3iH4GC+1XUNUt7qR/DcujWFzo/9sNqVRQoUpU8T7Vezmo/u203eXNHTrvHm30vpoZYfD0\
+ZUsX7aKpVFC9JtNpy5o6dV8PNvZXtdrQ+8/2jfB/gD4dXvwk8ffGnX/E3xW+Hv/CcXGi/FXQPiJ4kgm\
+sfEXhc6He+JvFd94S8HW8mmeFdD+KUvwY8F/E3wb4UOkaX4ev18Q/FbTvEFrr+leJdLtdaPe6l4i0T9\
+gX4k/FT9l/476tZeHNC+GVl4Y8a+C/H0OgWnhfwv480X4iPH9ru/hr4AsIBq+uWV94tXxFrWox6HYal\
+o3hTWdW8ReDY7yPR/CekalrX5WfEj9sP45fHTw8/gfxVrvwy8P8AhvUtFv77xl4O+G/w/uPiL4h1rwh\
+9h8H+J7rWUj1yXWNNt9a0nw3e65rECRa9oF1pE/gTWF1m70nUrTShJ3Hw9/ZE/aj/AGlf7e8WfHfXvH\
+GiXnji9s7vxV4++OHizxh4w8e65P4XsY9B8E6vYfD+91S1v7nxNpFlo+vaMbvxXqQt/wDhHvHyNodgr\
+2qXEwvZrCulXXvqScZJ7Jq0lbre0bWvaz6NptKksHKjiVaampQknsmmpq1tb2jy2vy2dt2jM8cfHr4l\
+ePfjt8TLn4C+FfFnwI8cfGD4d6h8JfF+t6R451G28e6/YL8UvBHhrSPDfxUisLG//wCFOnVNa+G3g3w\
+yNHgPhuRdQ8V27eIfEl74X1WaK8+wfgD+yLo/hTw94f8AHXxevNFg8D6D4MurhfBXi7S7q3t4/Cl3Yn\
+Xrr/haNp4zvZYfDOivevaeItb8GXja7pnh7xz4bl8Q+Hdf0y1vdR0iX6b+Bn7Ovw78E69D4B+A/wAMf\
+Ffx0+LfhL7O91aeHdP8N61r/gq61LwuLWDU/FPiG8k0PwV8Bta1nwBpSxm+1S78LXnjqHwsqNP4k1uM\
+Cb9xP2ef2FNI8H6jp/xD/aEk8D/Fv4laXe6LrngfQbXwxJP8NvgtrGnT2OuQ6p4Qh8UTXE3jH4pWWvQ\
+CG38eXNpo15HYaXAPD/h7wg+peJItb7MFgMZmPJGknSw0NPaSvZL+6nq36OyvrY7svyzHZryU6EZUMH\
+T09rO/KlrpBN3k/KL0vrY84/ZM/ZM1HxFqPh/45fHLw/e6VYaVe2HiL4PfB7xFYT2Oo2Oo2M8V/oXxb\
++LehX8Sy2fjCG5it7vwv4Xu41fws8cHiDxBAPHA0zTPh9+qVFFfdYTCUMFQjQoR5Yx3fWT6yk+rf4bK\
+ySR+kYDAYfLsPDDYaHLGOrb+KUuspPq39yWiskkFFFFdR2BXkXxJ/wCRy/Z+/wCyu61/6oX42167XkX\
+xJ/5HL9n7/srutf8AqhfjbWNf4I/46f8A6ciYYj+HH/r5S/8ATsD12iiitjcK8i+CX/Im61/2V39oH/\
+1fXxJr12vIvgl/yJutf9ld/aB/9X18Saxl/vFL/BU/9KpmEv8AeaP/AF7qf+lUj12iiitjcKKKKACii\
+igDlPHHgPwN8TfC+qeB/iR4M8KfEHwXrf2L+2fCHjjw7pHizwvq/wDZuo2mr6d/amga9Z3Fpf8A2fVr\
+CxuoPNhfyriyhnj2yxoy/m78Qf8Agm2dJgvtV/Z4+L3ivQ7mDEul/Cr406jcfE74bXFrBp8k1zotj8R\
+L62fx/wCGta1LxBDbudf1jX/G9nolvq1/HaeEb+3j0mx079TaK5cTg8LjIqOJoxq22bWq9JLVfJnHi8\
+Bg8fDkxeHjWS2bXvK/8sl7y+TP5zvix+xz8dF+yv8AGf8AY98KfGnTfDum3+ur4p+F2sfD744+HvCmj\
+z4Ot29r4f8AihpnhPxpq3itYNFjubjSvDHg7W5dQgGnQaXNqurSPpdp8b+JP2ZPggfCXi7Tdc/Z2/aL\
+8DeEdRttS1TVtf8AEv7Ov7VPhrwJ8N7eLTPiMj+K7S9+Ifw5Phf4W+HdEj+KPxA1WOeaKy0DRZ9Rk1i\
+aKA2UVxb/ANfNFeLU4Zwjd6VepRXa6kr/ADV/vb9T5+rwhgW70MTVoLtdSSfzSdvJv5n8MX/DL/8AwT\
+Z/tT7f/wALj8GfZP8AoCf8L/8ACf8AZf8AyN//AAkv+t/tT7b/AMgX/inv+Pz/AJA/7/8A5D//ABPK+\
+pPDf7MnwQHhLwjpuh/s7ftF+OfCOnW2m6ppOv8Ahr9nX9qnxL4E+JFvLpnw5RPFd3e/Dz4cjwv8UvDu\
+tx/C74f6rJPDFe6BrU+nR6xDFOb2W4uP6+aKyjwzH/l5j5zXS0VH85SMI8Hxu/a5nUmunLFRt83KX6H\
+853wn/Y5+Ojfan+DH7HvhT4Lab4i02w11vFPxR1j4ffA7w94r0eDJ0S3uvD/wv0zxZ400nxW0GtSXNv\
+pXifwdokunwHUYNUm0rVo00u7+5Ph9/wAE2zq0Fjqv7Q/xe8V65cz5l1T4VfBbUbj4Y/Da3tZ9Pjmtt\
+FvviJY2yeP/ABLrWm+IJrhxr+j6/wCCLPW7fSbCO78I2FvJq1jqP6m0V6GHyHLsO1J0nXmutR834WUf\
+vTPUwvDWVYaSnKi8TUXWq+Zf+A2UfvT0OU8EeA/A3wy8L6X4H+G/gzwp8PvBeifbf7G8IeCPDukeE/C\
++kf2lqN3q+o/2XoGg2dvaWH2jVr++up/KhTzbi9mnk3SyOzdXRRXsJJJJKyWyPeSSSSVktElskFFFFM\
+YUUUUAFeRfEn/kcv2fv+yu61/6oX42167XkXxJ/wCRy/Z+/wCyu61/6oX421jX+CP+On/6ciYYj+HH/\
+r5S/wDTsD12iiitjcK8i+CX/Im61/2V39oH/wBX18Sa9dr508F+NNP+HOn694W8U6D8Ro9Xj+I3xa17\
+/iQ/CX4peMtJm0nxl8UvGPjHw7d2niLwd4Ov9PvfO8Pa9pc0kcN08lrJO9pdpBeQTwRYVJRhWpTnJRj\
+yzV27K7cLK70u7Oy62fY5qkowr0pzkoQ5Jq7dldyptK70u0nZbuz7H0XRXkX/AAu3wb/0Bfi7/wCI/f\
+Hr/wCdtR/wu3wb/wBAX4u/+I/fHr/521P6xQ/5/wAP/Ao/5lfWcN/0EQ/8Dj/meu0V5F/wu3wb/wBAX\
+4u/+I/fHr/521H/AAu3wb/0Bfi7/wCI/fHr/wCdtR9Yof8AP+H/AIFH/MPrOG/6CIf+Bx/zPXaK8i/4\
+Xb4N/wCgL8Xf/Efvj1/87aj/AIXb4N/6Avxd/wDEfvj1/wDO2o+sUP8An/D/AMCj/mH1nDf9BEP/AAO\
+P+Z67RXkX/C7fBv8A0Bfi7/4j98ev/nbUf8Lt8G/9AX4u/wDiP3x6/wDnbUfWKH/P+H/gUf8AMPrOG/\
+6CIf8Agcf8z12ivIv+F2+Df+gL8Xf/ABH749f/ADtqP+F2+Df+gL8Xf/Efvj1/87aj6xQ/5/w/8Cj/A\
+Jh9Zw3/AEEQ/wDA4/5nrtFeRf8AC7fBv/QF+Lv/AIj98ev/AJ21H/C7fBv/AEBfi7/4j98ev/nbUfWK\
+H/P+H/gUf8w+s4b/AKCIf+Bx/wAz12ivIv8Ahdvg3/oC/F3/AMR++PX/AM7aj/hdvg3/AKAvxd/8R++\
+PX/ztqPrFD/n/AA/8Cj/mH1nDf9BEP/A4/wCZ67RXkX/C7fBv/QF+Lv8A4j98ev8A521H/C7fBv8A0B\
+fi7/4j98ev/nbUfWKH/P8Ah/4FH/MPrOG/6CIf+Bx/zPXaK8i/4Xb4N/6Avxd/8R++PX/ztqP+F2+Df\
++gL8Xf/ABH749f/ADtqPrFD/n/D/wACj/mH1nDf9BEP/A4/5nrtFeRf8Lt8G/8AQF+Lv/iP3x6/+dtR\
+/wALt8G/9AX4u/8AiP3x6/8AnbUfWKH/AD/h/wCBR/zD6zhv+giH/gcf8z12vIviT/yOX7P3/ZXda/8\
+AVC/G2j/hdvg3/oC/F3/xH749f/O2rkdZ8aaf468d/BS28PaD8Rv+JF8Rta17WLzXvhL8UvCGk6dpP/\
+Cm/ixoS3d3rXi7wdY2cW7V9c0m3jjM/mSSXyKiNzjOrWpTjGMasZSc6eikm/4keiZlWr0ZxhGFaM5Od\
+KyUk3/Eg9k+x9F0UUV1HYFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQ\
+AUUUUAFFFFAH/9k='
 	$end 'DesignInfo'
 $end 'ProjectPreview'
