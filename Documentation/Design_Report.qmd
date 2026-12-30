@@ -1,6 +1,7 @@
 ---
 title: "2,65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı"
-subtitle: "ELK 516 | Mühendislik Tasarım Raporu | v0.76"
+subtitle: "İstanbul Teknik Üniversitesi | ELK 516 | Tasarım Raporu | v0.77"
+author: "Uğur Keleş"
 lang: tr
 filters:
   - local-book-figures.lua
@@ -27,6 +28,34 @@ format:
 #set table.cell(stroke: 0.45pt + rgb("b5bec6"), inset: (x: 6pt, y: 5pt))
 #show table.cell.where(y: 0): set text(weight: "bold")
 ```
+
+# Tasarım özeti {.unnumbered}
+
+Bu çalışmada 250 dev/dak hızda, 50 Hz frekansta çalışan 2,65 MVA çıkık kutuplu bir senkron generatörün elektromanyetik ön tasarımını yaptım. Boduroğlu'nun A–J hesap sırasını takip ederek 197 hesap kaydı oluşturdum. Hesapları parametrik Python modeline aktardım, teknik resimleri hazırladım ve analitik tasarımı bağımsız Maxwell 2D modeliyle boşta çalışma koşulunda karşılaştırdım.
+
+| Tasarım parametresi | Değer |
+|---|---:|
+| Görünür güç / hat gerilimi | 2650 kVA / 6300 V |
+| Aktif güç / anma hat akımı | 2120 kW / 242,854 A |
+| Frekans / devir / kutup sayısı | 50 Hz / 250 dev/dak / 24 |
+| Ana yük senaryosu | 0,8 gecikmeli güç faktörü |
+| Stator iç / dış çapı | 2521 / 2951 mm |
+| Rotor tepe çapı / nominal hava aralığı | 2511 / 5 mm |
+| Brüt stator boyu / fiktif boy | 390 / 372,857 mm |
+| Stator oluk sayısı / sargı adımı | 180 / 7 oluk |
+| Rotor aktif sarım sayısı | 103/kutup |
+
+| Hesap veya analiz | Sonuç |
+|---|---:|
+| Analitik senkron reaktanslar $X_d$, $X_q$ (HESAP-089) | 21,099 / 11,291 Ω |
+| Analitik boşta uyartım akımı | 56,781 A |
+| Maxwell'de aynı uyartımda temel hat EMK tahmini | 7106,35 V RMS |
+| Maxwell OCC'de 6300 V için enterpolasyon | 47,590 A |
+| 2 mm statik rotor kaymasında net X kuvveti | 100,124 kN |
+
+Maxwell ile analitik boşta gerilim arasındaki %12,80 fark henüz giderilmedi. 2 mm kaymadaki kuvvet, statik ve boşta çalışma koşuluna aittir, mekanik tolerans veya yatak yükü sınırı değildir. Analitik reaktanslar için bağımsız FEM doğrulaması, nominal yük ve fiziksel termik-mekanik doğrulama tamamlanmadı. Bu nedenle çalışmayı üretime hazır bir makine tasarımı değil, hesapları ve modelleri belgelenmiş bir ön tasarım olarak değerlendiriyorum.
+
+{{< pagebreak >}}
 
 # Tasarımın amacı ve anma değerleri
 
@@ -7604,7 +7633,7 @@ Stator_Section.dxf ham geometri olarak korunuyor. Stator_Technical_Drawing.dxf a
 
 ![CAD-001 stator teknik resmi. Aynı DXF geometrisi ve sunum çizgilerinden oluşturulan ön izleme, AutoCAD ekran görüntüsü değildir.](Figures/cad001-stator.svg){width=100%}
 
-Kama ve dolgu detayları CAD-003'te ayrıca gösterilecek. Keskin oluk tabanı, gerçek köşe radyüsleri ve üretim toleransları doğrulanmadığı için resim ön tasarım olarak işaretlendi. AutoCAD 2027'de görsel kontrol ve gerçek A3 PDF baskısı tamamlandı. DWG To PDF.pc3, Extents, Center the plot, Fit to paper, monochrome.ctb, Landscape kullanıldı. Yaklaşık 1:14,3 baskı oranı standart bir üretim ölçeği değildir. Kullanıcının yüklediği SG-CAD-001_Stator.pdf dosyası tek sayfa, A3 yatay ve 30111 bayt. Başlık, antet ve ölçüler görüntü üzerinden kontrol edildi. Orijinal PDF baytları bu committe aktarılmadı. Doğrulama kaydı Validation/CAD-001_plot.md dosyasında bulunuyor.
+Kama ve dolgu detayları CAD-003'te ayrıca gösterilecek. Keskin oluk tabanı, gerçek köşe radyüsleri ve üretim toleransları doğrulanmadığı için resim ön tasarım olarak işaretlendi. AutoCAD 2027'de görsel kontrol ve gerçek A3 PDF baskısı tamamlandı. DWG To PDF.pc3, Extents, Center the plot, Fit to paper, monochrome.ctb, Landscape kullanıldı. Yaklaşık 1:14,3 baskı oranı standart bir üretim ölçeği değildir. Kullanıcının yüklediği SG-CAD-001_Stator.pdf dosyası tek sayfa, A3 yatay ve 30111 bayt. Başlık, antet ve ölçüler görüntü üzerinden kontrol edildi. Orijinal A3 PDF, AutoCAD/PDF/SG-CAD-001_Stator.pdf dosyasında saklanmaktadır. Doğrulama kaydı Validation/CAD-001_plot.md dosyasında bulunuyor.
 
 
 ## CAD-002. Rotor teknik resmi
@@ -7627,12 +7656,12 @@ Rotor_Section.dxf ham geometri olarak korunuyor. Yeni Rotor_Technical_Drawing.dx
 
 ![CAD-002 rotor teknik resmi. DXF ile aynı geometriden üretilen ön izleme, AutoCAD baskısı değildir.](Figures/cad002-rotor.svg){width=100%}
 
-CAD-001 ile aynı A3 yatay baskı ayarlarını kullanacağız. Ölçüler R12 çizgi ve metin gösterimidir. CAD-002 gerçek AutoCAD görsel ve PDF baskı kontrolü bekliyor.
+CAD-001 ile aynı A3 yatay baskı ayarlarını kullanacağız. Ölçüler R12 çizgi ve metin gösterimidir. CAD-002 gerçek AutoCAD görsel ve PDF baskı kontrolü yapıldı.
 
 
 ## CAD-003. Stator oluk ve sargı teknik resmi
 
-CAD-002 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-002_Rotor.pdf) incelendi. Rotor kesiti, B detayı, ölçüler ve antet okunabilir. Baskı oranı yaklaşık 1:12,93. Doğrulama kaydı Validation/CAD-002_plot.md dosyasındadır. Orijinal PDF kullanıcıda saklanır.
+CAD-002 gerçek AutoCAD 2027 A3 PDF çıktısı (SG-CAD-002_Rotor.pdf) incelendi. Rotor kesiti, B detayı, ölçüler ve antet okunabilir. Baskı oranı yaklaşık 1:12,93. Doğrulama kaydı Validation/CAD-002_plot.md dosyasındadır. Orijinal PDF, AutoCAD/PDF/SG-CAD-002_Rotor.pdf dosyasında saklanmaktadır.
 
 Stator_Slot_Detail.dxf ham geometrisi korunuyor. CAD-003 sunum çizimi aynı 144 çizgiyi kullanır. Bir olukta iki bobin yanı bulunur. Her bobin yanında iki sütun ve sekiz radyal sıra vardır. Böylece 32 çıplak bakır kısmi iletken yerleşir. HESAP-035–040 ve s. 43 (65), (66) esas alındı.
 
@@ -7658,7 +7687,7 @@ Brüt oluk bakır doluluk oranı yüzde 25,397. Bu oran yüksek gerilim ana yal�
 
 ![CAD-003 stator oluk ve kısmi iletken teknik resmi. Ortak DXF çizgilerinden üretilen ön izleme.](Figures/cad003-slot.svg){width=100%}
 
-Stator_Slot_Technical_Drawing.dxf dosyasında ana görünüş 1:1, D detayı sekiz kat büyütülmüştür. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel ve A3 baskı kontrolü bekliyor.
+Stator_Slot_Technical_Drawing.dxf dosyasında ana görünüş 1:1, D detayı sekiz kat büyütülmüştür. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel ve A3 baskı kontrolü yapıldı.
 
 
 ## CAD-004. Rotor uyarma sargısı teknik resmi
@@ -7736,7 +7765,7 @@ Rotor alın bobinlerinin yeri mevcut 34 mm şerit ve 2,5 mm çekirdek yalıtım�
 
 ![CAD-005 eksenel kesit. Aynı DXF çizgilerinden üretilen ön izleme.](Figures/cad005-axial.svg){width=100%}
 
-Axial_Technical_Drawing.dxf dosyasının ana görünüşü 1:1, G detayı dört kat büyütülmüş. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel kontrolü ve A3 baskı bekliyor.
+Axial_Technical_Drawing.dxf dosyasının ana görünüşü 1:1, G detayı dört kat büyütülmüş. Ölçüler çizgi ve metin gösterimidir. Gerçek AutoCAD görsel kontrolü ve A3 baskı yapıldı.
 
 
 ## CAD-006. Birleşik generatör teknik resmi
@@ -7769,11 +7798,22 @@ Kutup merkezindeki nominal hava aralığı stator iç dairesine göre hesaplanı
 
 ![CAD-006 birleşik generatör teknik resmi. Aynı DXF geometrisinden üretilen ön izleme, gerçek AutoCAD baskısı değildir.](Figures/cad006-assembly.svg){width=100%}
 
-CAD-006 gerçek AutoCAD 2027 görsel kontrolü ve SG-CAD-006_Generator_Assembly.pdf A3 yatay baskısı incelendi. Ana kesit, beş parça referansı, ölçü tablosu ve antet okunabilir. PDF tek sayfa ve 65448 bayt. Merkez çizgileri merkezdeki yazıya temas ediyor ancak yazı okunabilir. Doğrulama kaydı Validation/CAD-006_plot.md dosyasındadır. Özgün PDF kullanıcıda saklanır. Böylece CAD-000–006 ön tasarım ve teknik resim kontrolleri tamamlandı. Üretim toleransları, mil, yataklar, amortisör, kama/dolgu ve gerçek sargı destekleri açık. Maxwell modeli analitik ölçülerle bağımsız oluşturulmuştur.
+CAD-006 gerçek AutoCAD 2027 görsel kontrolü ve SG-CAD-006_Generator_Assembly.pdf A3 yatay baskısı incelendi. Ana kesit, beş parça referansı, ölçü tablosu ve antet okunabilir. PDF tek sayfa ve 65448 bayt. Merkez çizgileri merkezdeki yazıya temas ediyor ancak yazı okunabilir. Doğrulama kaydı Validation/CAD-006_plot.md dosyasındadır. Özgün PDF, AutoCAD/PDF/SG-CAD-006_Generator_Assembly.pdf dosyasında saklanmaktadır. Böylece CAD-000–006 ön tasarım ve teknik resim kontrolleri tamamlandı. Üretim toleransları, mil, yataklar, amortisör, kama/dolgu ve gerçek sargı destekleri açık. Maxwell modeli analitik ölçülerle bağımsız oluşturulmuştur.
 
 ## AutoCAD aşamasının kapanışı
 
-Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Sıradaki aşama Maxwell 2D magnetostatik modelinin kurulması ve boşta çözümüdür.
+Altı ham DXF ve altı ölçülendirilmiş sunum DXF dosyası korunuyor. CAD-000 dosya bütünlüğü ve CAD-001–006 gerçek A3 PDF görsel kontrolleri tamamlandı. Bu doğrulama üretilebilirlik onayı veya FEM çözümü değildir. Altı özgün A3 PDF pafta, 30 Aralık 2026 tarihinde AutoCAD/PDF/ klasörüne eklendi (commit `14bab9d`).
+
+| Pafta | PDF dosyası |
+|---|---|
+| CAD-001 | SG-CAD-001_Stator.pdf |
+| CAD-002 | SG-CAD-002_Rotor.pdf |
+| CAD-003 | SG-CAD-003_Stator_Slot.pdf |
+| CAD-004 | SG-CAD-004_Rotor_Coil.pdf |
+| CAD-005 | SG-CAD-005_Axial.pdf |
+| CAD-006 | SG-CAD-006_Generator_Assembly.pdf |
+
+Rapor içindeki çizimler DXF geometrisinden üretilen ön izlemelerdir. Ölçülendirilmiş orijinal A3 paftalar ayrı dosya olarak teslim edilir.
 
 
 # Maxwell ile elektromanyetik model
@@ -7840,7 +7880,7 @@ Setup_NoLoad ayarında stator ve rotor kutupları için 10 mm başlangıç mesh 
 | 2 | 84032 | 16765 | 0,26104 |
 | 3 | 109242 | 16793 | 0,13554 |
 
-Son çözüm global enerji hedefini sağladı. Bu, hava aralığındaki yerel alanın veya hesaplanan EMK'nin aynı hata oranında yakınsadığını göstermez. Alan incelemesinde B_NoLoad_Magnitude maksimumu 2,123267 T, H_Rotor_Yoke_NoLoad maksimumu 13845,473 A/m olarak okundu. Flux_Lines_NoLoad ve B_Vector_NoLoad grafikleri komşu kutuplar arasında kapanan akı yollarını ve dönüşümlü polariteyi gösterdi. Manyetik vektör potansiyeli grafiğinin maksimumu 0,122 Wb/m idi. Bunlar 56,78146 A referans çözümüne aittir.
+Son çözüm global enerji hedefini sağladı. 30 Aralık 2026 tarihinde arşivlenen güncel SG_Maxwell_Manual.aedt modelinde ayrıca hava aralığı için 0,5 mm maksimum eleman uzunluğu olan bir mesh operasyonu ve Br_Airgap_OCC rapor tanımı bulunuyor (commit `1c5287c`). Bu güncel mesh ayarı için ayrı yakınsama çalışması doğrulanmadığından aşağıdaki alan ve OCC sonuçlarını yeni bir çözüm olarak sunmuyorum. Bu, hava aralığındaki yerel alanın veya hesaplanan EMK'nin aynı hata oranında yakınsadığını göstermez. Alan incelemesinde B_NoLoad_Magnitude maksimumu 2,123267 T, H_Rotor_Yoke_NoLoad maksimumu 13845,473 A/m olarak okundu. Flux_Lines_NoLoad ve B_Vector_NoLoad grafikleri komşu kutuplar arasında kapanan akı yollarını ve dönüşümlü polariteyi gösterdi. Manyetik vektör potansiyeli grafiğinin maksimumu 0,122 Wb/m idi. Bunlar 56,78146 A referans çözümüne aittir.
 
 Dökme çelik B–H tablosu 5000 A/m ve 1,56 T'de bitiyor. Son iki veri noktasının sekant eğimi:
 
@@ -8006,9 +8046,35 @@ Bu çalışma rotor merkezleme hatasının alan dağılımı, uzaysal yan harmon
 
 Kaynak: 16 Aralık 2026 tarihli MAX-MAN-006 açıklamalı analiz raporu (ECC_Rapor.pdf). Aşağıdaki literatür kaynakları bu çalışmada kullanılan rapordan alınmıştır: Perers vd., DOI 10.1109/TMAG.2007.903275; Zhang vd., DOI 10.3390/pr11030899; Wallin vd., IEEE Transactions on Magnetics 47(12), 4827–4833, 2011; Wallin vd., DOI 10.1109/TMAG.2013.2259633.
 
-## Genel sonuç ve tasarımın sınırları
+# Genel sonuç ve tasarımın sınırları
 
-Analitik A–J hesapları, parametrik modeller, altı AutoCAD teknik resmi, bağımsız Maxwell magnetostatik ve OCC analizleri ile statik rotor eksantrikliği çalışması mevcuttur. Bunlar ön tasarım sonuçlarıdır. Gerçek malzeme, yerel ağ duyarlılığı, nominal yük, termik ve mekanik uygunluk, üretim toleransları ve deneysel doğrulama açık kalmaktadır.
+Analitik A–J hesaplarıyla boyutlandırdığımız generatörün geometrisini altı AutoCAD paftasına aktardık. Maxwell'de aynı analitik geometriyle bağımsız bir boşta alan modeli oluşturduk ve alan dağılımından temel EMK'yi hesapladık. Statik eksantriklik çalışmasında rotor merkez kaymasının net manyetik kuvveti nasıl değiştirdiğini inceledik.
+
+| Kontrol | Mevcut durum |
+|---|---|
+| A–J analitik hesapları ve parametrik model | Hesap ve kabuller belgelenmiştir |
+| AutoCAD teknik resimleri | 6 A3 pafta, ön tasarım |
+| Maxwell boşta alan ve OCC | 10 akım noktası, analitik gerilimden %12,80 fark |
+| Statik rotor eksantrikliği | 5 kayma noktası, boşta magnetostatik |
+| Senkron reaktanslar ve kısa devre karakteristiği | Analitik reaktanslar mevcut, FEM kısa devre doğrulaması açık |
+| Termik ve mekanik tasarım | Analitik termik model mevcut, fiziksel doğrulama açık |
+
+## Teslim dosyaları
+
+Ana raporun kaynağı Documentation/Design_Report.qmd, parametrik hesapların ve hesap indeksinin konumu Analytical_Design/ klasörüdür. Aşağıdaki dosyalar sonuçların tekrar incelenebilmesi için proje deposunda saklanmaktadır.
+
+| Dosya veya klasör | İçerik |
+|---|---|
+| AutoCAD/ | DWG ve DXF teknik resimler |
+| AutoCAD/PDF/ | Altı gerçek A3 teknik resim |
+| Maxwell/SG_Maxwell_Manual.aedt | Temel 360° magnetostatik model |
+| Maxwell/Results/ | Boşta alan ve OCC verileri |
+| Maxwell/Eccentricity/SG_Maxwell_Eccentricity.aedt | Statik eksantriklik modeli |
+| Maxwell/Eccentricity/ECC_Rapor.pdf | Ayrıntılı eksantriklik raporu |
+| Maxwell/Eccentricity/ECC_Quarto.zip | Eksantriklik rapor kaynağı |
+| Maxwell/Eccentricity/Results/ | Üç ZIP arşivinde dışa aktarılan ham sonuçlar |
+
+Maxwell'in yerel çözücü önbelleği ve mesh çözüm dosyaları Git deposunda teslim verisi olarak tutulmuyor. AEDT model dosyalarını tekrar çözmek gerekebilir. Gerçek malzeme, yerel ağ duyarlılığı, nominal yük, termik ve mekanik uygunluk, üretim toleransları ve deneysel doğrulama açık kalmaktadır.
 
 # Kaynaklar
 
