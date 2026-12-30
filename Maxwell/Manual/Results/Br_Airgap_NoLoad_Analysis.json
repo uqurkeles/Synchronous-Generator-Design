@@ -1,5 +1,5 @@
 {
-  "source": "Br_Airgap_NoLoad.csv, derived from user-exported Maxwell data",
+  "source": "Br_Airgap_NoLoad.csv and Br_Airgap_OCC.csv",
   "samples": 3601,
   "fft_samples": 3600,
   "circumference_m": 7.904247,
@@ -10,7 +10,7 @@
   "Br_mean_T": 0.00032150056320641066,
   "Br_rms_T": 0.7526375857606262,
   "B1_peak_T": 1.0332493733898773,
-  "spatial_THD_percent": 24.735840729322128,
+  "spatial_THD_percent": 24.73575893716715,
   "pole_pitch_reference_m": 0.33,
   "effective_length_m": 0.372857143,
   "turns_series_per_phase_path": 240,
@@ -20,11 +20,11 @@
   "E_phase_rms_V": 4102.8503850909265,
   "E_LL1_rms_V": 7106.345322831018,
   "error_vs_6300_percent": 12.799132108428868,
-  "linear_field_current_guess_A": 50.33856106748984,
+  "OCC_interpolated_6300V_A": 47.58956152014629,
   "limitations": [
     "cast steel BH extrapolation",
     "local mesh sensitivity not confirmed",
-    "analytical winding factor and effective depth assumed",
+    "analytical winding factor and effective length assumed",
     "not transient terminal voltage"
   ]
 }

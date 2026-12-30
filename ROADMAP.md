@@ -102,7 +102,7 @@ Quarto PDF render doğrulaması henüz yapılmadı. Kitap Şekil 1, 3–16, Cetv
 
 - [x] CAD-000–006: altı teknik resim AutoCAD A3 kontrolleri tamamlandı.
 - [x] Maxwell tam makine geometrisi, malzeme ataması, boşta magnetostatik çözüm ve CSV alan analizi.
-- [x] Maxwell OCC 0–80 A ve referans noktası; 6300 V için 47,5896 A enterpolasyonu.
+- [x] Maxwell OCC 0–80 A ve referans noktası; 6300 V için 47.5896 A enterpolasyonu.
 - [x] Statik rotor eksantrikliği: 0–2 mm, UMP, FFT ve gerilme tensörü kontrolü.
-- [ ] Eksantriklik native model ve ham dosya arşivi, final PDF render ve teslim paketi.
+- [x] Eksantriklik modeli ve ham dosya arşivi, v0.83 raporu ve teslim paketi.
 - [ ] Fiziksel malzeme ve yerel mesh, nominal yük, termik ve mekanik doğrulama.

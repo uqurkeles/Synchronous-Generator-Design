@@ -79,3 +79,8 @@ Sayısal özet: [force_summary.csv](force_summary.csv). Native model ve iki tama
 - [Quarto kaynak dosyaları ve özgün grafikler](ECC_Quarto.zip)
 
 16 Aralık 2026 tarihli özgün dosyalar değiştirilmeden arşivlenmiştir. ZIP içinde ECC_Report.qmd, özgün alan/kuvvet grafikleri ve açıklamalar vardır; native AEDT veya ham alan CSV dosyaları bulunmaz.
+
+
+## Kuvvet ve harmonik kontrolü
+
+Depo kökünde NumPy ile `python Maxwell/Eccentricity/check_forces.py` çalıştırıldığında beş rotor konumunun hava aralığı alanları üzerinden gerilme tensörü integrali ve 11–13. mekanik harmonikler hesaplanır. Betik, açılmış alan dosyalarını veya depodaki v3 alan ve v2 kuvvet arşivlerini okuyabilir. Çıktı `Results/force_crosscheck.csv` dosyasıdır. Merkezli rotorda referans kuvvet sıfıra yakın olduğu için bağıl fark sütunu boş bırakılır.

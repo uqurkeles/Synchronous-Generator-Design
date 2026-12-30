@@ -1,3 +1,4 @@
 quantity,plot_name,scope,displayed_max,unit,source
-Mag_B,B_NoLoad_Magnitude,AllObjects,2123.267,mT,user_screenshot
-Mag_H,H_Rotor_Yoke_NoLoad,Rotor_Yoke,13845.473,A/m,user_screenshot
+Mag_B,Mag_B1,AllObjects,2123.267,mT,Maxwell_plot
+Mag_H,H_Rotor_Yoke_NoLoad,Rotor_Yoke,13845.473,A/m,Maxwell_plot
+Mag_H,Mag_H1,AllObjects,1127000,A/m,Maxwell_plot

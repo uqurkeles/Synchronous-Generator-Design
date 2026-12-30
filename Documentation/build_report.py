@@ -36,7 +36,7 @@ pre=r'''
   #v(0.4cm)
   #text(size: 15pt, weight: "bold")[2.65 MVA Çıkık Kutuplu Senkron Generatör Tasarımı]
   #v(0.35em)
-  #text(size: 12pt, weight: "bold")[İstanbul Teknik Üniversitesi | ELK 516 | Nihai Tasarım Raporu | v0.81]
+  #text(size: 12pt, weight: "bold")[İstanbul Teknik Üniversitesi | ELK 516 | Nihai Tasarım Raporu | v0.83]
   #v(1.1em)
   Uğur Keleş
 ]
@@ -61,5 +61,5 @@ except typst.TypstError as e:
 # Full A3 plates are already integrated natively in Appendix A.
 d=fitz.open(ROOT/'body.pdf')
 assert sum(p.rect.width>1000 and p.rect.width>p.rect.height for p in d)==6
-d.save(ROOT/(NAME+'.pdf'),deflate=True,garbage=4)
+d.save(ROOT/(NAME+'.pdf'),deflate=True,garbage=4,use_objstms=1)
 print('PDF pages:',len(d))

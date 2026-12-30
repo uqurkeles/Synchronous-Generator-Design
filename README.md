@@ -21,7 +21,9 @@ The project includes 197 indexed calculation records, Python-based parametric ca
 
 ## Electromagnetic Analysis
 
-The full-machine 360° Maxwell 2D magnetostatic model was built independently from the analytical design. The model includes no-load field analysis, air-gap flux density, spatial harmonics and a 10-point open-circuit characteristic. At 56.78146 A excitation, the fundamental line EMF estimate is 7106.35 V; interpolation gives 47.59 A for 6.3 kV.
+The full-machine 360° Maxwell 2D magnetostatic model was built independently from the analytical design. The model includes no-load field analysis, air-gap flux density, spatial harmonics and a 10-point open-circuit characteristic. At 56.78146 A excitation, the fundamental line EMF estimate is 7106.35 V, 12.80% above the target. Linear interpolation gives 47.59 A for 6.3 kV.
+
+Before reproducing the reference solution, disable the later 0.5 mm `airgap` mesh operation. Keep the physical 5 mm air gap and the sampling circle. See the [data and reproduction notes](Maxwell/Manual/Results/README.md).
 
 ## Static Rotor Eccentricity
 
@@ -29,7 +31,7 @@ The rotor was translated by 0–2 mm at fixed excitation. The computed unbalance
 
 ## Project Files
 
-- [Design report (PDF)](Documentation/Design_Report.pdf) and [Quarto source](Documentation/Design_Report.qmd) (Turkish)
+- [Design report v0.83 (PDF)](Documentation/Design_Report.pdf) and [Quarto source](Documentation/Design_Report.qmd) (Turkish)
 - [Analytical design](Analytical_Design)
 - [AutoCAD drawings](AutoCAD)
 - [Maxwell model and analysis](Maxwell)

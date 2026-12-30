@@ -48,5 +48,17 @@
     "rendered_pages": 156,
     "pdf_decimal_commas_in_extracted_text": [],
     "pdf_semicolon_pages": []
+  },
+  "v0.83": {
+    "rendered_pages": 161,
+    "a3_sheets": 6,
+    "calculation_index_ids": 197,
+    "figures_referenced": 61,
+    "display_equations_unchanged_from_v082": 771,
+    "model_unit_tests": 31,
+    "no_load_FFT_samples": 3600,
+    "occ_currents": 10,
+    "eccentricity_cases": 5,
+    "nonzero_offset_max_Fx_difference_percent": 1.37020614
   }
 }
